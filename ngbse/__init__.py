@@ -1,0 +1,1 @@
+"""NGBSE research foundation."""
