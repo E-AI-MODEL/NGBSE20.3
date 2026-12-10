@@ -15,8 +15,8 @@ class GapTests(unittest.TestCase):
         self.add("run", "run_started", question="What can the record support?",
                  scope="Synthetic data", max_calls=20, mode="fixture")
 
-    def add(self, eid, kind, **payload):
-        return self.ledger.append(eid, kind, payload)
+    def add(self, eid, event_kind, **payload):
+        return self.ledger.append(eid, event_kind, payload)
 
     def source(self, sid, origin="one", kind="fixture"):
         self.add(sid, "source_registered", publisher="P", reference="fixture:" + sid,
