@@ -1,0 +1,334 @@
+"""Local, append-only research journal. Recorded information is not verified truth."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+
+GENESIS = "0" * 64
+SCHEMA = 1
+MAX_EVENT_BYTES = 262_144
+ATTEMPT_STATUSES = {"observed", "partial", "no_result", "error", "rejected_scope",
+                    "blocked", "unreachable", "rate_limited", "not_configured"}
+SOURCE_KINDS = {"external", "user", "fixture", "generated", "unverified"}
+
+
+class IntegrityError(RuntimeError):
+    """The stored history or a supplied checkpoint cannot be verified."""
+
+
+class ConflictError(ValueError):
+    """A request ID was reused or the expected journal head changed."""
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False)
+
+
+def utc_time(value):
+    if not isinstance(value, str):
+        raise ValueError("Timestamp must be a string")
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise ValueError("Timestamp requires a timezone")
+    return dt.astimezone(timezone.utc).isoformat()
+
+
+def hash_event(event):
+    return hashlib.sha256(("NGBSE-ledger-v1:" + canonical(event)).encode()).hexdigest()
+
+
+def fields(payload, keys):
+    if not isinstance(payload, dict) or set(payload) != set(keys.split()):
+        raise ValueError("Unexpected event fields")
+
+
+def nonempty(*values):
+    if any(not isinstance(value, str) or not value.strip() for value in values):
+        raise ValueError("Nonempty text required")
+
+
+def refs(values, registry, *, required=False):
+    if (not isinstance(values, list) or (required and not values)
+            or any(not isinstance(value, str) or value not in registry for value in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("Invalid or duplicate references")
+
+
+def fresh_state():
+    return {"run": None, "sources": {}, "attempts": {}, "observations": {},
+            "claims": {}, "links": [], "gaps": {}, "seeds": {}, "stop": None}
+
+
+def apply(state, eid, kind, p):
+    """Replay the same typed event rules used at write time."""
+    nonempty(eid, kind)
+    if len(eid) > 256:
+        raise ValueError("Event ID too long")
+    if kind == "run_started":
+        fields(p, "question scope max_calls mode")
+        nonempty(p["question"], p["scope"])
+        if (state["run"] is not None or type(p["max_calls"]) is not int
+                or p["max_calls"] < 1 or p["mode"] not in {"fixture", "unverified", "live"}):
+            raise ValueError("Invalid run")
+        state["run"] = {"id": eid, **p}
+        return
+    if state["run"] is None or state["stop"] is not None:
+        raise ValueError("No active run")
+    if kind == "source_registered":
+        fields(p, "publisher reference origin kind")
+        nonempty(p["publisher"], p["reference"])
+        if p["origin"] is not None:
+            nonempty(p["origin"])
+        if p["kind"] not in SOURCE_KINDS:
+            raise ValueError("Unknown source kind")
+        for source in state["sources"].values():
+            if source["reference"] == p["reference"]:
+                raise ValueError("Reuse registered source reference")
+        state["sources"][eid] = dict(p)
+    elif kind == "gap_opened":
+        fields(p, "type question expected basis")
+        nonempty(p["type"], p["question"], p["expected"])
+        registry = {**state["sources"], **state["attempts"], **state["observations"], **state["claims"]}
+        refs(p["basis"], registry, required=True)
+        state["gaps"][eid] = {**p, "status": "open", "assessments": []}
+    elif kind == "seed_proposed":
+        fields(p, "gap_id question source_id")
+        nonempty(p["question"])
+        if p["gap_id"] not in state["gaps"] or p["source_id"] not in state["sources"]:
+            raise ValueError("Seed must reference a registered gap and source")
+        state["seeds"][eid] = dict(p)
+    elif kind == "attempt_started":
+        fields(p, "source_id query seed_id")
+        nonempty(p["query"])
+        if p["source_id"] not in state["sources"]:
+            raise ValueError("Unknown source")
+        if len(state["attempts"]) >= state["run"]["max_calls"]:
+            raise ValueError("Call budget exhausted")
+        if p["seed_id"] is not None:
+            seed = state["seeds"].get(p["seed_id"])
+            if seed is None or seed["source_id"] != p["source_id"]:
+                raise ValueError("Seed/source mismatch")
+        state["attempts"][eid] = {**p, "status": "pending", "observations": []}
+    elif kind == "observation_recorded":
+        fields(p, "attempt_id record field value version_at locator")
+        nonempty(p["record"], p["field"], p["value"], p["locator"])
+        utc_time(p["version_at"])
+        attempt = state["attempts"].get(p["attempt_id"])
+        if attempt is None or attempt["status"] != "pending":
+            raise ValueError("Observation requires an unfinished attempt")
+        source = state["sources"][attempt["source_id"]]
+        identity = {"origin": source["origin"], "reference": source["reference"],
+                    "record": p["record"], "field": p["field"], "value": p["value"],
+                    "version_at": utc_time(p["version_at"]), "locator": p["locator"]}
+        # This fingerprint identifies the recorded observation, not the source file.
+        state["observations"][eid] = {**p, "source_id": attempt["source_id"],
+                                     "fingerprint": hashlib.sha256(canonical(identity).encode()).hexdigest()}
+        attempt["observations"].append(eid)
+    elif kind == "attempt_finished":
+        fields(p, "attempt_id status")
+        attempt = state["attempts"].get(p["attempt_id"])
+        if attempt is None or attempt["status"] != "pending" or p["status"] not in ATTEMPT_STATUSES:
+            raise ValueError("Invalid attempt completion")
+        if bool(attempt["observations"]) != (p["status"] in {"observed", "partial"}):
+            raise ValueError("Completion and observations disagree")
+        attempt["status"] = p["status"]
+    elif kind == "claim_recorded":
+        fields(p, "statement type")
+        nonempty(p["statement"])
+        if p["type"] not in {"source_claim", "inference", "hypothesis"}:
+            raise ValueError("Invalid claim type")
+        state["claims"][eid] = dict(p)
+    elif kind == "claim_linked":
+        fields(p, "claim_id observation_id relation")
+        if (p["claim_id"] not in state["claims"] or p["observation_id"] not in state["observations"]
+                or p["relation"] not in {"supports", "contradicts", "context"}):
+            raise ValueError("Invalid evidence relation")
+        obs = state["observations"][p["observation_id"]]
+        source = state["sources"][obs["source_id"]]
+        if p["relation"] != "context":
+            if source["kind"] in {"generated", "unverified"}:
+                raise ValueError("Generated/unverified observations are context only")
+            if source["kind"] == "fixture" and state["run"]["mode"] != "fixture":
+                raise ValueError("Fixture cannot support a non-fixture claim")
+            if state["attempts"][obs["attempt_id"]]["status"] not in {"observed", "partial"}:
+                raise ValueError("Incomplete attempt cannot support a claim")
+        if p in state["links"]:
+            raise ValueError("Duplicate evidence relation")
+        state["links"].append(dict(p))
+    elif kind == "gap_assessed":
+        fields(p, "gap_id status reason observation_ids")
+        gap = state["gaps"].get(p["gap_id"])
+        nonempty(p["reason"])
+        if gap is None or p["status"] not in {"open", "unresolved", "resolved_for_observed_versions", "dismissed"}:
+            raise ValueError("Invalid gap assessment")
+        refs(p["observation_ids"], state["observations"],
+             required=p["status"] == "resolved_for_observed_versions")
+        if p["status"] == "resolved_for_observed_versions":
+            if any(state["attempts"][state["observations"][oid]["attempt_id"]]["status"] not in {"observed", "partial"}
+                   for oid in p["observation_ids"]):
+                raise ValueError("Resolution references incomplete attempts")
+        gap["status"] = p["status"]
+        gap["assessments"].append(dict(p))
+    elif kind == "run_stopped":
+        fields(p, "reason")
+        nonempty(p["reason"])
+        if any(a["status"] == "pending" for a in state["attempts"].values()):
+            raise ValueError("Record completion of pending attempts before stopping")
+        state["stop"] = dict(p)
+    else:
+        raise ValueError("Unknown event kind")
+
+
+class Ledger:
+    """One local research run per SQLite file; explicit create, fail-closed open."""
+    def __init__(self, path):
+        self.path = Path(path).resolve()
+
+    @classmethod
+    def create(cls, path):
+        ledger = cls(path)
+        # Exclusive creation; never silently replace an existing journal.
+        fd = os.open(ledger.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+        with closing(sqlite3.connect(ledger.path)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("""CREATE TABLE events (
+                seq INTEGER PRIMARY KEY, event_id TEXT NOT NULL UNIQUE,
+                kind TEXT NOT NULL, recorded_at TEXT NOT NULL,
+                payload TEXT NOT NULL, prev_hash TEXT NOT NULL, digest TEXT NOT NULL
+            )""")
+            conn.execute("""CREATE TRIGGER no_event_update BEFORE UPDATE ON events
+                            BEGIN SELECT RAISE(ABORT, 'append only'); END""")
+            conn.execute("""CREATE TRIGGER no_event_delete BEFORE DELETE ON events
+                            BEGIN SELECT RAISE(ABORT, 'append only'); END""")
+            conn.execute("PRAGMA user_version=1")
+            conn.commit()
+        return ledger
+
+    def _connect(self):
+        conn = sqlite3.connect(self.path.as_uri() + "?mode=rw", uri=True, timeout=5)
+        try:
+            conn.execute("PRAGMA synchronous=FULL")
+            if conn.execute("PRAGMA user_version").fetchone()[0] != SCHEMA:
+                raise IntegrityError("Unsupported or uninitialized journal")
+            return conn
+        except BaseException:
+            conn.close()
+            raise
+
+    def _load(self, conn):
+        state, events, seen = fresh_state(), [], set()
+        previous = GENESIS
+        try:
+            rows = conn.execute("SELECT seq,event_id,kind,recorded_at,payload,prev_hash,digest FROM events ORDER BY seq")
+            for seq, eid, kind, at, raw, prev, digest in rows:
+                payload = json.loads(raw)
+                event = {"seq": seq, "id": eid, "kind": kind, "recorded_at": at,
+                         "payload": payload, "prev_hash": prev}
+                if (seq != len(events) + 1 or prev != previous or eid in seen
+                        or canonical(payload) != raw or utc_time(at) != at
+                        or hash_event(event) != digest):
+                    raise IntegrityError("Journal chain mismatch")
+                apply(state, eid, kind, payload)
+                events.append({**event, "digest": digest})
+                seen.add(eid)
+                previous = digest
+        except (ValueError, KeyError, TypeError, OverflowError, sqlite3.Error) as exc:
+            raise IntegrityError("Invalid journal event or schema") from exc
+        return {"events": events, "state": state,
+                "head": {"count": len(events), "digest": previous}}
+
+    @staticmethod
+    def _check_anchor(snapshot, anchor):
+        if anchor is None:
+            return
+        count = anchor.get("count")
+        if type(count) is not int or not 0 <= count <= snapshot["head"]["count"]:
+            raise IntegrityError("Checkpoint beyond retained history")
+        actual = GENESIS if count == 0 else snapshot["events"][count - 1]["digest"]
+        if actual != anchor.get("digest"):
+            raise IntegrityError("Checkpoint mismatch")
+
+    def read(self, anchor=None):
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN")
+            snapshot = self._load(conn)
+            self._check_anchor(snapshot, anchor)
+            return snapshot
+
+    def append(self, eid, kind, payload, expected_head=None):
+        return self.append_many([(eid, kind, payload)], expected_head)[0]
+
+    def append_many(self, entries, expected_head=None):
+        """Atomic batch, same request ID/payload is an idempotent retry."""
+        entries = list(entries)
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            snapshot = self._load(conn)
+            state = snapshot["state"]
+            known = {event["id"]: event for event in snapshot["events"]}
+            previous = snapshot["head"]["digest"]
+            count = snapshot["head"]["count"]
+            results = []
+            for eid, kind, payload in entries:
+                nonempty(eid, kind)
+                raw = canonical(payload)
+                if len(raw.encode()) > MAX_EVENT_BYTES:
+                    raise ValueError("Event too large")
+                if eid in known:
+                    old = known[eid]
+                    if old["kind"] != kind or canonical(old["payload"]) != raw:
+                        raise ConflictError("Event ID already used for different content")
+                    results.append(old)
+                    continue
+                if expected_head is not None and snapshot["head"] != expected_head:
+                    raise ConflictError("Journal head changed")
+                # Copy the caller's payload before replay, never mutate input.
+                data = json.loads(raw)
+                apply(state, eid, kind, data)
+                count += 1
+                at = datetime.now(timezone.utc).isoformat()
+                event = {"seq": count, "id": eid, "kind": kind, "recorded_at": at,
+                         "payload": data, "prev_hash": previous}
+                digest = hash_event(event)
+                conn.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?)",
+                             (count, eid, kind, at, raw, previous, digest))
+                previous = digest
+                result = {**event, "digest": digest}
+                known[eid] = result
+                results.append(result)
+            conn.commit()
+            return results
+
+
+def evidence_summary(snapshot, claim_id):
+    """Group declared provenance, never equate groups with independence or truth."""
+    state = snapshot["state"]
+    if claim_id not in state["claims"]:
+        raise KeyError("Unknown claim")
+    result = {}
+    for relation in ("supports", "contradicts", "context"):
+        origins, unknown, fingerprints, observation_ids = set(), set(), set(), set()
+        for link in state["links"]:
+            if link["claim_id"] != claim_id or link["relation"] != relation:
+                continue
+            oid = link["observation_id"]
+            obs = state["observations"][oid]
+            source = state["sources"][obs["source_id"]]
+            observation_ids.add(oid)
+            fingerprints.add(obs["fingerprint"])
+            if source["origin"] is None:
+                unknown.add(obs["source_id"])
+            else:
+                origins.add(source["origin"])
+        result[relation] = {"declared_origin_groups": sorted(origins),
+                            "unknown_origin_source_ids": sorted(unknown),
+                            "observation_ids": sorted(observation_ids),
+                            "distinct_observation_fingerprints": len(fingerprints)}
+    return result
