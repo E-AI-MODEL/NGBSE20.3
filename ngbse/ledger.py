@@ -62,7 +62,7 @@ def refs(values, registry, *, required=False):
 
 def fresh_state():
     return {"run": None, "sources": {}, "attempts": {}, "observations": {},
-            "claims": {}, "links": [], "gaps": {}, "seeds": {}, "stop": None}
+            "claims": {}, "links": [], "gaps": {}, "seeds": {}, "expectations": {}, "stop": None}
 
 
 def apply(state, eid, kind, p):
@@ -91,11 +91,29 @@ def apply(state, eid, kind, p):
             if source["reference"] == p["reference"]:
                 raise ValueError("Reuse registered source reference")
         state["sources"][eid] = dict(p)
-    elif kind == "gap_opened":
-        fields(p, "type question expected basis")
+    elif kind == "expectation_registered":
+        fields(p, "type source_ids record field min_versions purpose")
+        nonempty(p["record"], p["field"], p["purpose"])
+        refs(p["source_ids"], state["sources"], required=True)
+        if p["type"] not in {"coverage", "evidence", "method", "observability", "temporal"}:
+            raise ValueError("Invalid expectation type")
+        if type(p["min_versions"]) is not int or p["min_versions"] < 1:
+            raise ValueError("Positive version count required")
+        if p["min_versions"] > 1:
+            origins = {state["sources"][sid]["origin"] for sid in p["source_ids"]}
+            if None in origins or len(origins) != 1:
+                raise ValueError("Version expectations require one declared source origin")
+        state["expectations"][eid] = dict(p)
+    elif kind in {"gap_opened", "gap_detected"}:
+        fields(p, "type question expected basis" if kind == "gap_opened" else
+               "type question expected basis topic_key candidate_sources rationale")
         nonempty(p["type"], p["question"], p["expected"])
-        registry = {**state["sources"], **state["attempts"], **state["observations"], **state["claims"]}
+        registry = {**state["sources"], **state["attempts"], **state["observations"],
+                    **state["claims"], **state["expectations"]}
         refs(p["basis"], registry, required=True)
+        if kind == "gap_detected":
+            nonempty(p["topic_key"], p["rationale"])
+            refs(p["candidate_sources"], state["sources"])
         state["gaps"][eid] = {**p, "status": "open", "assessments": []}
     elif kind == "seed_proposed":
         fields(p, "gap_id question source_id")
@@ -170,6 +188,10 @@ def apply(state, eid, kind, p):
         refs(p["observation_ids"], state["observations"],
              required=p["status"] == "resolved_for_observed_versions")
         if p["status"] == "resolved_for_observed_versions":
+            # The legacy two-version experiment has a narrow comparison contract.
+            # Detector gaps require a rule-specific resolver, not this generic status.
+            if "topic_key" in gap:
+                raise ValueError("Detected gap requires rule-specific resolution")
             if any(state["attempts"][state["observations"][oid]["attempt_id"]]["status"] not in {"observed", "partial"}
                    for oid in p["observation_ids"]):
                 raise ValueError("Resolution references incomplete attempts")
