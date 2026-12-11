@@ -168,8 +168,6 @@ def apply(state, eid, kind, p):
             raise ValueError("Incomplete discovery accounting")
         if p["status"] == "observed" and (not p["hits"] or p["rejected"]):
             raise ValueError("Observed discovery must contain clean hits")
-        if p["status"] == "partial" and not p["rejected"]:
-            raise ValueError("Partial discovery requires recorded rejections")
         if p["status"] not in {"observed", "partial"} and p["received"] != 0:
             raise ValueError("Failed or empty search cannot contain hits")
         for hit in p["hits"]:

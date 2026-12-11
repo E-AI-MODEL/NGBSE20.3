@@ -47,8 +47,9 @@ def firecrawl_receipt(payload):
     data = payload.get("data")
     if not isinstance(data, dict) or not isinstance(data.get("web"), list):
         return SearchResult("error", [])
-    return SearchResult("observed", [{"url": row.get("url"), "title": row.get("title")}
-                                      if isinstance(row, dict) else None for row in data["web"]])
+    return SearchResult("partial" if payload.get("warning") else "observed",
+                        [{"url": row.get("url"), "title": row.get("title")}
+                         if isinstance(row, dict) else None for row in data["web"]])
 
 
 def exa_receipt(payload):

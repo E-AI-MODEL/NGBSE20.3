@@ -156,3 +156,32 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(download_datacite("a&b=1", 3).status, "observed")
         worker.assert_called_once_with(["--datacite", "a&b=1", "3"])
         self.assertEqual(download_datacite("x", 100).status, "blocked")
+
+    def test_partial_provider_status_preserved_without_rejected_rows(self):
+        result = self.execute(lambda *_: SearchResult("partial", [self.hit()]))
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["rejected"], [])
+        self.assertEqual(self.state()["discovery_searches"][result["search_id"]]["status"], "partial")
+        result = self.execute(lambda *_: SearchResult("partial", []), query="another")
+        self.assertEqual(result["status"], "partial")
+
+    def test_provider_warning_preserved(self):
+        result = firecrawl_receipt({"success": True, "warning": "partial response",
+                                   "data": {"web": [self.hit()]}})
+        self.assertEqual(result.status, "partial")
+
+    def test_connected_receipt_examples_reach_ledger(self):
+        # Minimal title/URL excerpts of actual connected search results observed
+        # on 2026-12-11. Replayed fixtures, not a live connector call in CI.
+        exa = {"text": "Title: Chronic Absenteeism Data | Ed Data Express\nURL: https://eddataexpress.ed.gov/resources/reports-and-files/chronic-absenteeism-data\n---\nTitle: Student Attendance | E2C Hub - Mass.gov\nURL: https://educationtocareer.data.mass.gov/Students-and-Teachers/Student-Attendance/ak6h-9k7x"}
+        fire = {"success": True, "data": {"web": [
+            self.hit("https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/", "Tree Canopy Cover Datasets"),
+            self.hit("https://data.cityofnewyork.us/Environment/NYC-Urban-Tree-Canopy-Assessment-Metrics-2010/hnxz-kkn5",
+                     "NYC Urban Tree Canopy Assessment Metrics 2010")]}}
+        import_search(self.ledger, exa_receipt(exa), provider="exa", query="public school attendance datasets", basis=["run"])
+        import_search(self.ledger, firecrawl_receipt(fire), provider="firecrawl", query="urban tree canopy datasets", basis=["run"])
+        state = self.state()
+        self.assertEqual(len(state["source_candidates"]), 4)
+        self.assertEqual(state["sources"], {})
+        self.assertEqual(state["observations"], {})
+        self.assertEqual({s["mode"] for s in state["discovery_searches"].values()}, {"imported"})

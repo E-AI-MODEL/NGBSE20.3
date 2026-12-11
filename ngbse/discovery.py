@@ -37,7 +37,7 @@ def complete(ledger, search_id, result):
     s = require_active(snap)
     search = s["discovery_searches"][search_id]
     hits, rejected, seen = [], [], set()
-    if (not isinstance(result, SearchResult) or result.status not in PROVIDER_STATUSES
+    if (not isinstance(result, SearchResult) or not isinstance(result.status, str) or result.status not in PROVIDER_STATUSES
             or not isinstance(result.hits, list) or len(result.hits) > search["limit"]
             or (result.status not in {"observed", "partial"} and result.hits)):
         result = SearchResult("error", [])
@@ -59,8 +59,7 @@ def complete(ledger, search_id, result):
     status = result.status
     if status in {"observed", "partial"}:
         # Distinguish invalid or duplicate rows from a genuinely empty result.
-        status = "partial" if rejected else ("observed" if hits else
-                  ("no_result" if status == "observed" else "error"))
+        status = "partial" if rejected or status == "partial" else ("observed" if hits else "no_result")
     body = {"search_id": search_id, "status": status, "received": len(result.hits),
             "hits": hits, "rejected": rejected}
     ledger.append(search_id + ":finish", "discovery_search_finished", body, expected_head=snap["head"])
