@@ -71,7 +71,8 @@ def fresh_state():
             "research_loops": {}, "expectation_checks": {},
             "discovery_scope": None, "discovery_searches": {}, "source_candidates": {},
             "source_reviews": {}, "discovery_links": {}, "documents": {}, "passages": {},
-            "passage_searches": {}, "document_assessments": {}, "document_reviews": {}, "stop": None}
+            "passage_searches": {}, "document_assessments": {}, "document_reviews": {},
+            "orchestration": None, "orchestration_rounds": {}, "stop": None}
 
 
 def expectation_records(state, expectation):
@@ -121,7 +122,75 @@ def apply(state, eid, kind, p):
         return
     if state["run"] is None or state["stop"] is not None:
         raise ValueError("No active run")
-    if kind == "discovery_configured":
+    orchestration = state["orchestration"]
+    if orchestration is not None and kind in {"discovery_search_started", "document_attempt_started",
+                                               "attempt_started", "planned_attempt_started", "research_loop_started"}:
+        # A combined ceiling, not a second independent allowance per adapter.
+        rounds = state["orchestration_rounds"]
+        active = [r for r in rounds.values() if r["status"] == "running"]
+        if (orchestration["status"] != "running" or len(active) != 1
+                or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]):
+            raise ValueError("Orchestration inactive or shared action budget exhausted")
+        if kind == "discovery_search_started":
+            if (p["provider"] not in orchestration["providers"] or p["query"] != active[0]["query"]
+                    or p["mode"] != "executed" or p["basis"] != active[0]["basis"]):
+                raise ValueError("Discovery outside current orchestration round")
+        elif kind == "document_attempt_started":
+            if p["source_id"] not in orchestration["source_ids"]:
+                raise ValueError("Document source outside orchestration scope")
+        else:
+            raise ValueError("Use document/discovery paths for this orchestration")
+    if kind == "orchestration_started":
+        fields(p, "providers source_ids max_actions max_rounds")
+        refs(p["source_ids"], state["sources"])
+        if (orchestration is not None or state["attempts"] or state["discovery_searches"]
+                or not isinstance(p["providers"], list) or any(not text_ok(x, 100) for x in p["providers"])
+                or len(set(p["providers"])) != len(p["providers"])
+                or type(p["max_actions"]) is not int or not 1 <= p["max_actions"] <= 50
+                or type(p["max_rounds"]) is not int or not 1 <= p["max_rounds"] <= 10
+                or p["max_actions"] != state["run"]["max_calls"]):
+            raise ValueError("Invalid orchestration scope or budget")
+        state["orchestration"] = {**p, "id": eid, "status": "running", "reason": None}
+    elif kind == "orchestration_round_started":
+        fields(p, "query basis candidate_id approval")
+        rounds = state["orchestration_rounds"]
+        if (orchestration is None or orchestration["status"] != "running"
+                or len(rounds) >= orchestration["max_rounds"] or any(r["status"] == "running" for r in rounds.values())
+                or not text_ok(p["query"], 2000)
+                or any(r["query"] == p["query"] for r in rounds.values())
+                or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]):
+            raise ValueError("Round outside orchestration scope")
+        if not rounds:
+            if (p["candidate_id"] is not None or p["approval"] != "initial_question"
+                    or p["query"] != state["run"]["question"] or p["basis"] != [state["run"]["id"]]):
+                raise ValueError("First round must use the original question")
+        else:
+            seed = state["seed_candidates"].get(p["candidate_id"])
+            if (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
+                    or p["query"] != seed["question"] or p["basis"] != [p["candidate_id"]]):
+                raise ValueError("Follow-up requires a recorded candidate and caller approval")
+        rounds[eid] = {**p, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
+    elif kind == "orchestration_round_finished":
+        fields(p, "round_id action_count candidate_ids")
+        round_ = state["orchestration_rounds"].get(p["round_id"])
+        refs(p["candidate_ids"], state["seed_candidates"])
+        if (round_ is None or round_["status"] != "running"
+                or type(p["action_count"]) is not int
+                or p["action_count"] != len(state["attempts"]) + len(state["discovery_searches"]) - round_["start_actions"]
+                or any(a["status"] == "pending" for a in state["attempts"].values())
+                or any(a["status"] == "pending" for a in state["discovery_searches"].values())):
+            raise ValueError("Invalid orchestration round completion")
+        round_.update(status="finished", action_count=p["action_count"], candidate_ids=p["candidate_ids"])
+    elif kind == "orchestration_finished":
+        fields(p, "reason")
+        if (orchestration is None or orchestration["status"] != "running"
+                or any(r["status"] == "running" for r in state["orchestration_rounds"].values())
+                or p["reason"] not in {"action_budget", "round_budget", "no_approved_followup", "no_actions"}
+                or (p["reason"] == "action_budget" and len(state["attempts"]) + len(state["discovery_searches"]) < orchestration["max_actions"])
+                or (p["reason"] == "round_budget" and len(state["orchestration_rounds"]) < orchestration["max_rounds"])):
+            raise ValueError("Invalid orchestration stop")
+        orchestration.update(status="finished", reason=p["reason"])
+    elif kind == "discovery_configured":
         fields(p, "providers max_searches")
         if (state["discovery_scope"] is not None or not isinstance(p["providers"], list)
                 or not p["providers"] or any(not text_ok(x, 100) for x in p["providers"])
@@ -587,6 +656,8 @@ def apply(state, eid, kind, p):
     elif kind == "run_stopped":
         fields(p, "reason")
         nonempty(p["reason"])
+        if state["orchestration"] is not None and state["orchestration"]["status"] != "finished":
+            raise ValueError("Finish orchestration before stopping the run")
         if any(x["status"] == "pending" for x in state["discovery_searches"].values()):
             raise ValueError("Finish pending discovery before stopping the run")
         if any(loop["status"] == "running" for loop in state["research_loops"].values()):
