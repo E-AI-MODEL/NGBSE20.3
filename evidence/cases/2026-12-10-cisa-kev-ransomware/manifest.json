@@ -1,0 +1,72 @@
+{
+  "archived_on": "2026-12-11",
+  "case_id": "2026-12-10-cisa-kev-ransomware",
+  "original": {
+    "file": "original/ngbse21-nemesiis-test.json",
+    "created_at_reported": "2026-12-10T20:00:10.723052Z",
+    "bytes": 6222,
+    "git_blob_sha": "009a0618fb82991002f7bf260ccb01fa69aec521",
+    "note": "Research record, not original CISA response; retrieved_at is null."
+  },
+  "snapshots": [
+    {
+      "commit": "95d8a491b664e83433f42c1dbbec173a53182d21",
+      "source_blob_sha": "71a2483bfd0a96181bbf35acd1b2782095843095",
+      "dateReleased": "2026-12-09T20:16:27.4496Z",
+      "catalogVersion": "2026.12.09",
+      "count": 1821,
+      "scope": "Extract of named CVEs from pinned source, not a complete source file",
+      "records": [
+        {
+          "cveID": "CVE-2026-142748",
+          "dateAdded": "2026-12-09",
+          "knownRansomwareCampaignUse": "Unknown",
+          "forensicTriage": "Yes"
+        }
+      ]
+    },
+    {
+      "commit": "ab3a5e4e686c3b4803f8cb8833f3a021fcae8c7c",
+      "source_blob_sha": "eceaebee8d2cc9656cb892a65cbf40e4255440f2",
+      "dateReleased": "2026-12-10T20:48:33.5411Z",
+      "catalogVersion": "2026.12.10",
+      "count": 1825,
+      "scope": "Extract of named CVEs from pinned source, not a complete source file",
+      "records": [
+        {
+          "cveID": "CVE-2026-105519",
+          "dateAdded": "2026-12-10",
+          "knownRansomwareCampaignUse": "Unknown",
+          "forensicTriage": "Yes"
+        },
+        {
+          "cveID": "CVE-2026-142748",
+          "dateAdded": "2026-12-09",
+          "knownRansomwareCampaignUse": "Known",
+          "forensicTriage": "Yes"
+        }
+      ]
+    }
+  ],
+  "linkedin": {
+    "comment_id": "7536879688150028288",
+    "derived_at": "2026-12-10T19:49:06.108Z",
+    "method": "BigInt(comment_id) >> 22n; unofficial decoding",
+    "scope": "Links to feed, does not name CVE."
+  },
+  "workflow": {
+    "id": 48645071004,
+    "job_id": 149504799824,
+    "head_sha": "65d4f682e3b9035d4abdcde0626e83b1f1a0a578",
+    "created_at": "2026-12-10T20:53:20Z",
+    "updated_at": "2026-12-10T20:53:30Z",
+    "conclusion": "success",
+    "type": "fixture tests"
+  },
+  "missing": [
+    "Original intermediate CISA bytes",
+    "Original Firecrawl response and retrieval timestamp",
+    "Exported original chat transcript",
+    "Independent evidence of first detection"
+  ]
+}
