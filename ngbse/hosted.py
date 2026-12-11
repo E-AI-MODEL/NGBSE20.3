@@ -316,7 +316,7 @@ def make_application(root=None, providers=None):
             if env.get("QUERY_STRING"):
                 raise Rejected("Geen queryparameters toegestaan.")
             if method == "GET" and path == "":
-                return response(start, 308, b"", extra=(("Location", MOUNT + "/"),))
+                return response(start, 308, {"location": MOUNT + "/"}, extra=(("Location", MOUNT + "/"),))
             if method == "GET" and path in ("/", "/studio.js", "/studio.css"):
                 name, mime = {"/": ("index.html", "text/html; charset=utf-8"),
                               "/studio.js": ("studio.js", "text/javascript; charset=utf-8"),
