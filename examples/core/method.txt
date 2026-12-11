@@ -1,0 +1,1 @@
+Synthetic method note. The tree canopy estimate was measured using two separately dated observations. This note does not document whether the measurement method changed between versions. The figures are invented for a software demonstration.

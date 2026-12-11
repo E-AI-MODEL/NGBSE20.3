@@ -1,0 +1,11 @@
+{
+  "name": "ngbse-browser-model",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89"
+  },
+  "scripts": {
+    "test": "node --test model-client.test.mjs"
+  }
+}

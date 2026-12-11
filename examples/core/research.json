@@ -1,0 +1,47 @@
+{
+  "question": "What changed in the recorded tree canopy estimate, and how was the estimate measured?",
+  "scope": "Synthetic demonstration only. Local files, no real-world claims.",
+  "policy": {
+    "max_actions": 4,
+    "max_rounds": 2
+  },
+  "documents": [
+    {
+      "source_id": "method-note",
+      "publisher": "Synthetic planning office",
+      "reference": "fixture:method-note",
+      "format": "text",
+      "path": "method.txt"
+    }
+  ],
+  "snapshots": [
+    {
+      "source_id": "archive",
+      "publisher": "Synthetic planning office",
+      "reference": "fixture:archive",
+      "origin": "demo:canopy-series",
+      "path": "archive.json"
+    },
+    {
+      "source_id": "current",
+      "publisher": "Synthetic planning office",
+      "reference": "fixture:current",
+      "origin": "demo:canopy-series",
+      "path": "current.json"
+    }
+  ],
+  "expectations": [
+    {
+      "id": "canopy-versions",
+      "source_ids": [
+        "archive",
+        "current"
+      ],
+      "record": "region",
+      "field": "canopy_percent",
+      "purpose": "Compare two dated recorded estimates",
+      "type": "temporal",
+      "min_versions": 2
+    }
+  ]
+}
