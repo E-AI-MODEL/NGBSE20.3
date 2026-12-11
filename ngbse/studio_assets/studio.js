@@ -1,11 +1,13 @@
 "use strict";
 const $=id=>document.getElementById(id);
+const hosted=!!document.querySelector('meta[name="ngbse-hosted"]');
+const activePhase=p=>p==="queued"||p==="running";
 const state={id:null, data:null, tab:"overview", timer:null, pending:false, generation:0, busy:null};
 const labels={"datacite":"DataCite: landingspagina's en bestanden","datacite-metadata":"DataCite: datasetmetadata en versies","wikipedia":"Wikipedia: openbare beschrijvingen"};
-const phaseLabels={running:"Onderzoek loopt",finished:"Afgerond",awaiting_receipt:"Wacht op model",awaiting_selection:"Kies vervolg",interrupted:"Onderbroken"};
+const phaseLabels={queued:"In wachtrij",running:"Onderzoek loopt",finished:"Afgerond",awaiting_receipt:"Wacht op model",awaiting_selection:"Kies vervolg",interrupted:"Onderbroken"};
 const stopLabels={action_budget:"Actiebudget bereikt",round_budget:"Rondebudget bereikt",no_productive_task:"Geen uitvoerbare vervolgtaak",followup_budget:"Onvoldoende budget voor vervolg",no_approved_followup:"Geen goedgekeurd vervolg",no_actions:"Geen acties uitgevoerd"};
-let token=new URLSearchParams(location.hash.slice(1)).get("token");
-try{if(token){sessionStorage.setItem("ngbse-local-token",token);history.replaceState(null,"",location.pathname)}else token=sessionStorage.getItem("ngbse-local-token")}catch{}
+let token=hosted?null:new URLSearchParams(location.hash.slice(1)).get("token");
+try{if(!hosted){if(token){sessionStorage.setItem("ngbse-local-token",token);history.replaceState(null,"",location.pathname)}else token=sessionStorage.getItem("ngbse-local-token")}}catch{}
 function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined&&text!==null)node.textContent=String(text);if(cls)node.className=cls;return node}
 function add(parent,tag,text,cls){const node=el(tag,text,cls);parent.append(node);return node}
 function line(parent,label,value,cls){if(value===null||value===undefined)return;const p=add(parent,"p",null,cls);p.append(el("strong",label+" "),document.createTextNode(String(value)));return p}
@@ -16,30 +18,30 @@ function values(obj){return Object.values(obj||{})}
 function textJSON(value){return JSON.stringify(value,null,2)}
 function download(name,value){const blob=new Blob([textJSON(value)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 async function api(path,body){
- if(!token)throw Error("Open de link uit de lokale Python-console.");
+ if(!token)throw Error(hosted?"Voer je eigen toegangssleutel in.":"Open de link uit de lokale Python-console.");
  const options={headers:{"X-NGBSE-Token":token},cache:"no-store"};
  if(body!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body)}
- const res=await fetch(path,options);
+ const res=await fetch(hosted?"."+path:path,options);
  const data=await res.json();if(!res.ok)throw Error(data.error||"Lokale aanvraag mislukt.");return data
 }
 function mode(){
  const p=$("mode").value==="productive";
  $("rounds").disabled=!p;$("rounds").min=p?2:1;
  if(!p)$("rounds").value=1;else if(Number($("rounds").value)<2)$("rounds").value=2;
- $("ballm-settings").disabled=!p;
+ $("ballm-settings").disabled=hosted||!p;
  if(!p)$("ballm").checked=false;
  $("model-settings").hidden=!$("ballm").checked||!p;
  $("model").required=$("ballm").checked&&p;
 }
 $("mode").addEventListener("change",mode);$("ballm").addEventListener("change",mode);mode();
 function updateButtons(){
- $("start-button").disabled=state.pending||state.busy!==null;
+ $("start-button").disabled=(hosted&&!token)||state.pending||state.busy!==null;
  $("history").disabled=state.pending;
 }
 async function refreshList(initial=false){
  const r=await api("/api/runs");state.busy=r.busy;
  if(initial){
-  const host=$("provider-options");
+  const host=$("provider-options");host.replaceChildren();
   for(const name of r.providers){const label=el("label",null,"check"),input=el("input");input.type="checkbox";input.name="provider";input.value=name;input.checked=name==="datacite-metadata"||r.providers.length===1;label.append(input,document.createTextNode(labels[name]||name));host.append(label)}
   if(!host.querySelector(":checked"))host.querySelector("input").checked=true;
  }
@@ -56,9 +58,9 @@ async function openRun(id,reset=true){
  if(reset){state.tab="overview";state.data=null;$("active").hidden=true;notice("Journaal openen…")}
  try{
   const result=await api("/api/runs/"+id);if(generation!==state.generation)return;
-  state.data=result;state.busy=result.phase==="running"?id:state.busy===id?null:state.busy;
+  state.data=result;state.busy=activePhase(result.phase)?id:state.busy===id?null:state.busy;
   render();await refreshList();
-  if(generation===state.generation){if(result.phase==="running")poll();else if(state.busy)pollOther()}
+  if(generation===state.generation){if(activePhase(result.phase))poll();else if(state.busy)pollOther()}
  }catch(error){if(generation!==state.generation)return;notice(error.message,true);updateButtons()}
 }
 $("history").addEventListener("change",()=>{const id=$("history").value;if(id)openRun(id)});
@@ -147,4 +149,19 @@ function renderTab(){
 }
 for(const button of document.querySelectorAll("[data-tab]"))button.onclick=()=>{state.tab=button.dataset.tab;renderTab()};
 $("export").onclick=()=>{if(state.data?.report)download("ngbse-"+state.id.slice(0,8)+".json",{report:state.data.report,events:state.data.events})};
-(async()=>{try{const r=await refreshList(true);if(r.busy||r.runs.length)await openRun(r.busy||r.runs[0].id)}catch(error){notice(error.message,true);$("start-button").disabled=true}})();
+async function boot(){const r=await refreshList(true);if(r.busy||r.runs.length)await openRun(r.busy||r.runs[0].id)}
+if(hosted){
+ $("host-login").hidden=false;$("local-label").textContent="Eigenaarstest op Theory7";
+ $("storage-label").textContent="Privé opgeslagen op de server. Niet automatisch gepubliceerd.";
+ $("footer-label").textContent="Research Studio · afgeschermde hostingproef.";
+ $("ballm-settings").hidden=true;$("ballm").checked=false;
+ $("actions").max=6;$("actions").value=6;$("rounds").max=2;$("hits").max=2;$("hits").value=2;
+ updateButtons();
+ $("host-login").addEventListener("submit",async e=>{
+  e.preventDefault();if(state.pending)return;state.pending=true;updateButtons();
+  token=$("owner-token").value.trim();$("owner-token").value="";
+  try{await boot();$("host-login").hidden=true;notice("Toegang bevestigd. Onderzoeken wachten op de afzonderlijke serverworker.")}
+  catch(error){token=null;notice(error.message,true)}
+  finally{state.pending=false;updateButtons()}
+ });
+}else boot().catch(error=>{notice(error.message,true);$("start-button").disabled=true});
