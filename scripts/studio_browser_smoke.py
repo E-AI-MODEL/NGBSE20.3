@@ -193,6 +193,8 @@ def run_fixture(driver, root, downloads):
             driver.click("#ballm")
         driver.click("#start-button")
         wait(lambda: len(studio.list()["runs"]) == 2)
+        second_id = studio.list()["runs"][0]["id"]
+        wait(lambda: driver.js("return document.querySelector('#history').value") == second_id and studio.inspect(second_id)["phase"] == "finished")
         driver.phase("Afgerond")
         _, second = current(studio)
         assert second["report"]["productive_followups"][0]["new_capture_count"] == 1
@@ -262,7 +264,7 @@ def main():
                 wait(lambda: json.load(urlopen(base + "/status", timeout=2))["value"]["ready"], timeout=15)
                 driver = Driver(base, downloads)
                 print("BROWSER " + str(driver.capabilities.get("browserVersion")))
-                run_fixture(driver, temp / "fixture")
+                run_fixture(driver, temp / "fixture", downloads)
                 run_live(driver, temp / "live")
             except Exception:
                 if driver is not None:
