@@ -141,11 +141,40 @@ def apply(state, eid, kind, p):
             if (p["source_id"] not in orchestration["source_ids"]
                     or p["basis"] != active[0]["basis"]):
                 raise ValueError("Document source or basis outside orchestration scope")
+        elif kind == "research_loop_started":
+            refs(p["allowed_sources"], state["sources"])
+            if ("field_source_ids" not in orchestration
+                    or not set(p["allowed_sources"]) <= set(orchestration["field_source_ids"])
+                    or type(p["call_limit"]) is not int
+                    or not 0 <= p["call_limit"] <= orchestration["max_actions"] - len(state["attempts"]) - len(state["discovery_searches"])
+                    or any(x["status"] == "pending" for x in state["discovery_searches"].values())):
+                raise ValueError("Field loop outside orchestration scope or shared budget")
+        elif kind == "planned_attempt_started":
+            loop = state["research_loops"].get(p["loop_id"], {})
+            seed = state["seed_candidates"].get(p["candidate_id"], {})
+            if ("field_source_ids" not in orchestration
+                    or loop.get("round_id") != active[0]["id"]
+                    or seed.get("source_id") not in orchestration["field_source_ids"]
+                    or seed_expectation(state, seed) not in orchestration["field_expectation_ids"]):
+                raise ValueError("Field attempt outside authorized round or expectation")
         else:
-            raise ValueError("Use document/discovery paths for this orchestration")
+            raise ValueError("Use scoped document/discovery/field paths for this orchestration")
+        if kind in {"discovery_search_started", "document_attempt_started"} and any(
+                loop["status"] == "running" for loop in state["research_loops"].values()):
+            raise ValueError("Finish the field loop before other retrieval")
     if kind == "orchestration_started":
-        fields(p, "providers source_ids max_actions max_rounds")
+        extended = "field_source_ids" in p or "field_expectation_ids" in p
+        fields(p, "providers source_ids max_actions max_rounds" +
+               (" field_source_ids field_expectation_ids" if extended else ""))
         refs(p["source_ids"], state["sources"])
+        if extended:
+            refs(p["field_source_ids"], state["sources"], required=True)
+            refs(p["field_expectation_ids"], state["expectations"], required=True)
+            if (set(p["source_ids"]) & set(p["field_source_ids"])
+                    or set(p["field_expectation_ids"]) != set(state["expectations"])
+                    or any(not set(e["source_ids"]) <= set(p["field_source_ids"])
+                           for e in state["expectations"].values())):
+                raise ValueError("Field and document scopes must be explicit and separate")
         if (orchestration is not None or state["attempts"] or state["discovery_searches"]
                 or not isinstance(p["providers"], list) or any(not text_ok(x, 100) for x in p["providers"])
                 or len(set(p["providers"])) != len(p["providers"])
@@ -172,7 +201,7 @@ def apply(state, eid, kind, p):
             if (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
                     or p["query"] != seed["question"] or p["basis"] != [p["candidate_id"]]):
                 raise ValueError("Follow-up requires a recorded candidate and caller approval")
-        rounds[eid] = {**p, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
+        rounds[eid] = {**p, "id": eid, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
     elif kind == "orchestration_round_finished":
         fields(p, "round_id action_count candidate_ids")
         round_ = state["orchestration_rounds"].get(p["round_id"])
@@ -181,7 +210,8 @@ def apply(state, eid, kind, p):
                 or type(p["action_count"]) is not int
                 or p["action_count"] != len(state["attempts"]) + len(state["discovery_searches"]) - round_["start_actions"]
                 or any(a["status"] == "pending" for a in state["attempts"].values())
-                or any(a["status"] == "pending" for a in state["discovery_searches"].values())):
+                or any(a["status"] == "pending" for a in state["discovery_searches"].values())
+                or any(loop["status"] == "running" for loop in state["research_loops"].values())):
             raise ValueError("Invalid orchestration round completion")
         round_.update(status="finished", action_count=p["action_count"], candidate_ids=p["candidate_ids"])
     elif kind == "orchestration_finished":
@@ -331,6 +361,8 @@ def apply(state, eid, kind, p):
                 raise ValueError("Reuse registered source reference")
         state["sources"][eid] = dict(p)
     elif kind == "expectation_registered":
+        if orchestration is not None and "field_source_ids" in orchestration:
+            raise ValueError("Orchestrated field expectations are fixed at start")
         fields(p, "type source_ids record field min_versions purpose")
         nonempty(p["record"], p["field"], p["purpose"])
         refs(p["source_ids"], state["sources"], required=True)
@@ -470,6 +502,8 @@ def apply(state, eid, kind, p):
                 or any(a["status"] == "pending" for a in state["attempts"].values())):
             raise ValueError("Invalid budget or unfinished research")
         state["research_loops"][eid] = {**p, "status": "running", "attempt_ids": [], "reason": None}
+        if orchestration is not None:
+            state["research_loops"][eid]["round_id"] = active[0]["id"]
     elif kind == "planned_attempt_started":
         fields(p, "loop_id plan_id candidate_id")
         loop = state["research_loops"].get(p["loop_id"])

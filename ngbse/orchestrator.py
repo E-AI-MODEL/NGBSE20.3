@@ -10,9 +10,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from . import ballm, discovery, documents
+from . import ballm, discovery, documents, research
 from .discovery_contract import text_ok
-from .gaps import harvest
+from .gaps import harvest, detect
 from .ledger import Ledger, ConflictError
 from .public_transport import Endpoint, download_document
 
@@ -43,6 +43,50 @@ class DocumentBinding:
     def descriptor(self):
         return {"publisher": self.publisher, "reference": self.reference,
                 "origin": self.origin, "kind": "unverified"}
+
+
+@dataclass(frozen=True)
+class FieldBinding:
+    """Declared identity for a trusted collector, not a new network capability."""
+    source_id: str
+    publisher: str
+    reference: str
+    origin: str | None = None
+    kind: str = "unverified"
+
+    def __post_init__(self):
+        if (not text_ok(self.source_id, 100) or not text_ok(self.publisher, 200)
+                or not text_ok(self.reference, 2048) or self.kind not in {"external", "user", "unverified"}
+                or (self.origin is not None and not text_ok(self.origin, 200))):
+            raise ValueError("Invalid field source binding")
+
+    def descriptor(self):
+        return {"publisher": self.publisher, "reference": self.reference,
+                "origin": self.origin, "kind": self.kind}
+
+
+@dataclass(frozen=True)
+class FieldExpectation:
+    id: str
+    source_ids: tuple[str, ...]
+    record: str
+    field: str
+    purpose: str
+    type: str = "evidence"
+    min_versions: int = 1
+
+    def __post_init__(self):
+        if (not text_ok(self.id, 100) or not isinstance(self.source_ids, tuple)
+                or not self.source_ids or any(not text_ok(s, 100) for s in self.source_ids)
+                or len(set(self.source_ids)) != len(self.source_ids)
+                or any(not text_ok(v, 1000) for v in (self.record, self.field, self.purpose))
+                or self.type not in {"coverage", "evidence", "method", "observability", "temporal"}
+                or type(self.min_versions) is not int or not 1 <= self.min_versions <= 50):
+            raise ValueError("Invalid field expectation")
+
+    def payload(self):
+        return {"type": self.type, "source_ids": list(self.source_ids), "record": self.record,
+                "field": self.field, "purpose": self.purpose, "min_versions": self.min_versions}
 
 
 @dataclass(frozen=True)
@@ -99,6 +143,7 @@ def snapshot_context(ledger, round_id):
 
 
 def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Policy(),
+            field_bindings=(), field_expectations=(), field_collector=None,
             proposer=None, approve_followup=None, transport=download_document):
     """Run synchronously on a fresh journal.
 
@@ -112,6 +157,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
     question = question.strip()
     providers = dict(providers or {})
     bindings = tuple(bindings)
+    field_bindings, field_expectations = tuple(field_bindings), tuple(field_expectations)
     if (not isinstance(policy, Policy) or len(providers) > 10 or
             any(not text_ok(k, 100) or not callable(v) for k, v in providers.items())
             or len(bindings) > 50 or any(not isinstance(b, DocumentBinding) for b in bindings)
@@ -121,15 +167,36 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             or any(fn is not None and not callable(fn) for fn in (proposer, approve_followup))
             or not callable(transport)):
         raise ValueError("Invalid research capabilities")
+    if (len(field_bindings) > 50 or len(field_expectations) > 50
+            or any(not isinstance(b, FieldBinding) for b in field_bindings)
+            or any(not isinstance(e, FieldExpectation) for e in field_expectations)
+            or bool(field_bindings) != bool(field_expectations)
+            or (bool(field_bindings) and not callable(field_collector))
+            or (not field_bindings and field_collector is not None)):
+        raise ValueError("Supply explicit field sources, expectations and collector together")
+    source_ids = [b.source_id for b in (*bindings, *field_bindings)]
+    all_ids = source_ids + [e.id for e in field_expectations]
+    field_ids = {b.source_id for b in field_bindings}
+    if (len(set(all_ids)) != len(all_ids)
+            or len({b.reference for b in (*bindings, *field_bindings)}) != len(source_ids)
+            or any(v == "run" or v.startswith(("orchestration", "gap:", "candidate:", "plan:",
+                                                "loop:", "check:", "document-attempt:", "search:",
+                                                "review:", "ballm:", "model:", "passage:", "passage-search:",
+                                                "discovery-scope", "stop")) for v in all_ids)
+            or any(not set(e.source_ids) <= field_ids for e in field_expectations)):
+        raise ValueError("Conflicting identities or field expectation outside scope")
     start = ledger.read()
     if start["head"]["count"] != 0:
         raise ValueError("Orchestrator requires a fresh journal; inspect unfinished work before starting another run")
     ledger.append_many([
         ("run", "run_started", {"question": question, "scope": scope, "max_calls": policy.max_actions, "mode": "unverified"}),
-        *[(b.source_id, "source_registered", b.descriptor()) for b in bindings],
+        *[(b.source_id, "source_registered", b.descriptor()) for b in (*bindings, *field_bindings)],
+        *[(e.id, "expectation_registered", e.payload()) for e in field_expectations],
         ("orchestration", "orchestration_started", {"providers": sorted(providers),
           "source_ids": sorted(b.source_id for b in bindings), "max_actions": policy.max_actions,
-          "max_rounds": policy.max_rounds}),
+          "max_rounds": policy.max_rounds,
+          **({"field_source_ids": sorted(field_ids), "field_expectation_ids": sorted(e.id for e in field_expectations)}
+             if field_bindings else {})}),
     ], expected_head=start["head"])
     if providers:
         discovery.configure(ledger, providers=providers, max_searches=policy.max_actions)
@@ -151,6 +218,16 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
         def available_direct(state):
             attempted = {a["source_id"] for a in state["attempts"].values() if "document_format" in a}
             return any(b.direct and b.source_id not in attempted for b in bindings)
+        if field_bindings:
+            state = ledger.read()["state"]
+            # Give explicit field requirements a first opportunity while leaving
+            # one action each for configured discovery and a direct document
+            # when the overall budget permits. The field engine re-plans after
+            # each attempt and may consume fewer actions than its allowance.
+            left = remaining(state)
+            reserve_other = min(left - 1, int(bool(providers)) + int(available_direct(state)))
+            research.run(ledger, field_collector, allowed_sources=sorted(field_ids),
+                         max_new_calls=left - reserve_other)
         for provider, adapter in providers.items():
             state = ledger.read()["state"]
             reserve_direct = int(available_direct(state))
@@ -259,5 +336,8 @@ def report(ledger):
             "remaining_actions": remaining(s), "rounds": s["orchestration_rounds"],
             "searches": s["discovery_searches"], "attempts": s["attempts"],
             "source_candidates": s["source_candidates"], "passages": s["passages"],
-            "gaps": s["gaps"], "seed_candidates": s["seed_candidates"],
+            "observations": s["observations"], "expectations": s["expectations"],
+            "expectation_checks": s["expectation_checks"], "research_loops": s["research_loops"],
+            "gaps": s["gaps"], "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],
+            "seed_candidates": s["seed_candidates"], "model_jobs": s["model_jobs"],
             "head": snap["head"], "scope": "Research trail and unverified questions, not a verified answer or exhaustive research."}

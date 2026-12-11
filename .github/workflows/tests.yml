@@ -67,3 +67,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m ngbse.orchestrator_smoke
+  core-smoke:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[core-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.core_smoke

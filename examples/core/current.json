@@ -1,0 +1,9 @@
+{
+  "source_reference": "fixture:current",
+  "version_at": "2026-06-01T00:00:00Z",
+  "records": {
+    "region": {
+      "canopy_percent": "21"
+    }
+  }
+}

@@ -14,10 +14,16 @@ This private development workspace has a historical repository name, not a produ
 - [Source Discovery](docs/DISCOVERY.md)
 - [Document retrieval and passage assessment](docs/DOCUMENTS.md)
 - [Research Orchestrator](docs/ORCHESTRATOR.md)
+- [Model-free research and CLI](docs/CORE.md)
 - [Browser-first model exchange](docs/MODELS.md)
 - First deterministic research experiment: ngbse/engine.py
 
-Run with Python 3.10+ and no API keys or external packages:
+Run the model-free local demo with Python 3.10+ (no model, Node or API keys):
+
+    python -m ngbse.core run examples/core/research.json demo.sqlite
+    python -m ngbse.core inspect demo.sqlite
+
+Other commands:
 
     python -m unittest discover -s tests -v
     python -m ngbse.providers
@@ -26,4 +32,4 @@ Run with Python 3.10+ and no API keys or external packages:
 
 The last two commands require an existing research journal. Seed planning writes an advisory plan to an active journal, with no external calls. Provider inventory and gap inspection are offline by default. Explicit named account probes are available for GitHub, Firecrawl and URLScan with runtime credentials; they do not execute searches.
 
-Status: early development. A local typed SQLite journal, rule-based gap detector, advisory seed planner and structured BALLM proposal intake are implemented. The snapshot experiment uses an injected collector callback. A bounded multi-round local snapshot executor performs scoped field lookups, persists results and re-detects gaps. A domain-neutral JSON catalog adapter with reviewed source mappings supports explicit public HTTPS lookups. Source discovery includes a keyless scholarly metadata adapter and connected search result imports. Document intake supports local and reviewed public UTF-8 text/static HTML, exact passage retrieval, and structured semantic assessment proposals. A bounded document/discovery orchestrator accepts one free question, explicit source capabilities and separately approved follow-up proposals. The optional model exchange provides browser-compatible structured request/receipt validation and a WebLLM client; actual GPU inference and orchestrator integration are not yet validated. No native PDF parsing, general autonomous web search, semantic gap validation, general autonomous research, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.
+Status: early development. A local typed SQLite journal, rule-based gap detector, advisory seed planner and structured BALLM proposal intake are implemented. The snapshot experiment uses an injected collector callback. A bounded multi-round local snapshot executor performs scoped field lookups, persists results and re-detects gaps. A domain-neutral JSON catalog adapter with reviewed source mappings supports explicit public HTTPS lookups. Source discovery includes a keyless scholarly metadata adapter and connected search result imports. Document intake supports local and reviewed public UTF-8 text/static HTML, exact passage retrieval, and structured semantic assessment proposals. A bounded orchestrator combines explicit field expectations, document retrieval and discovery under one shared action budget; the model-free CLI runs local sources. Optional approved BALLM follow-ups remain separate. The optional model exchange provides browser-compatible structured request/receipt validation and a WebLLM client; actual GPU inference and orchestrator integration are not yet validated. No native PDF parsing, general autonomous web search, semantic gap validation, general autonomous research, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.
