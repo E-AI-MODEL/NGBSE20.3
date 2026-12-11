@@ -24,8 +24,8 @@ class ModelExchangeTests(unittest.TestCase):
         self.add("c", "claim_recorded", statement="The intervention caused improvement", type="hypothesis")
         configure(self.ledger, max_jobs=3)
 
-    def add(self, eid, kind, **payload):
-        self.ledger.append(eid, kind, payload)
+    def add(self, eid, event_kind, **payload):
+        self.ledger.append(eid, event_kind, payload)
 
     def state(self):
         return self.ledger.read()["state"]
