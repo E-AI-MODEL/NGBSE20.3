@@ -165,6 +165,7 @@ class OrchestratorTests(unittest.TestCase):
                          providers={"index": provider}, policy=Policy(max_actions=1))
         self.assertEqual(result["actions"], 1)
         self.assertEqual(result["remaining_actions"], 0)
+        self.assertEqual(next(iter(result["searches"].values()))["status"], "no_result")
 
     def test_no_capabilities_is_explicit_empty_run(self):
         result = execute(self.ledger, "Attendance", scope="Fixture")
@@ -180,3 +181,22 @@ class OrchestratorTests(unittest.TestCase):
             self.assertTrue(all(len(p["quote"]) <= 800 for p in ctx["passages"]))
             return []
         execute(self.ledger, "Attendance", scope="Fixture", bindings=[a], proposer=propose)
+        intake, = self.state()["ballm_intakes"].values()
+        self.assertEqual(intake["received"], 0)
+        self.assertEqual(intake["rejected"], [])
+
+    def test_document_basis_must_match_active_round(self):
+        a = self.binding("a", "Attendance", direct=True)
+        def provider(query, limit):
+            self.ledger.append("unrelated", "claim_recorded",
+                               {"statement": "Other topic", "type": "hypothesis"})
+            with self.assertRaises(ValueError):
+                self.ledger.append("forged", "document_attempt_started",
+                                   {"source_id": "a", "format": "text", "mode": "local",
+                                    "basis": ["unrelated"]})
+            return SearchResult("no_result", [])
+        result = execute(self.ledger, "Attendance", scope="Fixture",
+                         providers={"index": provider}, bindings=[a], policy=Policy(max_actions=2))
+        self.assertEqual(next(iter(result["searches"].values()))["status"], "no_result")
+        self.assertEqual(len(result["attempts"]), 1)
+        self.assertNotIn("forged", result["attempts"])

@@ -136,8 +136,9 @@ def apply(state, eid, kind, p):
                     or p["mode"] != "executed" or p["basis"] != active[0]["basis"]):
                 raise ValueError("Discovery outside current orchestration round")
         elif kind == "document_attempt_started":
-            if p["source_id"] not in orchestration["source_ids"]:
-                raise ValueError("Document source outside orchestration scope")
+            if (p["source_id"] not in orchestration["source_ids"]
+                    or p["basis"] != active[0]["basis"]):
+                raise ValueError("Document source or basis outside orchestration scope")
         else:
             raise ValueError("Use document/discovery paths for this orchestration")
     if kind == "orchestration_started":
