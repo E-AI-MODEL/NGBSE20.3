@@ -62,7 +62,8 @@ def refs(values, registry, *, required=False):
 
 def fresh_state():
     return {"run": None, "sources": {}, "attempts": {}, "observations": {},
-            "claims": {}, "links": [], "gaps": {}, "seeds": {}, "expectations": {}, "stop": None}
+            "claims": {}, "links": [], "gaps": {}, "seeds": {}, "expectations": {},
+            "seed_candidates": {}, "seed_plans": {}, "ballm_intakes": {}, "stop": None}
 
 
 def apply(state, eid, kind, p):
@@ -121,6 +122,105 @@ def apply(state, eid, kind, p):
         if p["gap_id"] not in state["gaps"] or p["source_id"] not in state["sources"]:
             raise ValueError("Seed must reference a registered gap and source")
         state["seeds"][eid] = dict(p)
+    elif kind == "seed_candidate_recorded":
+        fields(p, "origin producer gap_id basis question expected counter_observation rationale source_id task query record field")
+        nonempty(p["producer"], p["question"], p["expected"], p["counter_observation"], p["rationale"])
+        registry = {**state["sources"], **state["attempts"], **state["observations"],
+                    **state["claims"], **state["expectations"], **state["gaps"]}
+        refs(p["basis"], registry, required=True)
+        if p["gap_id"] is not None and p["gap_id"] not in state["gaps"]:
+            raise ValueError("Unknown gap")
+        if p["source_id"] is not None and p["source_id"] not in state["sources"]:
+            raise ValueError("Unknown seed source")
+        if p["origin"] not in {"rule", "ballm"} or p["task"] not in {"field_lookup", "review_question"}:
+            raise ValueError("Invalid candidate origin/task")
+        if p["origin"] == "ballm" and p["task"] != "review_question":
+            raise ValueError("BALLM proposals require review")
+        if p["origin"] == "rule":
+            gap = state["gaps"].get(p["gap_id"])
+            if (gap is None or "topic_key" not in gap or p["gap_id"] not in p["basis"]
+                    or (p["source_id"] is not None and p["source_id"] not in gap["candidate_sources"])):
+                raise ValueError("Rule seed must trace to a detected gap and suggested source")
+        if p["task"] == "field_lookup":
+            nonempty(p["record"], p["field"], p["query"])
+            if p["origin"] != "rule" or p["source_id"] is None:
+                raise ValueError("Field lookup requires a rule and registered source")
+            matching = [state["expectations"][ref] for ref in p["basis"]
+                        if ref in state["expectations"]
+                        and ref in gap["basis"]
+                        and gap["type"] == "expected_" + state["expectations"][ref]["type"]
+                        and state["expectations"][ref]["record"] == p["record"]
+                        and state["expectations"][ref]["field"] == p["field"]
+                        and p["source_id"] in state["expectations"][ref]["source_ids"]]
+            if len(matching) != 1 or p["query"] != canonical([p["record"], p["field"]]):
+                raise ValueError("Field lookup must match an explicit expectation")
+        elif any(p[key] is not None for key in ("query", "record", "field")):
+            raise ValueError("Review question cannot carry an executable field query")
+        if eid != "candidate:" + hashlib.sha256(canonical(p).encode()).hexdigest():
+            raise ValueError("Candidate identity mismatch")
+        state["seed_candidates"][eid] = dict(p)
+    elif kind == "ballm_intake_recorded":
+        fields(p, "producer received accepted_ids rejected")
+        nonempty(p["producer"])
+        refs(p["accepted_ids"], state["seed_candidates"])
+        if any(state["seed_candidates"][sid]["origin"] != "ballm"
+               or state["seed_candidates"][sid]["producer"] != p["producer"] for sid in p["accepted_ids"]):
+            raise ValueError("Intake must reference its producer's BALLM candidates")
+        if type(p["received"]) is not int or p["received"] < 0 or not isinstance(p["rejected"], list):
+            raise ValueError("Invalid intake count")
+        indices = set()
+        for rejected in p["rejected"]:
+            fields(rejected, "index reason")
+            if (type(rejected["index"]) is not int or not 0 <= rejected["index"] < p["received"]
+                    or rejected["index"] in indices or rejected["reason"] not in
+                    {"invalid_shape", "invalid_text", "invalid_basis", "unknown_gap", "unknown_source", "duplicate"}):
+                raise ValueError("Invalid intake rejection")
+            indices.add(rejected["index"])
+        if len(p["accepted_ids"]) + len(indices) != p["received"]:
+            raise ValueError("Every intake item must be accounted for")
+        state["ballm_intakes"][eid] = dict(p)
+    elif kind == "seed_plan_recorded":
+        fields(p, "allowed_sources preferred_gaps call_limit decisions")
+        refs(p["allowed_sources"], state["sources"])
+        refs(p["preferred_gaps"], state["gaps"])
+        if type(p["call_limit"]) is not int or not 0 <= p["call_limit"] <= state["run"]["max_calls"] - len(state["attempts"]):
+            raise ValueError("Invalid planning budget")
+        if not isinstance(p["decisions"], list):
+            raise ValueError("Invalid decisions")
+        seen, topics = set(), set()
+        selected = 0
+        for row in p["decisions"]:
+            fields(row, "candidate_id status")
+            sid = row["candidate_id"]
+            if sid not in state["seed_candidates"] or sid in seen:
+                raise ValueError("Unknown or duplicate candidate decision")
+            seen.add(sid)
+            seed = state["seed_candidates"][sid]
+            status = row["status"]
+            if status not in {"selected", "budget_deferred", "same_topic_deferred",
+                              "source_not_allowed", "needs_review", "no_source",
+                              "already_attempted", "historical", "gap_inactive", "source_kind_ineligible",
+                              "pending_source"}:
+                raise ValueError("Invalid decision status")
+            if status == "selected":
+                gap = state["gaps"].get(seed["gap_id"], {})
+                topic = gap.get("topic_key")
+                source = state["sources"].get(seed["source_id"], {})
+                if (seed["origin"] != "rule" or seed["task"] != "field_lookup"
+                        or seed["source_id"] not in p["allowed_sources"]
+                        or gap.get("status") not in {"open", "unresolved"}
+                        or not topic or topic in topics
+                        or source.get("kind") == "generated"
+                        or (source.get("kind") == "fixture" and state["run"]["mode"] != "fixture")
+                        or any(a["source_id"] == seed["source_id"] and
+                               (a["query"] == seed["query"] or a["status"] == "pending")
+                               for a in state["attempts"].values())):
+                    raise ValueError("Ineligible selected candidate")
+                topics.add(topic)
+                selected += 1
+        if seen != set(state["seed_candidates"]) or selected > p["call_limit"]:
+            raise ValueError("Incomplete plan or exceeded budget")
+        state["seed_plans"][eid] = dict(p)
     elif kind == "attempt_started":
         fields(p, "source_id query seed_id")
         nonempty(p["query"])

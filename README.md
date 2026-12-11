@@ -8,6 +8,7 @@ This private development workspace has a historical repository name, not a produ
 - [Optional providers and credentials](docs/PROVIDERS.md)
 - [Local Evidence Ledger](docs/LEDGER.md)
 - [Deterministic Gap Engine](docs/GAPS.md)
+- [Seed Engine and BALLM proposal intake](docs/SEEDS.md)
 - First deterministic research experiment: ngbse/engine.py
 
 Run with Python 3.10+ and no API keys or external packages:
@@ -15,7 +16,8 @@ Run with Python 3.10+ and no API keys or external packages:
     python -m unittest discover -s tests -v
     python -m ngbse.providers
     python -m ngbse.gaps out/run.sqlite
+    python -m ngbse.seeds out/run.sqlite
 
-The last command inspects an existing research journal. Provider inventory and gap inspection are offline by default. Explicit named account probes are available for GitHub, Firecrawl and URLScan with runtime credentials; they do not execute searches.
+The last two commands require an existing research journal. Seed planning writes an advisory plan to an active journal, with no external calls. Provider inventory and gap inspection are offline by default. Explicit named account probes are available for GitHub, Firecrawl and URLScan with runtime credentials; they do not execute searches.
 
-Status: early development. The snapshot experiment uses an injected collector callback and can persist a local typed SQLite journal. The gap detector reads the journal and proposes scoped research questions from deterministic rules. No live research adapter, general autonomous research loop, semantic gap validation, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.
+Status: early development. A local typed SQLite journal, rule-based gap detector, advisory seed planner and structured BALLM proposal intake are implemented. The snapshot experiment uses an injected collector callback. No live model integration, live research adapter, general autonomous research loop, semantic gap validation, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.
