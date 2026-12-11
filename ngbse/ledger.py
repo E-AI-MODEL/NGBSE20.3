@@ -63,7 +63,40 @@ def refs(values, registry, *, required=False):
 def fresh_state():
     return {"run": None, "sources": {}, "attempts": {}, "observations": {},
             "claims": {}, "links": [], "gaps": {}, "seeds": {}, "expectations": {},
-            "seed_candidates": {}, "seed_plans": {}, "ballm_intakes": {}, "stop": None}
+            "seed_candidates": {}, "seed_plans": {}, "ballm_intakes": {},
+            "research_loops": {}, "expectation_checks": {}, "stop": None}
+
+
+def expectation_records(state, expectation):
+    """Eligible recorded observations only; no source authenticity or truth claim."""
+    matches, seen = {}, set()
+    for oid, obs in state["observations"].items():
+        source = state["sources"][obs["source_id"]]
+        attempt = state["attempts"][obs["attempt_id"]]
+        if (attempt["status"] not in {"observed", "partial"}
+                or source["kind"] == "generated"
+                or (source["kind"] == "fixture" and state["run"]["mode"] != "fixture")
+                or obs["source_id"] not in expectation["source_ids"]
+                or (obs["record"], obs["field"]) != (expectation["record"], expectation["field"])
+                or obs["fingerprint"] in seen):
+            continue
+        seen.add(obs["fingerprint"])
+        matches[oid] = obs
+    versions = {utc_time(obs["version_at"]) for obs in matches.values()}
+    return matches, versions
+
+
+def seed_expectation(state, seed):
+    gap = state["gaps"].get(seed["gap_id"], {})
+    found = [ref for ref in seed["basis"] if ref in state["expectations"]
+             and ref in gap.get("basis", [])
+             and gap.get("type") == "expected_" + state["expectations"][ref]["type"]
+             and state["expectations"][ref]["record"] == seed["record"]
+             and state["expectations"][ref]["field"] == seed["field"]
+             and seed["source_id"] in state["expectations"][ref]["source_ids"]]
+    if len(found) != 1:
+        raise ValueError("Expected one matching field expectation")
+    return found[0]
 
 
 def apply(state, eid, kind, p):
@@ -221,8 +254,84 @@ def apply(state, eid, kind, p):
         if seen != set(state["seed_candidates"]) or selected > p["call_limit"]:
             raise ValueError("Incomplete plan or exceeded budget")
         state["seed_plans"][eid] = dict(p)
+    elif kind == "research_loop_started":
+        fields(p, "allowed_sources call_limit")
+        refs(p["allowed_sources"], state["sources"])
+        if (type(p["call_limit"]) is not int
+                or not 0 <= p["call_limit"] <= state["run"]["max_calls"] - len(state["attempts"])
+                or any(loop["status"] == "running" for loop in state["research_loops"].values())
+                or any(a["status"] == "pending" for a in state["attempts"].values())):
+            raise ValueError("Invalid budget or unfinished research")
+        state["research_loops"][eid] = {**p, "status": "running", "attempt_ids": [], "reason": None}
+    elif kind == "planned_attempt_started":
+        fields(p, "loop_id plan_id candidate_id")
+        loop = state["research_loops"].get(p["loop_id"])
+        plan = state["seed_plans"].get(p["plan_id"])
+        seed = state["seed_candidates"].get(p["candidate_id"])
+        if loop is None or loop["status"] != "running" or plan is None or seed is None:
+            raise ValueError("Unknown or inactive execution context")
+        if not any(row["candidate_id"] == p["candidate_id"] and row["status"] == "selected"
+                   for row in plan["decisions"]):
+            raise ValueError("Candidate not selected")
+        sid = seed["source_id"]
+        gap = state["gaps"].get(seed["gap_id"], {})
+        source = state["sources"].get(sid, {})
+        if (seed["origin"] != "rule" or seed["task"] != "field_lookup"
+                or sid not in loop["allowed_sources"] or sid not in plan["allowed_sources"]
+                or gap.get("status") not in {"open", "unresolved"}
+                or source.get("kind") == "generated"
+                or (source.get("kind") == "fixture" and state["run"]["mode"] != "fixture")
+                or len(loop["attempt_ids"]) >= loop["call_limit"]
+                or len(state["attempts"]) >= state["run"]["max_calls"]
+                or sum(a.get("plan_id") == p["plan_id"] for a in state["attempts"].values()) >= plan["call_limit"]
+                or any(a["status"] == "pending" or
+                       (a["source_id"] == sid and a["query"] == seed["query"])
+                       for a in state["attempts"].values())):
+            raise ValueError("Candidate is not currently eligible")
+        exp_id = seed_expectation(state, seed)
+        _, versions = expectation_records(state, state["expectations"][exp_id])
+        if len(versions) >= state["expectations"][exp_id]["min_versions"]:
+            raise ValueError("Expected observations already recorded")
+        state["attempts"][eid] = {**p, "source_id": sid, "query": seed["query"],
+                                  "seed_id": None, "record": seed["record"], "field": seed["field"],
+                                  "expectation_id": exp_id, "status": "pending", "observations": []}
+        loop["attempt_ids"].append(eid)
+    elif kind == "expectation_checked":
+        fields(p, "attempt_id expectation_id observation_ids status")
+        attempt = state["attempts"].get(p["attempt_id"])
+        if (attempt is None or "loop_id" not in attempt or attempt["status"] == "pending"
+                or attempt["expectation_id"] != p["expectation_id"]
+                or state["research_loops"][attempt["loop_id"]]["status"] != "running"):
+            raise ValueError("Check requires a completed planned attempt")
+        exp = state["expectations"][p["expectation_id"]]
+        matches, versions = expectation_records(state, exp)
+        refs(p["observation_ids"], state["observations"])
+        status = "met_in_records" if len(versions) >= exp["min_versions"] else "unmet"
+        if set(p["observation_ids"]) != set(matches) or p["status"] != status:
+            raise ValueError("Expectation assessment disagrees with recorded observations")
+        if any(c["attempt_id"] == p["attempt_id"] for c in state["expectation_checks"].values()):
+            raise ValueError("Attempt already assessed")
+        state["expectation_checks"][eid] = {**p, "distinct_versions": len(versions)}
+    elif kind == "research_loop_finished":
+        fields(p, "loop_id reason")
+        loop = state["research_loops"].get(p["loop_id"])
+        if (loop is None or loop["status"] != "running"
+                or p["reason"] not in {"run_budget", "invocation_budget", "no_eligible_candidates", "interrupted"}
+                or any(state["attempts"][aid]["status"] == "pending" for aid in loop["attempt_ids"])):
+            raise ValueError("Invalid loop completion")
+        checked = {c["attempt_id"] for c in state["expectation_checks"].values()}
+        if p["reason"] != "interrupted" and not set(loop["attempt_ids"]) <= checked:
+            raise ValueError("Completed attempts require recorded reassessment")
+        if p["reason"] == "run_budget" and len(state["attempts"]) < state["run"]["max_calls"]:
+            raise ValueError("Run budget not exhausted")
+        if p["reason"] == "invocation_budget" and len(loop["attempt_ids"]) < loop["call_limit"]:
+            raise ValueError("Invocation budget not exhausted")
+        loop["status"] = "finished"
+        loop["reason"] = p["reason"]
     elif kind == "attempt_started":
         fields(p, "source_id query seed_id")
+        if any(loop["status"] == "running" for loop in state["research_loops"].values()):
+            raise ValueError("Use the planned attempt path while a research loop is active")
         nonempty(p["query"])
         if p["source_id"] not in state["sources"]:
             raise ValueError("Unknown source")
@@ -240,6 +349,8 @@ def apply(state, eid, kind, p):
         attempt = state["attempts"].get(p["attempt_id"])
         if attempt is None or attempt["status"] != "pending":
             raise ValueError("Observation requires an unfinished attempt")
+        if "candidate_id" in attempt and (p["record"], p["field"]) != (attempt["record"], attempt["field"]):
+            raise ValueError("Observation does not match the reserved field lookup")
         source = state["sources"][attempt["source_id"]]
         identity = {"origin": source["origin"], "reference": source["reference"],
                     "record": p["record"], "field": p["field"], "value": p["value"],
@@ -300,6 +411,8 @@ def apply(state, eid, kind, p):
     elif kind == "run_stopped":
         fields(p, "reason")
         nonempty(p["reason"])
+        if any(loop["status"] == "running" for loop in state["research_loops"].values()):
+            raise ValueError("Finish the research loop before stopping the run")
         if any(a["status"] == "pending" for a in state["attempts"].values()):
             raise ValueError("Record completion of pending attempts before stopping")
         state["stop"] = dict(p)

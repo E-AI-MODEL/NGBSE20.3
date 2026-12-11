@@ -11,7 +11,7 @@ import json
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 
-from .ledger import Ledger, canonical, utc_time
+from .ledger import Ledger, canonical, utc_time, expectation_records
 
 
 def digest(value):
@@ -100,10 +100,7 @@ def detect(snapshot):
     # 2. Compare explicitly expected fields only. An absent field, unavailable
     # source or insufficient version count does not establish a negative fact.
     for eid, exp in sorted(s["expectations"].items()):
-        matches = {oid: o for oid, o in obs.items()
-                   if o["source_id"] in exp["source_ids"] and
-                   (o["record"], o["field"]) == (exp["record"], exp["field"])}
-        versions = {utc_time(o["version_at"]) for o in matches.values()}
+        matches, versions = expectation_records(s, exp)
         if len(versions) >= exp["min_versions"]:
             continue
         relevant_attempts = [aid for (sid, _), (aid, _) in latest.items()
