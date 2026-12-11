@@ -19,6 +19,7 @@ This private development workspace has a historical repository name, not a produ
 - [Productive Gaps: follow-up research](docs/PRODUCTIVE.md)
 - [Model-free research and CLI](docs/CORE.md)
 - [Browser-first model exchange](docs/MODELS.md)
+- [BALLM research checkpoint](docs/BALLM-CHECKPOINT.md)
 - First deterministic research experiment: ngbse/engine.py
 
 Run the model-free local demo with Python 3.10+ (no model, Node or API keys):

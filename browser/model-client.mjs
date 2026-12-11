@@ -8,7 +8,9 @@ export function checkRequest(envelope, selectedModel) {
   if (!exact(envelope, ["request", "request_sha256"]) ||
       !/^[a-f0-9]{64}$/.test(envelope.request_sha256)) throw new Error("Invalid request");
   const r = envelope.request;
-  if (!r || r.schema_version !== 1 || r.runtime !== "webllm" ||
+  if (!r || !(r.schema_version === 1 ||
+      (r.schema_version === 2 && r.profile === "research-loop-v1" && r.task === "ballm")) ||
+      r.runtime !== "webllm" ||
       r.model !== selectedModel || !["ballm", "semantic"].includes(r.task) ||
       typeof r.id !== "string" || !/^model:[a-f0-9]{32}$/.test(r.id) ||
       !Number.isInteger(r.max_output_tokens) || r.max_output_tokens < 128 ||

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
 from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
-from . import structured, productive
+from . import structured, productive, handoff
 from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
 from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
@@ -136,6 +136,8 @@ def apply(state, eid, kind, p):
         if (orchestration["status"] != "running" or len(active) != 1
                 or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]):
             raise ValueError("Orchestration inactive or shared action budget exhausted")
+        if "checkpoint" in active[0]:
+            raise ValueError("Complete the BALLM checkpoint before another external action")
         if kind == "discovery_search_started":
             seed = state["seed_candidates"].get(active[0]["candidate_id"])
             if (p["provider"] not in productive.providers_for(state, seed) or p["query"] != active[0]["query"]
@@ -183,7 +185,12 @@ def apply(state, eid, kind, p):
                (" field_source_ids field_expectation_ids" if extended else "") +
                (" open_discovery" if "open_discovery" in p else "") +
                (" structured_research" if "structured_research" in p else "") +
-               (" productive_research" if "productive_research" in p else ""))
+               (" productive_research" if "productive_research" in p else "") +
+               (" model_handoff" if "model_handoff" in p else ""))
+        if "model_handoff" in p:
+            if p.get("productive_research") is not True:
+                raise ValueError("BALLM checkpoint requires productive public research")
+            handoff.validate(p["model_handoff"], p["providers"])
         if "productive_research" in p and (p["productive_research"] is not True
                 or p.get("structured_research") is not True or p["source_ids"] or extended
                 or type(p["max_rounds"]) is not int or p["max_rounds"] < 2):
@@ -254,6 +261,11 @@ def apply(state, eid, kind, p):
                     or p["query"] != state["run"]["question"] or p["basis"] != [state["run"]["id"]]):
                 raise ValueError("First round must use the original question")
         else:
+            previous = list(rounds.values())[-1]
+            if "checkpoint" in previous:
+                expected = handoff.next_choice(state, previous)
+                if expected != (p["candidate_id"], p["query"], p["approval"]):
+                    raise ValueError("Round must match the recorded checkpoint decision")
             seed = state["seed_candidates"].get(p["candidate_id"])
             if seed is not None and seed["task"] == "gap_discovery":
                 if (p["approval"] != "public_gap_policy" or p["query"] != seed["query"]
@@ -265,10 +277,30 @@ def apply(state, eid, kind, p):
                     or p["query"] != seed["question"] or p["basis"] != [p["candidate_id"]]):
                 raise ValueError("Follow-up requires a recorded candidate and caller approval")
         rounds[eid] = {**p, "id": eid, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
+    elif kind == "orchestration_model_checkpoint":
+        fields(p, "round_id job_id rule_candidates")
+        rid = p["round_id"]
+        if (not handoff.can_checkpoint(state, rid)
+                or not isinstance(p["job_id"], str)
+                or not p["job_id"].startswith("model:")
+                or p["job_id"] in state["model_jobs"]
+                or p["rule_candidates"] != [cid for cid, _, _ in productive.candidate_entries(state)]
+                or any(cid not in state["seed_candidates"] for cid in p["rule_candidates"])):
+            raise ValueError("Invalid BALLM checkpoint")
+        state["orchestration_rounds"][rid]["checkpoint"] = dict(p)
     elif kind == "orchestration_round_finished":
-        fields(p, "round_id action_count candidate_ids")
         round_ = state["orchestration_rounds"].get(p["round_id"])
+        checkpoint = round_.get("checkpoint") if round_ else None
+        fields(p, "round_id action_count candidate_ids" +
+               (" selected_model_candidate" if checkpoint is not None else ""))
         refs(p["candidate_ids"], state["seed_candidates"])
+        if checkpoint is not None:
+            job = state["model_jobs"].get(checkpoint["job_id"])
+            if (job is None or job["status"] == "pending"
+                    or p["candidate_ids"] != checkpoint["rule_candidates"] + job["accepted_ids"]
+                    or not handoff.selected_valid(state, checkpoint, p["selected_model_candidate"])):
+                raise ValueError("Checkpoint requires a completed receipt or cancellation and explicit selection")
+            round_["selected_model_candidate"] = p["selected_model_candidate"]
         if (round_ is None or round_["status"] != "running"
                 or type(p["action_count"]) is not int
                 or p["action_count"] != len(state["attempts"]) + len(state["discovery_searches"]) - round_["start_actions"]
@@ -292,7 +324,9 @@ def apply(state, eid, kind, p):
     elif kind == "model_exchange_configured":
         fields(p, "max_jobs")
         if (state["model_scope"] is not None or type(p["max_jobs"]) is not int
-                or not 1 <= p["max_jobs"] <= 50):
+                or not 1 <= p["max_jobs"] <= 50
+                or (orchestration is not None and "model_handoff" in orchestration
+                    and p["max_jobs"] != orchestration["model_handoff"]["max_jobs"])):
             raise ValueError("Invalid model budget")
         state["model_scope"] = dict(p)
     elif kind == "model_job_started":
@@ -303,8 +337,14 @@ def apply(state, eid, kind, p):
                 or any(j["status"] == "pending" for j in state["model_jobs"].values())
                 or not isinstance(request, dict)):
             raise ValueError("Model budget or pending job")
-        expected = build_request(state, eid, **{key: request[key] for key in
-            ("task", "runtime", "model", "passage_ids", "gap_ids", "claim_id", "max_output_tokens")})
+        if orchestration is not None and "model_handoff" in orchestration:
+            rows = [r for r in state["orchestration_rounds"].values() if r["status"] == "running"]
+            if len(rows) != 1 or rows[0].get("checkpoint", {}).get("job_id") != eid:
+                raise ValueError("Model job requires the current checkpoint")
+            expected = handoff.request(state, eid, rows[0]["id"])
+        else:
+            expected = build_request(state, eid, **{key: request[key] for key in
+                ("task", "runtime", "model", "passage_ids", "gap_ids", "claim_id", "max_output_tokens")})
         if request != expected or p["request_sha256"] != request_digest(expected):
             raise ValueError("Model request does not match recorded context")
         state["model_jobs"][eid] = {**p, "status": "pending", "accepted_ids": [], "usage": None}
