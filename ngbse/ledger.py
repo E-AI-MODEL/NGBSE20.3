@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
+from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
 from .document_contract import (FORMATS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
                                 valid_text, valid_digest, passage_id, ranked_ranges, sha)
 
@@ -72,7 +73,8 @@ def fresh_state():
             "discovery_scope": None, "discovery_searches": {}, "source_candidates": {},
             "source_reviews": {}, "discovery_links": {}, "documents": {}, "passages": {},
             "passage_searches": {}, "document_assessments": {}, "document_reviews": {},
-            "orchestration": None, "orchestration_rounds": {}, "stop": None}
+            "orchestration": None, "orchestration_rounds": {},
+            "model_scope": None, "model_jobs": {}, "stop": None}
 
 
 def expectation_records(state, expectation):
@@ -191,6 +193,56 @@ def apply(state, eid, kind, p):
                 or (p["reason"] == "round_budget" and len(state["orchestration_rounds"]) < orchestration["max_rounds"])):
             raise ValueError("Invalid orchestration stop")
         orchestration.update(status="finished", reason=p["reason"])
+    elif kind == "model_exchange_configured":
+        fields(p, "max_jobs")
+        if (state["model_scope"] is not None or type(p["max_jobs"]) is not int
+                or not 1 <= p["max_jobs"] <= 50):
+            raise ValueError("Invalid model budget")
+        state["model_scope"] = dict(p)
+    elif kind == "model_job_started":
+        fields(p, "request request_sha256")
+        request = p["request"]
+        scope = state["model_scope"]
+        if (scope is None or len(state["model_jobs"]) >= scope["max_jobs"]
+                or any(j["status"] == "pending" for j in state["model_jobs"].values())
+                or not isinstance(request, dict)):
+            raise ValueError("Model budget or pending job")
+        expected = build_request(state, eid, **{key: request[key] for key in
+            ("task", "runtime", "model", "passage_ids", "gap_ids", "claim_id", "max_output_tokens")})
+        if request != expected or p["request_sha256"] != request_digest(expected):
+            raise ValueError("Model request does not match recorded context")
+        state["model_jobs"][eid] = {**p, "status": "pending", "accepted_ids": [], "usage": None}
+    elif kind == "model_job_finished":
+        fields(p, "job_id status output_sha256 accepted_ids usage")
+        job = state["model_jobs"].get(p["job_id"])
+        if (job is None or job["status"] != "pending" or p["status"] not in MODEL_FINISH
+                or not usage_valid(p["usage"])
+                or (p["output_sha256"] is not None and not valid_digest(p["output_sha256"]))
+                or (p["status"] == "completed" and not valid_digest(p["output_sha256"]))
+                or (p["status"] != "completed" and p["accepted_ids"])):
+            raise ValueError("Invalid model job completion")
+        request = job["request"]
+        producer = "model-job:" + p["job_id"]
+        registry = state["seed_candidates"] if request["task"] == "ballm" else state["document_assessments"]
+        refs(p["accepted_ids"], registry)
+        if p["status"] == "completed":
+            items = []
+            for cid in p["accepted_ids"]:
+                item = registry[cid]
+                if item["producer"] != producer:
+                    raise ValueError("Model output producer mismatch")
+                if request["task"] == "ballm":
+                    if item["origin"] != "ballm":
+                        raise ValueError("Invalid model proposal")
+                    items.append({key: item[key] for key in
+                        ("gap_id", "basis", "question", "expected", "counter_observation", "rationale", "source_id")})
+                else:
+                    if item["claim_id"] != request["claim_id"]:
+                        raise ValueError("Model claim mismatch")
+                    items.append({key: item[key] for key in ("passage_ids", "relation", "rationale", "limitations")})
+            validate_output(request, {"proposals" if request["task"] == "ballm" else "assessments": items})
+        job.update(status=p["status"], output_sha256=p["output_sha256"],
+                   accepted_ids=p["accepted_ids"], usage=p["usage"])
     elif kind == "discovery_configured":
         fields(p, "providers max_searches")
         if (state["discovery_scope"] is not None or not isinstance(p["providers"], list)
@@ -657,6 +709,8 @@ def apply(state, eid, kind, p):
     elif kind == "run_stopped":
         fields(p, "reason")
         nonempty(p["reason"])
+        if any(j["status"] == "pending" for j in state["model_jobs"].values()):
+            raise ValueError("Finish or cancel pending model job before stopping")
         if state["orchestration"] is not None and state["orchestration"]["status"] != "finished":
             raise ValueError("Finish orchestration before stopping the run")
         if any(x["status"] == "pending" for x in state["discovery_searches"].values()):

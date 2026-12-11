@@ -16,6 +16,8 @@ NGBSE wordt een domeinonafhankelijk onderzoeksinstrument. Het bewaart kennishiat
 | Foundation | keyless engine-experiment, optionele providercontrole | tests zonder API-keys; fout, geen resultaat, budget en verkeerde bronversie blijven zichtbaar |
 | Evidence | bronidentiteit, versie, locator, querylog, bewijs en tegenbewijs, duurzame ledger en replay | dezelfde bron telt niet als onafhankelijk bewijs; herstel na herstart |
 | Research loop | gap-detectie, BALLM, selectie en uitvoering, verwisselbare collectors, stopreden | echte openbare en optionele provideradapters; budget en bronbeleid afdwingbaar; provideruitval blokkeert andere bronnen niet |
+| Modelactivering | browser-first WebLLM en providerneutraal request/receipt-contract; optioneel andere runtimes | echte modeluitvoer voor BALLM en passagebeoordeling, context- en budgetcontrole, geen automatische bewijsstatus |
+| Volledige onderzoekslus | beoordeelde nieuwe bronnen raadplegen, PDF, gestructureerde gegevens, modelvoorstellen en vervolgacties verbinden | end-to-end proeven in meerdere domeinen, inclusief tegenbewijs en stopreden |
 | Evaluatie | bevroren cases in meerdere domeinen | gelijke modellen, tools, bronmoment, tijd/tokenbudget; één ronde, vaste vervolglus, gewone agent en NGBSE; blinde beoordeling van nieuwe kennis, onjuiste claims, brondekking, open vragen en kosten |
 | API/MCP | run/inspect/cancel/export, authenticatie en scope | echte end-to-end proef, isolatie, idempotency en foutpaden |
 | Skill/Research Studio | Scan/Explore/Monitor; bewijs en gaps inspecteren | mobiele en desktop bediening; geen tweede onderzoekslogica; monitoring alleen via werkende scheduler en toestemming |

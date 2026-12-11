@@ -30,9 +30,8 @@ def context(ledger):
                             "No proposal is evidence or permission.")}
 
 
-def intake(ledger, proposals, *, producer, expected_head):
-    """Store all distinct well-formed questions and an accounting of rejections."""
-    snapshot = ledger.read()
+def prepare_intake(snapshot, proposals, *, producer, expected_head):
+    """Prepare an atomic intake for the caller's validated journal snapshot."""
     s = require_active(snapshot)
     if snapshot["head"] != expected_head:
         from .ledger import ConflictError
@@ -80,5 +79,11 @@ def intake(ledger, proposals, *, producer, expected_head):
             "accepted_ids": accepted, "rejected": rejected}
     batch_id = "ballm:" + digest({"head": expected_head, **body})
     entries.append((batch_id, "ballm_intake_recorded", body))
+    return entries, {"intake_id": batch_id, **body, "scope": "Unverified research proposals only."}
+
+
+def intake(ledger, proposals, *, producer, expected_head):
+    """Store all distinct well-formed questions and an accounting of rejections."""
+    entries, result = prepare_intake(ledger.read(), proposals, producer=producer, expected_head=expected_head)
     ledger.append_many(entries, expected_head=expected_head)
-    return {"intake_id": batch_id, **body, "scope": "Unverified research proposals only."}
+    return result
