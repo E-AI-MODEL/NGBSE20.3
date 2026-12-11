@@ -23,7 +23,7 @@ def main():
             did = result["document_id"]
             found = find_passages(ledger, did, query, limit=3, persist=True) if did else {"hits": []}
             doc = ledger.read()["state"]["documents"].get(did, {})
-            report.append({"source": sid, "status": result["status"], "passages": len(found["hits"]),
+            report.append({"source": sid, "status": result["status"], "reason": result["reason"], "passages": len(found["hits"]),
                            "extractor": doc.get("extractor"), "raw_sha256": doc.get("raw_sha256"),
                            "text_sha256": doc.get("text_sha256"), "version_at": doc.get("version_at")})
         print(json.dumps(report, sort_keys=True))

@@ -21,7 +21,7 @@ def valid_digest(value):
 def valid_text(value):
     return (isinstance(value, str) and bool(value.strip())
             and len(value.encode("utf-8")) <= MAX_TEXT_BYTES
-            and not any(ord(ch) < 32 and ch not in "\t\r\n" for ch in value))
+            and not any(ord(ch) < 32 and ch not in "\t\r\n\f" for ch in value))
 
 
 def passage_id(doc_id, start, end):

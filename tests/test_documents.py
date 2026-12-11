@@ -213,3 +213,17 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(self.ledger.read()["head"], before)
         with self.assertRaises(ValueError):
             find_passages(self.ledger, did, "attendance", persist=True)
+
+    def test_paged_plain_text_form_feed_retained(self):
+        self.source()
+        result = self.local("First page.\fSecond page.")
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(self.state()["documents"][result["document_id"]]["text"],
+                         "First page.\fSecond page.")
+
+    def test_unsafe_control_characters_remain_rejected(self):
+        self.source()
+        result = self.local("Text\x00embedded")
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["reason"], "text_extraction_failed")
+        self.assertEqual(self.state()["documents"], {})
