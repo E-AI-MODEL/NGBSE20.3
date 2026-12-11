@@ -15,7 +15,7 @@ const files=new Map(manifest.files.map(x=>['/assets/'+x.path,{file:join(assets,x
 const jobs=JSON.parse(fs.readFileSync(join(jobDirectory,'jobs.json'))).filter(j=>j.model===model);
 const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self';";
 const pageHTML='<!doctype html><meta charset="utf-8"><title>NGBSE offline model probe</title><button>Start synthetic run</button><script type="module" src="/page.mjs"></script>';
-for(const [src,dest] of [['page.mjs','page.mjs'],['worker-entry.mjs','worker.mjs']])
+for(const [src,dest] of [[env.NGBSE_SMOKE==='1'?'page-smoke.mjs':'page.mjs','page.mjs'],['worker-entry.mjs','worker.mjs']])
  await esbuild.build({entryPoints:[join(here,src)],bundle:true,format:'esm',target:'chrome120',outfile:join(out,dest),logLevel:'warning'});
 const requested=[],blocked=[],errors=[];
 const server=http.createServer((req,res)=>{

@@ -30,3 +30,5 @@ The same six system/user messages, output schemas and 256-token limit are compar
 - Semantic: correct relationship and scope per case, with the numerical evidence and a relevant limitation cited when available. Review proposals remain separate from accepted evidence.
 
 For Linux cloud measurements the runner samples PSS (proportional resident memory of the browser and children), not GPU allocation or total host RAM. SwiftShader is a CPU WebGPU adapter; transfer, load, generation rates and memory are not representative of a hardware GPU. Output files include synthetic prompts' responses only. Do not mix the existing mock tests with actual inference counts.
+
+For the separate 1-token diagnostic, add `NGBSE_SMOKE=1 NGBSE_TIMEOUT_MS=90000` and use a fresh output directory with the 0.5B variant. It calls WebLLM directly through the same module worker, skips the response schema, and does not produce a Ledger receipt. Do not mix it with the six paired jobs.

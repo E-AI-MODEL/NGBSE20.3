@@ -9,12 +9,22 @@ De proef vergelijkt drie varianten op dezelfde zes opdrachten uit onderwijs, ope
 - Cloud Chromium 158.0.8127.0: zonder software-instellingen was er geen WebGPU-adapter. De SwiftShader-adapter kon wel daadwerkelijk een WebGPU-rekenopdracht uitvoeren (13 × 17 = 221). Die adapter draait op de CPU en heeft geen `shader-f16`. Gebruik voor alle drie de modellen dezelfde `q4f32_1`-variant.
 - De gewichten en WASM-bibliotheken zijn lokaal opgeslagen; exacte revisies, lengtes en SHA-256 staan in [de drie manifesten](../browser/probe/manifests/). De eerste twee lege laadpogingen door een fout in de lokale assetroute tellen niet mee. Na herstel laadde Qwen 0.5B vanuit een nieuwe browseropslag; dat op zichzelf is nog geen voltooid modelantwoord.
 
-Zie [de instructies om de proef te herhalen](../browser/probe/README.md). De meetresultaten voor inferentie en beoordeling worden apart toegevoegd. Geen hardwareclaims, merge of publicatie.
+Zie [de instructies om de proef te herhalen](../browser/probe/README.md). 
 
-## Eerste voltooide cloudmeting
+## Volledige uitkomst op deze cloudcomputer
 
-| Model | Adapter | Laden vanaf loopback | Piek browser-PSS | Browserantwoorden | Ledger |
-| --- | --- | ---: | ---: | --- | --- |
-| Qwen 2.5 0.5B | SwiftShader (software) | 2,128 s | 2.959 MiB | 0/6 met JSON | 6 fouten, 0 voorstellen of bewijslinks |
+| Qwen 2.5, q4f32_1 | Laden uit lokale bestanden | Piek browser-PSS | Eerste opdracht | Geldige JSON / beoordeling |
+| --- | ---: | ---: | --- | --- |
+| 0.5B | 2,128 s | 2.959 MiB | Device verloren na 596,349 s. Vijf vervolgaanroepen op die worker faalden direct. | Geen |
+| 1.5B | 6,763 s | 2.512 MiB | Na 600 s afgebroken zonder volledig antwoord. Overige vijf opdrachten niet gestart. | Geen |
+| 3B | Niet voltooid | 2.928 MiB | Device verloren tijdens laden, laatste melding 92,6%. Geen opdrachten gestart. | Geen |
 
-Het eerste verzoek bereikte na 596,349 seconden geen volledig antwoord: Chromium verloor de WebGPU-device. De vijf resterende verzoeken op diezelfde worker gaven binnen 22 ms een fout terug. Dat zijn geen vijf onafhankelijke mislukte inferenties. De browser logde geen specifieke oorzaak voor de device-uitval; de PSS-meting is geen bewijs dat een geheugenlimiet de oorzaak was. Er waren nul modelverzoeken vóór de startknop en geen verzoeken buiten de toegestane loopbackroute. De zes echte foutreceipts zijn één keer door de bestaande Ledger verwerkt. Er is nog geen grond voor een vergelijking van modelsnelheid, JSON-kwaliteit of inhoudelijke prestaties. De grotere modellen moeten apart op nieuwe browserprofielen worden gemeten.
+De drie proeven draaiden opeenvolgend, elk met een schone browseropslag. PSS is het bemonsterde procesgeheugen van Chromium en zijn subprocessen, niet GPU-geheugen. Het getal van 0.5B is inclusief de fase waarin de device uitviel; dat maakt het geen maat voor de benodigde modelgrootte. Geen werkende hardware-adapter, geen betrouwbare tokens per seconde en geen oordeel over welk model beter redeneert. Laadtijden zijn lokale laadtijden, geen internetdownload. De browser vroeg 290.845.588, 881.809.552 en 1.749.684.424 bytes aan modelbestanden op loopback; deze tellers zijn geen bewijs dat elke aanvraag volledig werd geleverd. Nul modelverzoeken vóór de startknop en nul geblokkeerde of niet-toegestane verzoeken in alle drie eindruns.
+
+De Ledger bevat zes echte foutreceipts van 0.5B. De twaalf open aanvragen voor 1.5B en 3B zijn daarna lokaal geannuleerd; die annuleringen zijn geen antwoorden van het model. In de achttien journaals zijn geen voorstellen, bewijslinks of observaties bijgekomen en is de testclaim onveranderd gebleven. Dat toont het foutpad met een echte browserstoring. Het bewijst niet dat de succesvol verwerkte JSON van deze modellen van voldoende kwaliteit zou zijn. De bestaande 5 browserstubs en 12 Ledgertests blijven apart.
+
+### Controle buiten de vergelijking: één token
+
+Dezelfde 0.5B-gewichten en worker, in een nieuw profiel, kregen één korte gebruikerszin en een limiet van één token, zonder JSON-schema. Lokaal laden lukte in 2,906 s (piek 1.997 MiB PSS); na 90 s was er nog geen modelantwoord. Deze controle kreeg geen Ledger-aanvraag. Zelfs zonder JSON-schema levert deze cloudroute in de gemeten termijn dus geen antwoord. Dat is geen bewijs voor een specifieke oorzaak van de uitval.
+
+**Besluit:** op deze cloudcomputer niet kiezen tussen de drie modellen op basis van kwaliteit of snelheid. De browserroute heeft geen werkende end-to-end inferentie aangetoond. De foutafhandeling in het Ledger werkte wel voor de ontvangen fouten. De proef blijft in concept-PR #1; er is niets gemerged of gepubliceerd.
