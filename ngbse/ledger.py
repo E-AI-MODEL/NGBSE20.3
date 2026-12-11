@@ -10,8 +10,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
+from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
+from . import structured, productive, handoff
+from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
-from .document_contract import (FORMATS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
+from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
                                 valid_text, valid_digest, passage_id, ranked_ranges, sha)
 
 GENESIS = "0" * 64
@@ -133,14 +136,28 @@ def apply(state, eid, kind, p):
         if (orchestration["status"] != "running" or len(active) != 1
                 or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]):
             raise ValueError("Orchestration inactive or shared action budget exhausted")
+        if "checkpoint" in active[0]:
+            raise ValueError("Complete the BALLM checkpoint before another external action")
         if kind == "discovery_search_started":
-            if (p["provider"] not in orchestration["providers"] or p["query"] != active[0]["query"]
+            seed = state["seed_candidates"].get(active[0]["candidate_id"])
+            if (p["provider"] not in productive.providers_for(state, seed) or p["query"] != active[0]["query"]
                     or p["mode"] != "executed" or p["basis"] != active[0]["basis"]):
                 raise ValueError("Discovery outside current orchestration round")
         elif kind == "document_attempt_started":
-            if (p["source_id"] not in orchestration["source_ids"]
-                    or p["basis"] != active[0]["basis"]):
+            admitted = orchestration.get("admitted_sources", {}).get(p["source_id"])
+            if ((p["source_id"] not in orchestration["source_ids"] and admitted is None)
+                    or p["basis"] != active[0]["basis"]
+                    or (admitted is not None and
+                        (p["mode"] != "public" or p["format"] != "auto"
+                         or admitted["round_id"] != active[0]["id"]))
+                    or (admitted is None and p["format"] == "auto")):
                 raise ValueError("Document source or basis outside orchestration scope")
+            if admitted is not None:
+                cid = admitted["candidate_id"]
+                link = state["discovery_links"][cid]
+                reviews = state["source_reviews"].get(cid, [])
+                if not reviews or reviews[-1]["id"] != link["review_id"] or reviews[-1]["status"] != "shortlisted":
+                    raise ValueError("Discovered source review is no longer current")
         elif kind == "research_loop_started":
             refs(p["allowed_sources"], state["sources"])
             if ("field_source_ids" not in orchestration
@@ -165,7 +182,23 @@ def apply(state, eid, kind, p):
     if kind == "orchestration_started":
         extended = "field_source_ids" in p or "field_expectation_ids" in p
         fields(p, "providers source_ids max_actions max_rounds" +
-               (" field_source_ids field_expectation_ids" if extended else ""))
+               (" field_source_ids field_expectation_ids" if extended else "") +
+               (" open_discovery" if "open_discovery" in p else "") +
+               (" structured_research" if "structured_research" in p else "") +
+               (" productive_research" if "productive_research" in p else "") +
+               (" model_handoff" if "model_handoff" in p else ""))
+        if "model_handoff" in p:
+            if p.get("productive_research") is not True:
+                raise ValueError("BALLM checkpoint requires productive public research")
+            handoff.validate(p["model_handoff"], p["providers"])
+        if "productive_research" in p and (p["productive_research"] is not True
+                or p.get("structured_research") is not True or p["source_ids"] or extended
+                or type(p["max_rounds"]) is not int or p["max_rounds"] < 2):
+            raise ValueError("Productive research requires explicit public-only structured scope and multiple rounds")
+        if "structured_research" in p and (p["structured_research"] is not True or p.get("open_discovery") is not True):
+            raise ValueError("Structured research requires explicit open discovery")
+        if "open_discovery" in p and (p["open_discovery"] is not True or not p["providers"]):
+            raise ValueError("Open discovery must be explicitly enabled with providers")
         refs(p["source_ids"], state["sources"])
         if extended:
             refs(p["field_source_ids"], state["sources"], required=True)
@@ -183,6 +216,37 @@ def apply(state, eid, kind, p):
                 or p["max_actions"] != state["run"]["max_calls"]):
             raise ValueError("Invalid orchestration scope or budget")
         state["orchestration"] = {**p, "id": eid, "status": "running", "reason": None}
+        if p.get("open_discovery"):
+            state["orchestration"]["admitted_sources"] = {}
+    elif kind == "orchestration_source_admitted":
+        linked = "link_id" in p
+        fields(p, "candidate_id source_id round_id " + ("link_id" if linked else "search_id"))
+        cid, sid = p["candidate_id"], p["source_id"]
+        round_ = state["orchestration_rounds"].get(p["round_id"])
+        source = state["sources"].get(sid)
+        candidate = state["source_candidates"].get(cid)
+        link = state["discovery_links"].get(cid)
+        reviews = state["source_reviews"].get(cid, [])
+        if (orchestration is None or orchestration["status"] != "running"
+                or orchestration.get("open_discovery") is not True
+                or round_ is None or round_["status"] != "running"
+                or source is None or candidate is None or link is None
+                or sid != admitted_id(cid) or eid != "admission:" + cid
+                or link["source_id"] != sid or not reviews
+                or reviews[-1]["id"] != link["review_id"] or reviews[-1]["status"] != "shortlisted"
+                or ((cid, p["link_id"]) not in linked_sightings(state, p["round_id"]) if linked
+                    else (cid, p["search_id"]) not in sightings(state, p["round_id"]))
+                or sid in orchestration["source_ids"] or sid in orchestration.get("field_source_ids", [])
+                or sid in orchestration["admitted_sources"]
+                or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]
+                or any(a["status"] == "pending" for a in state["attempts"].values())
+                or any(a["status"] == "pending" for a in state["discovery_searches"].values())):
+            raise ValueError("No active authorized discovery for source admission")
+        endpoint = endpoint_for(candidate["url"])
+        if (endpoint is None or source != {"publisher": endpoint.host, "reference": endpoint.reference,
+                                           "origin": None, "kind": "unverified"}):
+            raise ValueError("Discovered source does not match public reference")
+        orchestration["admitted_sources"][sid] = {**p, "event_id": eid}
     elif kind == "orchestration_round_started":
         fields(p, "query basis candidate_id approval")
         rounds = state["orchestration_rounds"]
@@ -197,15 +261,46 @@ def apply(state, eid, kind, p):
                     or p["query"] != state["run"]["question"] or p["basis"] != [state["run"]["id"]]):
                 raise ValueError("First round must use the original question")
         else:
+            previous = list(rounds.values())[-1]
+            if "checkpoint" in previous:
+                expected = handoff.next_choice(state, previous)
+                if expected != (p["candidate_id"], p["query"], p["approval"]):
+                    raise ValueError("Round must match the recorded checkpoint decision")
             seed = state["seed_candidates"].get(p["candidate_id"])
-            if (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
+            if seed is not None and seed["task"] == "gap_discovery":
+                if (p["approval"] != "public_gap_policy" or p["query"] != seed["query"]
+                        or p["basis"] != [p["candidate_id"]]
+                        or not productive.eligible(state, p["candidate_id"])
+                        or orchestration["max_actions"] - len(state["attempts"]) - len(state["discovery_searches"]) < 2):
+                    raise ValueError("Follow-up outside current productive public policy")
+            elif (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
                     or p["query"] != seed["question"] or p["basis"] != [p["candidate_id"]]):
                 raise ValueError("Follow-up requires a recorded candidate and caller approval")
         rounds[eid] = {**p, "id": eid, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
+    elif kind == "orchestration_model_checkpoint":
+        fields(p, "round_id job_id rule_candidates")
+        rid = p["round_id"]
+        if (not handoff.can_checkpoint(state, rid)
+                or not isinstance(p["job_id"], str)
+                or not p["job_id"].startswith("model:")
+                or p["job_id"] in state["model_jobs"]
+                or p["rule_candidates"] != [cid for cid, _, _ in productive.candidate_entries(state)]
+                or any(cid not in state["seed_candidates"] for cid in p["rule_candidates"])):
+            raise ValueError("Invalid BALLM checkpoint")
+        state["orchestration_rounds"][rid]["checkpoint"] = dict(p)
     elif kind == "orchestration_round_finished":
-        fields(p, "round_id action_count candidate_ids")
         round_ = state["orchestration_rounds"].get(p["round_id"])
+        checkpoint = round_.get("checkpoint") if round_ else None
+        fields(p, "round_id action_count candidate_ids" +
+               (" selected_model_candidate" if checkpoint is not None else ""))
         refs(p["candidate_ids"], state["seed_candidates"])
+        if checkpoint is not None:
+            job = state["model_jobs"].get(checkpoint["job_id"])
+            if (job is None or job["status"] == "pending"
+                    or p["candidate_ids"] != checkpoint["rule_candidates"] + job["accepted_ids"]
+                    or not handoff.selected_valid(state, checkpoint, p["selected_model_candidate"])):
+                raise ValueError("Checkpoint requires a completed receipt or cancellation and explicit selection")
+            round_["selected_model_candidate"] = p["selected_model_candidate"]
         if (round_ is None or round_["status"] != "running"
                 or type(p["action_count"]) is not int
                 or p["action_count"] != len(state["attempts"]) + len(state["discovery_searches"]) - round_["start_actions"]
@@ -218,7 +313,10 @@ def apply(state, eid, kind, p):
         fields(p, "reason")
         if (orchestration is None or orchestration["status"] != "running"
                 or any(r["status"] == "running" for r in state["orchestration_rounds"].values())
-                or p["reason"] not in {"action_budget", "round_budget", "no_approved_followup", "no_actions"}
+                or p["reason"] not in {"action_budget", "round_budget", "no_approved_followup", "no_actions",
+                                       "no_productive_task", "followup_budget"}
+                or (p["reason"] in {"no_productive_task", "followup_budget"} and not orchestration.get("productive_research"))
+                or (p["reason"] == "followup_budget" and orchestration["max_actions"] - len(state["attempts"]) - len(state["discovery_searches"]) >= 2)
                 or (p["reason"] == "action_budget" and len(state["attempts"]) + len(state["discovery_searches"]) < orchestration["max_actions"])
                 or (p["reason"] == "round_budget" and len(state["orchestration_rounds"]) < orchestration["max_rounds"])):
             raise ValueError("Invalid orchestration stop")
@@ -226,7 +324,9 @@ def apply(state, eid, kind, p):
     elif kind == "model_exchange_configured":
         fields(p, "max_jobs")
         if (state["model_scope"] is not None or type(p["max_jobs"]) is not int
-                or not 1 <= p["max_jobs"] <= 50):
+                or not 1 <= p["max_jobs"] <= 50
+                or (orchestration is not None and "model_handoff" in orchestration
+                    and p["max_jobs"] != orchestration["model_handoff"]["max_jobs"])):
             raise ValueError("Invalid model budget")
         state["model_scope"] = dict(p)
     elif kind == "model_job_started":
@@ -237,8 +337,14 @@ def apply(state, eid, kind, p):
                 or any(j["status"] == "pending" for j in state["model_jobs"].values())
                 or not isinstance(request, dict)):
             raise ValueError("Model budget or pending job")
-        expected = build_request(state, eid, **{key: request[key] for key in
-            ("task", "runtime", "model", "passage_ids", "gap_ids", "claim_id", "max_output_tokens")})
+        if orchestration is not None and "model_handoff" in orchestration:
+            rows = [r for r in state["orchestration_rounds"].values() if r["status"] == "running"]
+            if len(rows) != 1 or rows[0].get("checkpoint", {}).get("job_id") != eid:
+                raise ValueError("Model job requires the current checkpoint")
+            expected = handoff.request(state, eid, rows[0]["id"])
+        else:
+            expected = build_request(state, eid, **{key: request[key] for key in
+                ("task", "runtime", "model", "passage_ids", "gap_ids", "claim_id", "max_output_tokens")})
         if request != expected or p["request_sha256"] != request_digest(expected):
             raise ValueError("Model request does not match recorded context")
         state["model_jobs"][eid] = {**p, "status": "pending", "accepted_ids": [], "usage": None}
@@ -404,7 +510,7 @@ def apply(state, eid, kind, p):
             raise ValueError("Unknown gap")
         if p["source_id"] is not None and p["source_id"] not in state["sources"]:
             raise ValueError("Unknown seed source")
-        if p["origin"] not in {"rule", "ballm"} or p["task"] not in {"field_lookup", "review_question"}:
+        if p["origin"] not in {"rule", "ballm"} or p["task"] not in {"field_lookup", "review_question", "gap_discovery"}:
             raise ValueError("Invalid candidate origin/task")
         if p["origin"] == "ballm" and p["task"] != "review_question":
             raise ValueError("BALLM proposals require review")
@@ -413,7 +519,10 @@ def apply(state, eid, kind, p):
             if (gap is None or "topic_key" not in gap or p["gap_id"] not in p["basis"]
                     or (p["source_id"] is not None and p["source_id"] not in gap["candidate_sources"])):
                 raise ValueError("Rule seed must trace to a detected gap and suggested source")
-        if p["task"] == "field_lookup":
+        if p["task"] == "gap_discovery":
+            if productive.derive(state, p["gap_id"]) != p:
+                raise ValueError("Productive task must be derived from a current public gap")
+        elif p["task"] == "field_lookup":
             nonempty(p["record"], p["field"], p["query"])
             if p["origin"] != "rule" or p["source_id"] is None:
                 raise ValueError("Field lookup requires a rule and registered source")
@@ -577,7 +686,11 @@ def apply(state, eid, kind, p):
         refs(p["basis"], registry, required=True)
         if (source is None or source["kind"] == "generated"
                 or (source["kind"] == "fixture" and state["run"]["mode"] != "fixture")
-                or p["format"] not in FORMATS or p["mode"] not in {"local", "public", "imported"}
+                or (p["format"] not in FORMATS and not
+                    (p["format"] == "auto" and p["mode"] == "public"
+                     and orchestration is not None
+                     and p["source_id"] in orchestration.get("admitted_sources", {})))
+                or p["mode"] not in {"local", "public", "imported"}
                 or (p["mode"] == "public" and p["format"] == "pdf_text")
                 or (p["mode"] == "imported" and p["format"] != "pdf_text")
                 or (p["mode"] == "public" and not safe_url(source["reference"]))
@@ -592,21 +705,39 @@ def apply(state, eid, kind, p):
                                   "document_format": p["format"], "document_mode": p["mode"],
                                   "basis": p["basis"], "document_id": None}
     elif kind == "document_recorded":
-        fields(p, "attempt_id raw_sha256 raw_size text text_sha256 captured_at version_at extractor truncated")
         attempt = state["attempts"].get(p["attempt_id"])
+        auto = attempt is not None and attempt.get("document_format") == "auto"
+        fields(p, "attempt_id raw_sha256 raw_size text text_sha256 captured_at version_at extractor truncated"
+               + (" media_type" if auto else ""))
+        format = (OPEN_DOCUMENT_TYPES.get(p["media_type"]) if auto else
+                  attempt.get("document_format") if attempt is not None else None)
         if (attempt is None or "document_format" not in attempt or attempt["status"] != "pending"
+                or format not in EXTRACTORS
                 or attempt["document_id"] is not None or not valid_digest(p["raw_sha256"])
                 or type(p["raw_size"]) is not int or not 1 <= p["raw_size"] <= MAX_RAW_BYTES
                 or not valid_text(p["text"]) or sha(p["text"].encode("utf-8")) != p["text_sha256"]
                 or type(p["truncated"]) is not bool
-                or p["extractor"] != {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract"}[attempt["document_format"]]):
+                or p["extractor"] != EXTRACTORS[format]):
             raise ValueError("Invalid captured document")
         utc_time(p["captured_at"])
         if p["version_at"] is not None:
             utc_time(p["version_at"])
-        state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": attempt["document_format"],
+        state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": format,
                                    "mode": attempt["document_mode"]}
         attempt["document_id"] = eid
+    elif kind == "structured_raw_chunk":
+        fields(p, "document_id index data")
+        did = p["document_id"]
+        doc = state["documents"].get(did)
+        if (orchestration is None or not orchestration.get("structured_research")
+                or doc is None or doc["format"] not in {"json", "csv"} or doc["mode"] != "public"
+                or state["attempts"][doc["attempt_id"]]["status"] != "pending"):
+            raise ValueError("Raw chunk outside structured public capture")
+        chunks = state.setdefault("structured_raw", {}).setdefault(did, [])
+        if p["index"] != len(chunks) or eid != did + ":raw:" + str(p["index"]):
+            raise ValueError("Unexpected raw chunk sequence")
+        structured.validate_chunk(p["data"], p["index"], doc["raw_size"])
+        chunks.append(p["data"])
     elif kind == "document_attempt_finished":
         fields(p, "attempt_id status reason")
         attempt = state["attempts"].get(p["attempt_id"])
@@ -618,11 +749,34 @@ def apply(state, eid, kind, p):
             if p["status"] not in DOC_FAILURES:
                 raise ValueError("No recorded document")
         else:
+            if (orchestration is not None and orchestration.get("structured_research")
+                    and attempt["document_format"] == "auto" and doc["format"] in {"json", "csv"}):
+                structured.retained(state, attempt["document_id"])
             status = "partial" if doc["truncated"] or doc["extractor"] != "utf8" else "observed"
             if p["status"] != status:
                 raise ValueError("Document completion must retain extraction limits")
         attempt["status"] = p["status"]
         attempt["reason"] = p["reason"]
+    elif kind == "document_version_links_recorded":
+        fields(p, "document_id round_id status links")
+        did, rid = p["document_id"], p["round_id"]
+        doc = state["documents"].get(did)
+        round_ = state["orchestration_rounds"].get(rid)
+        admitted = orchestration.get("admitted_sources", {}).get(doc["source_id"]) if orchestration and doc else None
+        scans = state.setdefault("version_link_scans", {})
+        if (orchestration is None or not orchestration.get("structured_research")
+                or doc is None or doc["format"] != "json" or admitted is None or admitted["round_id"] != rid
+                or round_ is None or round_["status"] != "running" or did in scans
+                or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}
+                or eid != did + ":version-links"
+                or {"status": p["status"], "links": p["links"]} != structured.version_links(state, did)):
+            raise ValueError("Version links must match current retained source metadata")
+        scans[did] = dict(p)
+        for link in p["links"]:
+            cid = source_candidate_id(link["target"])
+            candidate = state["source_candidates"].setdefault(cid, {"url": link["target"], "sightings": []})
+            candidate.setdefault("version_sightings", []).append(link["id"])
+            state.setdefault("version_links", {})[link["id"]] = {**link, "document_id": did, "round_id": rid}
     elif kind == "passage_recorded":
         fields(p, "document_id start end quote")
         doc = state["documents"].get(p["document_id"])

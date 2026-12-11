@@ -1,6 +1,8 @@
 # NGBSE | Gap as a Feature
 Plan van aanpak, 10 december 2026. Werkdocument, geen releasebesluit.
 
+**Aanvulling 11 december 2026:** het [technische ontwerp](ARCHITECTURE.md) werkt de huidige constructie, eerder bruikbare mechanismen en volgende ontwikkelstappen uit. Dat ontwerp is leidend voor de vervolgbouw. Onderstaande oorspronkelijke fase-indeling en proef blijven als projecthistorie beschikbaar. De al uitgevoerde publieke statische voorvertoning is geen onderzoeksruntime.
+
 NGBSE wordt een domeinonafhankelijk onderzoeksinstrument. Het bewaart kennishiaten, maakt toetsbare vragen en voert binnen de opdracht begrensd vervolgonderzoek uit. Onbewezen vragen zijn geen bewijs.
 
 ## Bestaand werk

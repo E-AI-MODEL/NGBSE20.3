@@ -79,3 +79,183 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m ngbse.core_smoke
+
+  open-discovery-smoke:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/open-discovery' && contains(github.event.pull_request.title, '[open-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.open_smoke
+
+  structure-smoke:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/structured-temporal' && contains(github.event.pull_request.title, '[structure-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.structure_smoke
+
+  productive-smoke:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/productive-gaps' && contains(github.event.pull_request.title, '[productive-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.productive_smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: productive-receipt
+          path: productive-receipt.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  studio-browser:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'development/research-studio') || (github.event_name == 'pull_request' && github.head_ref == 'release/research-studio') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[integration-probe]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=. python scripts/studio_browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-browser-screens
+          path: artifacts/studio-browser/
+          retention-days: 7
+          if-no-files-found: warn
+
+  evaluation:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'development/evaluation-runtime') || (github.event_name == 'pull_request' && github.head_ref == 'release/research-studio') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[integration-probe]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m benchmarks.evaluate --live
+      - run: |
+          mkdir -p "$RUNNER_TEMP/ngbse-probe-public"
+          PYTHONPATH=. python scripts/hosting_probe.py --private-dir "$RUNNER_TEMP/ngbse-probe-private" --web-root "$RUNNER_TEMP/ngbse-probe-public" --live | tee artifacts/evaluation/ci-runtime.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-receipts
+          path: artifacts/evaluation/
+          retention-days: 7
+          if-no-files-found: warn
+
+  private-runtime-package:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'release/research-studio') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[integration-probe]'))
+    needs: [tests, studio-browser, evaluation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Package exact reviewed tree
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/ngbse-private-package" "$RUNNER_TEMP/ngbse-extracted"
+          git rev-parse HEAD > "$RUNNER_TEMP/ngbse-private-package/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/ngbse-private-package/source-tree.txt"
+          git archive --format=zip --prefix=ngbse-runtime/ \
+            -o "$RUNNER_TEMP/ngbse-private-package/ngbse-runtime.zip" HEAD \
+            ngbse/__init__.py \
+            ngbse/ballm.py \
+            ngbse/collectors.py \
+            ngbse/core.py \
+            ngbse/core_smoke.py \
+            ngbse/discovery.py \
+            ngbse/discovery_adapters.py \
+            ngbse/discovery_contract.py \
+            ngbse/discovery_smoke.py \
+            ngbse/document_contract.py \
+            ngbse/document_smoke.py \
+            ngbse/documents.py \
+            ngbse/engine.py \
+            ngbse/explore.py \
+            ngbse/gaps.py \
+            ngbse/handoff.py \
+            ngbse/handoff_smoke.py \
+            ngbse/ledger.py \
+            ngbse/model_contract.py \
+            ngbse/model_exchange.py \
+            ngbse/open_contract.py \
+            ngbse/open_smoke.py \
+            ngbse/orchestrator.py \
+            ngbse/orchestrator_smoke.py \
+            ngbse/productive.py \
+            ngbse/productive_smoke.py \
+            ngbse/providers.py \
+            ngbse/public_catalogs.py \
+            ngbse/public_smoke.py \
+            ngbse/public_transport.py \
+            ngbse/research.py \
+            ngbse/seeds.py \
+            ngbse/semantic.py \
+            ngbse/source_examples.py \
+            ngbse/structure_smoke.py \
+            ngbse/structured.py \
+            ngbse/studio.py \
+            ngbse/studio_assets/index.html \
+            ngbse/studio_assets/studio.css \
+            ngbse/studio_assets/studio.js \
+            README_RUNTIME.md \
+            docs/HOSTING.md \
+            docs/STUDIO.md \
+            docs/BALLM-CHECKPOINT.md \
+            examples/core/archive.json \
+            examples/core/current.json \
+            examples/core/method.txt \
+            examples/core/research.json \
+            scripts/hosting_probe.py
+          python -m zipfile -e "$RUNNER_TEMP/ngbse-private-package/ngbse-runtime.zip" "$RUNNER_TEMP/ngbse-extracted"
+          (cd "$RUNNER_TEMP/ngbse-private-package" && sha256sum ngbse-runtime.zip > SHA256SUMS)
+      - name: Execute from extracted package
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/ngbse-extracted/ngbse-runtime"
+          python -m ngbse.core run examples/core/research.json "$RUNNER_TEMP/packaged-demo.sqlite" > "$RUNNER_TEMP/package-run.json"
+          python -m ngbse.core inspect "$RUNNER_TEMP/packaged-demo.sqlite" > "$RUNNER_TEMP/package-inspect.json"
+          cmp "$RUNNER_TEMP/package-run.json" "$RUNNER_TEMP/package-inspect.json"
+          python -c 'from ngbse.studio import ASSETS, Studio, LocalServer; assert all((ASSETS / x).is_file() for x in ("index.html", "studio.css", "studio.js")); print("PACKAGED_STUDIO_IMPORT_OK")'
+          mkdir -m 700 "$RUNNER_TEMP/package-public"
+          PYTHONPATH=. python scripts/hosting_probe.py --private-dir "$RUNNER_TEMP/package-private" --web-root "$RUNNER_TEMP/package-public" --live > "$RUNNER_TEMP/ngbse-private-package/runtime-receipt.json"
+          cat "$RUNNER_TEMP/ngbse-private-package/runtime-receipt.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["batch_ready"] is True' "$RUNNER_TEMP/ngbse-private-package/runtime-receipt.json"
+          echo "PACKAGED_ENGINE_REPLAY_OK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ngbse-private-runtime
+          path: ${{ runner.temp }}/ngbse-private-package/
+          retention-days: 30
+          if-no-files-found: error

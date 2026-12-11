@@ -50,3 +50,18 @@ test("request cannot switch model or runtime", () => {
   request.request.runtime = "external";
   assert.throws(() => checkRequest(request, "fixture"));
 });
+
+test("research-loop profile reaches browser runner without tool capabilities", async () => {
+  const req = envelope();
+  req.request.schema_version = 2;
+  req.request.profile = "research-loop-v1";
+  req.request.context.research = {remaining_actions: 2};
+  const r = await executeRequest(engine(async options => {
+    assert.equal(options.tools, undefined);
+    assert.equal(JSON.parse(options.messages[1].content).research.remaining_actions, 2);
+    return {model: "fixture", choices: [{finish_reason: "stop", message: {content: '{"proposals":[]}'}}]};
+  }), req, "fixture");
+  assert.equal(r.status, "completed");
+  req.request.profile = "unknown";
+  assert.throws(() => checkRequest(req, "fixture"));
+});

@@ -12,6 +12,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 
 from .ledger import Ledger, canonical, utc_time, expectation_records
+from . import structured
 
 
 def digest(value):
@@ -215,6 +216,36 @@ def detect(snapshot):
                                  "Relevant source passages with scope, method and counterevidence",
                                  rationale, [cid, *[aid for aid, _ in relevant], *pids], sources))
 
+    # Structured differences and alignment uncertainty are productive questions,
+    # not verified changes in the world. Exact source payloads remain available.
+    if (s.get("orchestration") or {}).get("structured_research"):
+        result = structured.report(s)
+        for item in result["comparisons"]:
+            dids = [item["before_document"], item["after_document"]]
+            sources = [s["documents"][did]["source_id"] for did in dids]
+            refs_ = [s["sources"][sid]["reference"] for sid in sources]
+            topic = [*dids, item["link_ids"]]
+            if item["changes_count"]:
+                first = item["changes"][0]["field"]
+                out.append(candidate("structured_difference", topic,
+                    f"What explains the captured representation differences (e.g. field {first[:160]}) between {refs_[0]} and {refs_[1]}?",
+                    "Version-specific source documentation, aligned fields and evidence explaining the differences",
+                    f"{item['changes_count']} field differences under a declared version relation; record identity and interpretation are unverified.",
+                    dids, sources))
+            if any(row["status"] != "candidate_alignment" for row in item["alignments"]):
+                out.append(candidate("structured_alignment", topic,
+                    f"How can the record identities and table structures of {refs_[0]} and {refs_[1]} be aligned?",
+                    "Documented stable record keys, schema or comparable observations",
+                    "At least one table lacks an unambiguous candidate key mapping or appears in only one captured payload.",
+                    dids, sources))
+        for link in result["unresolved_links"]:
+            did = link.get("document_id")
+            if did is not None:
+                sid = s["documents"][did]["source_id"]
+                out.append(candidate("structured_version_unresolved", [link["id"]],
+                    f"Can the declared version reference {link['target']} be obtained and compared?",
+                    "A retained comparable structured payload and documented version relationship",
+                    link["reason"], [did], [sid]))
     order = {"claim_conflict": 0, "version_conflict": 1, "source_access": 2,
              "temporal_change": 3, "provenance_unknown": 4, "shared_origin": 5,
              "claim_evidence": 6}

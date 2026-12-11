@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGBSE | Research Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">N</div><div><strong>NGBSE</strong><small>Gap as a Feature</small></div></div>
+  <span class="local"><i></i> Lokale onderzoeksruimte</span>
+</header>
+<main>
+<section class="intro"><p class="eyebrow">Research Studio</p><h1>Wat weten we nog niet?</h1><p>Onderzoek openbare bronnen, vergelijk versies en volg de vragen die daaruit ontstaan.</p></section>
+<div class="workspace">
+<aside>
+<section class="panel setup">
+<h2>Nieuw onderzoek</h2>
+<form id="start">
+<label for="question">Onderzoeksvraag</label><textarea id="question" required maxlength="2000" rows="4" placeholder="Welke veranderingen zijn zichtbaar in openbare onderzoeksgegevens?"></textarea>
+<label for="scope">Afbakening</label><input id="scope" required maxlength="2000" value="Openbare onderzoeksbronnen">
+<label for="mode">Onderzoeksvorm</label><select id="mode"><option value="productive">Gap-gestuurd vervolgonderzoek</option><option value="structured">Structuur en versies</option><option value="explore">Bronnen verkennen</option></select>
+<fieldset id="providers"><legend>Zoekindexen</legend><p class="hint">Zoekroutes, geen lijst met toegestane eindbronnen.</p><div id="provider-options"></div></fieldset>
+<details class="settings" open><summary>Onderzoeksbudget</summary><div class="split">
+<label>Acties<input id="actions" type="number" min="1" max="50" value="8" required></label>
+<label>Rondes<input id="rounds" type="number" min="2" max="10" value="2" required></label>
+<label>Hits per zoekactie<input id="hits" type="number" min="1" max="25" value="3" required></label>
+</div></details>
+<fieldset id="ballm-settings"><legend>BALLM (optioneel)</legend><label class="check"><input id="ballm" type="checkbox"> Pauzeer voor een modelvoorstel</label><div id="model-settings" hidden><label for="runtime">Modelomgeving</label><select id="runtime"><option value="external">Extern model (handmatige uitwisseling)</option><option value="webllm">WebLLM (aparte browserclient)</option><option value="ollama">Ollama (aparte client)</option></select><label for="model">Model-ID</label><input id="model" maxlength="160" placeholder="Naam van je model"><p class="hint">Exporteer het request en importeer het antwoord. Studio start zelf geen model.</p></div></fieldset>
+<label class="check consent"><input id="public" type="checkbox" required> Ik geef toestemming om deze openbare vraag en afgeleide openbare zoekvragen naar de gekozen indexen te sturen.</label>
+<button class="primary" id="start-button" type="submit">Start onderzoek</button>
+</form>
+</section>
+<section class="panel history"><h2>Bewaarde onderzoeken</h2><label for="history">Open een journaal</label><select id="history"><option value="">Nog geen onderzoeken</option></select><p class="hint">Op deze computer opgeslagen. Niet automatisch gepubliceerd.</p></section>
+</aside>
+<section class="panel results" aria-label="Onderzoeksresultaten">
+<div class="result-head"><div><p class="eyebrow">Onderzoek</p><h2 id="run-title">Nog geen onderzoek gestart</h2></div><span class="status" id="phase" role="status">Gereed</span></div>
+<p class="notice" id="message" aria-live="polite">Start een onderzoek of open een eerder journaal.</p>
+<div id="active" hidden>
+<div class="metrics" id="metrics"></div>
+<section id="checkpoint" class="checkpoint" hidden aria-label="BALLM pauzepunt"></section>
+<div class="tabs" role="tablist" aria-label="Onderzoeksweergaven">
+<button role="tab" aria-selected="true" aria-controls="view" data-tab="overview">Overzicht</button><button role="tab" aria-selected="false" aria-controls="view" data-tab="sources">Bronnen</button><button role="tab" aria-selected="false" aria-controls="view" data-tab="versions">Versies</button><button role="tab" aria-selected="false" aria-controls="view" data-tab="gaps">Gaps &amp; seeds</button><button role="tab" aria-selected="false" aria-controls="view" data-tab="journal">Journaal</button>
+</div>
+<div class="view" id="view" role="tabpanel"></div>
+<div class="foot-actions"><button id="export" class="secondary">Exporteer rapport (JSON)</button><span>Bronverwijzingen en hashes, geen volledige bronbestanden.</span></div>
+</div>
+</section>
+</div>
+<footer>Onderzoeksresultaten zijn waarnemingen en open vragen, geen automatisch bewezen conclusies. Research Studio · lokale ontwikkelversie.</footer>
+</main>
+</body></html>
