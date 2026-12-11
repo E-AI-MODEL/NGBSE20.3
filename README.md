@@ -11,6 +11,7 @@ This private development workspace has a historical repository name, not a produ
 - [Seed Engine and BALLM proposal intake](docs/SEEDS.md)
 - [Bounded Research Loop and local snapshots](docs/RESEARCH.md)
 - [Public source adapters](docs/SOURCES.md)
+- [Source Discovery](docs/DISCOVERY.md)
 - First deterministic research experiment: ngbse/engine.py
 
 Run with Python 3.10+ and no API keys or external packages:
@@ -22,4 +23,4 @@ Run with Python 3.10+ and no API keys or external packages:
 
 The last two commands require an existing research journal. Seed planning writes an advisory plan to an active journal, with no external calls. Provider inventory and gap inspection are offline by default. Explicit named account probes are available for GitHub, Firecrawl and URLScan with runtime credentials; they do not execute searches.
 
-Status: early development. A local typed SQLite journal, rule-based gap detector, advisory seed planner and structured BALLM proposal intake are implemented. The snapshot experiment uses an injected collector callback. A bounded multi-round local snapshot executor performs scoped field lookups, persists results and re-detects gaps. A domain-neutral JSON catalog adapter with reviewed source mappings supports explicit public HTTPS lookups. No general web search, live model integration, semantic gap validation, general autonomous research, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.
+Status: early development. A local typed SQLite journal, rule-based gap detector, advisory seed planner and structured BALLM proposal intake are implemented. The snapshot experiment uses an injected collector callback. A bounded multi-round local snapshot executor performs scoped field lookups, persists results and re-detects gaps. A domain-neutral JSON catalog adapter with reviewed source mappings supports explicit public HTTPS lookups. Source discovery includes a keyless scholarly metadata adapter and connected search result imports. No general autonomous web search, live model integration, semantic gap validation, general autonomous research, released skill, MCP service, production deployment, or demonstrated superiority over ordinary research.

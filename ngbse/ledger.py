@@ -9,6 +9,8 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
+
 GENESIS = "0" * 64
 SCHEMA = 1
 MAX_EVENT_BYTES = 262_144
@@ -64,7 +66,9 @@ def fresh_state():
     return {"run": None, "sources": {}, "attempts": {}, "observations": {},
             "claims": {}, "links": [], "gaps": {}, "seeds": {}, "expectations": {},
             "seed_candidates": {}, "seed_plans": {}, "ballm_intakes": {},
-            "research_loops": {}, "expectation_checks": {}, "stop": None}
+            "research_loops": {}, "expectation_checks": {},
+            "discovery_scope": None, "discovery_searches": {}, "source_candidates": {},
+            "source_reviews": {}, "discovery_links": {}, "stop": None}
 
 
 def expectation_records(state, expectation):
@@ -114,7 +118,84 @@ def apply(state, eid, kind, p):
         return
     if state["run"] is None or state["stop"] is not None:
         raise ValueError("No active run")
-    if kind == "source_registered":
+    if kind == "discovery_configured":
+        fields(p, "providers max_searches")
+        if (state["discovery_scope"] is not None or not isinstance(p["providers"], list)
+                or not p["providers"] or any(not text_ok(x, 100) for x in p["providers"])
+                or len(set(p["providers"])) != len(p["providers"])
+                or type(p["max_searches"]) is not int or not 1 <= p["max_searches"] <= 50):
+            raise ValueError("Invalid discovery scope")
+        state["discovery_scope"] = dict(p)
+    elif kind == "discovery_search_started":
+        fields(p, "provider query basis limit mode")
+        scope = state["discovery_scope"]
+        registry = {state["run"]["id"]: state["run"], **state["gaps"], **state["expectations"],
+                    **state["claims"], **state["observations"], **state["seed_candidates"]}
+        refs(p["basis"], registry, required=True)
+        if (scope is None or p["provider"] not in scope["providers"] or not text_ok(p["query"], 2000)
+                or p["mode"] not in {"executed", "imported"}
+                or type(p["limit"]) is not int or not 1 <= p["limit"] <= 25
+                or len(state["discovery_searches"]) >= scope["max_searches"]
+                or any(x["status"] == "pending" for x in state["discovery_searches"].values())
+                or any(x["provider"] == p["provider"] and x["query"] == p["query"]
+                       for x in state["discovery_searches"].values())):
+            raise ValueError("Discovery scope, budget or duplicate request")
+        state["discovery_searches"][eid] = {**p, "status": "pending", "hits": []}
+    elif kind == "discovery_search_finished":
+        fields(p, "search_id status received hits rejected")
+        search = state["discovery_searches"].get(p["search_id"])
+        if (search is None or search["status"] != "pending" or p["status"] not in PROVIDER_STATUSES
+                or type(p["received"]) is not int or not 0 <= p["received"] <= search["limit"]
+                or not isinstance(p["hits"], list) or not isinstance(p["rejected"], list)):
+            raise ValueError("Invalid discovery completion")
+        positions, urls = set(), set()
+        for hit in p["hits"]:
+            fields(hit, "index url title")
+            if (type(hit["index"]) is not int or not 0 <= hit["index"] < p["received"]
+                    or hit["index"] in positions or not safe_url(hit["url"])
+                    or hit["url"] in urls or not text_ok(hit["title"], 500)):
+                raise ValueError("Invalid discovery hit")
+            positions.add(hit["index"])
+            urls.add(hit["url"])
+        for rejection in p["rejected"]:
+            fields(rejection, "index reason")
+            if (type(rejection["index"]) is not int or not 0 <= rejection["index"] < p["received"]
+                    or rejection["index"] in positions
+                    or rejection["reason"] not in {"invalid_shape", "invalid_url", "invalid_title", "duplicate"}):
+                raise ValueError("Invalid discovery rejection")
+            positions.add(rejection["index"])
+        if len(positions) != p["received"]:
+            raise ValueError("Incomplete discovery accounting")
+        if p["status"] == "observed" and (not p["hits"] or p["rejected"]):
+            raise ValueError("Observed discovery must contain clean hits")
+        if p["status"] == "partial" and not p["rejected"]:
+            raise ValueError("Partial discovery requires recorded rejections")
+        if p["status"] not in {"observed", "partial"} and p["received"] != 0:
+            raise ValueError("Failed or empty search cannot contain hits")
+        for hit in p["hits"]:
+            cid = source_candidate_id(hit["url"])
+            candidate = state["source_candidates"].setdefault(cid, {"url": hit["url"], "sightings": []})
+            candidate["sightings"].append({"search_id": p["search_id"], "provider": search["provider"],
+                                           "index": hit["index"], "title": hit["title"]})
+        search.update({k: p[k] for k in ("status", "received", "hits", "rejected")})
+    elif kind == "source_candidate_reviewed":
+        fields(p, "candidate_id status reason")
+        if (p["candidate_id"] not in state["source_candidates"]
+                or p["status"] not in {"shortlisted", "deferred", "rejected"}
+                or not text_ok(p["reason"], 2000)):
+            raise ValueError("Invalid source review")
+        state["source_reviews"].setdefault(p["candidate_id"], []).append({"id": eid, **p})
+    elif kind == "discovery_source_linked":
+        fields(p, "candidate_id source_id review_id")
+        candidate = state["source_candidates"].get(p["candidate_id"])
+        source = state["sources"].get(p["source_id"])
+        reviews = state["source_reviews"].get(p["candidate_id"], [])
+        if (candidate is None or source is None or not reviews or reviews[-1]["id"] != p["review_id"]
+                or reviews[-1]["status"] != "shortlisted" or source["reference"] != candidate["url"]
+                or source["kind"] != "unverified" or p["candidate_id"] in state["discovery_links"]):
+            raise ValueError("Source registration requires a currently shortlisted candidate")
+        state["discovery_links"][p["candidate_id"]] = dict(p)
+    elif kind == "source_registered":
         fields(p, "publisher reference origin kind")
         nonempty(p["publisher"], p["reference"])
         if p["origin"] is not None:
@@ -411,6 +492,8 @@ def apply(state, eid, kind, p):
     elif kind == "run_stopped":
         fields(p, "reason")
         nonempty(p["reason"])
+        if any(x["status"] == "pending" for x in state["discovery_searches"].values()):
+            raise ValueError("Finish pending discovery before stopping the run")
         if any(loop["status"] == "running" for loop in state["research_loops"].values()):
             raise ValueError("Finish the research loop before stopping the run")
         if any(a["status"] == "pending" for a in state["attempts"].values()):

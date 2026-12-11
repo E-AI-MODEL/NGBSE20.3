@@ -9,6 +9,7 @@ import socket
 import ssl
 import subprocess
 import sys
+from urllib.parse import urlencode
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +18,7 @@ SOCKET_TIMEOUT = 8
 WALL_TIMEOUT = 25
 HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
 PATH = re.compile(r"/[A-Za-z0-9._~/-]{1,2047}")
-CONTENT_TYPES = {"application/json", "application/geo+json", "text/plain", "application/octet-stream"}
+CONTENT_TYPES = {"application/json", "application/geo+json", "application/vnd.api+json", "text/plain", "application/octet-stream"}
 EXIT_CODES = {0: "observed", 10: "blocked", 11: "rate_limited", 12: "unreachable", 13: "error"}
 STATUS_CODES = {status: code for code, status in EXIT_CODES.items()}
 
@@ -80,16 +81,17 @@ class PinnedHTTPS(http.client.HTTPSConnection):
             raise
 
 
-def fetch_once(endpoint):
+def fetch_once(endpoint, *, query_params=()):
     """One direct HTTPS GET, with no redirects, proxy or credentials."""
     connection = None
     try:
         context = ssl.create_default_context()
         context.minimum_version = ssl.TLSVersion.TLSv1_2
         connection = PinnedHTTPS(endpoint.host, port=443, timeout=SOCKET_TIMEOUT, context=context)
-        connection.request("GET", endpoint.path, headers={
+        target = endpoint.path + ("?" + urlencode(query_params) if query_params else "")
+        connection.request("GET", target, headers={
             "User-Agent": "NGBSE-public-catalog/1",
-            "Accept": "application/json, application/geo+json, text/plain, application/octet-stream",
+            "Accept": "application/json, application/geo+json, application/vnd.api+json, text/plain, application/octet-stream",
             "Accept-Encoding": "identity", "Connection": "close"})
         response = connection.getresponse()
         status = response.status
@@ -129,14 +131,12 @@ def fetch_once(endpoint):
             connection.close()
 
 
-def download(endpoint):
+def _worker(args):
     """Trusted worker process; total deadline includes DNS and response reads."""
-    if not isinstance(endpoint, Endpoint):
-        return Download("blocked")
     worker = Path(__file__).resolve()
     env = {name: os.environ[name] for name in ("SystemRoot", "WINDIR") if name in os.environ}
     try:
-        result = subprocess.run([sys.executable, "-I", str(worker), endpoint.host, endpoint.path],
+        result = subprocess.run([sys.executable, "-I", str(worker), *args],
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL, timeout=WALL_TIMEOUT, check=False, env=env)
     except (subprocess.TimeoutExpired, OSError):
@@ -149,9 +149,35 @@ def download(endpoint):
     return Download("observed", result.stdout)
 
 
+def download(endpoint):
+    if not isinstance(endpoint, Endpoint):
+        return Download("blocked")
+    return _worker([endpoint.host, endpoint.path])
+
+
+def valid_search(query, limit):
+    return (isinstance(query, str) and 0 < len(query) <= 2000 and bool(query.strip())
+            and not any(ord(ch) < 32 or ord(ch) == 127 for ch in query)
+            and type(limit) is int and 1 <= limit <= 25)
+
+
+def download_datacite(query, limit):
+    if not valid_search(query, limit):
+        return Download("blocked")
+    return _worker(["--datacite", query, str(limit)])
+
+
 if __name__ == "__main__":
     try:
-        result = fetch_once(Endpoint(sys.argv[1], sys.argv[2])) if len(sys.argv) == 3 else Download("blocked")
+        if len(sys.argv) == 4 and sys.argv[1] == "--datacite":
+            query, limit = sys.argv[2], int(sys.argv[3])
+            result = (fetch_once(Endpoint("api.datacite.org", "/dois"),
+                      query_params=(("query", query), ("page[size]", limit), ("disable-facets", "true")))
+                      if valid_search(query, limit) else Download("blocked"))
+        elif len(sys.argv) == 3:
+            result = fetch_once(Endpoint(sys.argv[1], sys.argv[2]))
+        else:
+            result = Download("blocked")
     except ValueError:
         result = Download("blocked")
     if result.status == "observed":
