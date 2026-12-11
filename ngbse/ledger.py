@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
 from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
-from . import structured
+from . import structured, productive
 from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
 from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
@@ -137,7 +137,8 @@ def apply(state, eid, kind, p):
                 or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]):
             raise ValueError("Orchestration inactive or shared action budget exhausted")
         if kind == "discovery_search_started":
-            if (p["provider"] not in orchestration["providers"] or p["query"] != active[0]["query"]
+            seed = state["seed_candidates"].get(active[0]["candidate_id"])
+            if (p["provider"] not in productive.providers_for(state, seed) or p["query"] != active[0]["query"]
                     or p["mode"] != "executed" or p["basis"] != active[0]["basis"]):
                 raise ValueError("Discovery outside current orchestration round")
         elif kind == "document_attempt_started":
@@ -181,7 +182,12 @@ def apply(state, eid, kind, p):
         fields(p, "providers source_ids max_actions max_rounds" +
                (" field_source_ids field_expectation_ids" if extended else "") +
                (" open_discovery" if "open_discovery" in p else "") +
-               (" structured_research" if "structured_research" in p else ""))
+               (" structured_research" if "structured_research" in p else "") +
+               (" productive_research" if "productive_research" in p else ""))
+        if "productive_research" in p and (p["productive_research"] is not True
+                or p.get("structured_research") is not True or p["source_ids"] or extended
+                or type(p["max_rounds"]) is not int or p["max_rounds"] < 2):
+            raise ValueError("Productive research requires explicit public-only structured scope and multiple rounds")
         if "structured_research" in p and (p["structured_research"] is not True or p.get("open_discovery") is not True):
             raise ValueError("Structured research requires explicit open discovery")
         if "open_discovery" in p and (p["open_discovery"] is not True or not p["providers"]):
@@ -249,7 +255,13 @@ def apply(state, eid, kind, p):
                 raise ValueError("First round must use the original question")
         else:
             seed = state["seed_candidates"].get(p["candidate_id"])
-            if (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
+            if seed is not None and seed["task"] == "gap_discovery":
+                if (p["approval"] != "public_gap_policy" or p["query"] != seed["query"]
+                        or p["basis"] != [p["candidate_id"]]
+                        or not productive.eligible(state, p["candidate_id"])
+                        or orchestration["max_actions"] - len(state["attempts"]) - len(state["discovery_searches"]) < 2):
+                    raise ValueError("Follow-up outside current productive public policy")
+            elif (seed is None or seed["origin"] != "ballm" or p["approval"] != "caller_approved"
                     or p["query"] != seed["question"] or p["basis"] != [p["candidate_id"]]):
                 raise ValueError("Follow-up requires a recorded candidate and caller approval")
         rounds[eid] = {**p, "id": eid, "status": "running", "start_actions": len(state["attempts"]) + len(state["discovery_searches"])}
@@ -269,7 +281,10 @@ def apply(state, eid, kind, p):
         fields(p, "reason")
         if (orchestration is None or orchestration["status"] != "running"
                 or any(r["status"] == "running" for r in state["orchestration_rounds"].values())
-                or p["reason"] not in {"action_budget", "round_budget", "no_approved_followup", "no_actions"}
+                or p["reason"] not in {"action_budget", "round_budget", "no_approved_followup", "no_actions",
+                                       "no_productive_task", "followup_budget"}
+                or (p["reason"] in {"no_productive_task", "followup_budget"} and not orchestration.get("productive_research"))
+                or (p["reason"] == "followup_budget" and orchestration["max_actions"] - len(state["attempts"]) - len(state["discovery_searches"]) >= 2)
                 or (p["reason"] == "action_budget" and len(state["attempts"]) + len(state["discovery_searches"]) < orchestration["max_actions"])
                 or (p["reason"] == "round_budget" and len(state["orchestration_rounds"]) < orchestration["max_rounds"])):
             raise ValueError("Invalid orchestration stop")
@@ -455,7 +470,7 @@ def apply(state, eid, kind, p):
             raise ValueError("Unknown gap")
         if p["source_id"] is not None and p["source_id"] not in state["sources"]:
             raise ValueError("Unknown seed source")
-        if p["origin"] not in {"rule", "ballm"} or p["task"] not in {"field_lookup", "review_question"}:
+        if p["origin"] not in {"rule", "ballm"} or p["task"] not in {"field_lookup", "review_question", "gap_discovery"}:
             raise ValueError("Invalid candidate origin/task")
         if p["origin"] == "ballm" and p["task"] != "review_question":
             raise ValueError("BALLM proposals require review")
@@ -464,7 +479,10 @@ def apply(state, eid, kind, p):
             if (gap is None or "topic_key" not in gap or p["gap_id"] not in p["basis"]
                     or (p["source_id"] is not None and p["source_id"] not in gap["candidate_sources"])):
                 raise ValueError("Rule seed must trace to a detected gap and suggested source")
-        if p["task"] == "field_lookup":
+        if p["task"] == "gap_discovery":
+            if productive.derive(state, p["gap_id"]) != p:
+                raise ValueError("Productive task must be derived from a current public gap")
+        elif p["task"] == "field_lookup":
             nonempty(p["record"], p["field"], p["query"])
             if p["origin"] != "rule" or p["source_id"] is None:
                 raise ValueError("Field lookup requires a rule and registered source")

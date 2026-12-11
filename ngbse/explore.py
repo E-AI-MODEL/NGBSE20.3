@@ -20,6 +20,9 @@ def main():
                      help="Authorize sending this public question to the chosen indexes and reading their public results")
     run.add_argument("--provider", choices=sorted(PROVIDERS), action="append", required=True)
     run.add_argument("--structured", action="store_true", help="Retain and inspect structured sources and follow declared public version references")
+    run.add_argument("--productive", action="store_true",
+                     help="Authorize automatic public gap-derived searches using public DOI/host/schema identifiers; no raw values")
+    run.add_argument("--rounds", type=int, default=None)
     run.add_argument("--actions", type=int, default=6)
     run.add_argument("--hits", type=int, default=5)
     inspect = commands.add_parser("inspect")
@@ -28,10 +31,18 @@ def main():
     if args.command == "inspect":
         result = report(Ledger(args.journal))
     else:
-        policy = Policy(max_actions=args.actions, max_rounds=1, hits_per_search=args.hits)
+        rounds = args.rounds if args.rounds is not None else (2 if args.productive else 1)
+        if args.productive and not args.structured:
+            parser.error("--productive requires --structured")
+        if args.productive and rounds < 2:
+            parser.error("--productive requires at least two rounds")
+        if not args.productive and rounds != 1:
+            parser.error("--rounds > 1 requires --productive")
+        policy = Policy(max_actions=args.actions, max_rounds=rounds, hits_per_search=args.hits)
         result = execute(Ledger.create(args.journal), args.question, scope=args.scope,
                          providers={name: PROVIDERS[name] for name in args.provider},
-                         policy=policy, open_discovery=True, structured_research=args.structured)
+                         policy=policy, open_discovery=True, structured_research=args.structured,
+                         productive_research=args.productive)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

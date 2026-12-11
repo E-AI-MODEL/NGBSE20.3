@@ -16,7 +16,7 @@ from .gaps import harvest, detect
 from .ledger import Ledger, ConflictError
 from .public_transport import Endpoint, download_document, download_open_document
 from .open_contract import endpoint_for, sightings, available, agenda, linked_sightings
-from . import structured
+from . import structured, productive
 
 
 @dataclass(frozen=True)
@@ -147,7 +147,8 @@ def snapshot_context(ledger, round_id):
 def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Policy(),
             field_bindings=(), field_expectations=(), field_collector=None,
             proposer=None, approve_followup=None, transport=download_document,
-            open_discovery=False, open_transport=download_open_document, structured_research=False):
+            open_discovery=False, open_transport=download_open_document, structured_research=False,
+            productive_research=False):
     """Run synchronously on a fresh journal.
 
     Discovery providers, local paths and HTTPS endpoints are explicit caller
@@ -170,6 +171,9 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             or any(fn is not None and not callable(fn) for fn in (proposer, approve_followup))
             or type(open_discovery) is not bool or (open_discovery and not providers)
             or type(structured_research) is not bool or (structured_research and not open_discovery)
+            or type(productive_research) is not bool
+            or (productive_research and (not structured_research or bindings or field_bindings
+                                         or field_expectations or field_collector is not None or policy.max_rounds < 2))
             or not callable(open_transport) or not callable(transport)):
         raise ValueError("Invalid research capabilities")
     if (len(field_bindings) > 50 or len(field_expectations) > 50
@@ -203,6 +207,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
           "max_rounds": policy.max_rounds,
           **({"open_discovery": True} if open_discovery else {}),
           **({"structured_research": True} if structured_research else {}),
+          **({"productive_research": True} if productive_research else {}),
           **({"field_source_ids": sorted(field_ids), "field_expectation_ids": sorted(e.id for e in field_expectations)}
              if field_bindings else {})}),
     ], expected_head=start["head"])
@@ -217,10 +222,17 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             break
         rid = "orchestration-round:" + str(index + 1)
         basis = ["run"] if candidate_id is None else [candidate_id]
+        seed = before["state"]["seed_candidates"].get(candidate_id)
+        approval = ("initial_question" if index == 0 else
+                    "public_gap_policy" if seed and seed["task"] == "gap_discovery" else "caller_approved")
         ledger.append(rid, "orchestration_round_started",
                       {"query": query, "basis": basis, "candidate_id": candidate_id,
-                       "approval": "initial_question" if index == 0 else "caller_approved"},
-                      expected_head=before["head"])
+                       "approval": approval}, expected_head=before["head"])
+        left = remaining(before["state"])
+        reserve = (min(max(0, left - 3), 2 * (policy.max_rounds - index - 1))
+                   if productive_research else 0)
+        def round_remaining(state):
+            return max(0, remaining(state) - reserve)
         # A direct document gets one reserved opportunity when available;
         # discovery cannot consume the entire initial budget first.
         def available_direct(state):
@@ -239,9 +251,11 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                          max_new_calls=left - reserve_other)
         for provider, adapter in providers.items():
             state = ledger.read()["state"]
+            if provider not in productive.providers_for(state, seed):
+                continue
             reserve_direct = int(available_direct(state))
             reserve_open = int(open_discovery and available(state, rid))
-            if remaining(state) <= reserve_direct + reserve_open:
+            if round_remaining(state) <= reserve_direct + reserve_open:
                 break
             discovery.search(ledger, adapter, provider=provider, query=query,
                              basis=basis, limit=policy.hits_per_search)
@@ -282,7 +296,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                 queue = [(cid, sid, lid) for cid, sid, lid in queue
                          if state["source_candidates"][cid]["url"] not in known
                          and endpoint_for(state["source_candidates"][cid]["url"]) is not None]
-                if not queue or remaining(state) <= 0:
+                if not queue or round_remaining(state) <= 0:
                     break
                 cid, search_id, link_id = queue[0]
                 documents.retrieve_discovered(ledger, cid, search_id, rid,
@@ -293,7 +307,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                                      [cid for cid, _ in sightings(state, rid)]):
                 if state["source_candidates"][cid]["url"] not in known:
                     discovery.review(ledger, cid, status="deferred",
-                                     reason="Shared action budget exhausted or unsupported reference")
+                                     reason="Round allowance or shared action budget exhausted, or unsupported reference")
         elif open_discovery:
             for cid, search_id in sightings(ledger.read()["state"], rid):
                 state = ledger.read()["state"]
@@ -316,6 +330,13 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
         harvest(ledger, persist=True)
 
         accepted = []
+        if productive_research:
+            fresh = ledger.read()
+            rows = productive.candidate_entries(fresh["state"])
+            accepted.extend(cid for cid, _, _ in rows)
+            new_rows = [row for row in rows if row[0] not in fresh["state"]["seed_candidates"]]
+            if new_rows:
+                ledger.append_many(new_rows, expected_head=fresh["head"])
         if proposer is not None:
             ctx = snapshot_context(ledger, rid)
             try:
@@ -325,8 +346,8 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                 proposals = [None]
             if not isinstance(proposals, list) or len(proposals) > 1000:
                 proposals = [None]
-            accepted = ballm.intake(ledger, proposals, producer="orchestrator-proposer",
-                                   expected_head=ctx["head"])["accepted_ids"]
+            accepted.extend(ballm.intake(ledger, proposals, producer="orchestrator-proposer",
+                                        expected_head=ctx["head"])["accepted_ids"])
         fresh = ledger.read()
         state = fresh["state"]
         consumed = len(state["attempts"]) + len(state["discovery_searches"]) - state["orchestration_rounds"][rid]["start_actions"]
@@ -346,9 +367,16 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
         # turn its own output into permission via additional payload fields.
         used = {r["query"] for r in state["orchestration_rounds"].values()}
         approved = None
-        if approve_followup is not None:
+        if productive_research and remaining(state) >= 2:
+            for cid in accepted:
+                if productive.eligible(state, cid):
+                    approved = (cid, state["seed_candidates"][cid]["query"])
+                    break
+        if approved is None and approve_followup is not None:
             for cid in accepted:
                 seed = state["seed_candidates"][cid]
+                if seed["origin"] != "ballm":
+                    continue
                 q = seed["question"]
                 if not text_ok(q, 2000) or q != q.strip() or q in used or not lexical_query(q):
                     continue
@@ -360,7 +388,8 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                     approved = (cid, q)
                     break
         if approved is None:
-            reason = "no_approved_followup"
+            reason = ("followup_budget" if productive_research and remaining(state) < 2
+                      else "no_productive_task" if productive_research else "no_approved_followup")
             break
         candidate_id, query = approved
 
@@ -389,6 +418,8 @@ def report(ledger):
                 "open_discovery": True, "admitted_sources": o["admitted_sources"],
                 "agenda": agenda(s)} if o.get("open_discovery") else {}),
             **({"structured": structured.report(s)} if o.get("structured_research") else {}),
+            **({"productive_research": True, "productive_followups": productive.report(s)}
+               if o.get("productive_research") else {}),
             "observations": s["observations"], "expectations": s["expectations"],
             "expectation_checks": s["expectation_checks"], "research_loops": s["research_loops"],
             "gaps": s["gaps"], "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],

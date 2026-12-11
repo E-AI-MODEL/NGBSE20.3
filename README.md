@@ -16,6 +16,7 @@ This private development workspace has a historical repository name, not a produ
 - [Document retrieval and passage assessment](docs/DOCUMENTS.md)
 - [Research Orchestrator](docs/ORCHESTRATOR.md)
 - [Structured source and version research](docs/STRUCTURED.md)
+- [Productive Gaps: follow-up research](docs/PRODUCTIVE.md)
 - [Model-free research and CLI](docs/CORE.md)
 - [Browser-first model exchange](docs/MODELS.md)
 - First deterministic research experiment: ngbse/engine.py
@@ -32,6 +33,10 @@ Explore a public question without a preconfigured final source or API key (expli
 Explore and compare declared structured source versions (opt-in):
 
     python -m ngbse.explore run "water AND relatedIdentifiers.relationType:IsNewVersionOf" versions.sqlite --scope "Public dataset metadata" --public --provider datacite-metadata --structured --actions 5
+
+Execute model-free, public gap-derived follow-up searches (explicit opt-in):
+
+    python -m ngbse.explore run "water AND relatedIdentifiers.relationType:IsNewVersionOf AND types.resourceTypeGeneral:Dataset" gaps.sqlite --scope "Public dataset metadata" --public --provider datacite-metadata --structured --productive --rounds 2 --actions 6
 
 Other commands:
 
