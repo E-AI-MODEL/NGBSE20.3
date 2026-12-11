@@ -4,6 +4,7 @@ A domain-independent research instrument for finding, investigating and retainin
 
 This private development workspace has a historical repository name, not a product version. Earlier implementations and the Shadowseed research record remain intact.
 
+- [Technisch ontwerp en bouwvolgorde: Gap as a Feature](docs/ARCHITECTURE.md)
 - [Plan van aanpak](docs/PLAN.md)
 - [Optional providers and credentials](docs/PROVIDERS.md)
 - [Local Evidence Ledger](docs/LEDGER.md)
