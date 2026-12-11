@@ -15,7 +15,8 @@ from .document_contract import (FORMATS, EXTRACTORS, DOC_FAILURES, MAX_RAW_BYTES
                                 valid_text, passage_id, ranked_ranges, sha)
 from .ledger import canonical, utc_time
 from .public_transport import Endpoint, Download, OPEN_DOCUMENT_TYPES, download_document, download_open_document
-from .open_contract import endpoint_for, admitted_id, sightings
+from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
+from . import structured
 from .seeds import require_active
 
 
@@ -103,6 +104,11 @@ def finish(ledger, aid, result, *, version_at=None):
                 if auto:
                     payload["media_type"] = result.media_type
                 entries.append((did, "document_recorded", payload))
+                if (auto and format in {"json", "csv"}
+                        and (s.get("orchestration") or {}).get("structured_research")):
+                    entries.extend((did + ":raw:" + str(i), "structured_raw_chunk",
+                                    {"document_id": did, "index": i, "data": chunk})
+                                   for i, chunk in enumerate(structured.raw_chunks(result.body)))
                 status = "partial" if truncated or extractor != "utf8" else "observed"
                 reason = "text_truncated" if truncated else ("limited_extraction" if status == "partial" else "text_captured")
             except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):
@@ -146,13 +152,14 @@ def retrieve_public(ledger, source_id, endpoint, *, format, basis, allowed_sourc
     return finish(ledger, aid, result, version_at=version_at)
 
 
-def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=download_open_document):
+def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=download_open_document, link_id=None):
     """Atomically register, link, admit and reserve a current discovery."""
     snap = ledger.read()
     s = require_active(snap)
     candidate = s["source_candidates"].get(candidate_id, {})
     endpoint = endpoint_for(candidate.get("url"))
-    if endpoint is None or (candidate_id, search_id) not in sightings(s, round_id):
+    if endpoint is None or ((candidate_id, link_id) not in linked_sightings(s, round_id)
+                            if link_id is not None else (candidate_id, search_id) not in sightings(s, round_id)):
         raise ValueError("No current retrievable discovery")
     sid = admitted_id(candidate_id)
     rid = "review:open:" + uuid.uuid4().hex
@@ -161,13 +168,15 @@ def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=
     ledger.append_many([
         (rid, "source_candidate_reviewed",
          {"candidate_id": candidate_id, "status": "shortlisted",
-          "reason": "Current public discovery selected by provider rank; relevance and identity unverified"}),
+          "reason": ("Explicit version metadata in a captured source; relationship not verified" if link_id
+                     else "Current public discovery selected by provider rank; relevance and identity unverified")}),
         (sid, "source_registered",
          {"publisher": endpoint.host, "reference": endpoint.reference, "origin": None, "kind": "unverified"}),
         ("link:" + candidate_id, "discovery_source_linked",
          {"candidate_id": candidate_id, "source_id": sid, "review_id": rid}),
         ("admission:" + candidate_id, "orchestration_source_admitted",
-         {"candidate_id": candidate_id, "search_id": search_id, "source_id": sid, "round_id": round_id}),
+         {"candidate_id": candidate_id, "source_id": sid, "round_id": round_id,
+          **({"link_id": link_id} if link_id is not None else {"search_id": search_id})}),
         (aid, "document_attempt_started",
          {"source_id": sid, "format": "auto", "mode": "public", "basis": basis}),
     ], expected_head=snap["head"])
@@ -175,7 +184,15 @@ def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=
         result = transport(endpoint)
     except Exception:
         result = Download("error")
-    return finish(ledger, aid, result)
+    receipt = finish(ledger, aid, result)
+    fresh = ledger.read()
+    did = receipt["document_id"]
+    if (did is not None and fresh["state"]["documents"][did]["format"] == "json"
+            and fresh["state"]["orchestration"].get("structured_research")):
+        scan = structured.version_links(fresh["state"], did)
+        ledger.append(did + ":version-links", "document_version_links_recorded",
+                      {"document_id": did, "round_id": round_id, **scan}, expected_head=fresh["head"])
+    return receipt
 
 
 def import_pdf_text(ledger, source_id, extracted_bytes, *, basis, allowed_sources=(), version_at=None):

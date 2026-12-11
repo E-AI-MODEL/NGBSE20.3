@@ -11,6 +11,7 @@ from .collectors import unique_object
 from .discovery import SearchResult
 from .public_transport import Download, MAX_BYTES, download_datacite, download_wikipedia
 from .discovery_contract import safe_url, text_ok
+from .structured import doi_reference
 
 
 def datacite(query, limit, *, transport=download_datacite):
@@ -138,6 +139,34 @@ def wikipedia(query, limit, *, transport=download_wikipedia):
                 hits.append({"url": "https://en.wikipedia.org/wiki/" + quote(key, safe="._~-"),
                              "title": title})
             except (KeyError, TypeError, ValueError):
+                hits.append(None)
+        return SearchResult("observed" if hits else "no_result", hits)
+    except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return SearchResult("error", [])
+
+
+def datacite_metadata(query, limit, *, transport=download_datacite):
+    """Discover actual structured DOI metadata records via the public index."""
+    reply = transport(query, limit)
+    if not isinstance(reply, Download):
+        return SearchResult("error", [])
+    if reply.status != "observed":
+        return SearchResult(reply.status, [])
+    try:
+        if not isinstance(reply.body, bytes) or len(reply.body) > MAX_BYTES:
+            raise ValueError("Invalid body")
+        rows = json.loads(reply.body.decode("utf-8"), object_pairs_hook=unique_object)["data"]
+        if not isinstance(rows, list) or len(rows) > limit:
+            raise ValueError("Invalid page")
+        hits = []
+        for row in rows:
+            try:
+                url = doi_reference(row["id"])
+                title = row["attributes"]["titles"][0]["title"]
+                if url is None or not text_ok(title, 500):
+                    raise ValueError("Invalid record")
+                hits.append({"url": url, "title": title})
+            except (KeyError, IndexError, TypeError, ValueError):
                 hits.append(None)
         return SearchResult("observed" if hits else "no_result", hits)
     except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):

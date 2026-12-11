@@ -66,3 +66,20 @@ def agenda(state):
                      ("admitted" if admission else (reviews[-1]["status"] if reviews else "discovered")),
                      "reason": attempt.get("reason") if attempt else (reviews[-1]["reason"] if reviews else None)})
     return rows
+
+
+def linked_sightings(state, round_id):
+    """Only links derived from a completed, currently admitted source."""
+    o = state.get("orchestration") or {}
+    round_ = state["orchestration_rounds"].get(round_id)
+    if not o.get("structured_research") or round_ is None or round_["status"] != "running":
+        return []
+    rows = []
+    for lid, link in state.get("version_links", {}).items():
+        doc = state["documents"].get(link["document_id"])
+        admission = o.get("admitted_sources", {}).get(doc["source_id"]) if doc else None
+        if (link["round_id"] != round_id or admission is None or admission["round_id"] != round_id
+                or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}):
+            continue
+        rows.append((0 if link["relation"] == "earlier" else 1, lid, source_candidate_id(link["target"])))
+    return [(cid, lid) for _, lid, cid in sorted(rows)]

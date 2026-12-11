@@ -92,3 +92,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m ngbse.open_smoke
+
+  structure-smoke:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/structured-temporal' && contains(github.event.pull_request.title, '[structure-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.structure_smoke

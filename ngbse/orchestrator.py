@@ -15,7 +15,8 @@ from .discovery_contract import text_ok
 from .gaps import harvest, detect
 from .ledger import Ledger, ConflictError
 from .public_transport import Endpoint, download_document, download_open_document
-from .open_contract import endpoint_for, sightings, available, agenda
+from .open_contract import endpoint_for, sightings, available, agenda, linked_sightings
+from . import structured
 
 
 @dataclass(frozen=True)
@@ -146,7 +147,7 @@ def snapshot_context(ledger, round_id):
 def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Policy(),
             field_bindings=(), field_expectations=(), field_collector=None,
             proposer=None, approve_followup=None, transport=download_document,
-            open_discovery=False, open_transport=download_open_document):
+            open_discovery=False, open_transport=download_open_document, structured_research=False):
     """Run synchronously on a fresh journal.
 
     Discovery providers, local paths and HTTPS endpoints are explicit caller
@@ -168,6 +169,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             or any(b.source_id == "run" or b.source_id.startswith("orchestration") for b in bindings)
             or any(fn is not None and not callable(fn) for fn in (proposer, approve_followup))
             or type(open_discovery) is not bool or (open_discovery and not providers)
+            or type(structured_research) is not bool or (structured_research and not open_discovery)
             or not callable(open_transport) or not callable(transport)):
         raise ValueError("Invalid research capabilities")
     if (len(field_bindings) > 50 or len(field_expectations) > 50
@@ -200,6 +202,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
           "source_ids": sorted(b.source_id for b in bindings), "max_actions": policy.max_actions,
           "max_rounds": policy.max_rounds,
           **({"open_discovery": True} if open_discovery else {}),
+          **({"structured_research": True} if structured_research else {}),
           **({"field_source_ids": sorted(field_ids), "field_expectation_ids": sorted(e.id for e in field_expectations)}
              if field_bindings else {})}),
     ], expected_head=start["head"])
@@ -268,7 +271,30 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                 documents.retrieve_local(ledger, binding.source_id, binding.local_path,
                                          format=binding.format, basis=basis, allowed_sources=[binding.source_id])
 
-        if open_discovery:
+        if structured_research:
+            # Follow explicit version relationships as soon as they appear.
+            # The same action budget and URL deduplication apply to both routes.
+            while True:
+                state = ledger.read()["state"]
+                known = {src["reference"] for src in state["sources"].values()}
+                queue = [(cid, None, lid) for cid, lid in linked_sightings(state, rid)]
+                queue += [(cid, sid, None) for cid, sid in sightings(state, rid)]
+                queue = [(cid, sid, lid) for cid, sid, lid in queue
+                         if state["source_candidates"][cid]["url"] not in known
+                         and endpoint_for(state["source_candidates"][cid]["url"]) is not None]
+                if not queue or remaining(state) <= 0:
+                    break
+                cid, search_id, link_id = queue[0]
+                documents.retrieve_discovered(ledger, cid, search_id, rid,
+                                              transport=open_transport, link_id=link_id)
+            state = ledger.read()["state"]
+            known = {src["reference"] for src in state["sources"].values()}
+            for cid in dict.fromkeys([cid for cid, _ in linked_sightings(state, rid)] +
+                                     [cid for cid, _ in sightings(state, rid)]):
+                if state["source_candidates"][cid]["url"] not in known:
+                    discovery.review(ledger, cid, status="deferred",
+                                     reason="Shared action budget exhausted or unsupported reference")
+        elif open_discovery:
             for cid, search_id in sightings(ledger.read()["state"], rid):
                 state = ledger.read()["state"]
                 url = state["source_candidates"][cid]["url"]
@@ -362,6 +388,7 @@ def report(ledger):
                 "documents": {did: {k: v for k, v in d.items() if k != "text"} for did, d in s["documents"].items()},
                 "open_discovery": True, "admitted_sources": o["admitted_sources"],
                 "agenda": agenda(s)} if o.get("open_discovery") else {}),
+            **({"structured": structured.report(s)} if o.get("structured_research") else {}),
             "observations": s["observations"], "expectations": s["expectations"],
             "expectation_checks": s["expectation_checks"], "research_loops": s["research_loops"],
             "gaps": s["gaps"], "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],

@@ -15,6 +15,7 @@ This private development workspace has a historical repository name, not a produ
 - [Source Discovery](docs/DISCOVERY.md)
 - [Document retrieval and passage assessment](docs/DOCUMENTS.md)
 - [Research Orchestrator](docs/ORCHESTRATOR.md)
+- [Structured source and version research](docs/STRUCTURED.md)
 - [Model-free research and CLI](docs/CORE.md)
 - [Browser-first model exchange](docs/MODELS.md)
 - First deterministic research experiment: ngbse/engine.py
@@ -27,6 +28,10 @@ Run the model-free local demo with Python 3.10+ (no model, Node or API keys):
 Explore a public question without a preconfigured final source or API key (explicit opt-in):
 
     python -m ngbse.explore run "water quality monitoring" public.sqlite --scope "Public environmental research" --public --provider datacite --provider wikipedia --actions 6
+
+Explore and compare declared structured source versions (opt-in):
+
+    python -m ngbse.explore run "water AND relatedIdentifiers.relationType:IsNewVersionOf" versions.sqlite --scope "Public dataset metadata" --public --provider datacite-metadata --structured --actions 5
 
 Other commands:
 

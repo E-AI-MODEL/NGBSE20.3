@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
-from .open_contract import endpoint_for, admitted_id, sightings
+from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
+from . import structured
 from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
 from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
@@ -179,7 +180,10 @@ def apply(state, eid, kind, p):
         extended = "field_source_ids" in p or "field_expectation_ids" in p
         fields(p, "providers source_ids max_actions max_rounds" +
                (" field_source_ids field_expectation_ids" if extended else "") +
-               (" open_discovery" if "open_discovery" in p else ""))
+               (" open_discovery" if "open_discovery" in p else "") +
+               (" structured_research" if "structured_research" in p else ""))
+        if "structured_research" in p and (p["structured_research"] is not True or p.get("open_discovery") is not True):
+            raise ValueError("Structured research requires explicit open discovery")
         if "open_discovery" in p and (p["open_discovery"] is not True or not p["providers"]):
             raise ValueError("Open discovery must be explicitly enabled with providers")
         refs(p["source_ids"], state["sources"])
@@ -202,7 +206,8 @@ def apply(state, eid, kind, p):
         if p.get("open_discovery"):
             state["orchestration"]["admitted_sources"] = {}
     elif kind == "orchestration_source_admitted":
-        fields(p, "candidate_id search_id source_id round_id")
+        linked = "link_id" in p
+        fields(p, "candidate_id source_id round_id " + ("link_id" if linked else "search_id"))
         cid, sid = p["candidate_id"], p["source_id"]
         round_ = state["orchestration_rounds"].get(p["round_id"])
         source = state["sources"].get(sid)
@@ -216,7 +221,8 @@ def apply(state, eid, kind, p):
                 or sid != admitted_id(cid) or eid != "admission:" + cid
                 or link["source_id"] != sid or not reviews
                 or reviews[-1]["id"] != link["review_id"] or reviews[-1]["status"] != "shortlisted"
-                or (cid, p["search_id"]) not in sightings(state, p["round_id"])
+                or ((cid, p["link_id"]) not in linked_sightings(state, p["round_id"]) if linked
+                    else (cid, p["search_id"]) not in sightings(state, p["round_id"]))
                 or sid in orchestration["source_ids"] or sid in orchestration.get("field_source_ids", [])
                 or sid in orchestration["admitted_sources"]
                 or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]
@@ -661,6 +667,19 @@ def apply(state, eid, kind, p):
         state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": format,
                                    "mode": attempt["document_mode"]}
         attempt["document_id"] = eid
+    elif kind == "structured_raw_chunk":
+        fields(p, "document_id index data")
+        did = p["document_id"]
+        doc = state["documents"].get(did)
+        if (orchestration is None or not orchestration.get("structured_research")
+                or doc is None or doc["format"] not in {"json", "csv"} or doc["mode"] != "public"
+                or state["attempts"][doc["attempt_id"]]["status"] != "pending"):
+            raise ValueError("Raw chunk outside structured public capture")
+        chunks = state.setdefault("structured_raw", {}).setdefault(did, [])
+        if p["index"] != len(chunks) or eid != did + ":raw:" + str(p["index"]):
+            raise ValueError("Unexpected raw chunk sequence")
+        structured.validate_chunk(p["data"], p["index"], doc["raw_size"])
+        chunks.append(p["data"])
     elif kind == "document_attempt_finished":
         fields(p, "attempt_id status reason")
         attempt = state["attempts"].get(p["attempt_id"])
@@ -672,11 +691,34 @@ def apply(state, eid, kind, p):
             if p["status"] not in DOC_FAILURES:
                 raise ValueError("No recorded document")
         else:
+            if (orchestration is not None and orchestration.get("structured_research")
+                    and attempt["document_format"] == "auto" and doc["format"] in {"json", "csv"}):
+                structured.retained(state, attempt["document_id"])
             status = "partial" if doc["truncated"] or doc["extractor"] != "utf8" else "observed"
             if p["status"] != status:
                 raise ValueError("Document completion must retain extraction limits")
         attempt["status"] = p["status"]
         attempt["reason"] = p["reason"]
+    elif kind == "document_version_links_recorded":
+        fields(p, "document_id round_id status links")
+        did, rid = p["document_id"], p["round_id"]
+        doc = state["documents"].get(did)
+        round_ = state["orchestration_rounds"].get(rid)
+        admitted = orchestration.get("admitted_sources", {}).get(doc["source_id"]) if orchestration and doc else None
+        scans = state.setdefault("version_link_scans", {})
+        if (orchestration is None or not orchestration.get("structured_research")
+                or doc is None or doc["format"] != "json" or admitted is None or admitted["round_id"] != rid
+                or round_ is None or round_["status"] != "running" or did in scans
+                or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}
+                or eid != did + ":version-links"
+                or {"status": p["status"], "links": p["links"]} != structured.version_links(state, did)):
+            raise ValueError("Version links must match current retained source metadata")
+        scans[did] = dict(p)
+        for link in p["links"]:
+            cid = source_candidate_id(link["target"])
+            candidate = state["source_candidates"].setdefault(cid, {"url": link["target"], "sightings": []})
+            candidate.setdefault("version_sightings", []).append(link["id"])
+            state.setdefault("version_links", {})[link["id"]] = {**link, "document_id": did, "round_id": rid}
     elif kind == "passage_recorded":
         fields(p, "document_id start end quote")
         doc = state["documents"].get(p["document_id"])
