@@ -125,3 +125,22 @@ jobs:
           path: productive-receipt.json
           retention-days: 7
           if-no-files-found: warn
+
+  ballm-handoff-prepare:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/ballm-checkpoint' && contains(github.event.pull_request.title, '[ballm-prepare]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.handoff_smoke prepare handoff-probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handoff-probe
+          path: handoff-probe/
+          retention-days: 1
+          if-no-files-found: error
