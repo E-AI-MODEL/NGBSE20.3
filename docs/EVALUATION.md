@@ -1,0 +1,20 @@
+# Eerste vergelijkende proef (ontwikkelset)
+
+Vraag: levert een door een aangetroffen verschil gestuurde vervolgzoekactie meer bruikbare broninhoud op dan een vaste zoekstrategie, bij dezelfde maximale hoeveelheid acties?
+
+De vaste ontwikkelset in benchmarks/dev_v1.py bevat zeven fictieve gevallen uit wateronderzoek, mobiliteit, financiën, onderwijs, registratie, energie en gemeentelijke dienstverlening. De bronindex gebruikt deterministische woordoverlap op titel en indextekst; hij ontvangt geen beoordelingslabels. Per geval zijn relevante bronrepresentaties, eventuele versieverschillen op exacte recordlocators, bekende onbereikbaarheid en eventuele dubbelzinnige sleutelkeuze vooraf vastgelegd in de broncode. De ontwikkelaar stelde deze gevallen samen met kennis van de engine; dit is nadrukkelijk geen ongeziene evaluatieset. Het SHA-256 van de volledige corpus- en beoordelingsdefinitie staat in de uitvoer. Geen wijzigingen aan de verwachte resultaten om een gewenste uitkomst te behalen.
+
+Vier uitvoeringen gebruiken dezelfde engine en dezelfde index/transportcallbacks:
+- plain: één gewone zoekronde, zonder automatische versieverbindingen of structurele vergelijking.
+- structured: één zoekronde met dezelfde structuur- en versie-engine, geen gap-gestuurde zoekactie.
+- fixed: twee vaste zoekrondes, met structuur- en versie-engine. Eerste ronde maximaal vier acties, tweede ronde maximaal resterende acties, met de oorspronkelijke vraag plus een vooraf vastgelegde algemene uitbreiding. De tweede zoekindex sluit reeds benaderde exacte URL's uit. Twee aparte journals; geen vergelijking die over beide journals heen wordt samengesteld. Dat is een beperking van deze comparator, geen gelijkwaardige geheugentest.
+- productive: één journal met maximaal twee rondes; een vervolgquery komt uitsluitend uit de bestaande gap- en seed-regels.
+
+Alle vier hebben maximaal zes acties per geval, maximaal vijf resultaten per zoekactie, dezelfde bronbestanden en geen taalmodel. Werkelijk aantal zoek- en retrievalcallbacks moet overeenkomen met de ledger. Minder acties is mogelijk. Onbereikbare doelbron blijft in de noemer en wordt apart aangeduid. Een treffer is uitsluitend de juiste bron-URL plus de exacte verwachte bytes (SHA-256); niet een gelijkende titel. Relevante gids is een specifiek vooraf aangewezen bronbestand. Een aangetroffen recordverschil telt uitsluitend bij overeenkomst van de twee bronreferenties, exacte recordlocators, veldnaam en voor/na-waarden. Metadataverschillen zonder recordverschil tellen afzonderlijk, niet als succes of automatisch als fout. Onverwachte recordverschillen worden apart geteld. Geen aantal geproduceerde gaps als succesmaat. Alle ruwe uitkomsten per geval worden bewaard, inclusief tegenvoorbeelden en onbereikbare bronnen. Geen statistische significantietoets op deze kleine ontwikkelset.
+
+    python3 -m benchmarks.evaluate
+    python3 -m benchmarks.evaluate --live
+
+De optionele openbare proef gebruikt DataCite voor water en zonne-energie met een vooraf opgegeven versie-relatiefilter, dezelfde maximale zeven acties en twee hits per zoekactie. Dezelfde exacte zoek- en downloadrequests worden binnen een onderwerp eenmaal werkelijk uitgevoerd en tussen strategieën hergebruikt; logisch actiebudget blijft gelijk. De live-uitkomsten zijn metadata en hebben geen onafhankelijke relevantie-oracle. Het is geen vergelijking van echte tijd of kosten, geen antwoordkwaliteit, geen bewijs van effect in een nieuw domein. Bewaar hashes, referenties en uitvoeringslogs, niet hele publieke bronbestanden. Modelkwaliteit of BALLM-meerwaarde vereist nog een aparte geblindeerde vergelijking met gelijk model- en toolbudget.
+
+Vervolg na deze ontwikkelproef: een andere beoordelaar maakt een bevroren ongeziene set en meet bruikbare bronnen, onderbouwde conclusies, tegenbewijs, duplicaten, foutclaims en echte tijd/kosten. Verander niet achteraf de scoring op de ontwikkelset. Laat ook een sterke vaste iteratielus met hetzelfde journal en een modelgestuurd alternatief meelopen. Gebruik de bekende CISA-casus als historische regressie, niet als ongeziene effectmeting.

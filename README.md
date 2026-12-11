@@ -21,6 +21,8 @@ This private development workspace has a historical repository name, not a produ
 - [Browser-first model exchange](docs/MODELS.md)
 - [BALLM research checkpoint](docs/BALLM-CHECKPOINT.md)
 - [Research Studio (local)](docs/STUDIO.md)
+- [Development evaluation](docs/EVALUATION.md)
+- [Existing hosting capability check](docs/HOSTING.md)
 - First deterministic research experiment: ngbse/engine.py
 
 Run the model-free local demo with Python 3.10+ (no model, Node or API keys):
@@ -45,6 +47,10 @@ Start the local Research Studio (macOS/Linux, no new dependencies):
     python3 -m ngbse.studio
 
 Open the exact loopback URL printed in the terminal. See [local access and limitations](docs/STUDIO.md).
+
+Run the frozen development comparison (no network by default):
+
+    python3 -m benchmarks.evaluate
 
 Other commands:
 
