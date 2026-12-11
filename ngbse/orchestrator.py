@@ -329,8 +329,24 @@ def _advance(ledger, *, policy, providers, query, candidate_id=None, index_start
                 queue = [(cid, sid, lid) for cid, sid, lid in queue
                          if state["source_candidates"][cid]["url"] not in known
                          and endpoint_for(state["source_candidates"][cid]["url"]) is not None]
-                if not queue or round_remaining(state) <= 0:
+                if not queue or remaining(state) <= 0:
                     break
+                if round_remaining(state) <= 0:
+                    # A reservation is an opportunity for useful follow-up,
+                    # not a reason to abandon still-unread sources. Check at
+                    # the boundary and release one slot when no task can use
+                    # the reserved actions. Keep an actual model checkpoint.
+                    if not productive_research:
+                        break
+                    if remaining(state) >= 2:
+                        harvest(ledger, persist=True)
+                        state = ledger.read()["state"]
+                        if (productive.has_untried_query(state)
+                                or handoff.can_checkpoint(state, rid)):
+                            break
+                    # Re-evaluate after the next capture; never exceed the
+                    # total ledger budget. A single remaining slot cannot
+                    # fund a new search and retrieval.
                 cid, search_id, link_id = queue[0]
                 documents.retrieve_discovered(ledger, cid, search_id, rid,
                                               transport=open_transport, link_id=link_id)

@@ -20,10 +20,13 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(row["model_jobs"], 0)
         counts = {a: v["relevant_total"] for a, v in r["aggregate"].items()}
         self.assertEqual(len(set(counts.values())), 1)
-        # Counterexample is deliberately not an acceptance requirement that
-        # NGBSE outperform the baseline.
+        # Regression from the first executed evaluation: unused follow-up
+        # reservation must not suppress already-discovered readable sources.
+        # The frozen source corpus and score stay unchanged.
         rows = {x["arm"]: x for x in r["rows"] if x["case"] == "services"}
-        self.assertGreater(rows["structured"]["relevant_captured"], rows["productive"]["relevant_captured"])
+        self.assertEqual(rows["structured"]["relevant_captured"], rows["productive"]["relevant_captured"])
+        self.assertEqual(rows["productive"]["actions"], 6)
+        self.assertEqual(rows["productive"]["search_actions"], 1)
 
     def test_index_does_not_receive_labels(self):
         source = cases()[0]["sources"]

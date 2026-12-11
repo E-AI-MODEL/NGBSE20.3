@@ -172,6 +172,12 @@ def candidate_entries(state):
     return [(cid, "seed_candidate_recorded", payload) for _, _, cid, payload in rows]
 
 
+def has_untried_query(state):
+    """Check if current gaps can use a reserved search/retrieval opportunity."""
+    used = {row["query"] for row in state["orchestration_rounds"].values()}
+    return any(payload["query"] not in used for _, _, payload in candidate_entries(state))
+
+
 def report(state):
     output, seen_hashes = [], set()
     for rid, row in state["orchestration_rounds"].items():

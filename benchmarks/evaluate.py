@@ -10,6 +10,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 import re
 import tempfile
 import time
@@ -34,9 +35,30 @@ def tokens(text):
 
 class Index:
     """One reproducible lexical index. No query-specific answer branches."""
-    def __init__(self, sources):
+    def __init__(self, sources, ranker="set_overlap"):
         self.rows = {s["url"]: dict(s) for s in sources}
         self.calls = []
+        if ranker not in {"set_overlap", "bm25"}:
+            raise ValueError("Unknown frozen ranker")
+        self.ranker = ranker
+        self.term_counts = {url: Counter(re.findall(r"[a-z0-9_]+",
+                            (row["title"] + " " + row["index"]).lower())) for url, row in self.rows.items()}
+        self.lengths = {url: sum(c.values()) for url, c in self.term_counts.items()}
+        self.avg_length = sum(self.lengths.values()) / max(1, len(self.lengths))
+
+    def bm25(self, url, words):
+        # Standard BM25, fixed conventional constants; no relevance labels.
+        counts = self.term_counts[url]
+        score = 0.0
+        for word in sorted(words):
+            tf = counts.get(word, 0)
+            if not tf:
+                continue
+            df = sum(word in c for c in self.term_counts.values())
+            idf = math.log(1 + (len(self.rows) - df + 0.5) / (df + 0.5))
+            norm = 1.2 * (0.25 + 0.75 * self.lengths[url] / max(1, self.avg_length))
+            score += idf * tf * 2.2 / (tf + norm)
+        return score
 
     def search(self, query, limit, excluded=()):
         words = tokens(query)
@@ -45,7 +67,8 @@ class Index:
         for url, row in self.rows.items():
             if url in excluded:
                 continue
-            score = 2 * len(words & tokens(row["title"])) + len(words & tokens(row["index"]))
+            score = (self.bm25(url, words) if self.ranker == "bm25" else
+                     2 * len(words & tokens(row["title"])) + len(words & tokens(row["index"])))
             if score:
                 scored.append((-score, url, row["title"]))
         hits = [{"url": url, "title": title} for _, url, title in sorted(scored)[:limit]]
@@ -169,14 +192,14 @@ def score(case, reports, measured):
                 for r in reports for c in r.get("structured", {}).get("comparisons", []))}
 
 
-def development():
+def development(ranker="set_overlap"):
     rows = []
     with tempfile.TemporaryDirectory() as temp:
         for case in cases():
             for arm in ARMS:
                 root = Path(temp) / case["id"] / arm
                 root.mkdir(parents=True)
-                index = Index(case["sources"])  # no oracle in search object
+                index = Index(case["sources"], ranker=ranker)  # no oracle in search object
                 reports, measured = run_arm(root, case["question"], arm, index.search, index.download)
                 rows.append({"case": case["id"], "arm": arm, **measured, **score(case, reports, measured)})
     aggregate = {}
@@ -193,7 +216,7 @@ def development():
         delta = by_arm["productive"]["relevant_captured"] - by_arm["fixed"]["relevant_captured"]
         paired["win" if delta > 0 else "loss" if delta < 0 else "tie"] += 1
     return {"type": "synthetic_development", "version": VERSION, "corpus_sha256": frozen(),
-            "cases": len(cases()), "max_actions_per_case": CAP, "arms": list(ARMS),
+            "cases": len(cases()), "ranker": ranker, "max_actions_per_case": CAP, "arms": list(ARMS),
             "aggregate": aggregate, "productive_vs_fixed_relevant_capture": dict(paired), "rows": rows,
             "limits": "Developer-authored fictional cases, not held out; exact capture and candidate structural change counts, not answer quality."}
 
@@ -251,6 +274,15 @@ def main():
     print("DEVELOPMENT " + json.dumps({k: v for k, v in result.items() if k != "rows"}, sort_keys=True))
     for row in result["rows"]:
         print("CASE " + json.dumps({k: row[k] for k in ("case", "arm", "actions", "relevant_captured",
+              "relevant_total", "guide_captured", "record_changes_found", "unexpected_record_changes",
+              "ambiguity_reported", "metadata_only_difference_signals")}, sort_keys=True))
+    # Secondary sensitivity run added after the initial result. It is not
+    # a blinded or independent test. The original ranker remains primary.
+    sensitivity = development("bm25")
+    (args.output / "sensitivity-bm25.json").write_text(json.dumps(sensitivity, indent=2), encoding="utf-8")
+    print("SENSITIVITY " + json.dumps({k: v for k, v in sensitivity.items() if k != "rows"}, sort_keys=True))
+    for row in sensitivity["rows"]:
+        print("BM25_CASE " + json.dumps({k: row[k] for k in ("case", "arm", "actions", "relevant_captured",
               "relevant_total", "guide_captured", "record_changes_found", "unexpected_record_changes",
               "ambiguity_reported", "metadata_only_difference_signals")}, sort_keys=True))
     if args.live:
