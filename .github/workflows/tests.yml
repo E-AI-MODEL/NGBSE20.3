@@ -144,3 +144,33 @@ jobs:
           path: handoff-probe/
           retention-days: 1
           if-no-files-found: error
+
+  ballm-handoff-resume:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/ballm-checkpoint' && contains(github.event.pull_request.title, '[ballm-resume]')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: handoff-probe
+          path: handoff-probe
+          repository: E-AI-MODEL/NGBSE20.3
+          run-id: '48891109745'
+          github-token: ${{ github.token }}
+      - run: python -m ngbse.handoff_smoke resume handoff-probe --receipt examples/ballm-probe/receipt.json --anchor examples/ballm-probe/anchor.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ballm-proof-receipt
+          path: ballm-proof-receipt.json
+          retention-days: 7
+          if-no-files-found: warn
