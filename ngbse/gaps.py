@@ -193,6 +193,28 @@ def detect(snapshot):
                 "Multiple supporting source references have the same declared origin; they are not separate confirmations by count.",
                 [cid, *support], supporting_sources))
 
+    # Reviewed passage assessments are still recorded judgments, not verified
+    # claim links. Keep conflicting judgments and insufficiency visible.
+    for cid in sorted(s["claims"]):
+        assessed = [(aid, a) for aid, a in s["document_assessments"].items()
+                    if a["claim_id"] == cid and s["document_reviews"].get(aid)
+                    and s["document_reviews"][aid][-1]["status"] == "accepted"]
+        relations = {a["relation"] for _, a in assessed}
+        for rule, condition, rationale in (
+                ("document_review_conflict", {"supports", "contradicts"} <= relations,
+                 "Reviewed passage assessments disagree; their semantic correctness is not established."),
+                ("document_review_insufficient", "insufficient" in relations,
+                 "A reviewed assessment explicitly records insufficient passage evidence.")):
+            if not condition:
+                continue
+            relevant = [(aid, a) for aid, a in assessed if a["relation"] in
+                        ({"supports", "contradicts"} if rule == "document_review_conflict" else {"insufficient"})]
+            pids = {pid for _, a in relevant for pid in a["passage_ids"]}
+            sources = {s["documents"][s["passages"][pid]["document_id"]]["source_id"] for pid in pids}
+            out.append(candidate(rule, cid, f"What evidence can clarify the passage assessment for claim {cid}?",
+                                 "Relevant source passages with scope, method and counterevidence",
+                                 rationale, [cid, *[aid for aid, _ in relevant], *pids], sources))
+
     order = {"claim_conflict": 0, "version_conflict": 1, "source_access": 2,
              "temporal_change": 3, "provenance_unknown": 4, "shared_origin": 5,
              "claim_evidence": 6}

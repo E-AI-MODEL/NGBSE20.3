@@ -1,0 +1,175 @@
+"""Bounded document intake, exact passages and local lexical retrieval.
+
+Raw bytes are not retained by default. The stored text is an extraction,
+not the original HTML/PDF layout. No document text can issue a tool call.
+"""
+from __future__ import annotations
+
+import hashlib
+import uuid
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+from .document_contract import (FORMATS, DOC_FAILURES, MAX_RAW_BYTES, MAX_TEXT_BYTES,
+                                valid_text, passage_id, ranked_ranges, sha)
+from .ledger import canonical, utc_time
+from .public_transport import Endpoint, Download, download_document
+from .seeds import require_active
+
+
+class StaticText(HTMLParser):
+    SKIP = {"head", "script", "style", "template", "noscript", "svg", "iframe", "object"}
+    BLOCK = {"p", "div", "section", "article", "main", "li", "tr", "br",
+             "h1", "h2", "h3", "h4", "h5", "h6", "pre", "blockquote", "td", "th"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = []
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.hidden.append(tag)
+        elif not self.hidden and tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            if tag == self.hidden[-1]:
+                self.hidden.pop()
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def extract(raw, format):
+    if not isinstance(raw, bytes) or not 1 <= len(raw) <= MAX_RAW_BYTES or format not in FORMATS:
+        raise ValueError("Invalid document bytes or format")
+    text = raw.decode("utf-8-sig")
+    extractor = {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract"}[format]
+    if format == "html":
+        parser = StaticText()
+        parser.feed(text)
+        parser.close()
+        text = "".join(parser.parts)
+    encoded = text.encode("utf-8")
+    truncated = len(encoded) > MAX_TEXT_BYTES
+    if truncated:
+        text = encoded[:MAX_TEXT_BYTES].decode("utf-8", errors="ignore")
+    if not valid_text(text):
+        raise ValueError("No usable text or unsupported control characters")
+    return text, extractor, truncated
+
+
+def reserve(ledger, source_id, format, mode, basis, allowed_sources):
+    snap = ledger.read()
+    require_active(snap)
+    if source_id not in allowed_sources:
+        raise ValueError("Source not explicitly allowed")
+    aid = "document-attempt:" + uuid.uuid4().hex
+    ledger.append(aid, "document_attempt_started",
+                  {"source_id": source_id, "format": format, "mode": mode, "basis": list(basis)},
+                  expected_head=snap["head"])
+    return aid
+
+
+def finish(ledger, aid, result, *, version_at=None):
+    """Complete an attempt with extracted text or an explicit failure."""
+    snap = ledger.read()
+    s = require_active(snap)
+    attempt = s["attempts"][aid]
+    if attempt["status"] != "pending" or "document_format" not in attempt:
+        raise ValueError("No pending document attempt")
+    did = aid + ":document"
+    entries = []
+    status, reason = "error", "invalid_result"
+    if isinstance(result, Download):
+        if result.status == "observed":
+            try:
+                text, extractor, truncated = extract(result.body, attempt["document_format"])
+                payload = {"attempt_id": aid, "raw_sha256": sha(result.body),
+                           "raw_size": len(result.body), "text": text,
+                           "text_sha256": sha(text.encode("utf-8")),
+                           "captured_at": datetime.now(timezone.utc).isoformat(),
+                           "version_at": utc_time(version_at) if version_at is not None else None,
+                           "extractor": extractor, "truncated": truncated}
+                entries.append((did, "document_recorded", payload))
+                status = "partial" if truncated or extractor != "utf8" else "observed"
+                reason = "text_truncated" if truncated else ("limited_extraction" if status == "partial" else "text_captured")
+            except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):
+                reason = "text_extraction_failed"
+        elif result.status in DOC_FAILURES:
+            status, reason = result.status, "retrieval_" + result.status
+    entries.append((aid + ":finish", "document_attempt_finished",
+                    {"attempt_id": aid, "status": status, "reason": reason}))
+    ledger.append_many(entries, expected_head=snap["head"])
+    return {"attempt_id": aid, "document_id": did if entries[0][1] == "document_recorded" else None,
+            "status": status, "reason": reason}
+
+
+def retrieve_local(ledger, source_id, path, *, format, basis, allowed_sources=(), version_at=None):
+    aid = reserve(ledger, source_id, format, "local", basis, allowed_sources)
+    try:
+        path = Path(path).resolve()
+        if not path.is_file():
+            result = Download("unreachable")
+        else:
+            with path.open("rb") as stream:
+                raw = stream.read(MAX_RAW_BYTES + 1)
+            result = Download("observed", raw)
+    except OSError:
+        result = Download("unreachable")
+    return finish(ledger, aid, result, version_at=version_at)
+
+
+def retrieve_public(ledger, source_id, endpoint, *, format, basis, allowed_sources=(),
+                    version_at=None, transport=download_document):
+    snap = ledger.read()
+    source = require_active(snap)["sources"].get(source_id)
+    if (source is None or not isinstance(endpoint, Endpoint)
+            or source["reference"] != endpoint.reference or format not in {"text", "html"}):
+        raise ValueError("Use the exact reviewed endpoint and supported document format")
+    aid = reserve(ledger, source_id, format, "public", basis, allowed_sources)
+    try:
+        result = transport(endpoint, format)
+    except Exception:
+        result = Download("error")
+    return finish(ledger, aid, result, version_at=version_at)
+
+
+def import_pdf_text(ledger, source_id, extracted_bytes, *, basis, allowed_sources=(), version_at=None):
+    """Import caller-provided UTF-8 PDF extraction, not original PDF bytes."""
+    aid = reserve(ledger, source_id, "pdf_text", "imported", basis, allowed_sources)
+    return finish(ledger, aid, Download("observed", extracted_bytes), version_at=version_at)
+
+
+def abandon(ledger, aid, *, worker_stopped=False):
+    if worker_stopped is not True:
+        raise ValueError("Confirm the original worker has stopped")
+    return finish(ledger, aid, Download("error"))
+
+
+def find_passages(ledger, document_id, query, *, limit=5, persist=False):
+    snap = ledger.read()
+    s = snap["state"]
+    doc = s["documents"][document_id]
+    if s["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}:
+        raise ValueError("Document not completed")
+    hits = [{"id": passage_id(document_id, start, end), "document_id": document_id,
+             "start": start, "end": end, "quote": doc["text"][start:end]}
+            for start, end in ranked_ranges(doc["text"], query, limit)]
+    if persist:
+        require_active(snap)
+        entries = [(hit["id"], "passage_recorded", {k: v for k, v in hit.items() if k != "id"})
+                   for hit in hits]
+        body = {"document_id": document_id, "query": query, "limit": limit,
+                "passage_ids": [hit["id"] for hit in hits]}
+        entries.append(("passage-search:" + sha(canonical(body).encode("utf-8")), "passage_search_recorded", body))
+        ledger.append_many(entries, expected_head=snap["head"])
+    return {"document_id": document_id, "query": query, "hits": hits,
+            "truncated": doc["truncated"], "extractor": doc["extractor"],
+            "scope": "Lexical matches in captured text only; no semantic or absence conclusion."}

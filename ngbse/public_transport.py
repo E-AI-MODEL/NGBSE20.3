@@ -81,7 +81,7 @@ class PinnedHTTPS(http.client.HTTPSConnection):
             raise
 
 
-def fetch_once(endpoint, *, query_params=()):
+def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES):
     """One direct HTTPS GET, with no redirects, proxy or credentials."""
     connection = None
     try:
@@ -91,7 +91,7 @@ def fetch_once(endpoint, *, query_params=()):
         target = endpoint.path + ("?" + urlencode(query_params) if query_params else "")
         connection.request("GET", target, headers={
             "User-Agent": "NGBSE-public-catalog/1",
-            "Accept": "application/json, application/geo+json, application/vnd.api+json, text/plain, application/octet-stream",
+            "Accept": ", ".join(sorted(accepted_types)),
             "Accept-Encoding": "identity", "Connection": "close"})
         response = connection.getresponse()
         status = response.status
@@ -105,7 +105,7 @@ def fetch_once(endpoint, *, query_params=()):
             return Download("error")
         encoding = (response.getheader("Content-Encoding") or "identity").lower().strip()
         mime = (response.getheader("Content-Type") or "").split(";", 1)[0].strip().lower()
-        if encoding != "identity" or mime not in CONTENT_TYPES:
+        if encoding != "identity" or mime not in accepted_types:
             return Download("error")
         length = response.getheader("Content-Length")
         if length is not None:
@@ -155,6 +155,15 @@ def download(endpoint):
     return _worker([endpoint.host, endpoint.path])
 
 
+DOCUMENT_TYPES = {"text": {"text/plain", "text/markdown"}, "html": {"text/html", "application/xhtml+xml"}}
+
+
+def download_document(endpoint, format):
+    if not isinstance(endpoint, Endpoint) or format not in DOCUMENT_TYPES:
+        return Download("blocked")
+    return _worker(["--document", endpoint.host, endpoint.path, format])
+
+
 def valid_search(query, limit):
     return (isinstance(query, str) and 0 < len(query) <= 2000 and bool(query.strip())
             and not any(ord(ch) < 32 or ord(ch) == 127 for ch in query)
@@ -174,6 +183,9 @@ if __name__ == "__main__":
             result = (fetch_once(Endpoint("api.datacite.org", "/dois"),
                       query_params=(("query", query), ("page[size]", limit), ("disable-facets", "true")))
                       if valid_search(query, limit) else Download("blocked"))
+        elif len(sys.argv) == 5 and sys.argv[1] == "--document":
+            result = (fetch_once(Endpoint(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
+                      if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
         elif len(sys.argv) == 3:
             result = fetch_once(Endpoint(sys.argv[1], sys.argv[2]))
         else:

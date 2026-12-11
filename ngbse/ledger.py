@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
+from .document_contract import (FORMATS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
+                                valid_text, valid_digest, passage_id, ranked_ranges, sha)
 
 GENESIS = "0" * 64
 SCHEMA = 1
@@ -68,7 +70,8 @@ def fresh_state():
             "seed_candidates": {}, "seed_plans": {}, "ballm_intakes": {},
             "research_loops": {}, "expectation_checks": {},
             "discovery_scope": None, "discovery_searches": {}, "source_candidates": {},
-            "source_reviews": {}, "discovery_links": {}, "stop": None}
+            "source_reviews": {}, "discovery_links": {}, "documents": {}, "passages": {},
+            "passage_searches": {}, "document_assessments": {}, "document_reviews": {}, "stop": None}
 
 
 def expectation_records(state, expectation):
@@ -130,7 +133,8 @@ def apply(state, eid, kind, p):
         fields(p, "provider query basis limit mode")
         scope = state["discovery_scope"]
         registry = {state["run"]["id"]: state["run"], **state["gaps"], **state["expectations"],
-                    **state["claims"], **state["observations"], **state["seed_candidates"]}
+                    **state["claims"], **state["observations"], **state["seed_candidates"],
+                    **state["passages"], **state["documents"], **state["document_assessments"]}
         refs(p["basis"], registry, required=True)
         if (scope is None or p["provider"] not in scope["providers"] or not text_ok(p["query"], 2000)
                 or p["mode"] not in {"executed", "imported"}
@@ -222,7 +226,8 @@ def apply(state, eid, kind, p):
                "type question expected basis topic_key candidate_sources rationale")
         nonempty(p["type"], p["question"], p["expected"])
         registry = {**state["sources"], **state["attempts"], **state["observations"],
-                    **state["claims"], **state["expectations"]}
+                    **state["claims"], **state["expectations"], **state["documents"],
+                    **state["passages"], **state["document_assessments"]}
         refs(p["basis"], registry, required=True)
         if kind == "gap_detected":
             nonempty(p["topic_key"], p["rationale"])
@@ -238,7 +243,8 @@ def apply(state, eid, kind, p):
         fields(p, "origin producer gap_id basis question expected counter_observation rationale source_id task query record field")
         nonempty(p["producer"], p["question"], p["expected"], p["counter_observation"], p["rationale"])
         registry = {**state["sources"], **state["attempts"], **state["observations"],
-                    **state["claims"], **state["expectations"], **state["gaps"]}
+                    **state["claims"], **state["expectations"], **state["gaps"], **state["documents"],
+                    **state["passages"], **state["document_assessments"]}
         refs(p["basis"], registry, required=True)
         if p["gap_id"] is not None and p["gap_id"] not in state["gaps"]:
             raise ValueError("Unknown gap")
@@ -407,6 +413,96 @@ def apply(state, eid, kind, p):
             raise ValueError("Invocation budget not exhausted")
         loop["status"] = "finished"
         loop["reason"] = p["reason"]
+    elif kind == "document_attempt_started":
+        fields(p, "source_id format mode basis")
+        source = state["sources"].get(p["source_id"])
+        registry = {state["run"]["id"]: state["run"], **state["gaps"], **state["claims"],
+                    **state["expectations"], **state["seed_candidates"], **state["passages"]}
+        refs(p["basis"], registry, required=True)
+        if (source is None or source["kind"] == "generated"
+                or (source["kind"] == "fixture" and state["run"]["mode"] != "fixture")
+                or p["format"] not in FORMATS or p["mode"] not in {"local", "public", "imported"}
+                or (p["mode"] == "public" and p["format"] == "pdf_text")
+                or (p["mode"] == "imported" and p["format"] != "pdf_text")
+                or (p["mode"] == "public" and not safe_url(source["reference"]))
+                or len(state["attempts"]) >= state["run"]["max_calls"]
+                or any(loop["status"] == "running" for loop in state["research_loops"].values())
+                or any(a["status"] == "pending" for a in state["attempts"].values())
+                or any(a.get("document_format") == p["format"] and a["source_id"] == p["source_id"]
+                       for a in state["attempts"].values())):
+            raise ValueError("Document attempt outside current scope, budget or duplicate")
+        state["attempts"][eid] = {"source_id": p["source_id"], "query": "document:" + p["format"],
+                                  "seed_id": None, "status": "pending", "observations": [],
+                                  "document_format": p["format"], "document_mode": p["mode"],
+                                  "basis": p["basis"], "document_id": None}
+    elif kind == "document_recorded":
+        fields(p, "attempt_id raw_sha256 raw_size text text_sha256 captured_at version_at extractor truncated")
+        attempt = state["attempts"].get(p["attempt_id"])
+        if (attempt is None or "document_format" not in attempt or attempt["status"] != "pending"
+                or attempt["document_id"] is not None or not valid_digest(p["raw_sha256"])
+                or type(p["raw_size"]) is not int or not 1 <= p["raw_size"] <= MAX_RAW_BYTES
+                or not valid_text(p["text"]) or sha(p["text"].encode("utf-8")) != p["text_sha256"]
+                or type(p["truncated"]) is not bool
+                or p["extractor"] != {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract"}[attempt["document_format"]]):
+            raise ValueError("Invalid captured document")
+        utc_time(p["captured_at"])
+        if p["version_at"] is not None:
+            utc_time(p["version_at"])
+        state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": attempt["document_format"],
+                                   "mode": attempt["document_mode"]}
+        attempt["document_id"] = eid
+    elif kind == "document_attempt_finished":
+        fields(p, "attempt_id status reason")
+        attempt = state["attempts"].get(p["attempt_id"])
+        if (attempt is None or "document_format" not in attempt or attempt["status"] != "pending"
+                or not text_ok(p["reason"], 200)):
+            raise ValueError("Invalid document completion")
+        doc = state["documents"].get(attempt["document_id"])
+        if doc is None:
+            if p["status"] not in DOC_FAILURES:
+                raise ValueError("No recorded document")
+        else:
+            status = "partial" if doc["truncated"] or doc["extractor"] != "utf8" else "observed"
+            if p["status"] != status:
+                raise ValueError("Document completion must retain extraction limits")
+        attempt["status"] = p["status"]
+        attempt["reason"] = p["reason"]
+    elif kind == "passage_recorded":
+        fields(p, "document_id start end quote")
+        doc = state["documents"].get(p["document_id"])
+        if (doc is None or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}
+                or type(p["start"]) is not int or type(p["end"]) is not int
+                or not 0 <= p["start"] < p["end"] <= len(doc["text"])
+                or p["end"] - p["start"] > 800
+                or doc["text"][p["start"]:p["end"]] != p["quote"] or not p["quote"].strip()
+                or eid != passage_id(p["document_id"], p["start"], p["end"])):
+            raise ValueError("Passage does not match recorded document")
+        state["passages"][eid] = dict(p)
+    elif kind == "passage_search_recorded":
+        fields(p, "document_id query limit passage_ids")
+        doc = state["documents"].get(p["document_id"])
+        if doc is None or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}:
+            raise ValueError("Search requires a completed document")
+        refs(p["passage_ids"], state["passages"])
+        expected = [passage_id(p["document_id"], start, end)
+                    for start, end in ranked_ranges(doc["text"], p["query"], p["limit"])]
+        if p["passage_ids"] != expected:
+            raise ValueError("Passage search does not match deterministic retrieval")
+        state["passage_searches"][eid] = dict(p)
+    elif kind == "document_assessment_proposed":
+        fields(p, "claim_id passage_ids relation rationale limitations producer")
+        refs(p["passage_ids"], state["passages"], required=True)
+        if (p["claim_id"] not in state["claims"] or p["relation"] not in RELATIONS
+                or any(not text_ok(p[key], 4000) for key in ("rationale", "limitations", "producer"))):
+            raise ValueError("Invalid document assessment proposal")
+        state["document_assessments"][eid] = dict(p)
+    elif kind == "document_assessment_reviewed":
+        fields(p, "assessment_id status reason")
+        if (p["assessment_id"] not in state["document_assessments"]
+                or p["status"] not in {"accepted", "rejected", "deferred"}
+                or not text_ok(p["reason"], 4000)):
+            raise ValueError("Invalid assessment review")
+        state["document_reviews"].setdefault(p["assessment_id"], []).append({"id": eid, **p})
     elif kind == "attempt_started":
         fields(p, "source_id query seed_id")
         if any(loop["status"] == "running" for loop in state["research_loops"].values()):
@@ -426,8 +522,8 @@ def apply(state, eid, kind, p):
         nonempty(p["record"], p["field"], p["value"], p["locator"])
         utc_time(p["version_at"])
         attempt = state["attempts"].get(p["attempt_id"])
-        if attempt is None or attempt["status"] != "pending":
-            raise ValueError("Observation requires an unfinished attempt")
+        if attempt is None or attempt["status"] != "pending" or "document_format" in attempt:
+            raise ValueError("Field observation requires an unfinished field attempt")
         if "candidate_id" in attempt and (p["record"], p["field"]) != (attempt["record"], attempt["field"]):
             raise ValueError("Observation does not match the reserved field lookup")
         source = state["sources"][attempt["source_id"]]
@@ -441,8 +537,9 @@ def apply(state, eid, kind, p):
     elif kind == "attempt_finished":
         fields(p, "attempt_id status")
         attempt = state["attempts"].get(p["attempt_id"])
-        if attempt is None or attempt["status"] != "pending" or p["status"] not in ATTEMPT_STATUSES:
-            raise ValueError("Invalid attempt completion")
+        if (attempt is None or attempt["status"] != "pending" or "document_format" in attempt
+                or p["status"] not in ATTEMPT_STATUSES):
+            raise ValueError("Invalid field attempt completion")
         if bool(attempt["observations"]) != (p["status"] in {"observed", "partial"}):
             raise ValueError("Completion and observations disagree")
         attempt["status"] = p["status"]
