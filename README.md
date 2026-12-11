@@ -20,6 +20,7 @@ This private development workspace has a historical repository name, not a produ
 - [Model-free research and CLI](docs/CORE.md)
 - [Browser-first model exchange](docs/MODELS.md)
 - [BALLM research checkpoint](docs/BALLM-CHECKPOINT.md)
+- [Research Studio (local)](docs/STUDIO.md)
 - First deterministic research experiment: ngbse/engine.py
 
 Run the model-free local demo with Python 3.10+ (no model, Node or API keys):
@@ -38,6 +39,12 @@ Explore and compare declared structured source versions (opt-in):
 Execute model-free, public gap-derived follow-up searches (explicit opt-in):
 
     python -m ngbse.explore run "water AND relatedIdentifiers.relationType:IsNewVersionOf AND types.resourceTypeGeneral:Dataset" gaps.sqlite --scope "Public dataset metadata" --public --provider datacite-metadata --structured --productive --rounds 2 --actions 6
+
+Start the local Research Studio (macOS/Linux, no new dependencies):
+
+    python3 -m ngbse.studio
+
+Open the exact loopback URL printed in the terminal. See [local access and limitations](docs/STUDIO.md).
 
 Other commands:
 

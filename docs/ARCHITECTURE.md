@@ -121,6 +121,8 @@ Maak pauzeren, hervatten en annuleren expliciet. Reserveer iedere actie vóór e
 
 ## Research Studio en runtime
 
+**Eerste uitvoering:** de [lokale Research Studio](STUDIO.md) bedient de bestaande engine via een loopback-API, inclusief broninspectie, bewaarde onderzoeken en het optionele BALLM-pauzepunt. Dit is een ontwikkelomgeving voor één lokale eigenaar, geen gehoste dienst. SCAN met nieuwe lokale bronverzamelingen en MONITOR-planning blijven volgende stappen.
+
 De drie gebruiksvormen delen dezelfde engine:
 
 - SCAN: breng de structuur, bevindingen en open vragen in een bestaande bronverzameling in kaart.
