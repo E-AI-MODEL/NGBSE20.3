@@ -11,10 +11,11 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
-from .document_contract import (FORMATS, DOC_FAILURES, MAX_RAW_BYTES, MAX_TEXT_BYTES,
+from .document_contract import (FORMATS, EXTRACTORS, DOC_FAILURES, MAX_RAW_BYTES, MAX_TEXT_BYTES,
                                 valid_text, passage_id, ranked_ranges, sha)
 from .ledger import canonical, utc_time
-from .public_transport import Endpoint, Download, download_document
+from .public_transport import Endpoint, Download, OPEN_DOCUMENT_TYPES, download_document, download_open_document
+from .open_contract import endpoint_for, admitted_id, sightings
 from .seeds import require_active
 
 
@@ -47,10 +48,10 @@ class StaticText(HTMLParser):
 
 
 def extract(raw, format):
-    if not isinstance(raw, bytes) or not 1 <= len(raw) <= MAX_RAW_BYTES or format not in FORMATS:
+    if not isinstance(raw, bytes) or not 1 <= len(raw) <= MAX_RAW_BYTES or format not in EXTRACTORS:
         raise ValueError("Invalid document bytes or format")
     text = raw.decode("utf-8-sig")
-    extractor = {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract"}[format]
+    extractor = EXTRACTORS[format]
     if format == "html":
         parser = StaticText()
         parser.feed(text)
@@ -90,13 +91,17 @@ def finish(ledger, aid, result, *, version_at=None):
     if isinstance(result, Download):
         if result.status == "observed":
             try:
-                text, extractor, truncated = extract(result.body, attempt["document_format"])
+                auto = attempt["document_format"] == "auto"
+                format = OPEN_DOCUMENT_TYPES.get(result.media_type) if auto else attempt["document_format"]
+                text, extractor, truncated = extract(result.body, format)
                 payload = {"attempt_id": aid, "raw_sha256": sha(result.body),
                            "raw_size": len(result.body), "text": text,
                            "text_sha256": sha(text.encode("utf-8")),
                            "captured_at": datetime.now(timezone.utc).isoformat(),
                            "version_at": utc_time(version_at) if version_at is not None else None,
                            "extractor": extractor, "truncated": truncated}
+                if auto:
+                    payload["media_type"] = result.media_type
                 entries.append((did, "document_recorded", payload))
                 status = "partial" if truncated or extractor != "utf8" else "observed"
                 reason = "text_truncated" if truncated else ("limited_extraction" if status == "partial" else "text_captured")
@@ -139,6 +144,38 @@ def retrieve_public(ledger, source_id, endpoint, *, format, basis, allowed_sourc
     except Exception:
         result = Download("error")
     return finish(ledger, aid, result, version_at=version_at)
+
+
+def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=download_open_document):
+    """Atomically register, link, admit and reserve a current discovery."""
+    snap = ledger.read()
+    s = require_active(snap)
+    candidate = s["source_candidates"].get(candidate_id, {})
+    endpoint = endpoint_for(candidate.get("url"))
+    if endpoint is None or (candidate_id, search_id) not in sightings(s, round_id):
+        raise ValueError("No current retrievable discovery")
+    sid = admitted_id(candidate_id)
+    rid = "review:open:" + uuid.uuid4().hex
+    aid = "document-attempt:" + uuid.uuid4().hex
+    basis = s["orchestration_rounds"][round_id]["basis"]
+    ledger.append_many([
+        (rid, "source_candidate_reviewed",
+         {"candidate_id": candidate_id, "status": "shortlisted",
+          "reason": "Current public discovery selected by provider rank; relevance and identity unverified"}),
+        (sid, "source_registered",
+         {"publisher": endpoint.host, "reference": endpoint.reference, "origin": None, "kind": "unverified"}),
+        ("link:" + candidate_id, "discovery_source_linked",
+         {"candidate_id": candidate_id, "source_id": sid, "review_id": rid}),
+        ("admission:" + candidate_id, "orchestration_source_admitted",
+         {"candidate_id": candidate_id, "search_id": search_id, "source_id": sid, "round_id": round_id}),
+        (aid, "document_attempt_started",
+         {"source_id": sid, "format": "auto", "mode": "public", "basis": basis}),
+    ], expected_head=snap["head"])
+    try:
+        result = transport(endpoint)
+    except Exception:
+        result = Download("error")
+    return finish(ledger, aid, result)
 
 
 def import_pdf_text(ledger, source_id, extracted_bytes, *, basis, allowed_sources=(), version_at=None):

@@ -17,7 +17,7 @@ MAX_BYTES = 6 * 1024 * 1024
 SOCKET_TIMEOUT = 8
 WALL_TIMEOUT = 25
 HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
-PATH = re.compile(r"/[A-Za-z0-9._~/-]{1,2047}")
+PATH = re.compile(r"/[A-Za-z0-9._~/-]{0,2047}")
 CONTENT_TYPES = {"application/json", "application/geo+json", "application/vnd.api+json", "text/plain", "application/octet-stream"}
 EXIT_CODES = {0: "observed", 10: "blocked", 11: "rate_limited", 12: "unreachable", 13: "error"}
 STATUS_CODES = {status: code for code, status in EXIT_CODES.items()}
@@ -44,6 +44,7 @@ class Endpoint:
 class Download:
     status: str
     body: bytes | None = None
+    media_type: str | None = None
 
 
 class Blocked(ValueError):
@@ -81,7 +82,7 @@ class PinnedHTTPS(http.client.HTTPSConnection):
             raise
 
 
-def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES):
+def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES, with_media=False):
     """One direct HTTPS GET, with no redirects, proxy or credentials."""
     connection = None
     try:
@@ -90,7 +91,7 @@ def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES):
         connection = PinnedHTTPS(endpoint.host, port=443, timeout=SOCKET_TIMEOUT, context=context)
         target = endpoint.path + ("?" + urlencode(query_params) if query_params else "")
         connection.request("GET", target, headers={
-            "User-Agent": "NGBSE-public-catalog/1",
+            "User-Agent": "NGBSE-research/1 (https://eaimodel.nl/ngbse/)",
             "Accept": ", ".join(sorted(accepted_types)),
             "Accept-Encoding": "identity", "Connection": "close"})
         response = connection.getresponse()
@@ -119,7 +120,7 @@ def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES):
         body = response.read(MAX_BYTES + 1)
         if not body or len(body) > MAX_BYTES or (expected is not None and len(body) != expected):
             return Download("error")
-        return Download("observed", body)
+        return Download("observed", body, mime if with_media else None)
     except Blocked:
         return Download("blocked")
     except (TimeoutError, OSError):
@@ -131,7 +132,7 @@ def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES):
             connection.close()
 
 
-def _worker(args):
+def _worker(args, *, with_media=False):
     """Trusted worker process; total deadline includes DNS and response reads."""
     worker = Path(__file__).resolve()
     env = {name: os.environ[name] for name in ("SystemRoot", "WINDIR") if name in os.environ}
@@ -144,6 +145,15 @@ def _worker(args):
     status = EXIT_CODES.get(result.returncode, "error")
     if status != "observed":
         return Download(status)
+    if with_media:
+        header, separator, body = result.stdout.partition(b"\n")
+        try:
+            media = header.decode("ascii")
+        except UnicodeError:
+            return Download("error")
+        if not separator or media not in OPEN_DOCUMENT_TYPES or not 1 <= len(body) <= MAX_BYTES:
+            return Download("error")
+        return Download("observed", body, media)
     if not result.stdout or len(result.stdout) > MAX_BYTES:
         return Download("error")
     return Download("observed", result.stdout)
@@ -156,6 +166,18 @@ def download(endpoint):
 
 
 DOCUMENT_TYPES = {"text": {"text/plain", "text/markdown"}, "html": {"text/html", "application/xhtml+xml"}}
+OPEN_DOCUMENT_TYPES = {
+    "text/plain": "text", "text/markdown": "text", "text/csv": "csv",
+    "text/html": "html", "application/xhtml+xml": "html",
+    "application/json": "json", "application/geo+json": "json", "application/vnd.api+json": "json",
+}
+
+
+def download_open_document(endpoint):
+    """One bounded public GET, identifying the actual response MIME."""
+    if not isinstance(endpoint, Endpoint):
+        return Download("blocked")
+    return _worker(["--open-document", endpoint.host, endpoint.path], with_media=True)
 
 
 def download_document(endpoint, format):
@@ -176,6 +198,12 @@ def download_datacite(query, limit):
     return _worker(["--datacite", query, str(limit)])
 
 
+def download_wikipedia(query, limit):
+    if not valid_search(query, limit):
+        return Download("blocked")
+    return _worker(["--wikipedia", query, str(limit)])
+
+
 if __name__ == "__main__":
     try:
         if len(sys.argv) == 4 and sys.argv[1] == "--datacite":
@@ -183,6 +211,14 @@ if __name__ == "__main__":
             result = (fetch_once(Endpoint("api.datacite.org", "/dois"),
                       query_params=(("query", query), ("page[size]", limit), ("disable-facets", "true")))
                       if valid_search(query, limit) else Download("blocked"))
+        elif len(sys.argv) == 4 and sys.argv[1] == "--wikipedia":
+            query, limit = sys.argv[2], int(sys.argv[3])
+            result = (fetch_once(Endpoint("en.wikipedia.org", "/w/rest.php/v1/search/page"),
+                      query_params=(("q", query), ("limit", limit)), accepted_types={"application/json"})
+                      if valid_search(query, limit) else Download("blocked"))
+        elif len(sys.argv) == 4 and sys.argv[1] == "--open-document":
+            result = fetch_once(Endpoint(sys.argv[2], sys.argv[3]),
+                                accepted_types=OPEN_DOCUMENT_TYPES, with_media=True)
         elif len(sys.argv) == 5 and sys.argv[1] == "--document":
             result = (fetch_once(Endpoint(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
                       if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
@@ -193,5 +229,7 @@ if __name__ == "__main__":
     except ValueError:
         result = Download("blocked")
     if result.status == "observed":
+        if result.media_type is not None:
+            sys.stdout.buffer.write(result.media_type.encode("ascii") + b"\n")
         sys.stdout.buffer.write(result.body)
     sys.exit(STATUS_CODES[result.status])

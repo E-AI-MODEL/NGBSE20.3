@@ -10,8 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
+from .open_contract import endpoint_for, admitted_id, sightings
+from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
-from .document_contract import (FORMATS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
+from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
                                 valid_text, valid_digest, passage_id, ranked_ranges, sha)
 
 GENESIS = "0" * 64
@@ -138,9 +140,20 @@ def apply(state, eid, kind, p):
                     or p["mode"] != "executed" or p["basis"] != active[0]["basis"]):
                 raise ValueError("Discovery outside current orchestration round")
         elif kind == "document_attempt_started":
-            if (p["source_id"] not in orchestration["source_ids"]
-                    or p["basis"] != active[0]["basis"]):
+            admitted = orchestration.get("admitted_sources", {}).get(p["source_id"])
+            if ((p["source_id"] not in orchestration["source_ids"] and admitted is None)
+                    or p["basis"] != active[0]["basis"]
+                    or (admitted is not None and
+                        (p["mode"] != "public" or p["format"] != "auto"
+                         or admitted["round_id"] != active[0]["id"]))
+                    or (admitted is None and p["format"] == "auto")):
                 raise ValueError("Document source or basis outside orchestration scope")
+            if admitted is not None:
+                cid = admitted["candidate_id"]
+                link = state["discovery_links"][cid]
+                reviews = state["source_reviews"].get(cid, [])
+                if not reviews or reviews[-1]["id"] != link["review_id"] or reviews[-1]["status"] != "shortlisted":
+                    raise ValueError("Discovered source review is no longer current")
         elif kind == "research_loop_started":
             refs(p["allowed_sources"], state["sources"])
             if ("field_source_ids" not in orchestration
@@ -165,7 +178,10 @@ def apply(state, eid, kind, p):
     if kind == "orchestration_started":
         extended = "field_source_ids" in p or "field_expectation_ids" in p
         fields(p, "providers source_ids max_actions max_rounds" +
-               (" field_source_ids field_expectation_ids" if extended else ""))
+               (" field_source_ids field_expectation_ids" if extended else "") +
+               (" open_discovery" if "open_discovery" in p else ""))
+        if "open_discovery" in p and (p["open_discovery"] is not True or not p["providers"]):
+            raise ValueError("Open discovery must be explicitly enabled with providers")
         refs(p["source_ids"], state["sources"])
         if extended:
             refs(p["field_source_ids"], state["sources"], required=True)
@@ -183,6 +199,35 @@ def apply(state, eid, kind, p):
                 or p["max_actions"] != state["run"]["max_calls"]):
             raise ValueError("Invalid orchestration scope or budget")
         state["orchestration"] = {**p, "id": eid, "status": "running", "reason": None}
+        if p.get("open_discovery"):
+            state["orchestration"]["admitted_sources"] = {}
+    elif kind == "orchestration_source_admitted":
+        fields(p, "candidate_id search_id source_id round_id")
+        cid, sid = p["candidate_id"], p["source_id"]
+        round_ = state["orchestration_rounds"].get(p["round_id"])
+        source = state["sources"].get(sid)
+        candidate = state["source_candidates"].get(cid)
+        link = state["discovery_links"].get(cid)
+        reviews = state["source_reviews"].get(cid, [])
+        if (orchestration is None or orchestration["status"] != "running"
+                or orchestration.get("open_discovery") is not True
+                or round_ is None or round_["status"] != "running"
+                or source is None or candidate is None or link is None
+                or sid != admitted_id(cid) or eid != "admission:" + cid
+                or link["source_id"] != sid or not reviews
+                or reviews[-1]["id"] != link["review_id"] or reviews[-1]["status"] != "shortlisted"
+                or (cid, p["search_id"]) not in sightings(state, p["round_id"])
+                or sid in orchestration["source_ids"] or sid in orchestration.get("field_source_ids", [])
+                or sid in orchestration["admitted_sources"]
+                or len(state["attempts"]) + len(state["discovery_searches"]) >= orchestration["max_actions"]
+                or any(a["status"] == "pending" for a in state["attempts"].values())
+                or any(a["status"] == "pending" for a in state["discovery_searches"].values())):
+            raise ValueError("No active authorized discovery for source admission")
+        endpoint = endpoint_for(candidate["url"])
+        if (endpoint is None or source != {"publisher": endpoint.host, "reference": endpoint.reference,
+                                           "origin": None, "kind": "unverified"}):
+            raise ValueError("Discovered source does not match public reference")
+        orchestration["admitted_sources"][sid] = {**p, "event_id": eid}
     elif kind == "orchestration_round_started":
         fields(p, "query basis candidate_id approval")
         rounds = state["orchestration_rounds"]
@@ -577,7 +622,11 @@ def apply(state, eid, kind, p):
         refs(p["basis"], registry, required=True)
         if (source is None or source["kind"] == "generated"
                 or (source["kind"] == "fixture" and state["run"]["mode"] != "fixture")
-                or p["format"] not in FORMATS or p["mode"] not in {"local", "public", "imported"}
+                or (p["format"] not in FORMATS and not
+                    (p["format"] == "auto" and p["mode"] == "public"
+                     and orchestration is not None
+                     and p["source_id"] in orchestration.get("admitted_sources", {})))
+                or p["mode"] not in {"local", "public", "imported"}
                 or (p["mode"] == "public" and p["format"] == "pdf_text")
                 or (p["mode"] == "imported" and p["format"] != "pdf_text")
                 or (p["mode"] == "public" and not safe_url(source["reference"]))
@@ -592,19 +641,24 @@ def apply(state, eid, kind, p):
                                   "document_format": p["format"], "document_mode": p["mode"],
                                   "basis": p["basis"], "document_id": None}
     elif kind == "document_recorded":
-        fields(p, "attempt_id raw_sha256 raw_size text text_sha256 captured_at version_at extractor truncated")
         attempt = state["attempts"].get(p["attempt_id"])
+        auto = attempt is not None and attempt.get("document_format") == "auto"
+        fields(p, "attempt_id raw_sha256 raw_size text text_sha256 captured_at version_at extractor truncated"
+               + (" media_type" if auto else ""))
+        format = (OPEN_DOCUMENT_TYPES.get(p["media_type"]) if auto else
+                  attempt.get("document_format") if attempt is not None else None)
         if (attempt is None or "document_format" not in attempt or attempt["status"] != "pending"
+                or format not in EXTRACTORS
                 or attempt["document_id"] is not None or not valid_digest(p["raw_sha256"])
                 or type(p["raw_size"]) is not int or not 1 <= p["raw_size"] <= MAX_RAW_BYTES
                 or not valid_text(p["text"]) or sha(p["text"].encode("utf-8")) != p["text_sha256"]
                 or type(p["truncated"]) is not bool
-                or p["extractor"] != {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract"}[attempt["document_format"]]):
+                or p["extractor"] != EXTRACTORS[format]):
             raise ValueError("Invalid captured document")
         utc_time(p["captured_at"])
         if p["version_at"] is not None:
             utc_time(p["version_at"])
-        state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": attempt["document_format"],
+        state["documents"][eid] = {**p, "source_id": attempt["source_id"], "format": format,
                                    "mode": attempt["document_mode"]}
         attempt["document_id"] = eid
     elif kind == "document_attempt_finished":

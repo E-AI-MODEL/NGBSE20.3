@@ -1,7 +1,7 @@
 """A bounded question-to-document research workflow using the existing ledger.
 
 All adapters and approvals come from the trusted caller. No model receives
-a tool handle. Unknown search hits never become executable source bindings.
+a tool handle. Unknown search hits require explicit public-discovery opt-in.
 """
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from . import ballm, discovery, documents, research
 from .discovery_contract import text_ok
 from .gaps import harvest, detect
 from .ledger import Ledger, ConflictError
-from .public_transport import Endpoint, download_document
+from .public_transport import Endpoint, download_document, download_open_document
+from .open_contract import endpoint_for, sightings, available, agenda
 
 
 @dataclass(frozen=True)
@@ -144,7 +145,8 @@ def snapshot_context(ledger, round_id):
 
 def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Policy(),
             field_bindings=(), field_expectations=(), field_collector=None,
-            proposer=None, approve_followup=None, transport=download_document):
+            proposer=None, approve_followup=None, transport=download_document,
+            open_discovery=False, open_transport=download_open_document):
     """Run synchronously on a fresh journal.
 
     Discovery providers, local paths and HTTPS endpoints are explicit caller
@@ -165,7 +167,8 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             or len({b.reference for b in bindings}) != len(bindings)
             or any(b.source_id == "run" or b.source_id.startswith("orchestration") for b in bindings)
             or any(fn is not None and not callable(fn) for fn in (proposer, approve_followup))
-            or not callable(transport)):
+            or type(open_discovery) is not bool or (open_discovery and not providers)
+            or not callable(open_transport) or not callable(transport)):
         raise ValueError("Invalid research capabilities")
     if (len(field_bindings) > 50 or len(field_expectations) > 50
             or any(not isinstance(b, FieldBinding) for b in field_bindings)
@@ -182,7 +185,8 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             or any(v == "run" or v.startswith(("orchestration", "gap:", "candidate:", "plan:",
                                                 "loop:", "check:", "document-attempt:", "search:",
                                                 "review:", "ballm:", "model:", "passage:", "passage-search:",
-                                                "discovery-scope", "stop")) for v in all_ids)
+                                                "discovery-scope", "stop", "discovered:", "admission:",
+                                                "source-candidate:", "link:")) for v in all_ids)
             or any(not set(e.source_ids) <= field_ids for e in field_expectations)):
         raise ValueError("Conflicting identities or field expectation outside scope")
     start = ledger.read()
@@ -195,6 +199,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
         ("orchestration", "orchestration_started", {"providers": sorted(providers),
           "source_ids": sorted(b.source_id for b in bindings), "max_actions": policy.max_actions,
           "max_rounds": policy.max_rounds,
+          **({"open_discovery": True} if open_discovery else {}),
           **({"field_source_ids": sorted(field_ids), "field_expectation_ids": sorted(e.id for e in field_expectations)}
              if field_bindings else {})}),
     ], expected_head=start["head"])
@@ -225,13 +230,15 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             # when the overall budget permits. The field engine re-plans after
             # each attempt and may consume fewer actions than its allowance.
             left = remaining(state)
-            reserve_other = min(left - 1, int(bool(providers)) + int(available_direct(state)))
+            reserve_other = min(left - 1, int(bool(providers)) + int(available_direct(state))
+                                + int(open_discovery))
             research.run(ledger, field_collector, allowed_sources=sorted(field_ids),
                          max_new_calls=left - reserve_other)
         for provider, adapter in providers.items():
             state = ledger.read()["state"]
             reserve_direct = int(available_direct(state))
-            if remaining(state) <= reserve_direct:
+            reserve_open = int(open_discovery and available(state, rid))
+            if remaining(state) <= reserve_direct + reserve_open:
                 break
             discovery.search(ledger, adapter, provider=provider, query=query,
                              basis=basis, limit=policy.hits_per_search)
@@ -260,6 +267,20 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             else:
                 documents.retrieve_local(ledger, binding.source_id, binding.local_path,
                                          format=binding.format, basis=basis, allowed_sources=[binding.source_id])
+
+        if open_discovery:
+            for cid, search_id in sightings(ledger.read()["state"], rid):
+                state = ledger.read()["state"]
+                url = state["source_candidates"][cid]["url"]
+                if any(source["reference"] == url for source in state["sources"].values()):
+                    continue
+                if endpoint_for(url) is None:
+                    discovery.review(ledger, cid, status="deferred",
+                                     reason="Reference outside currently supported static HTTPS syntax")
+                elif remaining(state) <= 0:
+                    discovery.review(ledger, cid, status="deferred", reason="Shared action budget exhausted")
+                else:
+                    documents.retrieve_discovered(ledger, cid, search_id, rid, transport=open_transport)
 
         # Revisit captured text on every question, including approved follow-ups.
         lq = lexical_query(query)
@@ -336,6 +357,11 @@ def report(ledger):
             "remaining_actions": remaining(s), "rounds": s["orchestration_rounds"],
             "searches": s["discovery_searches"], "attempts": s["attempts"],
             "source_candidates": s["source_candidates"], "passages": s["passages"],
+            **({"sources": s["sources"], "source_reviews": s["source_reviews"],
+                "discovery_links": s["discovery_links"],
+                "documents": {did: {k: v for k, v in d.items() if k != "text"} for did, d in s["documents"].items()},
+                "open_discovery": True, "admitted_sources": o["admitted_sources"],
+                "agenda": agenda(s)} if o.get("open_discovery") else {}),
             "observations": s["observations"], "expectations": s["expectations"],
             "expectation_checks": s["expectation_checks"], "research_loops": s["research_loops"],
             "gaps": s["gaps"], "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],

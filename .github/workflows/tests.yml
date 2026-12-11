@@ -79,3 +79,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m ngbse.core_smoke
+
+  open-discovery-smoke:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/open-discovery' && contains(github.event.pull_request.title, '[open-probe]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.open_smoke

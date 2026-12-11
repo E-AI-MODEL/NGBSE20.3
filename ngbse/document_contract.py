@@ -6,6 +6,8 @@ import re
 MAX_TEXT_BYTES = 100_000
 MAX_RAW_BYTES = 6 * 1024 * 1024
 FORMATS = {"text", "html", "pdf_text"}
+EXTRACTORS = {"text": "utf8", "html": "html-static", "pdf_text": "provided-extract",
+              "json": "json-text", "csv": "csv-text"}
 RELATIONS = {"supports", "contradicts", "insufficient", "context"}
 DOC_FAILURES = {"blocked", "unreachable", "rate_limited", "error", "rejected_scope", "not_configured"}
 

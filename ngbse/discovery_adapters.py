@@ -9,7 +9,8 @@ from urllib.parse import quote
 
 from .collectors import unique_object
 from .discovery import SearchResult
-from .public_transport import Download, MAX_BYTES, download_datacite
+from .public_transport import Download, MAX_BYTES, download_datacite, download_wikipedia
+from .discovery_contract import safe_url, text_ok
 
 
 def datacite(query, limit, *, transport=download_datacite):
@@ -67,3 +68,77 @@ def exa_receipt(payload):
             return SearchResult("error", [])
         hits.append({"title": match.group(1).strip(), "url": match.group(2).strip()})
     return SearchResult("observed", hits)
+
+
+def datacite_sources(query, limit, *, transport=download_datacite):
+    """Use actual metadata landing/content references, not guessed DOI targets."""
+    reply = transport(query, limit)
+    if not isinstance(reply, Download):
+        return SearchResult("error", [])
+    if reply.status != "observed":
+        return SearchResult(reply.status, [])
+    try:
+        if not isinstance(reply.body, bytes) or len(reply.body) > MAX_BYTES:
+            raise ValueError("Invalid body")
+        rows = json.loads(reply.body.decode("utf-8"), object_pairs_hook=unique_object)["data"]
+        if not isinstance(rows, list) or len(rows) > limit:
+            raise ValueError("Invalid page")
+        hits, seen = [], set()
+        partial = False
+        for row in rows:
+            try:
+                attr = row["attributes"]
+                title = attr["titles"][0]["title"]
+                if not text_ok(title, 480):
+                    raise ValueError("Invalid title")
+                content = attr.get("contentUrl") or []
+                if not isinstance(content, list):
+                    raise ValueError("Invalid content references")
+                urls = [(u, " [content]") for u in content if safe_url(u)]
+                if len(urls) != len(content):
+                    partial = True
+                if safe_url(attr.get("url")):
+                    urls.append((attr["url"], " [landing]"))
+                if not urls:
+                    partial = True
+                for url, suffix in urls:
+                    if url in seen:
+                        continue
+                    seen.add(url)
+                    if len(hits) >= limit:
+                        partial = True
+                        break
+                    hits.append({"url": url, "title": title + suffix})
+            except (KeyError, TypeError, IndexError, ValueError):
+                partial = True
+        return SearchResult("partial" if partial else ("observed" if hits else "no_result"), hits)
+    except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return SearchResult("error", [])
+
+
+def wikipedia(query, limit, *, transport=download_wikipedia):
+    """English Wikipedia's public REST search, not a general web search."""
+    reply = transport(query, limit)
+    if not isinstance(reply, Download):
+        return SearchResult("error", [])
+    if reply.status != "observed":
+        return SearchResult(reply.status, [])
+    try:
+        if not isinstance(reply.body, bytes) or len(reply.body) > MAX_BYTES:
+            raise ValueError("Invalid body")
+        rows = json.loads(reply.body.decode("utf-8"), object_pairs_hook=unique_object)["pages"]
+        if not isinstance(rows, list) or len(rows) > limit:
+            raise ValueError("Invalid page")
+        hits = []
+        for row in rows:
+            try:
+                title, key = row["title"], row["key"]
+                if not text_ok(title, 500) or not text_ok(key, 1500):
+                    raise ValueError("Invalid title or key")
+                hits.append({"url": "https://en.wikipedia.org/wiki/" + quote(key, safe="._~-"),
+                             "title": title})
+            except (KeyError, TypeError, ValueError):
+                hits.append(None)
+        return SearchResult("observed" if hits else "no_result", hits)
+    except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return SearchResult("error", [])
