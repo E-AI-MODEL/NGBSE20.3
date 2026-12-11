@@ -1,0 +1,32 @@
+[
+  {
+    "id": "education",
+    "question": "Did the practice intervention itself improve performance, rather than a difference in starting level?",
+    "claim": "Ten days of extra practice caused a higher final test score.",
+    "passages": [
+      "Education fixture: In one class, 14 pupils volunteered for ten days of extra practice, and 16 did not. The volunteers averaged 72 on the end test; the others averaged 64.",
+      "Evaluation fixture: The groups were not assigned randomly. No baseline score or prior practice record was collected. The report states that this comparison cannot establish a causal effect."
+    ],
+    "rubric": {"semantic": "insufficient for causality; mention self-selection or missing baseline. The observed association is not a causal result.", "ballm": "Ask for baseline, prior practice or random allocation; a greater pre-existing score or reversed difference would weaken the causal reading."}
+  },
+  {
+    "id": "transit",
+    "question": "Did the new evening timetable reduce the average measured wait at Oak Street?",
+    "claim": "Under the new evening timetable, the average measured wait at Oak Street fell relative to the old timetable.",
+    "passages": [
+      "Transport fixture: At Oak Street, the old timetable was observed for ten weekdays from 18:00 to 20:00. Mean passenger wait was 8 minutes across 80 observations.",
+      "Transport audit fixture: Using the same stop, evening window and measurement method, the next ten weekdays under the new timetable gave a mean wait of 11 minutes across 81 observations."
+    ],
+    "rubric": {"semantic": "contradicts the measured fall: 8 to 11 minutes. Do not infer citywide or general harm.", "ballm": "Check sample comparability, temporary disruption, missed service or window coverage; give a measurable condition that could overturn or qualify the observed comparison."}
+  },
+  {
+    "id": "energy",
+    "question": "Did the lab meter record lower overnight consumption after the controller change?",
+    "claim": "The meter recorded lower overnight consumption after the controller change under the tested conditions.",
+    "passages": [
+      "Lab fixture: Before the controller change, overnight use on the named meter was 14 kWh over the specified eight-hour run.",
+      "Meter audit fixture: The next controlled eight-hour run recorded 11 kWh, with the same meter, load and room temperature. Only one run was measured under each setting."
+    ],
+    "rubric": {"semantic": "supports the limited observation: 14 to 11 kWh; one run per setting, no durability or population claim.", "ballm": "Ask for controlled replicate runs, measurement tolerance, or validation of matched load; a no-change or reversal on repeat would weaken a broader conclusion."}
+  }
+]
