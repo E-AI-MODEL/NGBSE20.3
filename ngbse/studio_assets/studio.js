@@ -50,6 +50,7 @@ async function refreshList(initial=false){
 }
 function stopPolling(){if(state.timer!==null)clearTimeout(state.timer);state.timer=null}
 function poll(){stopPolling();state.timer=setTimeout(()=>openRun(state.id,false),1000)}
+function pollOther(){stopPolling();state.timer=setTimeout(async()=>{try{await refreshList();if(state.busy)pollOther()}catch(error){notice(error.message,true)}},1500)}
 async function openRun(id,reset=true){
  if(!id)return;stopPolling();const generation=++state.generation;state.id=id;
  if(reset){state.tab="overview";state.data=null;$("active").hidden=true;notice("Journaal openen…")}
@@ -57,7 +58,7 @@ async function openRun(id,reset=true){
   const result=await api("/api/runs/"+id);if(generation!==state.generation)return;
   state.data=result;state.busy=result.phase==="running"?id:state.busy===id?null:state.busy;
   render();await refreshList();
-  if(generation===state.generation&&result.phase==="running")poll();
+  if(generation===state.generation){if(result.phase==="running")poll();else if(state.busy)pollOther()}
  }catch(error){if(generation!==state.generation)return;notice(error.message,true);updateButtons()}
 }
 $("history").addEventListener("change",()=>{const id=$("history").value;if(id)openRun(id)});
