@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Confirm exact unattended release and access denial
         env:
-          EXPECTED_RELEASE: ef4aae2a388f9fdef7898acb2a8961d52d9d2b91
+          EXPECTED_RELEASE: bf5e610947ff94f33c0c7bbfbf9103a49748d39c
         run: |
           python3 -u - <<'PY'
           import json, os, re, time
