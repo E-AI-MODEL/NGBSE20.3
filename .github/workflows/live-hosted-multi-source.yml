@@ -1,0 +1,27 @@
+name: Live hosted multi-source acceptance
+on:
+  push:
+    branches: [verification/hosted-multi-source]
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: git diff --exit-code 0e45ac01d34dea3430d5039bbac63bf42b56f680 HEAD -- ngbse/ hosted_admin.py passenger_wsgi.py
+      - run: PYTHONPATH=. python -u scripts/live_hosted_multi_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hosted-multi-source-receipt
+          path: artifacts/hosted-multi-source/
+          retention-days: 7
+          if-no-files-found: warn
