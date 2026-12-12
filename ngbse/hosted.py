@@ -35,6 +35,7 @@ MAX_RUNS = 12
 MAX_ACTIONS = 6
 MAX_ROUNDS = 2
 MAX_HITS = 2
+MAX_PROVIDERS = 3
 MAX_FILE = 32 * 1024 * 1024
 MAX_STORAGE = 256 * 1024 * 1024
 WORKER_SECONDS = 180
@@ -50,8 +51,11 @@ def default_root():
 
 
 def trial_providers():
-    from .discovery_adapters import datacite_metadata
-    return {"datacite-metadata": datacite_metadata}
+    from .discovery_adapters import datacite_metadata, datacite_sources, wikipedia
+    # These are reviewed keyless search routes, not an end-source allowlist.
+    # The two DataCite routes share one index and are not independent evidence.
+    return {"datacite-metadata": datacite_metadata, "datacite": datacite_sources,
+            "wikipedia": wikipedia}
 
 
 def private_root(root, create=False):
@@ -111,11 +115,11 @@ def queue_db(root):
 
 def validate_body(body, providers):
     c = configuration(body, providers)
-    if (body["model"] is not None or len(body["providers"]) != 1
+    if (body["model"] is not None or len(body["providers"]) > MAX_PROVIDERS
             or c["policy"].max_actions > MAX_ACTIONS
             or c["policy"].max_rounds > MAX_ROUNDS
             or c["policy"].hits_per_search > MAX_HITS):
-        raise Rejected("Eigenaarstest: maximaal 6 acties, 2 rondes, 2 hits, 1 index; BALLM uit.")
+        raise Rejected("Eigenaarstest: maximaal 6 acties, 2 rondes, 2 hits, 3 zoekroutes; BALLM uit.")
     return c
 
 
