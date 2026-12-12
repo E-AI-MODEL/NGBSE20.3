@@ -20,7 +20,7 @@ jobs:
       - run: python -m ngbse.providers
       - run: node --test browser/model-client.test.mjs
   hosted-owner-test:
-    if: github.event_name == 'pull_request' && github.head_ref == 'development/theory7-hosted-studio'
+    if: github.event_name == 'pull_request' && (github.head_ref == 'development/theory7-hosted-studio' || github.head_ref == 'development/urn-version-discovery')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,6 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_urn_versions.py -v
       - run: python -m unittest discover -s tests -p test_hosted.py -v
       - run: python -m unittest discover -s tests -p test_studio.py -v
       - run: node --check ngbse/studio_assets/studio.js
