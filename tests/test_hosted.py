@@ -7,6 +7,10 @@ import unittest
 from unittest.mock import patch
 
 from ngbse import hosted
+from ngbse.discovery import SearchResult
+from ngbse.public_transport import Download
+from ngbse.ledger import Ledger
+from ngbse.orchestrator import report
 from test_studio import fixture, config
 
 
@@ -66,6 +70,62 @@ class HostedTests(unittest.TestCase):
             self.assertEqual(self.call("/api/runs", body)[0], 400)
         self.assertEqual(self.call("/api/runs", config(False), CONTENT_LENGTH="999999")[0], 413)
         self.assertEqual(self.call("/api/runs")[1]["runs"], [])
+
+    def test_reviewed_routes_visible_only_after_auth(self):
+        self.app = hosted.make_application(self.root)
+        self.assertEqual(self.call("/api/runs", auth=False)[0], 403)
+        self.assertEqual(self.call("/api/runs")[1]["providers"],
+                         ["datacite-metadata", "datacite", "wikipedia"])
+        for selected in ([], ["wikipedia", "wikipedia"], ["unknown"]):
+            self.assertEqual(self.call("/api/runs", {**config(False), "providers": selected})[0], 400)
+
+    def test_provider_failure_does_not_prevent_other_search_and_capture(self):
+        calls = []
+        url = "https://en.wikipedia.org/wiki/Urban_heat_island"
+        def unavailable(query, limit):
+            calls.append(("datacite-metadata", query, limit))
+            return SearchResult("unreachable", [])
+        def other(query, limit):
+            calls.append(("wikipedia", query, limit))
+            return SearchResult("observed", [{"url": url, "title": "Public heat island description"}])
+        providers = {"datacite-metadata": unavailable, "wikipedia": other}
+        self.app = hosted.make_application(self.root, providers)
+        body = {**config(False), "question": "urban heat island", "mode": "explore",
+                "providers": list(providers), "actions": 4, "rounds": 1, "hits": 2}
+        status, queued = self.call("/api/runs", body)
+        self.assertEqual(status, 202)
+        rid = queued["id"]
+        with hosted.worker_lock(self.root) as lock:
+            self.assertIsNotNone(lock)
+            self.assertEqual(hosted.claim(self.root), rid)
+            def transport(endpoint):
+                self.assertEqual(endpoint.reference, url)
+                calls.append(("capture", url))
+                return Download("observed", b"Public description of urban heat island measurements.", "text/plain")
+            hosted.execute_claimed(self.root, rid, providers, transport)
+            hosted.finish(self.root, rid, "finished")
+        r = self.call("/api/runs/" + rid)[1]["report"]
+        self.assertEqual(calls, [("datacite-metadata", body["question"], 2),
+                                 ("wikipedia", body["question"], 2), ("capture", url)])
+        self.assertEqual(r["actions"], 3)
+        self.assertEqual({q["provider"]: q["status"] for q in r["searches"].values()},
+                         {"datacite-metadata": "unreachable", "wikipedia": "observed"})
+        self.assertEqual(len(r["documents"]), 1)
+        self.assertFalse(r["model_jobs"])
+        self.assertEqual(report(Ledger(self.root / (rid + ".sqlite"))), r)
+
+    def test_three_routes_share_one_budget_and_keep_provider_specific_urn_queries(self):
+        providers = {p: lambda q, n: SearchResult("no_result", []) for p in hosted.trial_providers()}
+        body = {**config(False), "providers": list(providers), "actions": 6}
+        c = hosted.validate_body(body, providers)
+        self.assertEqual(list(c["providers"]), list(providers))
+        self.assertEqual(c["policy"].max_actions, 6)
+        self.assertEqual(c["policy"].max_rounds, 2)
+        from ngbse import productive
+        state = {"orchestration": {"providers": sorted(providers)}}
+        for producer in ("productive-datacite-v1", "productive-datacite-urn-v1"):
+            self.assertEqual(productive.providers_for(state, {"task": "gap_discovery", "producer": producer}),
+                             ("datacite-metadata",))
 
     def test_queue_and_real_fixture_engine(self):
         code, data = self.call("/api/runs", config(False))

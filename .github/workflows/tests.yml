@@ -20,7 +20,7 @@ jobs:
       - run: python -m ngbse.providers
       - run: node --test browser/model-client.test.mjs
   hosted-owner-test:
-    if: github.event_name == 'pull_request' && (github.head_ref == 'development/theory7-hosted-studio' || github.head_ref == 'development/urn-version-discovery')
+    # Validate the hosting Python version on every PR and main push.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
