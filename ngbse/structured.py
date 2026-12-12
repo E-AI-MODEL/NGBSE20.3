@@ -330,6 +330,81 @@ def version_links(state, did):
     return {"status": "limited" if len(seen) > MAX_LINKS else "inspected", "links": links}
 
 
+def urn_value(value):
+    """Deliberately narrow search-safe URN subset; no resolution or normalization."""
+    if (isinstance(value, str) and len(value) <= 200
+            and re.fullmatch(r"urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:[A-Za-z0-9][A-Za-z0-9._~:-]*", value)):
+        return value
+    return None
+
+
+def datacite_attributes(state, did):
+    """Only captured DataCite API records with matching declared DOI."""
+    doc = state["documents"][did]
+    if doc["format"] != "json":
+        return None
+    ref = state["sources"][doc["source_id"]]["reference"]
+    try:
+        root = parse(retained(state, did), "json")
+        data = root.get("data") if isinstance(root, dict) else None
+        if not isinstance(data, dict) or doi_reference(data.get("id")) != ref:
+            return None
+        attrs = data.get("attributes")
+        return attrs if isinstance(attrs, dict) else None
+    except (ValueError, TypeError, UnicodeError, RecursionError, InvalidOperation, OverflowError):
+        return None
+
+
+def version_scan(state, did):
+    """New scan extension. The original scan remains available for legacy replay."""
+    scan = version_links(state, did)
+    attrs = datacite_attributes(state, did)
+    rows = attrs.get("relatedIdentifiers") if attrs else None
+    if not isinstance(rows, list):
+        return scan
+    identifiers = []
+    count = 0
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or row.get("relatedIdentifierType") != "URN":
+            continue
+        role = row.get("relationType")
+        relation = {"IsNewVersionOf": "earlier", "IsPreviousVersionOf": "later"}.get(role) if isinstance(role, str) else None
+        target = urn_value(row.get("relatedIdentifier"))
+        if not relation or target is None:
+            continue
+        count += 1
+        if len(identifiers) >= MAX_LINKS:
+            continue
+        locator = f"/data/attributes/relatedIdentifiers/{i}/relatedIdentifier"
+        identifiers.append({"id": "version-identifier:" + sha(stable([did, target, relation, locator]).encode("ascii")),
+                            "target": target, "relation": relation, "locator": locator,
+                            "resolver": "datacite-urn"})
+    if identifiers:
+        scan["identifiers"] = identifiers
+        if count > len(identifiers):
+            scan["status"] = "limited"
+    return scan
+
+
+def own_urns(state, did):
+    """A relatedIdentifier is NOT an identifier of the record itself."""
+    attrs = datacite_attributes(state, did)
+    result = set()
+    if not attrs:
+        return result
+    for name, value_key, type_key in (("identifiers", "identifier", "identifierType"),
+                                        ("alternateIdentifiers", "alternateIdentifier", "alternateIdentifierType")):
+        rows = attrs.get(name)
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if isinstance(row, dict) and row.get(type_key) == "URN":
+                value = urn_value(row.get(value_key))
+                if value is not None:
+                    result.add(value)
+    return result
+
+
 def compare(old, new):
     """Structural differences under declared version order, not semantic proof."""
     old_tables, old_meta = old
@@ -413,6 +488,29 @@ def report(state):
             unresolved.append({**link, "reason": "Different structured formats; no implicit equivalence"})
             continue
         pairs.setdefault((old, new), []).append(link["id"])
+    # Non-URL identifiers are never admitted for direct fetching. They are
+    # matched only to already captured, inspected records with an explicit
+    # own-identifier declaration, and only when that match is unambiguous.
+    urn_scans = [({**link, "document_id": did, "round_id": scan["round_id"]})
+                 for did, scan in state.get("version_link_scans", {}).items()
+                 for link in scan.get("identifiers", [])]
+    if urn_scans:
+        wanted = {link["target"] for link in urn_scans}
+        index = {}
+        for did in parsed:
+            for urn in own_urns(state, did) & wanted:
+                index.setdefault(urn, []).append(did)
+        for link in urn_scans:
+            did = link["document_id"]
+            matches = index.get(link["target"], [])
+            if did not in parsed or len(matches) != 1 or matches[0] == did:
+                reason = ("Ambiguous or self-referential URN identity" if len(matches) > 1 or did in matches
+                          else "Declared URN has no captured matching DOI metadata record")
+                unresolved.append({**link, "reason": reason})
+                continue
+            target = matches[0]
+            old, new = (target, did) if link["relation"] == "earlier" else (did, target)
+            pairs.setdefault((old, new), []).append(link["id"])
     comparisons = []
     for (old, new), ids in sorted(pairs.items()):
         if (new, old) in pairs:

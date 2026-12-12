@@ -758,7 +758,8 @@ def apply(state, eid, kind, p):
         attempt["status"] = p["status"]
         attempt["reason"] = p["reason"]
     elif kind == "document_version_links_recorded":
-        fields(p, "document_id round_id status links")
+        extended = isinstance(p, dict) and "identifiers" in p
+        fields(p, "document_id round_id status links identifiers" if extended else "document_id round_id status links")
         did, rid = p["document_id"], p["round_id"]
         doc = state["documents"].get(did)
         round_ = state["orchestration_rounds"].get(rid)
@@ -769,7 +770,8 @@ def apply(state, eid, kind, p):
                 or round_ is None or round_["status"] != "running" or did in scans
                 or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}
                 or eid != did + ":version-links"
-                or {"status": p["status"], "links": p["links"]} != structured.version_links(state, did)):
+                or {k: v for k, v in p.items() if k not in {"document_id", "round_id"}} != (
+                     structured.version_scan(state, did) if extended else structured.version_links(state, did))):
             raise ValueError("Version links must match current retained source metadata")
         scans[did] = dict(p)
         for link in p["links"]:

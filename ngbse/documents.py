@@ -189,7 +189,7 @@ def retrieve_discovered(ledger, candidate_id, search_id, round_id, *, transport=
     did = receipt["document_id"]
     if (did is not None and fresh["state"]["documents"][did]["format"] == "json"
             and fresh["state"]["orchestration"].get("structured_research")):
-        scan = structured.version_links(fresh["state"], did)
+        scan = structured.version_scan(fresh["state"], did)
         ledger.append(did + ":version-links", "document_version_links_recorded",
                       {"document_id": did, "round_id": round_id, **scan}, expected_head=fresh["head"])
     return receipt
