@@ -73,6 +73,33 @@ def datacite_query(state, dids):
     return query if text_ok(query, 2000) else None
 
 
+def urn_query(state, gap, dids):
+    """Use public explicit URNs as search literals, never as fetch addresses."""
+    from .gaps import digest
+    if gap["type"] != "structured_version_unresolved" or "datacite-metadata" not in state["orchestration"]["providers"]:
+        return None
+    for link in structured.report(state)["unresolved_links"]:
+        if (link.get("resolver") != "datacite-urn" or link.get("document_id") not in dids
+                or gap["topic_key"] != "structured_version_unresolved:" + digest([link["id"]])):
+            continue
+        urn = structured.urn_value(link["target"])
+        if urn is None:
+            return None
+        query = ('(identifiers.identifier:"' + urn + '" OR alternateIdentifiers.alternateIdentifier:"' + urn
+                 + '" OR relatedIdentifiers.relatedIdentifier:"' + urn + '")')
+        known = sorted({d for src in state["sources"].values() if (d := doi_at(src["reference"])) is not None})
+        excluded = []
+        for doi in known:
+            clause = 'doi:"' + doi + '"'
+            if len(query) + len(" AND NOT (" + " OR ".join([*excluded, clause]) + ")") > 1900:
+                break
+            excluded.append(clause)
+        if excluded:
+            query += " AND NOT (" + " OR ".join(excluded) + ")"
+        return query if text_ok(query, 2000) else None
+    return None
+
+
 def lexical_query(state, gap, dids):
     # Public question, host labels, simple field identifiers; never raw values,
     # excerpts, full generic source paths or arbitrary provider commands.
@@ -120,8 +147,12 @@ def derive(state, gid):
                 or doc["format"] not in {"json", "csv"}
                 or state["attempts"][doc["attempt_id"]]["status"] not in {"observed", "partial"}):
             return None
-    query = datacite_query(state, dids)
-    producer = "productive-datacite-v1" if query else "productive-lexical-v1"
+    query = urn_query(state, gap, dids)
+    if query is not None:
+        producer = "productive-datacite-urn-v1"
+    else:
+        query = datacite_query(state, dids)
+        producer = "productive-datacite-v1" if query else "productive-lexical-v1"
     if query is None:
         query = lexical_query(state, gap, dids)
     if not text_ok(query, 2000):
@@ -135,7 +166,7 @@ def derive(state, gid):
 
 
 def providers_for(state, seed):
-    if seed is not None and seed.get("task") == "gap_discovery" and seed.get("producer") == "productive-datacite-v1":
+    if seed is not None and seed.get("task") == "gap_discovery" and seed.get("producer") in {"productive-datacite-v1", "productive-datacite-urn-v1"}:
         return ("datacite-metadata",)
     return tuple(state["orchestration"]["providers"])
 

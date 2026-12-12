@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NGBSE | Research Studio</title>
-<link rel="stylesheet" href="/studio.css">
-<script src="/studio.js" defer></script>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="brand"><div class="mark" aria-hidden="true">N</div><div><strong>NGBSE</strong><small>Gap as a Feature</small></div></div>
-  <span class="local"><i></i> Lokale onderzoeksruimte</span>
+  <span class="local" id="local-label"><i></i> Lokale onderzoeksruimte</span>
 </header>
 <main>
 <section class="intro"><p class="eyebrow">Research Studio</p><h1>Wat weten we nog niet?</h1><p>Onderzoek openbare bronnen, vergelijk versies en volg de vragen die daaruit ontstaan.</p></section>
+<form class="panel" id="host-login" hidden><label for="owner-token">Toegangssleutel eigenaar</label><input id="owner-token" type="password" autocomplete="off" required maxlength="43"><button class="primary" type="submit">Open privé-Studio</button><p class="hint">De sleutel blijft in dit tabblad. Deel hem niet.</p></form>
 <div class="workspace">
 <aside>
 <section class="panel setup">
@@ -33,7 +34,7 @@
 <button class="primary" id="start-button" type="submit">Start onderzoek</button>
 </form>
 </section>
-<section class="panel history"><h2>Bewaarde onderzoeken</h2><label for="history">Open een journaal</label><select id="history"><option value="">Nog geen onderzoeken</option></select><p class="hint">Op deze computer opgeslagen. Niet automatisch gepubliceerd.</p></section>
+<section class="panel history"><h2>Bewaarde onderzoeken</h2><label for="history">Open een journaal</label><select id="history"><option value="">Nog geen onderzoeken</option></select><p class="hint" id="storage-label">Op deze computer opgeslagen. Niet automatisch gepubliceerd.</p></section>
 </aside>
 <section class="panel results" aria-label="Onderzoeksresultaten">
 <div class="result-head"><div><p class="eyebrow">Onderzoek</p><h2 id="run-title">Nog geen onderzoek gestart</h2></div><span class="status" id="phase" role="status">Gereed</span></div>
@@ -49,6 +50,6 @@
 </div>
 </section>
 </div>
-<footer>Onderzoeksresultaten zijn waarnemingen en open vragen, geen automatisch bewezen conclusies. Research Studio · lokale ontwikkelversie.</footer>
+<footer>Onderzoeksresultaten zijn waarnemingen en open vragen, geen automatisch bewezen conclusies. <span id="footer-label">Research Studio · lokale ontwikkelversie.</span></footer>
 </main>
 </body></html>

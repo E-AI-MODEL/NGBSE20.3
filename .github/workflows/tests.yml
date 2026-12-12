@@ -19,6 +19,21 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m ngbse.providers
       - run: node --test browser/model-client.test.mjs
+  hosted-owner-test:
+    if: github.event_name == 'pull_request' && (github.head_ref == 'development/theory7-hosted-studio' || github.head_ref == 'development/urn-version-discovery')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_urn_versions.py -v
+      - run: python -m unittest discover -s tests -p test_hosted.py -v
+      - run: python -m unittest discover -s tests -p test_studio.py -v
+      - run: node --check ngbse/studio_assets/studio.js
   public-smoke:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[live-probe]')
     runs-on: ubuntu-latest
@@ -257,5 +272,127 @@ jobs:
         with:
           name: ngbse-private-runtime
           path: ${{ runner.temp }}/ngbse-private-package/
+          retention-days: 30
+          if-no-files-found: error
+
+  hosted-owner-package:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/theory7-hosted-studio'
+    needs: [tests, hosted-owner-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Package exact owner trial tree
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/ngbse-hosted-package" "$RUNNER_TEMP/ngbse-hosted-extracted"
+          git rev-parse HEAD > "$RUNNER_TEMP/ngbse-hosted-package/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/ngbse-hosted-package/source-tree.txt"
+          git archive --format=zip --prefix=ngbse-runtime/ \
+            -o "$RUNNER_TEMP/ngbse-hosted-package/ngbse-runtime.zip" HEAD \
+            ngbse/__init__.py \
+            ngbse/ballm.py \
+            ngbse/collectors.py \
+            ngbse/core.py \
+            ngbse/core_smoke.py \
+            ngbse/discovery.py \
+            ngbse/discovery_adapters.py \
+            ngbse/discovery_contract.py \
+            ngbse/discovery_smoke.py \
+            ngbse/document_contract.py \
+            ngbse/document_smoke.py \
+            ngbse/documents.py \
+            ngbse/engine.py \
+            ngbse/explore.py \
+            ngbse/gaps.py \
+            ngbse/handoff.py \
+            ngbse/handoff_smoke.py \
+            ngbse/ledger.py \
+            ngbse/model_contract.py \
+            ngbse/model_exchange.py \
+            ngbse/open_contract.py \
+            ngbse/open_smoke.py \
+            ngbse/orchestrator.py \
+            ngbse/orchestrator_smoke.py \
+            ngbse/productive.py \
+            ngbse/productive_smoke.py \
+            ngbse/providers.py \
+            ngbse/public_catalogs.py \
+            ngbse/public_smoke.py \
+            ngbse/public_transport.py \
+            ngbse/research.py \
+            ngbse/seeds.py \
+            ngbse/semantic.py \
+            ngbse/source_examples.py \
+            ngbse/structure_smoke.py \
+            ngbse/structured.py \
+            ngbse/studio.py \
+            ngbse/studio_assets/index.html \
+            ngbse/studio_assets/studio.css \
+            ngbse/studio_assets/studio.js \
+            README_RUNTIME.md \
+            docs/HOSTING.md \
+            docs/STUDIO.md \
+            docs/BALLM-CHECKPOINT.md \
+            examples/core/archive.json \
+            examples/core/current.json \
+            examples/core/method.txt \
+            examples/core/research.json \
+            scripts/hosting_probe.py \
+            ngbse/hosted.py \
+            passenger_wsgi.py \
+            hosted_admin.py \
+            docs/THEORY7-OWNER.md
+          python -m zipfile -e "$RUNNER_TEMP/ngbse-hosted-package/ngbse-runtime.zip" "$RUNNER_TEMP/ngbse-hosted-extracted"
+          (cd "$RUNNER_TEMP/ngbse-hosted-package" && sha256sum ngbse-runtime.zip > SHA256SUMS)
+      - name: Exercise extracted WSGI and actual bounded worker
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/ngbse-hosted-extracted/ngbse-runtime"
+          mkdir -m 700 "$RUNNER_TEMP/hosted-home"
+          export HOME="$RUNNER_TEMP/hosted-home"
+          python hosted_admin.py init
+          python - <<'PY'
+          from ngbse import hosted
+          from passenger_wsgi import application
+          import io, json
+          root = hosted.default_root()
+          token = hosted.token_at(root)
+          def call(path, body=None, key=token):
+              raw = b"" if body is None else json.dumps(body).encode()
+              env = {"REQUEST_METHOD": "GET" if body is None else "POST",
+                     "SCRIPT_NAME": hosted.MOUNT, "PATH_INFO": path, "QUERY_STRING": "",
+                     "HTTP_HOST": "eaimodel.nl", "wsgi.url_scheme": "https",
+                     "HTTP_X_NGBSE_TOKEN": key, "HTTP_ORIGIN": hosted.ORIGIN,
+                     "wsgi.input": io.BytesIO(raw), "CONTENT_TYPE": "application/json",
+                     "CONTENT_LENGTH": str(len(raw))}
+              status = []
+              payload = b"".join(application(env, lambda s,h: status.append(s)))
+              return int(status[0].split()[0]), json.loads(payload)
+          assert call("/api/runs", key="")[0] == 403
+          assert call("/api/runs")[0] == 200
+          code, queued = call("/api/runs", {"question":"water quality","scope":"Public owner runtime trial",
+              "providers":["datacite-metadata"],"mode":"structured","actions":2,"rounds":1,
+              "hits":1,"public":True,"model":None})
+          assert code == 202 and queued["phase"] == "queued"
+          result = hosted.run_once(root)
+          assert result["phase"] == "finished", result
+          code, inspected = call("/api/runs/" + queued["id"])
+          assert code == 200 and inspected["phase"] == "finished"
+          report = inspected["report"]
+          assert report["actions"] == 2 and len(report["documents"]) >= 1
+          assert not report["model_jobs"]
+          assert inspected["events"] and hosted.run_once(root)["phase"] == "idle"
+          print("HOSTED_PACKAGE_LIVE_WORKER_OK")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ngbse-hosted-owner-runtime
+          path: ${{ runner.temp }}/ngbse-hosted-package/
           retention-days: 30
           if-no-files-found: error
