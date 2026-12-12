@@ -157,7 +157,7 @@ def journal_path(root, rid):
     return root / (rid + ".sqlite")
 
 
-def inspect(root, rid):
+def inspect(root, rid, sites=False):
     path = journal_path(root, rid)
     with queue_db(root) as db:
         row = db.execute("SELECT phase FROM jobs WHERE id=?", (rid,)).fetchone()
@@ -179,7 +179,10 @@ def inspect(root, rid):
             if snap["head"] != r["head"]:
                 raise ValueError("Concurrent journal change")
             if phase == "finished" and r["status"] != "finished":
-                raise ValueError("Not finished")
+                hs = r.get("model_handoff", {}).get("status")
+                if not sites or hs not in ("awaiting_receipt", "awaiting_selection"):
+                    raise ValueError("Not finished")
+                result["phase"] = hs
             result["report"] = r
             result["events"] = [{k: e[k] for k in ("seq", "id", "kind", "recorded_at", "digest")}
                                 for e in snap["events"]]
@@ -235,7 +238,7 @@ def execute_claimed(root, rid, providers, transport=download_open_document):
         raise ValueError("Incomplete or unverifiable journal")
 
 
-def run_once(root):
+def run_once(root, sites=False):
     with worker_lock(root) as lock:
         if lock is None:
             return {"phase": "busy"}
@@ -246,7 +249,7 @@ def run_once(root):
         proc = None
         try:
             # Child inherits lock so a dead parent cannot cause concurrent writers.
-            proc = subprocess.Popen([sys.executable, "-m", "ngbse.hosted", "_child", rid],
+            proc = subprocess.Popen([sys.executable, "-m", "ngbse.hosted", "_sites_child" if sites else "_child", rid],
                                     cwd=Path(__file__).resolve().parents[1],
                                     env={"HOME": str(root.parent), "PATH": os.defpath},
                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -307,6 +310,158 @@ def body_at(env):
         raise Rejected("UTF-8 vereist.") from None
 
 
+# The Sites queue is separate from the owner application's queue.
+SITES_PATH = "/v1/sites"
+SITES_PROTOCOL = "ngbse-sites-v1"
+SITES_ID = re.compile("[0-9a-f]{64}")
+
+
+def sites_root(root, create=False):
+    base = private_root(root / "sites", create)
+    path = base / ".ngbse-hosted"
+    return init(path) if create else private_root(path)
+
+
+def sites_api(owner, env, providers):
+    import hashlib
+    from .studio import exact
+    from . import handoff, model_exchange
+
+    try:
+        root = sites_root(owner)
+        key = token_at(root).encode("ascii")
+    except (OSError, ValueError):
+        raise Rejected("Sites disabled", 503) from None
+    data = body_at(env)
+    exact(data, "payload signature")
+    raw, sig = data["payload"], data["signature"]
+    if (not isinstance(raw, str) or not isinstance(sig, str) or not SITES_ID.fullmatch(sig)
+            or not hmac.compare_digest(sig, hmac.digest(key, raw.encode(), "sha256").hex())):
+        raise Rejected("Invalid signature", 403)
+    req = parse_json(raw)
+    exact(req, "protocol time user op args")
+    uid, op, args = req["user"], req["op"], req["args"]
+    if (req["protocol"] != SITES_PROTOCOL or type(req["time"]) is not int
+            or abs(time.time() - req["time"]) > 60 or not isinstance(uid, str)
+            or not SITES_ID.fullmatch(uid)):
+        raise Rejected("Invalid context", 403)
+    if op == "status":
+        return {"protocol": SITES_PROTOCOL, "providers": list(providers),
+                "module_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "ballm": "manual", "budget": MAX_ACTIONS}
+    with queue_db(root) as db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS scopes(
+            id TEXT PRIMARY KEY,owner TEXT NOT NULL,request TEXT NOT NULL,
+            digest TEXT NOT NULL,UNIQUE(owner,request))""")
+        if op == "list":
+            return {"runs": [dict(row) for row in db.execute(
+                "SELECT jobs.id,updated,phase FROM jobs JOIN scopes USING(id) WHERE owner=? ORDER BY updated DESC",
+                (uid,))]}
+        if op == "create":
+            exact(args, "request config")
+            request, config = args["request"], args["config"]
+            if not isinstance(request, str) or not RUN_ID.fullmatch(request):
+                raise Rejected("Invalid request id")
+            sites_config(config, providers)
+            digest = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+            prior = db.execute("SELECT id,digest FROM scopes WHERE owner=? AND request=?", (uid, request)).fetchone()
+            if prior:
+                if prior["digest"] != digest:
+                    raise Rejected("Conflicting request", 409)
+                return {"id": prior["id"], "duplicate": True}
+            if (db.execute("SELECT COUNT(*) FROM jobs").fetchone()[0] >= MAX_RUNS
+                    or sum(f.stat().st_size for f in root.iterdir() if f.is_file() and not f.is_symlink())
+                    + MAX_FILE > MAX_STORAGE):
+                raise Rejected("Storage limit", 409)
+            rid = uuid.uuid4().hex
+            task = {"start": config}
+        else:
+            if op not in ("get", "receipt", "resume") or not isinstance(args, dict):
+                raise Rejected("Unknown operation", 404)
+            rid = args.get("id")
+            if not isinstance(rid, str) or not RUN_ID.fullmatch(rid) or not db.execute(
+                    "SELECT 1 FROM scopes WHERE id=? AND owner=?", (rid, uid)).fetchone():
+                raise Rejected("Unknown run", 404)
+            if op == "get":
+                db.commit()
+                return inspect(root, rid, sites=True)
+            row = db.execute("SELECT phase FROM jobs WHERE id=?", (rid,)).fetchone()
+            if not row or row["phase"] != "finished":
+                raise Rejected("No checkpoint", 409)
+            ledger = Ledger(journal_path(root, rid))
+            snap = ledger.read()
+            if snap["head"] != args.get("head"):
+                raise Rejected("Changed journal", 409)
+            state = snap["state"]
+            hs = handoff.status(state)
+            if op == "receipt":
+                exact(args, "id head receipt")
+                if hs["status"] != "awaiting_receipt":
+                    raise Rejected("No open request", 409)
+                try:
+                    result = model_exchange.submit(ledger, args["receipt"])
+                except (ValueError, KeyError, TypeError):
+                    raise Rejected("Invalid receipt") from None
+                return {"status": result["status"], "accepted_ids": result["accepted_ids"]}
+            exact(args, "id head selected skip")
+            skip, selected = args["skip"], args["selected"]
+            if (type(skip) is not bool or hs["status"] not in ("awaiting_receipt", "awaiting_selection")
+                    or (hs["status"] == "awaiting_receipt" and not skip)
+                    or (selected is not None and (skip or not isinstance(selected, str)
+                                                  or selected not in hs["model_candidates"]))):
+                raise Rejected("Invalid selection")
+            task = {"resume": args}
+        if db.execute("SELECT 1 FROM jobs WHERE phase IN ('queued','running')").fetchone():
+            raise Rejected("Worker busy", 409)
+        now = time.time()
+        if op == "create":
+            db.execute("INSERT INTO scopes VALUES (?,?,?,?)", (rid, uid, request, digest))
+            db.execute("INSERT INTO jobs VALUES (?,?,?,?,?)", (rid, now, now, "queued", json.dumps(task)))
+        else:
+            db.execute("UPDATE jobs SET body=?,phase='queued',updated=? WHERE id=?", (json.dumps(task), now, rid))
+        db.commit()
+        return {"id": rid, "phase": "queued"}
+
+
+def sites_config(body, providers):
+    c = configuration(body, providers)
+    if (len(body["providers"]) > MAX_PROVIDERS or body["actions"] > MAX_ACTIONS
+            or body["rounds"] > MAX_ROUNDS or body["hits"] > MAX_HITS
+            or (body["model"] and (body["model"]["runtime"] != "external"
+                                   or body["model"]["max_jobs"] != 1))):
+        raise Rejected("Sites limit exceeded")
+    return c
+
+
+def sites_execute(root, rid, providers, transport=download_open_document):
+    from .orchestrator import resume
+    with queue_db(root) as db:
+        row = db.execute("SELECT body FROM jobs WHERE id=? AND phase='running'", (rid,)).fetchone()
+    if not row:
+        raise ValueError("Missing claim")
+    task = parse_json(row["body"])
+    path = journal_path(root, rid)
+    if "start" in task:
+        if path.exists() or path.is_symlink():
+            raise ValueError("Existing journal")
+        config = sites_config(task["start"], providers)
+        ledger = Ledger.create(path)
+        result = execute(ledger, **config, open_transport=transport)
+    else:
+        args = task["resume"]
+        ledger = Ledger(path)
+        snap = ledger.read()
+        if args["head"] != snap["head"]:
+            raise ValueError("Stale resume")
+        order = snap["state"]["orchestration"]["model_handoff"]["provider_order"]
+        result = resume(ledger, providers={p: providers[p] for p in order},
+                        selected_candidate=args["selected"], skip_model=args["skip"], open_transport=transport)
+    if report(ledger) != result or (result["status"] != "finished" and
+                                    result.get("model_handoff", {}).get("status") != "awaiting_receipt"):
+        raise ValueError("Incomplete checkpoint")
+
+
 def make_application(root=None, providers=None):
     """No initialization on import or unauthenticated request."""
     providers = trial_providers() if providers is None else dict(providers)
@@ -336,6 +491,8 @@ def make_application(root=None, providers=None):
                 expected = token_at(private)
             except (OSError, ValueError):
                 raise Rejected("Eigenaarstest nog niet geconfigureerd.", 503) from None
+            if path == SITES_PATH and method == "POST":
+                return response(start, 200, sites_api(private, env, providers))
             supplied = env.get("HTTP_X_NGBSE_TOKEN", "")
             if not TOKEN.fullmatch(supplied) or not hmac.compare_digest(supplied, expected):
                 raise Rejected("Ongeldige toegangssleutel.", 403)
@@ -358,12 +515,20 @@ def make_application(root=None, providers=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Private hosted NGBSE owner trial")
-    parser.add_argument("command", choices=["init", "run-once", "_child"])
+    parser.add_argument("command", choices=["init", "run-once", "_child", "sites-init", "sites-once", "_sites_child"])
     parser.add_argument("id", nargs="?")
     args = parser.parse_args()
     root = default_root()
     os.umask(0o077)
-    if args.command == "init":
+    if args.command == "sites-init":
+        sites_root(private_root(root), True)
+        print("Private Sites queue initialized. No key printed.")
+    elif args.command == "sites-once":
+        print(json.dumps(run_once(sites_root(private_root(root)), sites=True)))
+    elif args.command == "_sites_child":
+        resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_FILE, MAX_FILE))
+        sites_execute(private_root(root), args.id, trial_providers())
+    elif args.command == "init":
         init(root)
         print("Private owner configuration ready. Do not share owner-token.txt.")
     elif args.command == "run-once":
