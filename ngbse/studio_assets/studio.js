@@ -154,6 +154,7 @@ if(hosted){
  $("host-login").hidden=false;$("local-label").textContent="Eigenaarstest op Theory7";
  $("storage-label").textContent="Privé opgeslagen op de server. Niet automatisch gepubliceerd.";
  $("footer-label").textContent="Research Studio · afgeschermde hostingproef.";
+ $("providers").querySelector(".hint").textContent="Kies openbare zoekroutes. DataCite-routes delen dezelfde index; ze zijn geen onafhankelijk bewijs. Alle zoek- en bronacties tellen mee in hetzelfde budget. Gebruik bij meerdere routes een gewone onderzoeksvraag, geen indexspecifieke zoeksyntax.";
  $("ballm-settings").hidden=true;$("ballm").checked=false;
  $("actions").max=6;$("actions").value=6;$("rounds").max=2;$("hits").max=2;$("hits").value=2;
  updateButtons();
