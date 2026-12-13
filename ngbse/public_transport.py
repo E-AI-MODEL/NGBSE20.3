@@ -61,6 +61,7 @@ def public_address(host):
         if (family not in {socket.AF_INET, socket.AF_INET6} or not ip.is_global
                 or ip.is_multicast or ip.is_reserved or ip.is_loopback
                 or ip.is_link_local or ip.is_unspecified
+                or getattr(ip, "is_site_local", False)
                 or getattr(ip, "ipv4_mapped", None) is not None
                 or getattr(ip, "scope_id", None) is not None):
             raise Blocked("Non-public DNS result")
