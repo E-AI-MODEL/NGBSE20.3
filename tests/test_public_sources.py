@@ -132,6 +132,22 @@ class TransportTests(unittest.TestCase):
         resolve.return_value = [public]
         self.assertEqual(public_address("data.example.org"), (public[0], public[1], public[2], public[4]))
 
+    @patch("ngbse.public_transport.socket.getaddrinfo")
+    def test_dns_ipv6_nonpublic_rejected(self, resolve):
+        public = (socket.AF_INET6, socket.SOCK_STREAM, socket.IPPROTO_TCP, "",
+                  ("2606:4700:4700::1111", 443, 0, 0))
+        for host in ("fec0::1", "fd00::1", "fe80::1", "::1", "ff02::1", "::", "::ffff:8.8.8.8"):
+            private = (socket.AF_INET6, socket.SOCK_STREAM, socket.IPPROTO_TCP, "",
+                       (host, 443, 0, 0))
+            for answers in ([private], [public, private]):
+                with self.subTest(host=host, mixed=len(answers) > 1):
+                    resolve.return_value = answers
+                    with self.assertRaises(Blocked):
+                        public_address("data.example.org")
+        resolve.return_value = [public]
+        self.assertEqual(public_address("data.example.org"),
+                         (public[0], public[1], public[2], public[4]))
+
     @patch("ngbse.public_transport.PinnedHTTPS")
     def test_redirect_is_blocked_without_following(self, connection):
         conn = connection.return_value
