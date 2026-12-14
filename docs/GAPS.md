@@ -10,10 +10,14 @@ This first deterministic detector inspects a replayed local Evidence Ledger. It 
 | expected_coverage / evidence / method / observability / temporal | Explicit expectation is not met by recorded versions of the required field | No assumption about an arbitrary field or unregistered source |
 | version_conflict | Same declared origin, record, field and normalized version timestamp, different recorded values | No selection of the correct value |
 | temporal_change | Adjacent unambiguous versions in that exact declared series differ | No exact event time, causal explanation or guarantee about changes between snapshots |
-| claim_evidence | Recorded claim has no supporting relation | Not a falsehood verdict; counterevidence and context remain visible |
-| claim_conflict | Explicit support and contradiction for the same claim | Relations are declarations, not semantic verification |
+| claim_evidence | No supporting field link and no currently accepted supporting passage assessment | Not a falsehood verdict; counterevidence and context remain visible |
+| document_support_unverified | Accepted supporting passage assessment exists, without a supporting field link | Recorded document judgment, not verified evidence or automatic closure |
+| claim_conflict | Explicit opposing field relations, or opposing relations across field links and accepted passage assessments | Relations are declarations, not semantic verification |
+| document_review_conflict / document_review_insufficient | Opposing or explicitly insufficient currently accepted passage assessments | Review judgments do not establish truth |
 | provenance_unknown | Linked evidence has no declared origin | Unknown is not independent |
 | shared_origin | Multiple supporting source references share one declared origin | A source count is not corroboration |
+
+The latest review status determines whether a passage assessment contributes. Missing support and reviewed but unverified support are distinct current signals. Counterevidence, unknown provenance and shared source lineage remain visible across both tracks; the historical journal is not rewritten. Document judgments never become field-observation links or permission to execute a task.
 
 A successful later attempt for the same query removes the current access signal; the earlier failure is still stored. A no-result search does not create an automatic absence claim or gap. Explicit expectations can surface a missing observation even after no-result or partial searches. Generated observations and out-of-mode fixtures are not used in structured comparison; unverified records may yield a question about their recorded values, never proof of authenticity. Equal snapshots produce no detected change, not proof of no intermediate changes.
 
