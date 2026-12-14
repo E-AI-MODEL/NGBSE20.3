@@ -145,46 +145,82 @@ def detect(snapshot):
                 "Adjacent recorded versions differ; this is not the exact real-world event time or proof of its cause.",
                 ids, source_ids(obs, ids)))
 
-    # 4. Claims and their explicit evidence relations. Context is not support.
+    # 4. Field links and reviewed document judgments are separate evidence
+    # tracks. A reviewed passage can supply recorded support, not verified truth.
     by_claim = defaultdict(lambda: defaultdict(list))
     for link in s["links"]:
         by_claim[link["claim_id"]][link["relation"]].append(link["observation_id"])
+    reviewed = defaultdict(list)
+    for aid, assessment in s["document_assessments"].items():
+        reviews = s["document_reviews"].get(aid)
+        if reviews and reviews[-1]["status"] == "accepted":
+            reviewed[assessment["claim_id"]].append((aid, assessment))
+
+    def document_refs(assessments, only_sources=None):
+        basis, sources = set(), set()
+        for aid, assessment in assessments:
+            for pid in assessment["passage_ids"]:
+                sid = s["documents"][s["passages"][pid]["document_id"]]["source_id"]
+                if only_sources is None or sid in only_sources:
+                    basis.update((aid, pid))
+                    sources.add(sid)
+        return sorted(basis), sources
+
     for cid, claim in sorted(s["claims"].items()):
         links = by_claim[cid]
         support = links["supports"]
         counter = links["contradicts"]
         context = links["context"]
+        accepted = reviewed[cid]
+        doc_support = [(aid, a) for aid, a in accepted if a["relation"] == "supports"]
+        doc_counter = [(aid, a) for aid, a in accepted if a["relation"] == "contradicts"]
+        doc_support_refs, doc_support_sources = document_refs(doc_support)
+        doc_evidence_refs, doc_evidence_sources = document_refs(doc_support + doc_counter)
         all_ids = sorted(set(support + counter + context))
         sources = source_ids(s["observations"], all_ids)
-        if not support:
+        if not support and not doc_support:
+            doc_refs, doc_sources = document_refs(accepted)
             out.append(candidate(
                 "claim_evidence", cid,
                 f"What recorded evidence would support or refute claim {cid}?",
                 "A traceable observation linked to the specific claim, including counterevidence where relevant",
                 f"Recorded {claim['type']} has no supporting evidence link. This does not make the claim false.",
-                [cid, *all_ids], sources))
-        if support and counter:
+                [cid, *all_ids, *doc_refs], sources | doc_sources))
+        elif not support:
+            out.append(candidate(
+                "document_support_unverified", cid,
+                f"What further evidence would verify the reviewed passage support for claim {cid}?",
+                "Independent or reproducible evidence appropriate to the claim, with source and extraction limits",
+                "Accepted passage assessments record support, but remain reviewed judgments, not verified claim links.",
+                [cid, *doc_support_refs], doc_support_sources))
+        mixed_conflict = bool((support and doc_counter) or (counter and doc_support))
+        if support and counter or mixed_conflict:
+            extra_refs = doc_evidence_refs if mixed_conflict else []
+            extra_sources = doc_evidence_sources if mixed_conflict else set()
+            rationale = ("Field links and reviewed passage judgments contain opposing relations. Neither track establishes truth."
+                         if mixed_conflict else
+                         "Both support and counterevidence were recorded. Relations are declared, not independently validated.")
             out.append(candidate(
                 "claim_conflict", cid,
                 f"Can the supporting and contradicting observations for claim {cid} be reconciled?",
                 "A comparison of original evidence, scope, definitions, versions and relevant conditions",
-                "Both support and counterevidence were recorded. Relations are declared, not independently validated.",
-                [cid, *support, *counter], source_ids(s["observations"], support + counter)))
-        evidence_sources = source_ids(s["observations"], support + counter)
+                rationale, [cid, *support, *counter, *extra_refs],
+                source_ids(s["observations"], support + counter) | extra_sources))
+        evidence_sources = source_ids(s["observations"], support + counter) | doc_evidence_sources
         unknown = {sid for sid in evidence_sources if s["sources"][sid]["origin"] is None}
         if unknown:
             ids = [oid for oid in support + counter if s["observations"][oid]["source_id"] in unknown]
+            doc_unknown_refs, _ = document_refs(doc_support + doc_counter, unknown)
             out.append(candidate(
                 "provenance_unknown", cid,
                 f"What is the underlying origin of the evidence with unknown provenance for claim {cid}?",
                 "An original source or a documented unresolved source lineage",
                 "An evidence relation lacks a declared origin; unknown is not independent.",
-                [cid, *ids], unknown))
-        supporting_sources = source_ids(s["observations"], support)
+                [cid, *ids, *doc_unknown_refs], unknown))
+        supporting_sources = source_ids(s["observations"], support) | doc_support_sources
         known_origins = {s["sources"][sid]["origin"] for sid in supporting_sources
                          if s["sources"][sid]["origin"] is not None}
-        # Only flag the concrete shared-lineage situation, not the ordinary
-        # presence of one source or evidence of several unverified origins.
+        # Same-lineage references are not separate confirmations across either track.
         if len(supporting_sources) > 1 and len(known_origins) == 1 and all(
                 s["sources"][sid]["origin"] is not None for sid in supporting_sources):
             out.append(candidate(
@@ -192,14 +228,11 @@ def detect(snapshot):
                 f"Do the cited sources for claim {cid} contain any separate underlying observation?",
                 "Original-source lineage; independent observations only if relevant to the claim",
                 "Multiple supporting source references have the same declared origin; they are not separate confirmations by count.",
-                [cid, *support], supporting_sources))
+                [cid, *support, *doc_support_refs], supporting_sources))
 
-    # Reviewed passage assessments are still recorded judgments, not verified
-    # claim links. Keep conflicting judgments and insufficiency visible.
+    # Reviewed passage disagreements and explicit insufficiency remain visible.
     for cid in sorted(s["claims"]):
-        assessed = [(aid, a) for aid, a in s["document_assessments"].items()
-                    if a["claim_id"] == cid and s["document_reviews"].get(aid)
-                    and s["document_reviews"][aid][-1]["status"] == "accepted"]
+        assessed = reviewed[cid]
         relations = {a["relation"] for _, a in assessed}
         for rule, condition, rationale in (
                 ("document_review_conflict", {"supports", "contradicts"} <= relations,
@@ -210,11 +243,10 @@ def detect(snapshot):
                 continue
             relevant = [(aid, a) for aid, a in assessed if a["relation"] in
                         ({"supports", "contradicts"} if rule == "document_review_conflict" else {"insufficient"})]
-            pids = {pid for _, a in relevant for pid in a["passage_ids"]}
-            sources = {s["documents"][s["passages"][pid]["document_id"]]["source_id"] for pid in pids}
+            basis, sources = document_refs(relevant)
             out.append(candidate(rule, cid, f"What evidence can clarify the passage assessment for claim {cid}?",
                                  "Relevant source passages with scope, method and counterevidence",
-                                 rationale, [cid, *[aid for aid, _ in relevant], *pids], sources))
+                                 rationale, [cid, *basis], sources))
 
     # Structured differences and alignment uncertainty are productive questions,
     # not verified changes in the world. Exact source payloads remain available.
