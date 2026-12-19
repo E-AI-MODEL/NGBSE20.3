@@ -1,5 +1,11 @@
 # NGBSE | Gap as a Feature
 
+> **Start here:** [Canon](docs/CANON.md) · [Kernel boundary](docs/KERNEL.md) · [Longitudinal experiment](docs/EXPERIMENT-LONGITUDINAL.md)
+>
+> This is the one living laboratory of the BALLM / NGBSE / Shadowseed line.
+> Shadowseed Pro is the frozen research archive. Model output is a proposal,
+> never evidence or authority.
+
 A domain-independent research instrument for finding, investigating and retaining gaps in knowledge.
 
 This private development workspace has a historical repository name, not a product version. Earlier implementations and the Shadowseed research record remain intact.
