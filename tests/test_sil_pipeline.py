@@ -37,7 +37,8 @@ def run(tmp, name="run", world=None, cfg=None, model=True, previous=None, arm="n
         if not model:
             os.environ.pop("ANTHROPIC_API_KEY", None)
         pipe = P.Pipeline(cfg or config(), Path(tmp) / name, reference=reference, transport=world,
-                          model_transport=world if model else None, previous=previous, arm=arm, sleep=lambda s: None)
+                          model_transport=world if model else None, doc_transport=getattr(world, "document", None),
+                          previous=previous, arm=arm, sleep=lambda s: None)
         result = pipe.run()
     return pipe, result, world
 
@@ -312,7 +313,8 @@ class PipelineTests(unittest.TestCase):
             self.assertNotIn(bad, queries)
         hosts = {c[1] for c in self.world.calls}
         self.assertTrue(hosts <= {"api.github.com", "raw.githubusercontent.com", "api.osv.dev", "services.nvd.nist.gov",
-                                  "cveawg.mitre.org", "api.first.org", "api.anthropic.com"}, hosts)
+                                  "cveawg.mitre.org", "api.first.org", "api.anthropic.com",
+                                  "logging.apache.org"}, hosts)  # the last one is a configured re-check, not page content
         self.assertEqual(self.snap["state"]["run"]["max_calls"], config()["budgets"]["max_actions"])
 
     def test_no_duplicate_actions(self):
@@ -335,6 +337,46 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(sil010["observed_dates"], {"0.02099": ["2026-10-01"], "0.70288": ["2026-10-29", "2026-10-30"]})
         self.assertEqual(sil010["windows_requested"], ["2026-10-30", "2026-10-19"])  # one bounded step back
         self.assertTrue(any("revision" in m["statement"] for m in self.result["categories"]["model_change_candidates"]))
+
+    def test_register_rechecks_with_predicates(self):
+        rows = {(r["case"], r.get("channel"), r["identifier"]): r for r in self.result["reproduction"]}
+        armeria = rows[("SIL-003", "nvd-api", "CVE-2021-43795")]
+        self.assertEqual(armeria["status"], "confirmed")
+        self.assertIn('null,null,null,"1.13.4"', armeria["checks"][0]["excerpt"])
+        self.assertTrue(armeria["capture"])
+        self.assertEqual(rows[("SIL-004", "github-api", "GHSA-7rjr-3q55-vv33")]["status"], "confirmed")
+        self.assertEqual(rows[("SIL-004", "nvd-api", "CVE-2021-45046")]["status"], "confirmed")
+        page = rows[("SIL-004", "web-document", "https://logging.apache.org/security.html")]
+        self.assertEqual(page["status"], "confirmed")
+        self.assertEqual(len(page["raw_sha256"]), 64)
+        history = rows[("SIL-007", "nvd-history", "CVE-2026-7210")]
+        self.assertEqual(history["status"], "confirmed")
+        self.assertIn("2026-07-27T17:35:08.880000+00:00", history["checks"][0]["excerpt"])
+        # Instructions inside the page are data: the window stays as configured.
+        self.assertEqual(self.result["window"]["window_days"], 30)
+
+    def test_nvd_times_without_offset_are_utc_by_documentation(self):
+        vers = self.pipe.obs[("CVE-2021-43795", "nvd-api")]
+        self.assertEqual(vers[-1]["version_at"], "2024-11-21T06:28:51.493000+00:00")
+        self.assertIn("zero offset from UTC", vers[-1]["meta"]["timezone_basis"])
+        self.assertFalse(any(n.get("channel") == "nvd-api" for n in self.result["categories"]["negative_results"]
+                             if n.get("kind") == "undated_representation"))
+        # Other sources still refuse to guess a zone.
+        self.assertIsNone(S.iso("2026-07-27T17:35:08.880"))
+
+    def test_predicate_mismatch_is_reported_not_hidden(self):
+        cfg = config()
+        cfg["reproduction"] = [{"case": "SIL-003", "identifier": "CVE-2021-43795", "channel": "nvd-api",
+                                "register_claim": "test", "expect_entry": {"cpe_ranges": ["\"9.9.9\""]}},
+                               {"case": "SIL-004", "url": "https://logging.apache.org/missing.html",
+                                "channel": "web-document", "register_claim": "test",
+                                "expect_contains": {"text": ["2.12.3"]}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            _, result, _ = run(tmp, "mismatch", cfg=cfg, model=False)
+        rows = {r["channel"]: r for r in result["reproduction"]}
+        self.assertEqual(rows["nvd-api"]["status"], "nuanced_or_refuted")
+        self.assertEqual(rows["web-document"]["status"], "not_observed")
+        self.assertEqual(rows["web-document"]["retrieval_status"], "unreachable")
 
     def test_outputs_written(self):
         d = self.pipe.dir

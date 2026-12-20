@@ -67,6 +67,17 @@ def iso(value):
         return None
 
 
+NVD_TZ_BASIS = ("NVD API documentation (https://nvd.nist.gov/developers/start-here): all datetime objects use the "
+                "ISO-8601 format with zero offset from UTC")
+
+
+def nvd_time(value):
+    """NVD omits the offset but documents UTC. Only NVD routes use this; other tz-less times stay undated."""
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?", value.strip()):
+        return iso(value.strip() + "+00:00")
+    return iso(value)
+
+
 def identifiers(text):
     if not isinstance(text, str):
         return []
@@ -324,10 +335,13 @@ def nvd_fields(cve):
     cwes = sorted({d.get("value") for w in cve.get("weaknesses") or [] for d in (w or {}).get("description") or []
                    if isinstance(d, dict) and d.get("value")})
     f["cwes"] = ",".join(c for c in cwes if c.startswith("CWE-")) or None
-    cpes = sorted({m.get("criteria") for c in cve.get("configurations") or [] for n in (c or {}).get("nodes") or []
-                   for m in (n or {}).get("cpeMatch") or [] if isinstance(m, dict) and m.get("criteria")})
-    f["cpe_criteria"] = cpes
-    f["published_at"] = iso(cve.get("published"))
+    matches = [m for c in cve.get("configurations") or [] for n in (c or {}).get("nodes") or []
+               for m in (n or {}).get("cpeMatch") or [] if isinstance(m, dict) and m.get("criteria")]
+    f["cpe_criteria"] = sorted({m["criteria"] for m in matches})
+    f["cpe_ranges"] = sorted(([m["criteria"], m.get("versionStartIncluding"), m.get("versionStartExcluding"),
+                               m.get("versionEndIncluding"), m.get("versionEndExcluding"), m.get("vulnerable")]
+                              for m in matches), key=canonical)
+    f["published_at"] = nvd_time(cve.get("published"))
     return f
 
 
@@ -500,8 +514,9 @@ class Routes:
             if rows:
                 c = rows[0].get("cve") or {}
                 reps.append(Representation(cve, "nvd", "nvd-api", f"https://nvd.nist.gov/vuln/detail/{cve}",
-                                           "NVD CVE API 2.0", iso(c.get("lastModified")), nvd_fields(c),
-                                           cap.sha256, cap.url, published_at=iso(c.get("published"))))
+                                           "NVD CVE API 2.0", nvd_time(c.get("lastModified")), nvd_fields(c),
+                                           cap.sha256, cap.url, published_at=nvd_time(c.get("published")),
+                                           meta={"timezone_basis": NVD_TZ_BASIS}))
         return cap, reps
 
     def nvd_history(self, cve):
@@ -513,7 +528,7 @@ class Routes:
         if cap.status == "observed":
             for row in cap.json().get("cveChanges") or []:
                 ch = (row or {}).get("change") or {}
-                events.append({"event": ch.get("eventName"), "created": iso(ch.get("created")),
+                events.append({"event": ch.get("eventName"), "created": nvd_time(ch.get("created")),
                                "source": ch.get("sourceIdentifier"),
                                "types": sorted({(d or {}).get("type") for d in ch.get("details") or [] if (d or {}).get("type")})})
         return cap, events

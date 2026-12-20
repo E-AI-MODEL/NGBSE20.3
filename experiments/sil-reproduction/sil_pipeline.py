@@ -140,7 +140,7 @@ def replay(config_path, journal, *, now, days=30, proposals=()):
 # ====================================================================== pipeline
 
 class Pipeline:
-    def __init__(self, cfg, run_dir, *, reference=None, transport=None, model_transport=None, arm="ngbse",
+    def __init__(self, cfg, run_dir, *, reference=None, transport=None, model_transport=None, doc_transport=None, arm="ngbse",
                  previous=None, clock=None, sleep=time.sleep, resume=False):
         if arm not in {"ngbse", "notes"}:
             raise ValueError("arm must be 'ngbse' or 'notes'")
@@ -150,6 +150,7 @@ class Pipeline:
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         self.sleep = sleep
         self.model_transport = model_transport
+        self.doc_transport = doc_transport
         self.state_path = self.dir / "run-state.json"
         b = cfg["budgets"]
         if resume:
@@ -233,6 +234,9 @@ class Pipeline:
                 self.done.add(("lookup", m.group(1), m.group(2)))
         for search in s["discovery_searches"].values():
             self.done.add(("search", search["provider"], search["query"]))
+        for a in s["attempts"].values():
+            if "document_format" in a and a["source_id"] in s["sources"]:
+                self.done.add(("document", s["sources"][a["source_id"]]["reference"]))
         # Explicit interruption accounting: pending actions are closed as interrupted, never re-run.
         for aid, a in s["attempts"].items():
             if a["status"] == "pending" and "document_format" not in a and "loop_id" not in a:
@@ -315,7 +319,7 @@ class Pipeline:
                 self.negatives.append({"kind": "undated_representation", "identifier": rep.identifier, "channel": rep.channel})
                 continue
             version = {"version_at": rep.version_at, "published_at": rep.published_at, "event_at": rep.event_at,
-                       "meta": {k: v for k, v in rep.meta.items() if k in {"commit", "commit_date", "commit_message", "path", "html_url", "series_points", "series", "type", "references"}},
+                       "meta": {k: v for k, v in rep.meta.items() if k in {"commit", "commit_date", "commit_message", "path", "html_url", "series_points", "series", "type", "references", "timezone_basis"}},
                        "url": rep.url, "capture": rep.capture_sha256, "fields": {}}
             for name, value in sorted(rep.fields.items()):
                 if value is None and name not in NULL_MEANINGFUL:
@@ -963,7 +967,28 @@ class Pipeline:
                                 "reason": "does the party's history show data ingestion of this identifier", "priority": 3})
         return out
 
+    def document(self, url, *, reason):
+        """A reviewed static-path web page, fetched as a native document attempt (html extraction)."""
+        key = ("document", url)
+        if key in self.done or "web-document" not in self.cfg["allowed_categories"] or not self.can_act():
+            return None
+        endpoint = S.document_endpoint(url)
+        self.done.add(key)
+        if endpoint is None:
+            self.negatives.append({"kind": "document_not_addressable", "url": url})
+            return None
+        sid = self.source(url, endpoint.host, endpoint.host)
+        kwargs = {"transport": self.doc_transport} if self.doc_transport is not None else {}
+        self.fetcher.requests += 1
+        result = documents.retrieve_public(self.ledger, sid, endpoint, format="html", basis=["run"],
+                                           allowed_sources=(sid,), **kwargs)
+        self.trace.append({"round": self.round, "task": "document", "target": url, "status": result["status"],
+                           "attempt": result["attempt_id"], "reason": reason})
+        return result
+
     def execute(self, task):
+        if task["kind"] == "document":
+            return self.document(task["url"], reason=task.get("reason", ""))
         if task["kind"] == "lookup":
             return self.lookup(task["route"], task["target"], gap_id=task.get("gap_id"), reason=task.get("reason", ""),
                                published_at=task.get("published_at"))
@@ -1084,7 +1109,12 @@ class Pipeline:
                 tasks.append({"kind": "search", "provider": prov, "query": picked[0][1] + " vulnerability advisory", "basis": ["run"],
                               "reason": "web discovery beyond GitHub", "priority": 2})
         for rep in self.cfg.get("reproduction", []):
-            route = {"github-api": "advisory", "nvd-api": "nvd", "epss-api": "epss-date"}.get(rep["channel"])
+            if rep["channel"] == "web-document":
+                tasks.append({"kind": "document", "url": rep["url"], "reason": f"reproduction {rep['case']}",
+                              "priority": 2, "reproduction": rep})
+                continue
+            route = {"github-api": "advisory", "nvd-api": "nvd", "epss-api": "epss-date",
+                     "nvd-history": "nvd-history"}.get(rep["channel"])
             target = rep["identifier"] + ("@" + rep["date"] if route == "epss-date" else "")
             if route:
                 tasks.append({"kind": "lookup", "route": route, "target": target, "reason": f"reproduction {rep['case']}",
@@ -1136,7 +1166,7 @@ class Pipeline:
     def run_tasks(self, tasks):
         seen, ordered = set(), []
         for t in sorted(tasks, key=lambda t: (t.get("priority", 9), t.get("order", 50), t.get("provider", t.get("route", "")), str(t.get("query", t.get("target"))))):
-            k = (t["kind"], t.get("route") or t.get("provider"), t.get("target") or t.get("query"))
+            k = (t["kind"], t.get("route") or t.get("provider"), t.get("target") or t.get("query") or t.get("url"))
             if k in seen or k in self.done:
                 continue
             seen.add(k)
@@ -1153,17 +1183,19 @@ class Pipeline:
                     deferred.append(self._task_label(t, "history_cap"))
                     continue
                 history += 1
-            self.execute(t)
+            result = self.execute(t)
             executed.append(self._task_label(t, "executed"))
             self._save()
             if t.get("reproduction"):
-                self._check_reproduction(t["reproduction"])
+                self._check_reproduction(t["reproduction"], result)
             if self.arm == "notes":
                 self.notes.append(f"Looked at {t.get('target') or t.get('query')}")
         return executed, deferred
 
-    def _check_reproduction(self, rep):
+    def _check_reproduction(self, rep, result=None):
         channel = rep["channel"]
+        if any(k in rep for k in ("expect_entry", "expect_contains", "expect_absent")):
+            return self._check_predicates(rep, result)
         if rep.get("expect_values"):
             versions = self.obs.get((rep["identifier"], channel), [])
             series = next((v["meta"].get("series") for v in versions if v.get("meta", {}).get("series")), None)
@@ -1216,8 +1248,58 @@ class Pipeline:
                                   "mismatches": mismatches, "observations": [x[1] for x in v["fields"].values()][:8],
                                   "url": v["url"]})
 
+    def _check_predicates(self, rep, result):
+        """Deterministic register re-checks against the full captured representation."""
+        ident, channel = rep.get("identifier"), rep["channel"]
+        observed, source = None, {}
+        if channel == "web-document":
+            doc_id = (result or {}).get("document_id") if isinstance(result, dict) else None
+            if doc_id:
+                doc = self.ledger.read()["state"]["documents"][doc_id]
+                observed = {"text": doc["text"]}
+                source = {"url": rep["url"], "raw_sha256": doc["raw_sha256"], "document": doc_id,
+                          "extraction": doc["extractor"], "truncated": doc["truncated"]}
+            elif isinstance(result, dict):
+                source = {"url": rep["url"], "retrieval_status": result.get("status")}
+        elif channel == "nvd-history":
+            entry = next((v for v in reversed(self.obs.get((ident, "nvd-history"), [])) if v.get("events")), None)
+            if entry:
+                observed = {"events": entry["events"]}
+                source = {"url": entry["url"], "capture": entry["capture"]}
+        else:
+            reps = result[1] if isinstance(result, tuple) and len(result) == 2 and result[1] else []
+            r = next((x for x in reps if x.identifier == ident and x.channel == channel), None)
+            if r is not None:
+                observed = dict(r.fields)
+                source = {"url": r.url, "capture": r.capture_sha256, "version_at": r.version_at}
+        row = {"case": rep["case"], "identifier": ident or rep.get("url"), "channel": channel,
+               "register_claim": rep["register_claim"], **source}
+        if observed is None:
+            self.reproduction.append({**row, "status": "not_observed",
+                                      "detail": f"No {channel} representation retrieved in this run"})
+            return
+        checks, ok = [], True
+        for kind in ("expect_entry", "expect_contains", "expect_absent"):
+            for field, parts in (rep.get(kind) or {}).items():
+                value = observed.get(field)
+                if kind == "expect_entry":
+                    items = value if isinstance(value, list) else []
+                    hits = [S.canonical(x) for x in items if all(p in S.canonical(x) for p in parts)]
+                    passed, excerpt = bool(hits), (hits[0] if hits else None)
+                else:
+                    text = value if isinstance(value, str) else S.canonical(value)
+                    found = [p for p in parts if p in text]
+                    passed = (len(found) == len(parts)) if kind == "expect_contains" else not found
+                    pos = text.find(parts[0]) if parts and parts[0] in text else -1
+                    excerpt = text[max(0, pos - 120): pos + 240] if pos >= 0 else None
+                checks.append({"predicate": kind, "field": field, "parts": parts, "passed": passed,
+                               "excerpt": (excerpt or "")[:400] or None})
+                ok = ok and passed
+        self.reproduction.append({**row, "status": "confirmed" if ok else "nuanced_or_refuted", "checks": checks,
+                                  "mismatches": {} if ok else {c["field"]: c["parts"] for c in checks if not c["passed"]}})
+
     def _task_label(self, t, status):
-        return {k: t.get(k) for k in ("kind", "route", "provider", "target", "query", "gap_id", "reason", "priority") if t.get(k) is not None} | {"status": status}
+        return {k: t.get(k) for k in ("kind", "route", "provider", "target", "query", "url", "gap_id", "reason", "priority") if t.get(k) is not None} | {"status": status}
 
     def notes_tasks(self):
         """Control arm: fixed iteration over tracked identifiers, no gaps, seeds, carry or BALLM."""
@@ -1380,6 +1462,7 @@ class Pipeline:
         return {"run_id": self.dir.name, "arm": self.arm, "window": self.window.manifest(), "stop_reason": self.stop_reason,
                 "budgets": self.budget_state(), "rounds": self.round, "categories": cats,
                 "counts": {k: len(v) for k, v in cats.items()},
+                "reproduction": self.reproduction,
                 "tracked_identifiers": len(self.ids), "parties": len(self.parties), "claims": len(self.claims),
                 "trace": self.trace, "agenda": self.agenda, "model": self.model_log, "interrupted": self.interrupted,
                 "carry": {"previous": getattr(self, "carry_meta", None), "out_entries": len(carry["entries"]) if carry else 0,

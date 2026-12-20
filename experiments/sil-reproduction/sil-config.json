@@ -157,6 +157,66 @@
         "0.70288"
       ],
       "source_note": "CVE identifier taken from dossier v1.7 (chapter 6); the v3.0 register does not name it"
+    },
+    {
+      "case": "SIL-003",
+      "identifier": "CVE-2021-43795",
+      "channel": "nvd-api",
+      "register_claim": "NVD lists Armeria versions before 1.13.4 without a lower bound",
+      "expect_entry": {
+        "cpe_ranges": [
+          "linecorp:armeria",
+          "null,null,null,\"1.13.4\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "identifier": "GHSA-7rjr-3q55-vv33",
+      "channel": "github-api",
+      "register_claim": "The reviewed GitHub advisory identifies 2.12.2 as the Java 7 fixed release for CVE-2021-45046",
+      "expect_entry": {
+        "affected": [
+          "log4j-core",
+          "\"2.12.2\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "identifier": "CVE-2021-45046",
+      "channel": "nvd-api",
+      "register_claim": "NVD identifies 2.12.2 as a fixed-release boundary for CVE-2021-45046",
+      "expect_entry": {
+        "cpe_ranges": [
+          "apache:log4j",
+          "\"2.12.2\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "url": "https://logging.apache.org/security.html",
+      "channel": "web-document",
+      "register_claim": "Apache's security page names 2.12.3 as the Java 7 fixed version for CVE-2021-45046",
+      "expect_contains": {
+        "text": [
+          "CVE-2021-45046",
+          "2.12.3"
+        ]
+      }
+    },
+    {
+      "case": "SIL-007",
+      "identifier": "CVE-2026-7210",
+      "channel": "nvd-history",
+      "register_claim": "NVD recorded a CPE configuration change for CVE-2026-7210 on 27 July 2026 at 17:35:08.880 UTC",
+      "expect_entry": {
+        "events": [
+          "2026-07-27T17:35:08.88",
+          "CPE Configuration"
+        ]
+      }
     }
   ],
   "known_inventory": [
