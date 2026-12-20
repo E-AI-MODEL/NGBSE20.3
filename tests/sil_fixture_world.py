@@ -29,7 +29,15 @@ def api_adv(gid, cve, sev, vec, updated, published, eco, name, epss):
             "nvd_published_at": None, "withdrawn_at": None}
 
 
-def osv_doc(gid, cve, sev, vec, modified, published, name):
+def osv_doc(gid, cve, sev, vec, modified, published, name, refs=(), last_known=None):
+    doc = _osv_doc(gid, cve, sev, vec, modified, published, name)
+    doc["references"] = [{"type": "WEB", "url": u} for u in refs]
+    if last_known:
+        doc["affected"][0]["database_specific"] = {"last_known_affected_version_range": last_known}
+    return doc
+
+
+def _osv_doc(gid, cve, sev, vec, modified, published, name):
     return {"schema_version": "1.4.0", "id": gid, "modified": modified, "published": published,
             "aliases": [cve] if cve else [], "summary": f"Issue in {name}",
             "severity": [{"type": "CVSS_V3", "score": vec}],
@@ -64,8 +72,10 @@ class World:
             path_for(A3, p3): [("e" * 40, "2026-12-19T07:00:05Z", "Advisory Database Sync")],
         }
         self.raw = {
-            ("a" * 40, path_for(A1, p1)): osv_doc(A1, C1, "HIGH", V_NEW, "2026-12-18T09:00:00Z", p1, "left-pad-x"),
-            ("b" * 40, path_for(A1, p1)): osv_doc(A1, C1, "MODERATE", V_OLD, "2026-03-02T10:00:00Z", p1, "left-pad-x"),
+            ("a" * 40, path_for(A1, p1)): osv_doc(A1, C1, "HIGH", V_NEW, "2026-12-18T09:00:00Z", p1, "left-pad-x",
+                                                  refs=("https://github.com/pypa/advisory-database/tree/main/vulns/left-pad-x/PYSEC-2026-777.yaml",)),
+            ("b" * 40, path_for(A1, p1)): osv_doc(A1, C1, "MODERATE", V_OLD, "2026-03-02T10:00:00Z", p1, "left-pad-x",
+                                                  last_known="<= 1.9.9"),
             ("c" * 40, path_for(A2, p2)): osv_doc(A2, C2, "MODERATE", V_OLD, "2026-12-10T08:00:00Z", p2, "foo-lib"),
             ("d" * 40, path_for(A2, p2)): osv_doc(A2, C2, "MODERATE", V_OLD, "2025-07-01T10:00:00Z", p2, "foo-lib"),
             ("e" * 40, path_for(A3, p3)): osv_doc(A3, None, "LOW", V_OLD, "2026-12-19T07:00:00Z", p3, "org.bar:baz"),
@@ -86,6 +96,9 @@ class World:
         if host == "api.osv.dev":
             if path == f"/v1/vulns/{A1}":  # stale copy: still the old severity, modified before the change
                 return self.ok(osv_doc(A1, C1, "MODERATE", V_OLD, "2026-12-01T00:00:00Z", "2026-03-02T10:00:00Z", "left-pad-x"))
+            if path == "/v1/vulns/PYSEC-2026-777":
+                doc = osv_doc("PYSEC-2026-777", C1, None, None, "2026-12-18T12:00:00Z", "2026-12-18T12:00:00Z", "left-pad-x")
+                return self.ok(doc)
             if path == f"/v1/vulns/{A2}":
                 return self.ok(osv_doc(A2, C2, "MODERATE", V_OLD, "2026-12-10T09:00:00Z", "2025-07-01T10:00:00Z", "foo-lib"))
             return self.miss()

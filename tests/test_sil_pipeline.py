@@ -121,6 +121,7 @@ class TransportAndSourceSafetyTests(unittest.TestCase):
     def test_identifier_extraction_is_strict(self):
         text = "see GHSA-2345-6789-cfgh and CVE-2026-11111; ignore GHSA-aaaa-bbbb-cccc and CVE-26-1"
         self.assertEqual(S.identifiers(text), ["CVE-2026-11111", "GHSA-2345-6789-cfgh"])
+        self.assertEqual(S.OSV_ID.findall("vulns/x/PYSEC-2026-777.yaml RHSA-2024:1234 DSA-5678-1 GO-2024"), ["PYSEC-2026-777", "RHSA-2024:1234", "DSA-5678-1"])
 
     def test_term_gatekeeper(self):
         self.assertEqual(P.gatekeep_terms("Is it stale? Search: stale advisory severity"), "stale advisory severity")
@@ -270,6 +271,16 @@ class PipelineTests(unittest.TestCase):
             self.assertIn(key, f)
         self.assertEqual(f["provenance"][0]["gap_type"], "expected_temporal")
 
+    def test_change_classes_and_reference_linked_record(self):
+        f = self.result["categories"]["new_current_findings"][0]
+        self.assertIn("affected_db_specific", f["observed_change"])      # removed upper-bound field is a semantic change
+        self.assertIn("references", f["observed_change"])
+        rev = next(iter(self.pipe.revisions.values()))
+        self.assertEqual(rev["change_classes"], ["linkage", "semantic"])
+        self.assertIn("pypa/advisory-database", self.pipe.parties)       # party discovered from the record itself
+        s = self.snap["state"]
+        self.assertTrue(any(a["query"] == "lookup:osv:PYSEC-2026-777" for a in s["attempts"].values()))
+
     def test_metadata_only_update_and_open_single_version(self):
         neg = self.result["categories"]["negative_results"]
         self.assertTrue(any(n.get("kind") == "metadata_only_update" and n["identifier"] == A2 for n in neg))
@@ -347,8 +358,12 @@ class FailureBudgetAndResumeTests(unittest.TestCase):
 
     def test_unreachable_source_becomes_access_gap(self):
         pipe, result, world = run(self.tmp.name, world=World(fail_hosts={"api.osv.dev"}), model=False)
-        osv_calls = [c for c in world.calls if c[1] == "api.osv.dev"]
-        self.assertEqual(len(osv_calls), 2)  # one controlled retry, no more
+        per_url = {}
+        for c in world.calls:
+            if c[1] == "api.osv.dev":
+                per_url[c[2]] = per_url.get(c[2], 0) + 1
+        self.assertTrue(per_url)
+        self.assertEqual(set(per_url.values()), {2})  # each request: one controlled retry, no more
         self.assertTrue(any(q["category"] == "missing_access" for q in result["categories"]["open_questions"]))
         self.assertTrue(any("api.osv.dev" in x for x in result["categories"]["limitations"]))
 

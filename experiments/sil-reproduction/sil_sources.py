@@ -23,6 +23,7 @@ from ngbse.discovery import SearchResult
 from ngbse.discovery_contract import safe_url
 
 GHSA = re.compile(r"\bGHSA(?:-[23456789cfghjmpqrvwx]{4}){3}\b")
+OSV_ID = re.compile(r"\b(?:(?:PYSEC|GO|RUSTSEC|DLA|DSA|USN|BIT|CGA|MAL|ALSA|ALBA|ALEA|GSD)-\d+(?:-\d+)+|RHSA-\d{4}:\d+)\b")
 CVE = re.compile(r"\bCVE-\d{4}-\d{4,7}\b")
 REPO = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
 JSON_TYPES = {"application/json", "application/vnd.github+json"}
@@ -297,6 +298,14 @@ def osv_fields(d):
                 events.append(canonical(e))
         affected.append([pkg.get("ecosystem"), pkg.get("name"), sorted(events)])
     f["affected_events"] = sorted(affected, key=canonical)
+    f["affected_db_specific"] = sorted((canonical([(a.get("package") or {}).get("name"), a.get("database_specific")])
+                                        for a in d.get("affected") or [] if isinstance(a, dict) and a.get("database_specific")))
+    refs = sorted({f"{r.get('type')} {r.get('url')}" for r in d.get("references") or [] if isinstance(r, dict) and r.get("url")})
+    f["references"] = refs
+    f["references_count"] = str(len(refs))
+    f["aliases"] = ",".join(aliases) or None
+    f["summary"] = (d.get("summary") or "")[:300] or None
+    f["details_sha"] = sha((d.get("details") or "").encode("utf-8")) if d.get("details") else None
     f["published_at"] = iso(d.get("published"))
     f["github_reviewed_at"] = iso(ds.get("github_reviewed_at"))
     f["nvd_published_at"] = iso(ds.get("nvd_published_at"))
@@ -461,18 +470,20 @@ class Routes:
                 f"https://github.com/github/advisory-database/blob/main/{path}", "github/advisory-database (git)",
                 iso(d.get("modified")), osv_fields(d), raw.sha256, raw.url,
                 published_at=iso(d.get("published")), event_at=c["date"],
-                meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path}))
+                meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path,
+                      "references": sorted({r.get("url") for r in d.get("references") or [] if isinstance(r, dict) and r.get("url")})[:80]}))
         return cap, commits, reps
 
     # OSV ----------------------------------------------------------------
     def osv(self, vid):
-        if not (GHSA.fullmatch(vid) or CVE.fullmatch(vid)):
+        if not (GHSA.fullmatch(vid) or CVE.fullmatch(vid) or OSV_ID.fullmatch(vid)):
             return None, []
         cap = self.f.get("api.osv.dev", f"/v1/vulns/{vid}")
         reps = []
         if cap.status == "observed":
             d = cap.json()
-            origin = "osv:github-advisory-database" if vid.startswith("GHSA") else "osv"
+            origin = ("osv:github-advisory-database" if vid.startswith("GHSA") else
+                      "osv:" + vid.split("-", 1)[0].lower() if OSV_ID.fullmatch(vid) else "osv")
             reps.append(Representation(vid, origin, "osv-api", f"https://api.osv.dev/v1/vulns/{vid}", "OSV.dev API",
                                        iso(d.get("modified")), osv_fields(d), cap.sha256, cap.url,
                                        published_at=iso(d.get("published"))))

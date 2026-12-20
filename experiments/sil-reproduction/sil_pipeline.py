@@ -51,7 +51,11 @@ STATUS = {"observed": "observed", "no_result": "no_result", "blocked": "blocked"
           "rate_limited": "rate_limited", "error": "error", "not_configured": "not_configured",
           "budget_exhausted": "not_configured"}
 NULL_MEANINGFUL = {"withdrawn_at"}
-NON_SUBSTANTIVE = {"published_at", "github_reviewed_at", "nvd_published_at", "adp_containers", "cna_updated_at"}
+NON_SUBSTANTIVE = {"published_at", "github_reviewed_at", "adp_containers", "cna_updated_at"}
+CHANGE_CLASS = {"severity": "semantic", "cvss_v3_vector": "semantic", "cvss_v4_vector": "semantic", "cwes": "semantic",
+                "withdrawn_at": "semantic", "affected_events": "semantic", "affected_db_specific": "semantic", "cve_id": "linkage",
+                "aliases": "linkage", "references": "linkage", "references_count": "linkage", "nvd_published_at": "linkage",
+                "summary": "content", "details_sha": "content"}
 TERM = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+/\"-]{1,98}[A-Za-z0-9\"]")
 CARRY_EXPIRY_RUNS = 3
 
@@ -180,6 +184,7 @@ class Pipeline:
         self.notes = []          # control-arm plain notes
         self.carry = {}          # key -> carried entry
         self.interrupted = []
+        self.pending = []        # tasks produced by analysis (not by a gap) for the next round
         self.empty_rounds = 0
         self.stop_reason = None
         self.src_by_ref = {}
@@ -310,7 +315,7 @@ class Pipeline:
                 self.negatives.append({"kind": "undated_representation", "identifier": rep.identifier, "channel": rep.channel})
                 continue
             version = {"version_at": rep.version_at, "published_at": rep.published_at, "event_at": rep.event_at,
-                       "meta": {k: v for k, v in rep.meta.items() if k in {"commit", "commit_date", "commit_message", "path", "html_url", "series_points", "series", "type"}},
+                       "meta": {k: v for k, v in rep.meta.items() if k in {"commit", "commit_date", "commit_message", "path", "html_url", "series_points", "series", "type", "references"}},
                        "url": rep.url, "capture": rep.capture_sha256, "fields": {}}
             for name, value in sorted(rep.fields.items()):
                 if value is None and name not in NULL_MEANINGFUL:
@@ -346,7 +351,7 @@ class Pipeline:
         return cid
 
     def track(self, ident, via, **info):
-        if not (S.GHSA.fullmatch(ident) or S.CVE.fullmatch(ident)):
+        if not (S.GHSA.fullmatch(ident) or S.CVE.fullmatch(ident) or S.OSV_ID.fullmatch(ident)):
             return
         row = self.ids.setdefault(ident, {"first_round": self.round, "via": via})
         for k, v in info.items():
@@ -379,7 +384,9 @@ class Pipeline:
         elif route == "advisory":
             ref, pub, origin = f"https://api.github.com/advisories/{ident}", "GitHub Advisory Database (REST API)", "github-advisory-database"
         elif route == "osv":
-            ref, pub, origin = f"https://api.osv.dev/v1/vulns/{ident}", "OSV.dev API", ("osv:github-advisory-database" if ident.startswith("GHSA") else "osv")
+            ref, pub, origin = f"https://api.osv.dev/v1/vulns/{ident}", "OSV.dev API", (
+                "osv:github-advisory-database" if ident.startswith("GHSA") else
+                "osv:" + ident.split("-", 1)[0].lower() if S.OSV_ID.fullmatch(ident) else "osv")
         elif route == "nvd":
             ref, pub, origin = f"https://nvd.nist.gov/vuln/detail/{ident}", "NVD CVE API 2.0", "nvd"
         elif route == "nvd-history":
@@ -667,12 +674,34 @@ class Pipeline:
                                        "detail": "Two dated versions differ only in non-substantive metadata", "freshness": fresh})
                 continue
             obs_ids = [new["fields"][f][1] for f in changed if f in new["fields"]] + [old["fields"][f][1] for f in changed if f in old["fields"]]
-            self.revisions[key] = {"identifier": ident, "changed": changed, "change_at": (new.get("meta") or {}).get("commit_date"),
+            added_refs = sorted(set((new.get("meta") or {}).get("references") or []) - set((old.get("meta") or {}).get("references") or []))
+            classes = sorted({CHANGE_CLASS.get(f, "other") for f in changed})
+            self._linked_records(ident, added_refs, (new.get("meta") or {}).get("commit_date"), obs_ids)
+            self.revisions[key] = {"identifier": ident, "changed": changed, "change_classes": classes, "added_references": added_refs[:20], "change_at": (new.get("meta") or {}).get("commit_date"),
                                    "version_at": new["version_at"], "previous_version_at": old["version_at"],
                                    "commit": (new.get("meta") or {}).get("commit"), "commit_message": (new.get("meta") or {}).get("commit_message"),
                                    "previous_commit": (old.get("meta") or {}).get("commit"), "published_at": new.get("published_at"),
                                    "observations": obs_ids, "freshness": fresh, "round": self.round,
                                    "url": new["url"]}
+
+    def _linked_records(self, ident, added_refs, date, obs_ids):
+        """References added by a revision can name records in other databases: a relation documented
+        by the publisher's own record (not inferred from product names). Followed up via OSV when possible."""
+        for url in added_refs:
+            linked = sorted((set(S.OSV_ID.findall(url)) | set(S.GHSA.findall(url)) | set(S.CVE.findall(url))) - {ident, self.alias.get(ident)})
+            m = re.match(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/", url)
+            party = m.group(1) if m else (re.match(r"https://([^/]+)/", url + "/").group(1))
+            if party in self.cfg["publisher_repos"]:
+                continue
+            p = self.parties.setdefault(party, {"first_round": self.round, "via": "reference added by a revision", "evidence": [],
+                                                "in_initial_inventory": any(k in party.lower() for k in self.cfg["known_inventory"])})
+            p["evidence"].append({"url": url, "date": date, "ids": [ident] + linked, "kind": "reference_added"})
+            for lid in linked:
+                self.track(lid, f"linked from {ident}")
+                self.claim("relation", f"{ident} added a reference to {lid} ({url}) in a revision dated {date}. The publisher's record now "
+                           f"links the two; whether their contents agree is not established.", obs_ids[:2])
+                self.pending.append({"kind": "lookup", "route": "osv", "target": lid, "reason": f"record linked from {ident} by a recent revision",
+                                     "priority": 1})
 
     def compare(self):
         for edge in self.cfg["lineage_edges"]:
@@ -891,7 +920,7 @@ class Pipeline:
             for ident in records:
                 cve = ident if S.CVE.fullmatch(ident) else self.alias.get(ident)
                 ghsa = ident if S.GHSA.fullmatch(ident) else self.alias.get(ident)
-                pri = 1
+                pri = 1 if CHANGE_CLASS.get(field) == "semantic" else 2  # semantic changes are followed first
                 if ghsa:
                     out.append({"kind": "lookup", "route": "osv", "target": ghsa, "gap_id": gap.id, "basis": basis,
                                 "reason": f"downstream copy of changed {field}", "priority": pri})
@@ -1071,6 +1100,8 @@ class Pipeline:
                 plan, current, tasks, decisions = self.derive_tasks()
                 tasks += self.carry_reassess()
                 tasks += self.ballm(current)
+                tasks += self.pending
+                self.pending = []
                 self.agenda.append({"round": self.round, "plan_id": plan["plan_id"], "gap_decisions": decisions})
             before = len(self.ledger.read()["state"]["observations"])
             executed, deferred = self.run_tasks(tasks)

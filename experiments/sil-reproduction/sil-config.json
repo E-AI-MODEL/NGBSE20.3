@@ -12,7 +12,7 @@
     "max_requests": 260,
     "max_model_calls": 2,
     "max_runtime_seconds": 1500,
-    "max_tasks_per_round": 14,
+    "max_tasks_per_round": 20,
     "initial_advisories": 12,
     "history_lookups": 8,
     "issue_reads_per_search": 2,
