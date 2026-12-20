@@ -1,0 +1,14 @@
+2026-12-08 catalog 2026.12.07 count 1815 sha256 970b63d8886466ef
+2026-12-11 catalog 2026.12.11 count 1826 sha256 efe803f6ad8c0da7
+  2026-12-08->2026-12-11: new=11 removed=[] revised=[('CVE-2026-145693', ['notes']), ('CVE-2026-72898', ['knownRansomwareCampaignUse'])]
+  count-triggered importer imports: True; new-ID-only misses revisions: 2, removals: 0
+2026-12-15 catalog 2026.12.15 count 1828 sha256 fcc812c1421b9012
+  2026-12-11->2026-12-15: new=2 removed=[] revised=[('CVE-2023-20867', ['knownRansomwareCampaignUse']), ('CVE-2025-54309', ['knownRansomwareCampaignUse'])]
+  count-triggered importer imports: True; new-ID-only misses revisions: 2, removals: 0
+2026-12-17 catalog 2026.12.17 count 1853 sha256 22aede28b1f50d97
+  2026-12-15->2026-12-17: new=25 removed=[] revised=[]
+  count-triggered importer imports: True; new-ID-only misses revisions: 0, removals: 0
+2026-12-18 catalog 2026.12.18 count 1861 sha256 995789d1d2691cf7
+  2026-12-17->2026-12-18: new=10 removed=['CVE-2026-80325', 'CVE-2026-80326'] revised=[]
+  count-triggered importer imports: True; new-ID-only misses revisions: 0, removals: 2
+retrieved 2026-12-20T18:59:48.967497+00:00
