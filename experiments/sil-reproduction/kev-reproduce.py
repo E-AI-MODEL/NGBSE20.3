@@ -9,10 +9,12 @@ def fetch(sha):
 prev=None;prev_label=None
 for label,sha in SNAPS:
     raw,d=fetch(sha);rec={v['cveID']:v for v in d['vulnerabilities']}
-    print(label,'catalog',d['catalogVersion'],'count',d['count'],'sha256',hashlib.sha256(raw).hexdigest()[:16])
-    if prev:
+    print(label,'catalog',d['catalogVersion'],'count',d['count'],'sha256',hashlib.sha256(raw).hexdigest())
+    if len(rec) != len(d['vulnerabilities']) or len(rec) != d['count']:
+        raise ValueError('Duplicate IDs or inconsistent catalog count')
+    if prev is not None:
         new=sorted(set(rec)-set(prev));gone=sorted(set(prev)-set(rec))
-        changed=[(k,[f for f in rec[k] if rec[k].get(f)!=prev[k].get(f)]) for k in set(rec)&set(prev) if rec[k]!=prev[k]]
+        changed=[(k,[f for f in sorted(set(rec[k]) | set(prev[k])) if f not in rec[k] or f not in prev[k] or rec[k][f]!=prev[k][f]]) for k in sorted(set(rec)&set(prev)) if rec[k]!=prev[k]]
         count_triggered = d['count']!=prev_count
         print(f'  {prev_label}->{label}: new={len(new)} removed={gone} revised={changed}')
         print(f'  count-triggered importer imports: {count_triggered}; new-ID-only misses revisions: {len(changed)}, removals: {len(gone)}')
