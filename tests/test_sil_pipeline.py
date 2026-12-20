@@ -443,6 +443,24 @@ class FailureBudgetAndResumeTests(unittest.TestCase):
         self.assertEqual([r["source_id"] for r in result["rejected"]], ["epss-after"])  # after the reference time
 
 
+class CiPilotFetchTests(unittest.TestCase):
+    def test_log_decoding_handles_bom_and_timestamps(self):
+        import base64, gzip, hashlib, runpy
+        mod = runpy.run_path(str(DIR / "fetch_ci_pilot.py"))
+        data = gzip.compress(b"x" * 500)
+        digest = hashlib.sha256(data).hexdigest()
+        b64 = base64.encodebytes(data).decode().splitlines()
+        lines = [f"2026-12-20T22:21:31.1234567Z {digest}  sil-pilot.tgz", "2026-12-20T22:21:31.1Z SIL-PILOT-TGZ-BEGIN"]
+        lines += [("\ufeff" if i == 1 else "") + f"2026-12-20T22:21:31.22{i}Z {line}" for i, line in enumerate(b64)]
+        lines.append("2026-12-20T22:21:32.0000000Z SIL-PILOT-TGZ-END")
+        got, h = mod["extract"]("\n".join(lines))
+        self.assertEqual((got, h), (data, digest))
+        with self.assertRaises(ValueError):
+            mod["extract"]("\n".join(lines).replace(digest, "0" * 64))
+        with self.assertRaises(ValueError):
+            mod["extract"]("no block here")
+
+
 class ModelRuntimeTests(unittest.TestCase):
     def test_missing_key_is_not_configured(self):
         with mock.patch.dict(os.environ, {}, clear=True):
