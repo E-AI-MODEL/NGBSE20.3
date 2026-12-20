@@ -187,6 +187,149 @@ def download_document(endpoint, format):
     return _worker(["--document", endpoint.host, endpoint.path, format])
 
 
+API_TYPES = {"application/json", "application/vnd.github+json", "text/plain", "application/geo+json"}
+API_HEADERS = ("link", "x-ratelimit-remaining", "x-ratelimit-reset", "retry-after",
+               "last-modified", "etag", "date")
+API_MAX_BODY = 1_000_000
+QUERY_LIMIT = 4096
+
+
+@dataclass(frozen=True)
+class ApiReply:
+    status: str
+    body: bytes | None = None
+    media_type: str | None = None
+    headers: tuple = ()
+    http_status: int | None = None
+
+
+def _api_spec_ok(spec):
+    try:
+        Endpoint(spec["host"], spec["path"])
+        params = spec.get("params", [])
+        if (spec.get("method") not in {"GET", "POST"} or not isinstance(params, list)
+                or any(not isinstance(p, list) or len(p) != 2 or not all(isinstance(x, (str, int)) for x in p)
+                       for p in params)
+                or len(urlencode([tuple(p) for p in params])) > QUERY_LIMIT):
+            return False
+        auth = spec.get("auth")
+        if auth is not None and (not isinstance(auth, list) or len(auth) != 2
+                                 or auth[0] not in {"Authorization", "x-api-key"}
+                                 or not isinstance(auth[1], str) or not auth[1]
+                                 or any(ord(ch) < 33 and ch != " " for ch in auth[1])):
+            return False
+        extra = spec.get("extra_headers", [])
+        if (not isinstance(extra, list) or any(
+                not isinstance(h, list) or len(h) != 2 or h[0] not in {"anthropic-version", "X-GitHub-Api-Version"}
+                or not isinstance(h[1], str) for h in extra)):
+            return False
+        body = spec.get("body")
+        return body is None or (spec["method"] == "POST" and isinstance(body, str) and len(body) <= API_MAX_BODY)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def api_once(spec):
+    """One pinned HTTPS GET/POST to a reviewed API host; no redirects or proxy.
+
+    Credentials and request bodies arrive via the worker's stdin, never argv.
+    Only a fixed allowlist of response headers is returned (pagination/rate/version).
+    """
+    if not _api_spec_ok(spec):
+        return ApiReply("blocked")
+    connection = None
+    try:
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        connection = PinnedHTTPS(spec["host"], port=443, timeout=SOCKET_TIMEOUT, context=context)
+        params = [tuple(p) for p in spec.get("params", [])]
+        target = spec["path"] + ("?" + urlencode(params) if params else "")
+        accepted = set(spec.get("accept") or API_TYPES) & (API_TYPES | {"application/json"})
+        headers = {"User-Agent": "NGBSE-research/1 (https://eaimodel.nl/ngbse/)",
+                   "Accept": ", ".join(sorted(accepted)), "Accept-Encoding": "identity",
+                   "Connection": "close"}
+        for name, value in spec.get("extra_headers", []):
+            headers[name] = value
+        if spec.get("auth"):
+            headers[spec["auth"][0]] = spec["auth"][1]
+        body = spec.get("body")
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        connection.request(spec["method"], target, body=body.encode("utf-8") if body is not None else None,
+                           headers=headers)
+        response = connection.getresponse()
+        status = response.status
+        kept = tuple((h, response.getheader(h)) for h in API_HEADERS if response.getheader(h) is not None)
+        if status == 429 or (status == 403 and response.getheader("x-ratelimit-remaining") == "0"):
+            return ApiReply("rate_limited", headers=kept, http_status=status)
+        if status in {401, 403} or 300 <= status < 400:
+            return ApiReply("blocked", headers=kept, http_status=status)
+        if status in {404, 410}:
+            return ApiReply("no_result", headers=kept, http_status=status)
+        if status in {408} or 500 <= status < 600:
+            return ApiReply("unreachable", headers=kept, http_status=status)
+        if status != 200:
+            return ApiReply("error", headers=kept, http_status=status)
+        encoding = (response.getheader("Content-Encoding") or "identity").lower().strip()
+        mime = (response.getheader("Content-Type") or "").split(";", 1)[0].strip().lower()
+        if encoding != "identity" or mime not in accepted:
+            return ApiReply("error", headers=kept, http_status=status)
+        data = response.read(MAX_BYTES + 1)
+        if not data or len(data) > MAX_BYTES:
+            return ApiReply("error", headers=kept, http_status=status)
+        return ApiReply("observed", data, mime, kept, status)
+    except Blocked:
+        return ApiReply("blocked")
+    except (TimeoutError, OSError):
+        return ApiReply("unreachable")
+    except (http.client.HTTPException, ValueError, UnicodeError):
+        return ApiReply("error")
+    finally:
+        if connection is not None:
+            connection.close()
+
+
+API_EXIT = {"observed": 0, "blocked": 10, "rate_limited": 11, "unreachable": 12, "error": 13, "no_result": 14}
+API_EXIT_STATUS = {code: status for status, code in API_EXIT.items()}
+
+
+def api_request(method, host, path, *, params=(), accept=None, auth=None, body=None, extra_headers=()):
+    """Bounded worker call for a reviewed JSON API route (query parameters allowed).
+
+    The spec, including any credential, is passed on stdin. The worker inherits no
+    environment variables (no ambient proxy or cookies). A secret is never returned.
+    """
+    import json as _json
+    spec = {"method": method, "host": host, "path": path,
+            "params": [[str(k), v if isinstance(v, int) else str(v)] for k, v in params],
+            "accept": sorted(accept) if accept else None,
+            "auth": list(auth) if auth else None, "body": body,
+            "extra_headers": [list(h) for h in extra_headers]}
+    if not _api_spec_ok(spec):
+        return ApiReply("blocked")
+    worker = Path(__file__).resolve()
+    env = {name: os.environ[name] for name in ("SystemRoot", "WINDIR") if name in os.environ}
+    try:
+        result = subprocess.run([sys.executable, "-I", str(worker), "--api"],
+                                input=_json.dumps(spec).encode("utf-8"),
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                timeout=WALL_TIMEOUT, check=False, env=env)
+    except (subprocess.TimeoutExpired, OSError):
+        return ApiReply("unreachable")
+    status = API_EXIT_STATUS.get(result.returncode, "error")
+    header, separator, data = result.stdout.partition(b"\n")
+    try:
+        meta = _json.loads(header.decode("utf-8")) if separator else {}
+    except (UnicodeError, ValueError):
+        return ApiReply("error")
+    kept = tuple((str(k), str(v)) for k, v in meta.get("headers", []) if k in API_HEADERS)
+    if status != "observed":
+        return ApiReply(status, headers=kept, http_status=meta.get("http_status"))
+    if not data or len(data) > MAX_BYTES or meta.get("media") not in API_TYPES:
+        return ApiReply("error")
+    return ApiReply("observed", data, meta["media"], kept, meta.get("http_status"))
+
+
 def valid_search(query, limit):
     return (isinstance(query, str) and 0 < len(query) <= 2000 and bool(query.strip())
             and not any(ord(ch) < 32 or ord(ch) == 127 for ch in query)
@@ -205,7 +348,24 @@ def download_wikipedia(query, limit):
     return _worker(["--wikipedia", query, str(limit)])
 
 
+def _api_main():
+    import json as _json
+    try:
+        spec = _json.loads(sys.stdin.buffer.read(API_MAX_BODY + 65_536).decode("utf-8"))
+        reply = api_once(spec) if isinstance(spec, dict) else ApiReply("blocked")
+    except (ValueError, UnicodeError):
+        reply = ApiReply("blocked")
+    meta = {"media": reply.media_type, "headers": [list(h) for h in reply.headers],
+            "http_status": reply.http_status}
+    sys.stdout.buffer.write(_json.dumps(meta).encode("utf-8") + b"\n")
+    if reply.status == "observed":
+        sys.stdout.buffer.write(reply.body)
+    sys.exit(API_EXIT[reply.status])
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 2 and sys.argv[1] == "--api":
+        _api_main()
     try:
         if len(sys.argv) == 4 and sys.argv[1] == "--datacite":
             query, limit = sys.argv[2], int(sys.argv[3])
