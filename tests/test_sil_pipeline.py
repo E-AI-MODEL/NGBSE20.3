@@ -387,6 +387,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(missing["status"], "not_observed")
         self.assertEqual(missing["retrieval_status"], "unreachable")
 
+    def test_report_handles_standalone_lineage_difference(self):
+        r = json.loads(json.dumps(self.result))
+        r["categories"]["new_current_findings"].append({
+            "id": "SIL-x-099", "type": "lineage_difference", "identifier": "CVE-2026-0001", "field": "cvss31_secondary",
+            "upstream": "cve-record", "downstream": "nvd", "timing": "persistence_candidate",
+            "review": {"level": "observed_information_difference", "freshness": {"status": "current"}}})
+        report = P.render_report(r)
+        self.assertIn("cve-record → nvd persistence_candidate", report)
+        self.assertEqual(P.lineage_count(r["categories"]["new_current_findings"][-1]), 1)
+
     def test_outputs_written(self):
         d = self.pipe.dir
         for name in ("result.json", "report.md", "carry.json", "run-state.json", "captures/manifest.json"):

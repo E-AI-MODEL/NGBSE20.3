@@ -1515,6 +1515,19 @@ def gatekeep_terms(question):
     return terms
 
 
+def downstream_text(f):
+    """Revision findings carry a list of downstream comparisons; a lineage difference names one route."""
+    d = f.get("downstream")
+    if isinstance(d, list):
+        return "; ".join(f"{x['downstream']} {x['timing']}" for x in d)
+    return f"{f.get('upstream')} → {d} {f.get('timing', '')}".strip() if d else ""
+
+
+def lineage_count(f):
+    d = f.get("downstream")
+    return len(d) if isinstance(d, list) else (1 if d else 0)
+
+
 def render_report(r):
     c = r["categories"]
     lines = [f"# SIL research run {r['run_id']} ({r['arm']} arm)", "",
@@ -1536,7 +1549,7 @@ def render_report(r):
     fmt_f = lambda f: (f"**{f['id']}** {f.get('event') or (f.get('identifier', '') + ' ' + f.get('field', ''))} — level "
                        f"`{f['review']['level']}`, freshness `{f['review']['freshness']['status']}`"
                        + (f", event {f.get('event_date')}" if f.get("event_date") else "")
-                       + (f". Downstream: " + "; ".join(f"{d['downstream']} {d['timing']}" for d in f.get('downstream', [])) if f.get("downstream") else "")
+                       + (f". Downstream: {downstream_text(f)}" if f.get("downstream") else "")
                        + (f". Positive controls: {len(f.get('positive_controls', []))}" if f.get("positive_controls") is not None else "")
                        + (f". Timing: {f['timing']}" if f.get("timing") else ""))
     block("New current findings", c["new_current_findings"], fmt_f)
@@ -1572,7 +1585,7 @@ def compare_arms(run_dirs):
             "requests": r["budgets"]["requests_used"], "runtime_seconds": r["budgets"]["runtime_seconds"],
             "identifiers_examined": r["tracked_identifiers"], "parties_with_identifier_evidence": r["parties"],
             "current_findings": r["counts"]["new_current_findings"], "candidate_findings": r["counts"]["candidate_findings"],
-            "lineage_differences": sum(len(f.get("downstream", [])) for f in r["categories"]["new_current_findings"]
+            "lineage_differences": sum(lineage_count(f) for f in r["categories"]["new_current_findings"]
                                        + r["categories"]["candidate_findings"]) + sum(1 for f in r["categories"]["candidate_findings"] + r["categories"]["historical_material"] if f.get("type") == "lineage_difference"),
             "open_questions_retained": r["counts"]["open_questions"],
             "empty_searches": sum(1 for t in trace if t.get("task") == "search" and t["status"] == "no_result"),
