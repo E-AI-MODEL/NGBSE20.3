@@ -308,7 +308,9 @@ class PipelineTests(unittest.TestCase):
     def test_reproduction_track_and_model_challenge(self):
         confirmed = {r["case"]: r for r in self.result["categories"]["confirmed_prior_findings"]}
         self.assertIn("SIL-009", confirmed)
-        self.assertEqual(confirmed["SIL-010"]["observed_dates"], {"0.02099": ["2026-10-20", "2026-10-21"], "0.70288": ["2026-10-29", "2026-10-30"]})
+        sil010 = confirmed["SIL-010"]
+        self.assertEqual(sil010["observed_dates"], {"0.02099": ["2026-10-01"], "0.70288": ["2026-10-29", "2026-10-30"]})
+        self.assertEqual(sil010["windows_requested"], ["2026-10-30", "2026-10-19"])  # one bounded step back
         self.assertTrue(any("revision" in m["statement"] for m in self.result["categories"]["model_change_candidates"]))
 
     def test_outputs_written(self):

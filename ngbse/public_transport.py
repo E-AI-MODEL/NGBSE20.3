@@ -201,6 +201,7 @@ class ApiReply:
     media_type: str | None = None
     headers: tuple = ()
     http_status: int | None = None
+    detail: str | None = None
 
 
 def _api_spec_ok(spec):
@@ -236,7 +237,7 @@ def api_once(spec):
     Only a fixed allowlist of response headers is returned (pagination/rate/version).
     """
     if not _api_spec_ok(spec):
-        return ApiReply("blocked")
+        return ApiReply("blocked", detail="request_spec_rejected")
     connection = None
     try:
         context = ssl.create_default_context()
@@ -279,11 +280,13 @@ def api_once(spec):
             return ApiReply("error", headers=kept, http_status=status)
         return ApiReply("observed", data, mime, kept, status)
     except Blocked:
-        return ApiReply("blocked")
-    except (TimeoutError, OSError):
-        return ApiReply("unreachable")
+        return ApiReply("blocked", detail="dns_non_public_address")
+    except ssl.SSLError:
+        return ApiReply("unreachable", detail="tls_error")
+    except (TimeoutError, OSError) as exc:
+        return ApiReply("unreachable", detail="network_" + type(exc).__name__)
     except (http.client.HTTPException, ValueError, UnicodeError):
-        return ApiReply("error")
+        return ApiReply("error", detail="protocol_error")
     finally:
         if connection is not None:
             connection.close()
@@ -306,7 +309,7 @@ def api_request(method, host, path, *, params=(), accept=None, auth=None, body=N
             "auth": list(auth) if auth else None, "body": body,
             "extra_headers": [list(h) for h in extra_headers]}
     if not _api_spec_ok(spec):
-        return ApiReply("blocked")
+        return ApiReply("blocked", detail="request_spec_rejected")
     worker = Path(__file__).resolve()
     env = {name: os.environ[name] for name in ("SystemRoot", "WINDIR") if name in os.environ}
     try:
@@ -314,8 +317,10 @@ def api_request(method, host, path, *, params=(), accept=None, auth=None, body=N
                                 input=_json.dumps(spec).encode("utf-8"),
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                 timeout=WALL_TIMEOUT, check=False, env=env)
-    except (subprocess.TimeoutExpired, OSError):
-        return ApiReply("unreachable")
+    except subprocess.TimeoutExpired:
+        return ApiReply("unreachable", detail="worker_deadline")
+    except OSError:
+        return ApiReply("unreachable", detail="worker_failed")
     status = API_EXIT_STATUS.get(result.returncode, "error")
     header, separator, data = result.stdout.partition(b"\n")
     try:
@@ -323,8 +328,9 @@ def api_request(method, host, path, *, params=(), accept=None, auth=None, body=N
     except (UnicodeError, ValueError):
         return ApiReply("error")
     kept = tuple((str(k), str(v)) for k, v in meta.get("headers", []) if k in API_HEADERS)
+    detail = meta.get("detail") if isinstance(meta.get("detail"), str) and len(meta.get("detail")) <= 80 else None
     if status != "observed":
-        return ApiReply(status, headers=kept, http_status=meta.get("http_status"))
+        return ApiReply(status, headers=kept, http_status=meta.get("http_status"), detail=detail)
     if not data or len(data) > MAX_BYTES or meta.get("media") not in API_TYPES:
         return ApiReply("error")
     return ApiReply("observed", data, meta["media"], kept, meta.get("http_status"))
@@ -356,7 +362,7 @@ def _api_main():
     except (ValueError, UnicodeError):
         reply = ApiReply("blocked")
     meta = {"media": reply.media_type, "headers": [list(h) for h in reply.headers],
-            "http_status": reply.http_status}
+            "http_status": reply.http_status, "detail": reply.detail}
     sys.stdout.buffer.write(_json.dumps(meta).encode("utf-8") + b"\n")
     if reply.status == "observed":
         sys.stdout.buffer.write(reply.body)

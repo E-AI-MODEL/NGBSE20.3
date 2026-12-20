@@ -112,9 +112,13 @@ class World:
                                                    "affected": [{"vendor": "x", "product": "left-pad-x", "versions": [{"version": "0", "lessThan": "2.0.0", "status": "affected"}]}]}}})
         if host == "api.first.org" and q.get("cve") == "CVE-2026-48710" and q.get("date") == "2026-10-30":
             return self.ok({"data": [{"cve": "CVE-2026-48710", "epss": "0.702880000", "percentile": "0.98", "date": "2026-10-30",
-                                      "time-series": [{"epss": "0.020990000", "percentile": "0.7", "date": "2026-10-20"},
-                                                      {"epss": "0.020990000", "percentile": "0.7", "date": "2026-10-21"},
+                                      "time-series": [{"epss": "0.07056000", "percentile": "0.7", "date": "2026-10-20"},
+                                                      {"epss": "0.07056000", "percentile": "0.7", "date": "2026-10-21"},
                                                       {"epss": "0.702880000", "percentile": "0.98", "date": "2026-10-29"}]}]})
+        if host == "api.first.org" and q.get("cve") == "CVE-2026-48710" and q.get("date") == "2026-10-19":
+            return self.ok({"data": [{"cve": "CVE-2026-48710", "epss": "0.07056000", "percentile": "0.7", "date": "2026-10-19",
+                                      "time-series": [{"epss": "0.020990000", "percentile": "0.5", "date": "2026-10-01"},
+                                                      {"epss": "0.07056000", "percentile": "0.7", "date": "2026-10-02"}]}]})
         if host == "api.first.org" and q.get("cve") == C1:
             return self.ok({"data": [{"cve": C1, "epss": "0.15000", "percentile": "0.9", "date": "2026-12-19",
                                       "time-series": [{"epss": "0.12000", "percentile": "0.8", "date": "2026-12-10"},

@@ -413,6 +413,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Resolver diagnostics for the pinned transport
+        run: |
+          python -c "import socket; [print(h, sorted({a[4][0] for a in socket.getaddrinfo(h, 443, type=socket.SOCK_STREAM)})) for h in ('api.github.com','raw.githubusercontent.com','api.osv.dev','services.nvd.nist.gov','cveawg.mitre.org','api.first.org')]"
       - name: SIL pilot (NGBSE arm and notes control arm, one frozen reference time)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

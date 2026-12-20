@@ -86,6 +86,7 @@ class Capture:
     headers: dict = field(default_factory=dict)
     cached: bool = False
     body: bytes | None = None
+    detail: str | None = None
 
     def json(self):
         if self.status != "observed" or not self.body:
@@ -162,7 +163,7 @@ class Fetcher:
             break
         headers = dict(reply.headers or ())
         cap = Capture(reply.status, url, at, http_status=reply.http_status, headers=headers,
-                      media_type=reply.media_type)
+                      media_type=reply.media_type, detail=getattr(reply, "detail", None))
         if reply.status == "observed":
             cap.body = reply.body
             cap.sha256 = sha(reply.body)
@@ -211,7 +212,7 @@ class Fetcher:
         self.manifest.append({"url": cap.url, "host": host, "path": path, "status": cap.status,
                               "http_status": cap.http_status, "sha256": cap.sha256, "size": cap.size,
                               "media_type": cap.media_type, "retrieved_at": cap.retrieved_at,
-                              "cached": cap.cached, "egress": "pinned-direct",
+                              "cached": cap.cached, "egress": "pinned-direct", "detail": cap.detail,
                               "headers": {k: v for k, v in cap.headers.items()
                                           if k in {"last-modified", "etag", "date", "x-ratelimit-remaining"}}})
 

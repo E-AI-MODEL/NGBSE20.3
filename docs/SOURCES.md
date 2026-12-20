@@ -15,3 +15,7 @@ Catalog version time is the published/generated dataset timestamp, not an event 
 ## Validation
 
 Normal CI runs only offline unit/integration tests. They exercise a third synthetic statistical schema, the two public schema shapes in the same research loop, and transport boundary failures. A separate explicitly marked live smoke runs two fixed public metadata lookups through the actual collector and ledger. It records source status, observed count, catalog version and digest/locator; no API keys. The live smoke is triggered only by a push with [live-probe] in the commit message. Run manually with python -m ngbse.public_smoke. A failed network call is not a successful live test. Live metadata retrieval establishes transport and parser behavior for those endpoints only, not general source discovery, semantic research or superiority over normal search.
+
+## Query-capable API route
+
+`public_transport.api_request(method, host, path, params=..., auth=..., body=...)` runs one GET or POST in the same isolated worker: pinned public DNS, TLS 1.2+, no redirects, no inherited environment or proxy. Query parameters are URL-encoded and size-bounded. Only `Authorization`/`x-api-key` credentials and two version headers can be set. Credentials and bodies arrive on stdin. A fixed allowlist of response headers (pagination, rate limit, version) is returned. A 404/410 is `no_result`; a 403 with exhausted rate limit is `rate_limited`. Routes using it live with their experiment (e.g. experiments/sil-reproduction/sil_sources.py), not in the domain-independent engine.

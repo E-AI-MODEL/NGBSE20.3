@@ -1109,10 +1109,26 @@ class Pipeline:
                     return None
             dates = {val: sorted(d for d, e in series if norm(e) == val) for val in rep["expect_values"]}
             found = all(dates.values())
+            windows = [rep["date"]]
+            # A value missing from the dated window is a gap with a bounded, deterministic follow-up:
+            # step back one 30-day window at a time (at most three) before concluding.
+            while not found and len(windows) < 4 and self.can_act():
+                start = min(d for d, _ in series)
+                prev = (datetime.fromisoformat(start) - timedelta(days=1)).date().isoformat()
+                windows.append(prev)
+                got = self.lookup("epss-date", f"{rep['identifier']}@{prev}", reason=f"reproduction {rep['case']}: value not in window")
+                more = next((r.meta.get("series") for r in (got[1] if got else []) if r.meta.get("series")), None)
+                if not more:
+                    break
+                series = sorted({(d, e) for d, e in series + [tuple(x) for x in more]})
+                dates = {val: sorted(d for d, e in series if norm(e) == val) for val in rep["expect_values"]}
+                found = all(dates.values())
             self.reproduction.append({"case": rep["case"], "identifier": rep["identifier"],
                                       "status": "confirmed" if found else "nuanced_or_refuted",
                                       "register_claim": rep["register_claim"], "observed_dates": dates,
                                       "series_window": [series[0][0], series[-1][0]] if series else None,
+                                      "windows_requested": windows,
+                                      "value_changes": [[d, e] for (d, e), (d0, e0) in zip(series[1:], series[:-1]) if norm(e) != norm(e0)],
                                       "mismatches": {} if found else {v: "value not served in the dated series" for v, d in dates.items() if not d},
                                       "observations": [x[1] for v in versions for x in v["fields"].values()][:8],
                                       "source_note": rep.get("source_note")})
