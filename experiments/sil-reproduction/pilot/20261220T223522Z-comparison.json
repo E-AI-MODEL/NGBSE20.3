@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "run": "20261220T223522Z-ngbse",
+   "arm": "ngbse",
+   "window": "2026-12-20T22:35:22+00:00",
+   "actions": 92,
+   "searches": 29,
+   "requests": 141,
+   "runtime_seconds": 318.0,
+   "identifiers_examined": 185,
+   "parties_with_identifier_evidence": 45,
+   "current_findings": 5,
+   "candidate_findings": 7,
+   "lineage_differences": 0,
+   "open_questions_retained": 74,
+   "empty_searches": 11,
+   "failed_or_blocked_actions": 0,
+   "model_calls": 0,
+   "carried_seeds": 136,
+   "reactivated_seeds": 129
+  },
+  {
+   "run": "20261220T223522Z-notes",
+   "arm": "notes",
+   "window": "2026-12-20T22:35:22+00:00",
+   "actions": 87,
+   "searches": 6,
+   "requests": 115,
+   "runtime_seconds": 167.1,
+   "identifiers_examined": 67,
+   "parties_with_identifier_evidence": 24,
+   "current_findings": 5,
+   "candidate_findings": 7,
+   "lineage_differences": 0,
+   "open_questions_retained": 0,
+   "empty_searches": 0,
+   "failed_or_blocked_actions": 0,
+   "model_calls": 0,
+   "carried_seeds": 0,
+   "reactivated_seeds": 0
+  }
+ ],
+ "note": "Exploratory, single window, self-run. Equal budgets do not make arms equal in cost; no superiority claim follows from one comparison."
+}

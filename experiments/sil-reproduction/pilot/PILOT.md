@@ -43,3 +43,20 @@ Revision detection is shared code, so both arms found the same revisions. In thi
 - Self-review only. No model call; no Exa/Firecrawl. Red Hat advisory IDs with a colon cannot be fetched through the static-path transport and were recorded, not followed.
 - The relation-claim volume (102 open relation questions) was too high. Later code caps relation claims per run and does not create them for unaddressable records.
 - Finding IDs in this pilot (`SIL-RUN--ngbse-…`) predate the readable-ID fix.
+
+## Second pilot: cross-run seed carry on live data
+
+- CI run [50689344106](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/50689344106), merge commit `b1302031d0b77652f143af498c491f6f68ea2eeb`.
+- Reference `2026-12-20T22:35:22+00:00`; `--previous` set to the first pilot.
+- Tarball SHA-256 `62287fa3c1d558bb9d1fcac548f281dd6a338b033fc971168abed060b9f4bdf5`.
+- Only the NGBSE arm is stored (`20261220T223522Z-ngbse/`); the control arm is summarised in `20261220T223522Z-comparison.json`.
+- Verified locally: the journal replays (2,236 events), its head matches `result.json`, and every capture hash matches.
+
+What happened:
+
+1. The run verified the first pilot's journal against the anchor in its `carry.json` (2,110 events) before using it.
+2. It opened 136 weightless `carried_seed` gaps.
+3. After round 1 it reassessed them. 129 were reopened (`gap_assessed` = open, citing the new observations that named one of their terms). 7 were recorded as dormant and not re-executed.
+4. 26 executed tasks trace back to carried seeds. Through them the run reached 45 parties with identifier evidence, against 29 in the first pilot.
+
+Limit: the two runs were 20 minutes apart, so almost every identifier recurred. This demonstrates the mechanism (verification, reopening, dormancy, traceable follow-ups), not its value. That requires runs days apart under the longitudinal protocol (docs/EXPERIMENT-LONGITUDINAL.md).
