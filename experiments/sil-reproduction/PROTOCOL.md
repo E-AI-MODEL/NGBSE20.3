@@ -4,7 +4,7 @@ The research concerns the complete security information chain, from discovery an
 
 ## Evidence integrity
 
-Expected companion files (not yet committed): Security_Information_Loss_v3.0_EN.pdf and Security-Information-Loss-evidence-v3.0.json.
+Committed companion files: [PDF](Security_Information_Loss_v3.0_EN%202.pdf) and [JSON](Security-Information-Loss-evidence-v3.0%202.json). Both Git blob IDs match the original local files.
 The JSON is byte-identical to the earlier evidence file; internal dossier_version 2.0 and dataset_version 0.9.0 are intentionally retained.
 Expected JSON SHA-256: e906c14f1413302ff0f7156931885a401ce64d8ad90b60b09129d0d5285c9bbb
 Expected PDF SHA-256: 9cc82c99f73acce5f0cf7ba6e3af53e80239f71b0606774b1fc8f34592cd4938
