@@ -39,3 +39,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+
+# Reviewed public-source pilot journals are evidence and the anchor for cross-run seed carry.
+# They contain only public API responses and public issue metadata; keep other journals ignored.
+!experiments/sil-reproduction/pilot/*/journal.sqlite

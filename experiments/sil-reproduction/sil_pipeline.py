@@ -799,7 +799,8 @@ class Pipeline:
         state_file = previous / "carry.json"
         journal = previous / "journal.sqlite"
         if not state_file.is_file() or not journal.is_file():
-            self.negatives.append({"kind": "carry_unavailable", "detail": str(previous)})
+            missing = [str(x) for x in (state_file, journal) if not x.is_file()]
+            self.negatives.append({"kind": "carry_unavailable", "detail": "missing: " + ", ".join(missing)})
             return
         prior = json.loads(state_file.read_text())
         snap = Ledger(journal).read(anchor=prior["journal_head"])  # verifies the chain and the anchor
