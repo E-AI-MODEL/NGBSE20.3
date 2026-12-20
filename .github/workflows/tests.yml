@@ -396,3 +396,52 @@ jobs:
           path: ${{ runner.temp }}/ngbse-hosted-package/
           retention-days: 30
           if-no-files-found: error
+
+  sil-pilot:
+    # Live, read-only SIL pilot for the research PR. Public sources only; optional keys come
+    # from repository secrets and are absent unless the owner adds them. Results are printed
+    # (report and a base64 tarball of the run directories) and uploaded as an artifact.
+    if: github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-ngbse-method'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolver diagnostics for the pinned transport
+        run: |
+          python -c "import socket; [print(h, sorted({a[4][0] for a in socket.getaddrinfo(h, 443, type=socket.SOCK_STREAM)})) for h in ('api.github.com','raw.githubusercontent.com','api.osv.dev','services.nvd.nist.gov','cveawg.mitre.org','api.first.org')]"
+      - name: SIL pilot (NGBSE arm and notes control arm, one frozen reference time)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          REF=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
+          echo "reference=$REF commit=$GITHUB_SHA"
+          PREV=none
+          if [ -f experiments/sil-reproduction/pilot/LATEST ]; then PREV="experiments/sil-reproduction/pilot/$(cat experiments/sil-reproduction/pilot/LATEST)"; fi
+          echo "previous=$PREV"
+          python experiments/sil-reproduction/sil_pipeline.py run --out sil-pilot --reference "$REF" --previous "$PREV"
+          python experiments/sil-reproduction/sil_pipeline.py run --out sil-pilot --reference "$REF" --arm notes
+          python experiments/sil-reproduction/sil_pipeline.py compare sil-pilot/*/ | tee sil-pilot/comparison.json
+      - name: Print reports and tarball
+        if: always()
+        run: |
+          for d in sil-pilot/*/; do echo "===== $d"; cat "$d/report.md" || true; done
+          tar -czf sil-pilot.tgz sil-pilot
+          sha256sum sil-pilot.tgz
+          echo "SIL-PILOT-TGZ-BEGIN"; base64 -w 76 sil-pilot.tgz; echo "SIL-PILOT-TGZ-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sil-pilot
+          path: sil-pilot
+          retention-days: 90

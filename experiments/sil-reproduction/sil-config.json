@@ -1,0 +1,266 @@
+{
+  "question": "Where do recent changes to security information (new, revised, withdrawn or re-scored records) diverge, persist, propagate or get corrected across publishers, databases, scanners and their users?",
+  "scope": "Public, read-only sources only. No scans, exploitation, private systems or private register content in queries.",
+  "window": {
+    "days": 30,
+    "priority_days": 7
+  },
+  "budgets": {
+    "max_rounds": 4,
+    "max_actions": 160,
+    "max_searches": 40,
+    "max_requests": 260,
+    "max_model_calls": 2,
+    "max_runtime_seconds": 1500,
+    "max_tasks_per_round": 20,
+    "initial_advisories": 12,
+    "history_lookups": 8,
+    "issue_reads_per_search": 2,
+    "stop_after_empty_rounds": 2,
+    "max_relation_claims": 40
+  },
+  "allowed_categories": [
+    "github-advisory-repo",
+    "github-advisories",
+    "advisory-history",
+    "github-issues",
+    "github-prs",
+    "github-commits",
+    "osv",
+    "nvd",
+    "nvd-history",
+    "cve-record",
+    "epss",
+    "web-document",
+    "exa",
+    "firecrawl"
+  ],
+  "model": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "key_env": "ANTHROPIC_API_KEY",
+    "max_tokens": 1800
+  },
+  "ballm_tasks_per_round": 2,
+  "publisher_repos": [
+    "github/advisory-database"
+  ],
+  "vocabulary": {
+    "_note": "Short phrases derived from the SIL chain functions and phenomena. The generator quotes a phrase and anchors it to an advisory identifier scheme (GHSA or CVE), so hits must name advisories. Generator inputs, not findings or source selections.",
+    "N07": [
+      "wrong version range",
+      "incorrect fixed version"
+    ],
+    "N08": [
+      "severity mismatch",
+      "EPSS outdated"
+    ],
+    "N09": [
+      "database not updated",
+      "missing advisory"
+    ],
+    "N10": [
+      "false positive",
+      "wrong package matched"
+    ],
+    "N13": [
+      "remediation advice wrong"
+    ],
+    "N16": [
+      "still reported",
+      "still detected after upgrade"
+    ],
+    "N17": [
+      "withdrawn advisory",
+      "rejected CVE"
+    ]
+  },
+  "initial_searches": 4,
+  "lineage_edges": [
+    {
+      "id": "E1",
+      "upstream": "github-api",
+      "downstream": "advisory-db-git",
+      "expected_lag_hours": 6,
+      "fields": [
+        "severity",
+        "cvss_v3_vector",
+        "cvss_v4_vector",
+        "cwes",
+        "withdrawn_at",
+        "cve_id"
+      ],
+      "documentation": "https://github.com/github/advisory-database#readme",
+      "relation": "Same advisory published through the REST API and the public repository"
+    },
+    {
+      "id": "E2",
+      "upstream": "advisory-db-git",
+      "downstream": "osv-api",
+      "expected_lag_hours": 24,
+      "fields": [
+        "severity",
+        "cvss_v3_vector",
+        "cvss_v4_vector",
+        "cwes",
+        "withdrawn_at",
+        "cve_id"
+      ],
+      "documentation": "https://google.github.io/osv.dev/data/#current-data-sources",
+      "relation": "OSV.dev imports GitHub Security Advisories in OSV format"
+    },
+    {
+      "id": "E3",
+      "upstream": "epss-api",
+      "downstream": "github-api",
+      "expected_lag_hours": 48,
+      "fields": [
+        "epss_percentage"
+      ],
+      "documentation": "https://docs.github.com/en/rest/security-advisories/global-advisories",
+      "relation": "GitHub advisories expose an EPSS value attributed to FIRST"
+    },
+    {
+      "id": "E4",
+      "upstream": "cve-services",
+      "downstream": "nvd-api",
+      "expected_lag_hours": 72,
+      "fields": [
+        [
+          "cna_cvssv3_1_vector",
+          "nvd_cvss31_secondary_vector"
+        ]
+      ],
+      "documentation": "https://nvd.nist.gov/general/cve-process",
+      "relation": "NVD ingests CVE Program records; CNA-provided metrics appear as secondary NVD metrics"
+    }
+  ],
+  "reproduction": [
+    {
+      "case": "SIL-009",
+      "identifier": "GHSA-2792-x8v5-77wp",
+      "channel": "github-api",
+      "register_claim": "GitHub unreviewed advisory carries a LOW label beside an older 9.8 CVSS vector",
+      "expect": {
+        "severity": "low",
+        "cvss_v3_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      }
+    },
+    {
+      "case": "SIL-010",
+      "identifier": "CVE-2026-48710",
+      "channel": "epss-api",
+      "date": "2026-10-30",
+      "register_claim": "EPSS rose from 0.02099 to 0.70288; the PR #19 fixtures carry these values without original observation dates",
+      "expect_values": [
+        "0.02099",
+        "0.70288"
+      ],
+      "source_note": "CVE identifier taken from dossier v1.7 (chapter 6); the v3.0 register does not name it"
+    },
+    {
+      "case": "SIL-003",
+      "identifier": "CVE-2021-43795",
+      "channel": "nvd-api",
+      "register_claim": "NVD lists Armeria versions before 1.13.4 without a lower bound",
+      "expect_entry": {
+        "cpe_ranges": [
+          "linecorp:armeria",
+          "null,null,null,\"1.13.4\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "identifier": "GHSA-7rjr-3q55-vv33",
+      "channel": "github-api",
+      "register_claim": "The reviewed GitHub advisory identifies 2.12.2 as the Java 7 fixed release for CVE-2021-45046",
+      "expect_entry": {
+        "affected": [
+          "log4j-core",
+          "\"2.12.2\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "identifier": "CVE-2021-45046",
+      "channel": "nvd-api",
+      "register_claim": "NVD identifies 2.12.2 as a fixed-release boundary for CVE-2021-45046",
+      "expect_entry": {
+        "cpe_ranges": [
+          "apache:log4j",
+          "\"2.12.2\""
+        ]
+      }
+    },
+    {
+      "case": "SIL-004",
+      "url": "https://logging.apache.org/security.html",
+      "channel": "web-document",
+      "register_claim": "Apache's security page names 2.12.3 as the Java 7 fixed version for CVE-2021-45046",
+      "expect_section": {
+        "text": {
+          "anchor": "CVE-2021-45046 Summary",
+          "until": " References ",
+          "contains": [
+            "Versions fixed",
+            "2.12.3 (for Java 7)"
+          ]
+        }
+      }
+    },
+    {
+      "case": "SIL-007",
+      "identifier": "CVE-2026-7210",
+      "channel": "nvd-history",
+      "register_claim": "NVD recorded a CPE configuration change for CVE-2026-7210 on 27 July 2026 at 17:35:08.880 UTC",
+      "expect_entry": {
+        "events": [
+          "2026-07-27T17:35:08.88",
+          "CPE Configuration"
+        ]
+      }
+    }
+  ],
+  "known_inventory": [
+    "grype",
+    "trivy",
+    "snyk",
+    "clair",
+    "osv-scanner",
+    "tenable",
+    "qualys",
+    "rapid7",
+    "greenbone",
+    "wazuh",
+    "defender",
+    "crowdstrike",
+    "sentinelone",
+    "dependabot",
+    "renovate",
+    "dependency-track",
+    "mend",
+    "jfrog",
+    "blackduck",
+    "wiz",
+    "prisma",
+    "aqua",
+    "orca",
+    "nvd",
+    "cisa",
+    "first",
+    "osv",
+    "advisory-database",
+    "vulncheck",
+    "redhat",
+    "ubuntu",
+    "debian",
+    "cisco",
+    "vmware"
+  ],
+  "vocabulary_anchors": [
+    "GHSA",
+    "CVE"
+  ]
+}

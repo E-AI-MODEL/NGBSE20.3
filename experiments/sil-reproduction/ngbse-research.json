@@ -1,0 +1,39 @@
+{
+  "question": "What evidence distinguishes a recorded EPSS threshold crossing from an observed operational decision?",
+  "scope": "Offline replay of the two SIL-010 values. Dates are the score dates on which FIRST served each value for CVE-2026-48710 (identifier from dossier v1.7): 0.02099 last served 2026-09-02, 0.70288 first served 2026-10-25. Retrieved by the SIL pipeline in CI run 50685667399 (captures sha256 b30d0aa9...7f08 and 46f6844a...4cf4). Fixture values remain transcriptions; not production observations or independent source authentication.",
+  "policy": {
+    "max_actions": 4,
+    "max_rounds": 2
+  },
+  "documents": [],
+  "snapshots": [
+    {
+      "source_id": "epss-before",
+      "publisher": "FIRST EPSS (values transcribed from SIL-010, dated from the FIRST time-series)",
+      "reference": "fixture:sil-epss-before",
+      "origin": "first-epss",
+      "path": "epss-before.json"
+    },
+    {
+      "source_id": "epss-after",
+      "publisher": "FIRST EPSS (values transcribed from SIL-010, dated from the FIRST time-series)",
+      "reference": "fixture:sil-epss-after",
+      "origin": "first-epss",
+      "path": "epss-after.json"
+    }
+  ],
+  "expectations": [
+    {
+      "id": "epss-two-values",
+      "source_ids": [
+        "epss-before",
+        "epss-after"
+      ],
+      "record": "SIL-010",
+      "field": "epss",
+      "purpose": "Compare two dated EPSS versions for the same CVE; do not infer production decisions",
+      "type": "temporal",
+      "min_versions": 2
+    }
+  ]
+}
