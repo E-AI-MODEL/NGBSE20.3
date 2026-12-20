@@ -340,6 +340,9 @@ class Pipeline:
 
     def claim(self, kind, statement, obs_ids):
         text = f"[{kind}] {statement}"[:3900]
+        if kind == "relation" and sum(1 for c in self.claims.values() if c["kind"] == "relation") >= self.cfg["budgets"].get("max_relation_claims", 40):
+            self.negatives.append({"kind": "relation_claim_cap", "detail": statement[:200]})
+            return None
         cid = "claim:" + sha(text)[:24]
         if cid in self.claims:
             return cid
@@ -698,6 +701,9 @@ class Pipeline:
             p["evidence"].append({"url": url, "date": date, "ids": [ident] + linked, "kind": "reference_added"})
             for lid in linked:
                 self.track(lid, f"linked from {ident}")
+                if ":" in lid:  # not addressable through a static API path; kept as party evidence only
+                    self.negatives.append({"kind": "linked_record_not_addressable", "identifier": lid, "from": ident})
+                    continue
                 self.claim("relation", f"{ident} added a reference to {lid} ({url}) in a revision dated {date}. The publisher's record now "
                            f"links the two; whether their contents agree is not established.", obs_ids[:2])
                 self.pending.append({"kind": "lookup", "route": "osv", "target": lid, "reason": f"record linked from {ident} by a recent revision",
@@ -1292,7 +1298,7 @@ class Pipeline:
                                "The reason for the revision is not established unless a documented change record was found."]}
             rev_review = R.review(item, rev["freshness"])
             n += 1
-            finding = {"id": f"SIL-RUN-{self.dir.name[-6:]}-{n:03d}", "type": "source_revision_with_propagation_check",
+            finding = {"id": f"SIL-{self.dir.name[:16]}-{n:03d}", "type": "source_revision_with_propagation_check",
                        "event": f"{ident} revised: " + "; ".join(f"{f}: {v[0]} -> {v[1]}" for f, v in sorted(rev["changed"].items())),
                        "parties": ["GitHub Advisory Database"] + sorted({d["downstream"] for d in related}) + sorted(p_name for p_name, p in self.parties.items() if p in mentions),
                        "chain_functions": rev_review["chain_functions"],
@@ -1303,7 +1309,8 @@ class Pipeline:
                        "retrieval_dates": sorted({m["retrieved_at"] for m in self.fetcher.manifest if ident in m["url"]})[:4],
                        "evidence": rev["observations"], "provenance": self.provenance(rev["observations"][:4]),
                        "method": "Dated version comparison of the advisory record (git history), then lineage-edge comparison with downstream copies and dated downstream mentions",
-                       "observed_change": rev["changed"], "downstream": related, "positive_controls": controls,
+                       "observed_change": rev["changed"], "change_classes": rev.get("change_classes", []),
+                       "added_references": rev.get("added_references", []), "downstream": related, "positive_controls": controls,
                        "commit_message": rev["commit_message"],
                        "alternative_explanations": rev_review["alternative_explanations"],
                        "counter_evidence": checks, "evidence_limits": rev_review["evidence_limits"],
@@ -1320,7 +1327,7 @@ class Pipeline:
                     "compared": True, "offered_as_current": False}
             rev_review = R.review(item, fresh)
             n += 1
-            entry = {"id": f"SIL-RUN-{self.dir.name[-6:]}-{n:03d}", "type": "lineage_difference", **d,
+            entry = {"id": f"SIL-{self.dir.name[:16]}-{n:03d}", "type": "lineage_difference", **d,
                      "provenance": self.provenance(d["observations"]), "review": rev_review,
                      "alternative_explanations": rev_review["alternative_explanations"]}
             cats[R.disposition(item, rev_review)].append(entry)

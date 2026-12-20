@@ -28,4 +28,17 @@ Unit: one identifiable information element or instruction, source version, trans
 - Tests actually run with commit, command, output and failures retained. Review-only tasks remain visible; no automatic promotion.
 - Independent comparative evaluation is a later research outcome, not a prerequisite for a bounded pilot.
 
-Current status: protocol only. Native integration, tests, original-source adapter execution and broader pipeline readiness have not been established. Do not label ready solely because documentation or a PR exists.
+## Status against acceptance (December 2026, PR #19)
+
+| Criterion | Status | Evidence |
+|---|---|---|
+| Native ledger replay, source and expectation registration on current commit | Met | Every run journal replays; tests check the chain, the stopped state and the event counts |
+| Known fixture yields expected timing behaviour, no fabricated dates | Met, revised | EPSS fixtures now carry the dates on which FIRST served each value (CI capture). The temporal expectation is met and a `temporal_change` gap appears. Replay keeps older versions as baselines |
+| Seed planner keeps candidates and decisions; BALLM intake rejects invalid basis; no direct execution | Met | `seeds.plan` runs every round. BALLM proposals with an invalid basis are rejected. Accepted proposals reach a provider only through the term gatekeeper, with the candidate as basis |
+| Real pinned source adapter end-to-end, with correction and negative control | Met | Live CI pilots: GitHub advisories and advisory-database history, OSV, NVD, CVE Services, FIRST. Positive controls and metadata-only updates are recorded as negatives |
+| Non-KEV routes and a model-challenge track; edges documented, not inferred | Met | KEV is not a default route. Lineage edges carry a documentation link. Model-change candidates are created only from observed events |
+| Permissions, budgets, stop conditions and privacy boundary recorded | Met | `sil-config.json` plus the frozen window and arm in the journal scope. Keys are never journaled |
+| Tests run with commit, command and output retained | Met | `python -m unittest discover -s tests`; CI runs on every push to the PR (see PR description) |
+| Independent comparative evaluation | Open | A notes control arm runs at the same reference time in CI and `compare` prints countable events. This is preparation, not an evaluation |
+| Real model call | Not completed here | Implemented and contract-tested. No model key is configured in this environment or in the repository's CI secrets, so no live BALLM call has run |
+
