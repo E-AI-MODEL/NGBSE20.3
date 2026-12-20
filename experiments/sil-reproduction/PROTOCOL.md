@@ -1,7 +1,20 @@
-# Reproduction protocol (author-side)
-Status label: reproduced, author-side. Not independent replication.
-Inputs: preserved cisagov/kev-data snapshots listed in kev-reproduce.py; EPSS fixtures, parser/evaluator and three consumer variants from the dossier package.
-Commands: python3 kev-reproduce.py
-Success: 15 Dec transition shows 2 additions and 2 ransomware revisions; 18 Dec shows 10 additions, 2 removals; hashes printed per snapshot.
-Failure: any transition output differing from the dossier claims, or a snapshot hash mismatch on rerun.
-Environment: Python 3, standard library only. Retrieval time and timezone printed by the script.
+# SIL 3.0 research and reproduction protocol
+
+The research concerns the complete security information chain, from discovery and validation through publication, distribution, assessment, implementation and verification. KEV is one bounded experiment, not validation of the entire chain.
+
+## Evidence integrity
+
+Expected companion files (not yet committed): Security_Information_Loss_v3.0_EN.pdf and Security-Information-Loss-evidence-v3.0.json.
+The JSON is byte-identical to the earlier evidence file; internal dossier_version 2.0 and dataset_version 0.9.0 are intentionally retained.
+Expected JSON SHA-256: e906c14f1413302ff0f7156931885a401ce64d8ad90b60b09129d0d5285c9bbb
+Expected PDF SHA-256: 9cc82c99f73acce5f0cf7ba6e3af53e80239f71b0606774b1fc8f34592cd4938
+
+## Research scope
+
+Investigate loss, propagation, amplification, accumulation, persistence and recovery across technical and organizational boundaries. Distinguish observed source changes, simulated consumer behavior, reported operational outcomes and unobserved decisions. Include SIL-002 instruction integrity, applicability and scoring, scanner and finding management, patch distribution and recovery. Do not treat shared-origin reports as independent confirmation. Keep negative results and unresolved gaps.
+
+## KEV experiment
+
+Run python3 kev-reproduce.py from this directory. The five pinned snapshots cover selected transitions only, not the complete catalog history. The 15 December transition has two additions and two ransomware revisions; 18 December has ten additions and two removals. A count-triggered full refresh incorporates changes when the count changes. New-ID-only import retains existing values and removed records. These are modeled policies, not observations of deployed products.
+
+The historical kev-output.txt is preserved as an author-side record with truncated hashes, not a new execution or independent replication. Full source hashes must be independently pinned before claiming verified input identity. Network retrieval and CI success do not establish operational consequences. EPSS and other cases require separate reproduction protocols and evidence.
