@@ -235,10 +235,22 @@ class PipelineTests(unittest.TestCase):
         seed = s["seeds"][seeded[0]["seed_id"]]
         self.assertEqual(s["gaps"][seed["gap_id"]]["type"], "expected_temporal")
 
-    def test_new_identifier_from_discovered_issue_is_followed(self):
+    def test_new_identifier_from_discovered_issue_is_tracked_and_relations_focused(self):
         self.assertIn(C3, self.pipe.ids)
         queries = [t.get("query") for t in self.result["trace"] if t["task"] == "search"]
-        self.assertIn(f"repo:acme/scanner {C3}", queries)
+        self.assertIn(f"repo:acme/scanner {A1}", queries)          # changed record: relation is followed up
+        self.assertNotIn(f"repo:acme/scanner {C3}", queries)       # unchanged mention: kept as a review question
+        self.assertTrue(any(q["category"] == "unknown_relation_between_parties" and C3 in (q.get("claim") or "")
+                            for q in self.result["categories"]["open_questions"]))
+
+    def test_repository_change_route(self):
+        s = self.snap["state"]
+        repo = [x for x in s["discovery_searches"].values() if x["provider"] == "github-advisory-repo"]
+        self.assertEqual(len(repo), 1)
+        self.assertEqual([h["url"] for h in repo[0]["hits"]], [f"https://github.com/advisories/{A2}"])  # 'added' files ignored
+        hist = [a for a in s["attempts"].values() if a["query"] == f"lookup:history:{A2}"]
+        self.assertEqual(len(hist), 1)
+        self.assertIsNone(hist[0]["seed_id"])
 
     def test_revision_finding_with_persistence_and_controls(self):
         findings = self.result["categories"]["new_current_findings"]
@@ -407,10 +419,13 @@ class FailureBudgetAndResumeTests(unittest.TestCase):
         result = P.replay(DIR / "ngbse-research.json", Path(self.tmp.name) / "replay.sqlite",
                           now=datetime(2026, 12, 21, tzinfo=timezone.utc))
         self.assertEqual(len(result["manifest"]), 2)
-        self.assertTrue(result["research"]["current_gaps"])
-        result = P.replay(DIR / "ngbse-research.json", Path(self.tmp.name) / "stale.sqlite",
-                          now=datetime(2027, 2, 1, tzinfo=timezone.utc))
-        self.assertTrue(result["rejected"])
+        self.assertEqual(result["rejected"], [])
+        self.assertEqual({f["status"] for f in result["freshness"]}, {"historical"})  # baselines, not current findings
+        gaps = {g["type"] for g in result["research"]["current_gaps"]}
+        self.assertIn("temporal_change", gaps)       # two dated FIRST versions now meet the expectation
+        result = P.replay(DIR / "ngbse-research.json", Path(self.tmp.name) / "early.sqlite",
+                          now=datetime(2026, 10, 1, tzinfo=timezone.utc))
+        self.assertEqual([r["source_id"] for r in result["rejected"]], ["epss-after"])  # after the reference time
 
 
 class ModelRuntimeTests(unittest.TestCase):

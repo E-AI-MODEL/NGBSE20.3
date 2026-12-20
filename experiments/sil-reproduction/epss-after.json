@@ -1,6 +1,6 @@
 {
   "source_reference": "fixture:sil-epss-after",
-  "version_at": "2026-12-20T00:00:00Z",
+  "version_at": "2026-10-25T00:00:00Z",
   "records": {
     "SIL-010": {
       "epss": "0.70288"

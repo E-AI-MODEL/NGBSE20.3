@@ -46,7 +46,7 @@ import sil_sources as S  # noqa: E402
 import sil_freshness as F  # noqa: E402
 import sil_review as R  # noqa: E402
 
-SEARCH_PROVIDERS = {"github-advisories", "github-issues", "github-prs", "github-commits", "exa", "firecrawl"}
+SEARCH_PROVIDERS = {"github-advisories", "github-advisory-repo", "github-issues", "github-prs", "github-commits", "exa", "firecrawl"}
 STATUS = {"observed": "observed", "no_result": "no_result", "blocked": "blocked", "unreachable": "unreachable",
           "rate_limited": "rate_limited", "error": "error", "not_configured": "not_configured",
           "budget_exhausted": "not_configured"}
@@ -109,22 +109,27 @@ def replay(config_path, journal, *, now, days=30, proposals=()):
         events.append((row["id"], "expectation_registered", {k: v for k, v in row.items() if k != "id"}))
     ledger.append_many(events)
     local = LocalSnapshots(bindings)
-    rejected = []
+    rejected, freshness = [], []
+    window = F.Window(now, days, min(7, days))
 
     def collect(sid, source, record, field):
         if hashlib.sha256(bindings[sid].read_bytes()).hexdigest() != manifest[sid]:
             return CollectionResult("error")
         result = local(sid, source, record, field)
-        if result.observation and not fresh(result.observation.version_at, now, days):
-            rejected.append({"source_id": sid, "reason": "outside_window", "version_at": result.observation.version_at})
-            return CollectionResult("no_result")
+        if result.observation:
+            status = F.classify(F.Dates(version_at=result.observation.version_at,
+                                        event_at=result.observation.version_at), window)["status"]
+            freshness.append({"source_id": sid, "version_at": result.observation.version_at, "status": status})
+            if status == "future_rejected":  # older versions stay usable as baselines; future ones never
+                rejected.append({"source_id": sid, "reason": "after_reference_time", "version_at": result.observation.version_at})
+                return CollectionResult("no_result")
         return result
 
     result = research.run(ledger, collect, allowed_sources=tuple(bindings), max_new_calls=config["policy"]["max_actions"])
     context = ballm.context(ledger)
     intake = ballm.intake(ledger, list(proposals), producer="caller-supplied proposals", expected_head=context["head"])
     plan = seeds.plan(ledger, allowed_sources=tuple(bindings), max_new_calls=0)
-    return {"manifest": manifest, "rejected": rejected, "research": result, "intake": intake, "plan": plan,
+    return {"manifest": manifest, "rejected": rejected, "freshness": freshness, "research": result, "intake": intake, "plan": plan,
             "head": ledger.read()["head"], "scope": "Local declared snapshots; not live discovery or verified operational outcomes."}
 
 
@@ -354,11 +359,11 @@ class Pipeline:
             self.alias.setdefault(cve, ghsa)
 
     # ------------------------------------------------------------------ actions
-    def lookup(self, route, ident, *, gap_id=None, reason="", published_at=None, reviewed=True):
+    def lookup(self, route, ident, *, gap_id=None, reason="", published_at=None, reviewed=True, path=None):
         key = ("lookup", route, ident)
         if key in self.done or not self.can_act():
             return None
-        if route == "history" and not published_at:
+        if route == "history" and not published_at and not path:
             return None
         cat = {"history": "advisory-history", "osv": "osv", "nvd": "nvd", "nvd-history": "nvd-history",
                "cve": "cve-record", "epss": "epss", "epss-date": "epss", "advisory": "github-advisories"}[route]
@@ -367,8 +372,9 @@ class Pipeline:
             self.negatives.append({"kind": "category_not_allowed", "route": route, "identifier": ident})
             return None
         if route == "history":
-            dt = datetime.fromisoformat(published_at)
-            path = f"advisories/{'github-reviewed' if reviewed else 'unreviewed'}/{dt.year:04d}/{dt.month:02d}/{ident}/{ident}.json"
+            if path is None:
+                dt = datetime.fromisoformat(published_at)
+                path = f"advisories/{'github-reviewed' if reviewed else 'unreviewed'}/{dt.year:04d}/{dt.month:02d}/{ident}/{ident}.json"
             ref, pub, origin = f"https://github.com/github/advisory-database/commits/main/{path}", "github/advisory-database (git)", "github-advisory-database"
         elif route == "advisory":
             ref, pub, origin = f"https://api.github.com/advisories/{ident}", "GitHub Advisory Database (REST API)", "github-advisory-database"
@@ -398,7 +404,7 @@ class Pipeline:
         cap, reps, extra = None, [], []
         try:
             if route == "history":
-                cap, commits, reps = self.routes.advisory_history(ident, published_at, reviewed)
+                cap, commits, reps = self.routes.advisory_history(ident, published_at, reviewed, path=path)
             elif route == "advisory":
                 cap, reps = self.routes.advisory(ident)
             elif route == "osv":
@@ -444,6 +450,16 @@ class Pipeline:
         since_date = self.since if since else None
 
         def adapter(q, lim):
+            if provider == "github-advisory-repo":
+                caps, changes = self.routes.advisory_repo_changes(self.window.priority_start.replace(microsecond=0).isoformat(), commits=2)
+                holder.update(cap=caps[-1], changes=changes)
+                status = "observed" if changes else ("no_result" if all(c.status == "observed" for c in caps) else caps[-1].status)
+                seen, items = set(), []
+                for ch in changes:
+                    if ch["ghsa"] not in seen:
+                        seen.add(ch["ghsa"])
+                        items.append({"url": f"https://github.com/advisories/{ch['ghsa']}", "title": f"{ch['ghsa']} modified in {ch['commit'][:10]} ({ch['date']})"})
+                return S.search_result(status, items[:lim])
             if provider == "github-advisories":
                 cap, reps = self.routes.advisories_updated(self.since, lim)
                 holder.update(cap=cap, reps=reps)
@@ -903,7 +919,9 @@ class Pipeline:
                                     "reason": "documented reason for the advisory change", "priority": 2, "purpose": "reason"})
             elif text.startswith("[relation]"):
                 m = re.match(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) ", text)
-                if m and ids:
+                changed = {r["identifier"] for r in self.revisions.values()} | {d["identifier"] for d in self.differences.values()}
+                changed |= {self.alias.get(x) for x in list(changed)}
+                if m and ids and ids[0] in changed:
                     out.append({"kind": "search", "provider": "github-commits", "query": f"repo:{m.group(1)} {ids[0]}",
                                 "gap_id": gap.id, "basis": basis, "since": False,
                                 "reason": "does the party's history show data ingestion of this identifier", "priority": 3})
@@ -914,12 +932,21 @@ class Pipeline:
             return self.lookup(task["route"], task["target"], gap_id=task.get("gap_id"), reason=task.get("reason", ""),
                                published_at=task.get("published_at"))
         body, holder = self.search(task["provider"], task["query"], basis=task["basis"], purpose=task.get("purpose", "follow-up"),
-                                   since=task.get("since", True), gap_id=task.get("gap_id"))
+                                   since=task.get("since", True), gap_id=task.get("gap_id"), limit=task.get("limit", 5))
         if not body:
             return None
         if task["provider"] == "github-advisories":
             for rep in self.record_listing(holder, body["search_id"]):
                 self.register_expectation(rep)
+        elif task["provider"] == "github-advisory-repo":
+            done = 0
+            for ch in holder.get("changes") or []:
+                if done >= self.cfg["budgets"]["history_lookups"]:
+                    self.negatives.append({"kind": "history_cap", "identifier": ch["ghsa"], "detail": "Modified in the repository; not examined (cap)"})
+                    continue
+                self.track(ch["ghsa"], "modified in advisory-database", repo_commit=ch["commit"], repo_change_at=ch["date"])
+                if self.lookup("history", ch["ghsa"], reason="file modified in a recent repository commit", path=ch["path"]):
+                    done += 1
         else:
             self.process_hits(task["provider"], body, holder, purpose=task.get("purpose", "follow-up"), gap_id=task.get("gap_id"))
         return body
@@ -990,8 +1017,12 @@ class Pipeline:
 
     # ------------------------------------------------------------------ rounds
     def initial_tasks(self):
-        tasks = [{"kind": "search", "provider": "github-advisories", "query": f"type:reviewed updated>={self.since} sort:updated",
-                  "basis": ["run"], "reason": "recent changes to existing records", "priority": 0, "purpose": "listing"}]
+        tasks = [{"kind": "search", "provider": "github-advisory-repo",
+                  "query": f"repo:github/advisory-database modified advisory files since {self.window.priority_start.date().isoformat()}",
+                  "basis": ["run"], "reason": "revisions of existing records in the publisher's history", "priority": 0, "purpose": "repo-changes"},
+                 {"kind": "search", "provider": "github-advisories", "query": f"type:reviewed updated>={self.since} sort:updated",
+                  "basis": ["run"], "reason": "recent API updates (may be non-substantive)", "priority": 0, "purpose": "listing",
+                  "limit": self.cfg["budgets"].get("initial_advisories", 12)}]
         vocab = {k: v for k, v in self.cfg["vocabulary"].items() if not k.startswith("_")}
         order = sorted(vocab)
         picked = []
@@ -1325,7 +1356,8 @@ def gap_category(gap, s):
     if gap.type.startswith("expected_"):
         return "missing_source_versions" if gap.type == "expected_temporal" else "missing_data"
     if gap.type == "temporal_change":
-        return "missing_explanation"
+        origins = {s["sources"][s["observations"][r]["source_id"]]["origin"] for r in gap.basis if r in s["observations"]}
+        return "expected_variation" if origins == {"first-epss"} else "missing_explanation"
     if gap.type in {"version_conflict", "claim_conflict"}:
         return "contradictory_observations"
     if gap.type == "claim_evidence":

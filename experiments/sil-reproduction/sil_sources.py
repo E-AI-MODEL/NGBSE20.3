@@ -387,17 +387,55 @@ class Routes:
                 meta={"html_url": a.get("html_url"), "type": a.get("type"), "pointer": ""}))
         return cap, reps
 
-    def advisory_history(self, ghsa, published_at, reviewed=True, max_versions=2):
+    ADV_PATH = re.compile(r"advisories/(github-reviewed|unreviewed)/\d{4}/\d{2}/(GHSA(?:-[23456789cfghjmpqrvwx]{4}){3})/\2\.json")
+
+    def advisory_repo_changes(self, since_iso, commits=2):
+        """Advisory files modified (not added) in the most recent advisory-database commits.
+
+        A modified file is a revision of an existing record in the publisher's own history,
+        independent of the REST API's updated_at, which also moves for non-substantive refreshes.
+        """
+        cap = self.f.get("api.github.com", "/repos/github/advisory-database/commits",
+                         [("since", since_iso), ("per_page", commits)])
+        changes, caps = [], [cap]
+        if cap.status != "observed":
+            return caps, changes
+        rows = cap.json()
+        if not isinstance(rows, list):
+            raise ValueError("Unexpected commit list")
+        for c in rows[:commits]:
+            sha_ = (c or {}).get("sha")
+            if not isinstance(sha_, str) or not re.fullmatch(r"[0-9a-f]{40}", sha_):
+                continue
+            detail = self.f.get("api.github.com", f"/repos/github/advisory-database/commits/{sha_}", [("per_page", 300)])
+            caps.append(detail)
+            if detail.status != "observed":
+                continue
+            d = detail.json()
+            date = iso(((d.get("commit") or {}).get("committer") or {}).get("date"))
+            for fobj in d.get("files") or []:
+                m = self.ADV_PATH.fullmatch(str((fobj or {}).get("filename", "")))
+                if m and fobj.get("status") == "modified":
+                    changes.append({"ghsa": m.group(2), "path": m.group(0), "reviewed": m.group(1) == "github-reviewed",
+                                    "commit": sha_, "date": date, "html_url": d.get("html_url"),
+                                    "files_listed": len(d.get("files") or [])})
+        return caps, changes
+
+    def advisory_history(self, ghsa, published_at, reviewed=True, max_versions=2, path=None):
         """Commit history of the advisory file in github/advisory-database.
 
         The path layout (advisories/<kind>/<YYYY>/<MM>/<ID>/<ID>.json) is a documented
         repository convention; a 404 is recorded as unresolved, not guessed further.
         """
-        if not GHSA.fullmatch(ghsa) or not iso(published_at):
-            return None, [], []
-        dt = datetime.fromisoformat(iso(published_at))
-        kind = "github-reviewed" if reviewed else "unreviewed"
-        path = f"advisories/{kind}/{dt.year:04d}/{dt.month:02d}/{ghsa}/{ghsa}.json"
+        if path is not None:
+            if not self.ADV_PATH.fullmatch(path) or ghsa not in path:
+                return None, [], []
+        else:
+            if not GHSA.fullmatch(ghsa) or not iso(published_at):
+                return None, [], []
+            dt = datetime.fromisoformat(iso(published_at))
+            kind = "github-reviewed" if reviewed else "unreviewed"
+            path = f"advisories/{kind}/{dt.year:04d}/{dt.month:02d}/{ghsa}/{ghsa}.json"
         cap = self.f.get("api.github.com", "/repos/github/advisory-database/commits",
                          [("path", path), ("per_page", 10)])
         commits, reps = [], []

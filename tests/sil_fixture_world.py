@@ -135,6 +135,13 @@ class World:
             return self.ok(api_adv("GHSA-2792-x8v5-77wp", "CVE-2020-19909", "low",
                                    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "2024-03-21T00:00:00Z",
                                    "2023-08-25T00:00:00Z", "other", "curl", None) | {"type": "unreviewed"})
+        if path == "/repos/github/advisory-database/commits" and "since" in q:
+            return self.ok([{"sha": "c" * 40, "commit": {"committer": {"date": "2026-12-10T08:00:05Z"}, "message": "Advisory Database Sync"}}])
+        if path == "/repos/github/advisory-database/commits/" + "c" * 40:
+            return self.ok({"sha": "c" * 40, "html_url": "https://github.com/github/advisory-database/commit/" + "c" * 40,
+                            "commit": {"committer": {"date": "2026-12-10T08:00:05Z"}, "message": "Advisory Database Sync"},
+                            "files": [{"filename": path_for(A2, "2025-07-01T10:00:00Z"), "status": "modified"},
+                                      {"filename": path_for("GHSA-pqrv-wx23-4567", "2026-12-10T00:00:00Z"), "status": "added"}]})
         if path == "/repos/github/advisory-database/commits":
             rows = self.commits.get(q.get("path"))
             if rows is None:

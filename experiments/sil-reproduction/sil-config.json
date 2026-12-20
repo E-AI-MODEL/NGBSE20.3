@@ -19,6 +19,7 @@
     "stop_after_empty_rounds": 2
   },
   "allowed_categories": [
+    "github-advisory-repo",
     "github-advisories",
     "advisory-history",
     "github-issues",
