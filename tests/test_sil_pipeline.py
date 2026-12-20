@@ -348,6 +348,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(rows[("SIL-004", "nvd-api", "CVE-2021-45046")]["status"], "confirmed")
         page = rows[("SIL-004", "web-document", "https://logging.apache.org/security.html")]
         self.assertEqual(page["status"], "confirmed")
+        self.assertTrue(page["checks"][0]["excerpt"].startswith("CVE-2021-45046 Summary"))
+        self.assertNotIn("CVE-2021-44228", page["checks"][0]["excerpt"])
         self.assertEqual(len(page["raw_sha256"]), 64)
         history = rows[("SIL-007", "nvd-history", "CVE-2026-7210")]
         self.assertEqual(history["status"], "confirmed")
@@ -368,15 +370,22 @@ class PipelineTests(unittest.TestCase):
         cfg = config()
         cfg["reproduction"] = [{"case": "SIL-003", "identifier": "CVE-2021-43795", "channel": "nvd-api",
                                 "register_claim": "test", "expect_entry": {"cpe_ranges": ["\"9.9.9\""]}},
+                               {"case": "SIL-004", "url": "https://logging.apache.org/security.html",
+                                "channel": "web-document", "register_claim": "value outside the section",
+                                "expect_section": {"text": {"anchor": "CVE-2021-44228 Summary", "until": " References ",
+                                                            "contains": ["2.12.3 (for Java 7)"]}}},
                                {"case": "SIL-004", "url": "https://logging.apache.org/missing.html",
                                 "channel": "web-document", "register_claim": "test",
                                 "expect_contains": {"text": ["2.12.3"]}}]
         with tempfile.TemporaryDirectory() as tmp:
             _, result, _ = run(tmp, "mismatch", cfg=cfg, model=False)
-        rows = {r["channel"]: r for r in result["reproduction"]}
-        self.assertEqual(rows["nvd-api"]["status"], "nuanced_or_refuted")
-        self.assertEqual(rows["web-document"]["status"], "not_observed")
-        self.assertEqual(rows["web-document"]["retrieval_status"], "unreachable")
+        rows = {(r["channel"], r["identifier"]): r for r in result["reproduction"]}
+        self.assertEqual(rows[("nvd-api", "CVE-2021-43795")]["status"], "nuanced_or_refuted")
+        # 2.12.3 appears elsewhere on the page, but not in the CVE-2021-44228 section: no match.
+        self.assertEqual(rows[("web-document", "https://logging.apache.org/security.html")]["status"], "nuanced_or_refuted")
+        missing = rows[("web-document", "https://logging.apache.org/missing.html")]
+        self.assertEqual(missing["status"], "not_observed")
+        self.assertEqual(missing["retrieval_status"], "unreachable")
 
     def test_outputs_written(self):
         d = self.pipe.dir

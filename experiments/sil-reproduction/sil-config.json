@@ -199,11 +199,15 @@
       "url": "https://logging.apache.org/security.html",
       "channel": "web-document",
       "register_claim": "Apache's security page names 2.12.3 as the Java 7 fixed version for CVE-2021-45046",
-      "expect_contains": {
-        "text": [
-          "CVE-2021-45046",
-          "2.12.3"
-        ]
+      "expect_section": {
+        "text": {
+          "anchor": "CVE-2021-45046 Summary",
+          "until": " References ",
+          "contains": [
+            "Versions fixed",
+            "2.12.3 (for Java 7)"
+          ]
+        }
       }
     },
     {

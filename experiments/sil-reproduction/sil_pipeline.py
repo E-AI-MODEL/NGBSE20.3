@@ -1194,7 +1194,7 @@ class Pipeline:
 
     def _check_reproduction(self, rep, result=None):
         channel = rep["channel"]
-        if any(k in rep for k in ("expect_entry", "expect_contains", "expect_absent")):
+        if any(k in rep for k in ("expect_entry", "expect_contains", "expect_absent", "expect_section")):
             return self._check_predicates(rep, result)
         if rep.get("expect_values"):
             versions = self.obs.get((rep["identifier"], channel), [])
@@ -1279,9 +1279,21 @@ class Pipeline:
                                       "detail": f"No {channel} representation retrieved in this run"})
             return
         checks, ok = [], True
-        for kind in ("expect_entry", "expect_contains", "expect_absent"):
+        for kind in ("expect_entry", "expect_contains", "expect_absent", "expect_section"):
             for field, parts in (rep.get(kind) or {}).items():
                 value = observed.get(field)
+                if kind == "expect_section":
+                    # Whitespace-normalized text; the claim must hold inside the section that starts at `anchor`
+                    # and ends before the next `until`, so a value elsewhere on the page cannot satisfy it.
+                    text = re.sub(r"\s+", " ", value if isinstance(value, str) else S.canonical(value))
+                    start = text.find(parts["anchor"])
+                    end = text.find(parts["until"], start + len(parts["anchor"])) if start >= 0 else -1
+                    section = text[start: end if end >= 0 else start + 4000] if start >= 0 else ""
+                    passed = bool(section) and all(c in section for c in parts["contains"])
+                    checks.append({"predicate": kind, "field": field, "parts": parts, "passed": passed,
+                                   "excerpt": section[:600] or None})
+                    ok = ok and passed
+                    continue
                 if kind == "expect_entry":
                     items = value if isinstance(value, list) else []
                     hits = [S.canonical(x) for x in items if all(p in S.canonical(x) for p in parts)]
