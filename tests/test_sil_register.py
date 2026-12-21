@@ -70,17 +70,65 @@ class TestSILRegister(unittest.TestCase):
     def test_exact_companion_navigation(self):
         pdf = self.data["edition_reconciliation"]["companion_pdf"]
         checks = self.manifest["checks"]
-        self.assertEqual(pdf["editorial_revision"], "3.1-r2")
+        self.assertEqual(pdf["editorial_revision"], "3.1-r3")
         self.assertEqual(self.manifest["editorial_revision"], pdf["editorial_revision"])
         self.assertEqual(set(pdf["case_entry_pages"]), {c["id"] for c in self.data["cases"]})
         self.assertEqual(set(pdf["canonical_source_pages"]), set(self.data["canonical_sources"]))
-        for key in ("case_entry_pages", "canonical_source_pages", "section_entry_pages"):
+        for key in ("case_entry_pages", "canonical_source_pages", "section_entry_pages", "loss_form_entry_pages"):
             for name, page in pdf[key].items():
                 self.assertIsInstance(page, int, name)
                 self.assertTrue(1 <= page <= checks["pdf_pages"], name)
         sections = pdf["section_entry_pages"]
-        self.assertLess(sections["01 / THE SECURITY CHAIN"], sections["11 / NGBSE LIVE EVIDENCE"])
+        order = ["01 / THE SECURITY CHAIN", "02 / LOSS FORMS", "02 / MECHANISMS", "02 / EVIDENCE AND METHOD", "11 / NGBSE LIVE EVIDENCE"]
+        self.assertEqual([sections[x] for x in order], sorted(sections[x] for x in order))
         self.assertEqual(min(pdf["canonical_source_pages"].values()), sections["APPENDIX C / SOURCE REGISTER"])
         self.assertEqual(checks["mapped_case_entries"], len(pdf["case_entry_pages"]))
         self.assertEqual(checks["mapped_canonical_source_entries"], len(pdf["canonical_source_pages"]))
-        self.assertEqual(checks["verified_internal_source_targets"], checks["pdf_internal_goto_annotations"])
+        self.assertEqual(checks["verified_internal_source_targets"] + checks["verified_internal_case_targets"], checks["pdf_internal_goto_annotations"])
+        self.assertEqual(checks["verified_internal_case_targets"], 15)
+        self.assertEqual(set(pdf["loss_form_entry_pages"]), {"temporal", "semantic", "instruction", "representation", "delivery"})
+        self.assertEqual(checks["mapped_loss_forms"], 5)
+        self.assertEqual(set(pdf["loss_form_entry_pages"].values()), {sections["02 / LOSS FORMS"]})
+
+    def test_loss_form_crosswalk_without_evidence_promotion(self):
+        framework = self.data["analytical_framework"]
+        model = framework["loss_form_model"]
+        cases = {c["id"]: c for c in self.data["cases"]}
+        index = model["case_crosswalk"]
+        forms = {f["id"]: f for f in model["forms"]}
+        self.assertEqual(set(index), set(cases))
+        self.assertEqual(set(forms), {"temporal", "semantic", "instruction", "representation", "delivery"})
+        self.assertEqual(forms["representation"]["kind"], "adjacent_discrepancy")
+        self.assertEqual(forms["delivery"]["kind"], "adjacent_software_state")
+        self.assertEqual(set(f["name"] for f in model["dimensions"]), {x["name"] for x in framework["dimensions"]})
+        for name, row in index.items():
+            self.assertIn(row["form_id"], forms)
+            self.assertEqual(row["original_category"], cases[name]["category"])
+            self.assertEqual(row["evidence_status"], cases[name]["status"])
+            self.assertEqual(row["evidence_label"], cases[name]["evidence_label_v3_1"])
+            self.assertTrue(set(row["related_form_ids"]).issubset(forms))
+            self.assertNotIn(row["form_id"], row["related_form_ids"])
+        for f in forms.values():
+            self.assertEqual(set(f["primary_case_ids"]), {cid for cid, v in index.items() if v["form_id"] == f["id"]})
+            self.assertEqual(set(f["related_case_ids"]), {cid for cid, v in index.items() if f["id"] in v["related_form_ids"]})
+
+    def test_pilot_revisions_are_research_targets(self):
+        model = self.data["analytical_framework"]["loss_form_model"]
+        index = model["pilot_revision_crosswalk"]
+        expected = {}
+        for pilot in self.data["edition_3_1_replay"]["pilots"]:
+            for bucket in ("new_current_findings", "candidate_findings"):
+                for f in pilot[bucket]:
+                    expected[f["canonical_source_id"]] = (pilot["ci_run"], bucket, f)
+        self.assertEqual(set(index), set(expected))
+        self.assertEqual(self.manifest["checks"]["mapped_pilot_revision_entries"], len(index))
+        for cid, (run, bucket, f) in expected.items():
+            row = index[cid]
+            self.assertIn(cid, self.data["canonical_sources"])
+            self.assertEqual(row["ci_run"], run)
+            self.assertEqual(row["bucket"], bucket)
+            self.assertEqual(row["role"], "investigation_target_not_loss")
+            self.assertEqual(row["review_level"], f["review"]["level"])
+            self.assertEqual(row["review_level"], "observed_information_difference")
+            self.assertEqual(row["observed_fields"], list(f["observed_change"]))
+            self.assertEqual(row["form_id"], "semantic" if "affected_db_specific" in f["observed_change"] else "representation")

@@ -1,6 +1,6 @@
 {
   "dossier_version": "3.1",
-  "editorial_revision": "3.1-r2",
+  "editorial_revision": "3.1-r3",
   "evidence_cutoff_utc": "2026-12-20",
   "edition_date": "2026-12-21",
   "files": {
@@ -13,16 +13,16 @@
       "bytes": 87067
     },
     "Security-Information-Loss-evidence-v3.1.json": {
-      "sha256": "e0bbcc8bf8858343e751ca625590cc325bdf3ecbf2ca06d47b2390e7c6332000",
-      "bytes": 1007108
+      "sha256": "f9fda2a55096b6f52466b3ba843e2ea7b15dc5965e9b001f0ee80147a44d3374",
+      "bytes": 1026564
     },
     "Security_Information_Loss_v3.1_EN.pdf": {
-      "sha256": "0167f9f60c5727f39dc9434fefdefc34c9907610e4ae385c30c0c82bc05858f8",
-      "bytes": 414213
+      "sha256": "87c4287fe11b555ada8eceaf3492d4307a4acff559c062b18a965b81a0ac139f",
+      "bytes": 425921
     },
     "build_v3_1.py": {
-      "sha256": "3a28634ef7fc266ef0e4b2a8a0e68a361fc03eb456bc8fa9faac9c94e1702848",
-      "bytes": 59489
+      "sha256": "6feb1fafd7e4d6a4ffde6bfc7754bb1828eef2d3c7e60a2d135b4db018138858",
+      "bytes": 74158
     },
     "kev-snapshots.tgz": {
       "sha256": "0a7f44956730e8822bf6af9f923a0eb824ec1f652ceec0452c68753dfa151eb1",
@@ -42,13 +42,16 @@
     }
   },
   "checks": {
-    "pdf_pages": 31,
+    "pdf_pages": 33,
     "case_count": 15,
     "canonical_sources": 132,
     "unique_source_urls": 705,
     "pdf_uri_annotations": 786,
-    "pdf_internal_goto_annotations": 119,
+    "pdf_internal_goto_annotations": 134,
     "verified_internal_source_targets": 119,
+    "verified_internal_case_targets": 15,
+    "mapped_loss_forms": 5,
+    "mapped_pilot_revision_entries": 20,
     "mapped_case_entries": 15,
     "mapped_canonical_source_entries": 132
   },

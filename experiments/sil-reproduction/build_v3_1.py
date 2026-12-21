@@ -1,7 +1,7 @@
 """Rebuild SIL 3.1 from immutable v3.0 and verified historical artifacts.
 
 Run from repository root: python experiments/sil-reproduction/build_v3_1.py
-Requires PyMuPDF, ReportLab and Liberation Sans fonts. No network or model calls.
+Requires PyMuPDF, ReportLab and DejaVu Sans/Serif fonts. No network or model calls.
 The manifest binds the two outputs without a circular self-hash.
 """
 from __future__ import annotations
@@ -40,6 +40,58 @@ LABELS={
 'SIL-013':'Reported reimport outcomes; not independently reproduced',
 'STUDY-001':'Author-side comparative sample; not rerun',
 'TRACE-001':'Cross-case comparison; common-origin multiplier not established'}
+# The five legacy labels distinguish possible forms of loss from adjoining discrepancies.
+# These mappings are analytical indexing only, never additional findings.
+FORMS=[
+ ('temporal','Temporal loss','A recipient retains an outdated version or receives a relevant revision late.','loss_candidate'),
+ ('semantic','Semantic loss','The information changes in meaning, scope or applicability.','loss_candidate'),
+ ('instruction','Instruction loss','An action, prerequisite, condition or verification step is missing or distorted.','loss_candidate'),
+ ('representation','Representation divergence','Records disagree; the correct value or authority may remain unresolved.','adjacent_discrepancy'),
+ ('delivery','Delivery gap','A fix is available upstream but absent from the relevant downstream software or device.','adjacent_software_state')]
+# Keep the original case.category, status, observations, limits and evidence label immutable.
+# Each primary assignment expresses the question addressed, not a proven loss.
+FORM_CASES={
+ 'SIL-001':('temporal','modeled and observed representations','Modeled importer delay; earlier alert text observed, reliance unknown.'),
+ 'SIL-002':('instruction','observed document difference','Recovery conditions and command defect; operator outcome unknown.'),
+ 'SIL-003':('semantic','external code-based reference','Affected interval differs from published per-version research.'),
+ 'SIL-004':('representation','unresolved conflict','Fixed version differs by one release; technical boundary unresolved.'),
+ 'SIL-005':('delivery','external device tests','Fixes absent from devices; causal link to missing CVE bulletin information unproven.'),
+ 'SIL-006':('temporal','hypothesis','Source-release reconciliation is a hypothesis, not a demonstrated missing control.'),
+ 'SIL-007':('temporal','observed history; reported consumer','Source/CPE revision interval established; scanner classification reported.'),
+ 'SIL-008':('temporal','observed history; reported consumer','Curator record retained earlier state; gate effects reported for a batch.'),
+ 'SIL-009':('representation','observed discrepancy','Two publications reproduce the same label/vector difference; shared infrastructure possible.'),
+ 'SIL-010':('temporal','author-run component replay','Stale seeded alias produced different threshold results; production behavior unmeasured.'),
+ 'SIL-011':('temporal','reported feeder behavior','Fresh artifact reported to contain stale vulnerability data.'),
+ 'SIL-012':('representation','reported derived-state difference','Suppression state and aggregate display reported inconsistent.'),
+ 'SIL-013':('semantic','reported identity mismatch','Finding identity and lifecycle counts reported inconsistent; operational effect unknown.'),
+ 'STUDY-001':('representation','comparative sample','Label/base-band differences; none establishes a missed update.'),
+ 'TRACE-001':('temporal','cross-case comparison','Separate revision events; no verified common-origin multiplier.')}
+DIMENSION_EVIDENCE=[
+ ('Loss','Difference against a relevant reference.','SIL-003: external affected-range research; SIL-002: instruction differences.'),
+ ('Propagation','The same discrepancy is carried through a verified relation.','SIL-001: revision transfer observed; inherited error lineage remains limited.'),
+ ('Amplification','One origin has multiple attributable downstream effects.','TRACE-001 / SIL-009: shared origin or independent decisions not established.'),
+ ('Accumulation','A separate discrepancy combines with an inherited one.','No combined causal effect established in the cases.'),
+ ('Persistence','A discrepancy survives time or a relevant correction.','SIL-001: earlier alert text; SIL-007/008: recorded correction paths; SIL-010: isolated stale alias.'),
+ ('Recovery','A recipient corrects, blocks or reassesses the discrepancy.','SIL-007/008/012: reported recovery; separate Defender comparison.')]
+def loss_form_model(d):
+    cases={c['id']:c for c in d['cases']}
+    assert set(FORM_CASES)==set(cases)
+    form_ids={f[0] for f in FORMS}
+    assert all(f[0] in form_ids for f in FORM_CASES.values())
+    case_index={cid:{'form_id':form,'role':role,'rationale':note,'original_category':cases[cid]['category'],'evidence_status':cases[cid]['status'],'evidence_label':cases[cid]['evidence_label_v3_1']} for cid,(form,role,note) in FORM_CASES.items()}
+    secondary={'SIL-001':['representation'],'SIL-007':['semantic'],'SIL-008':['semantic'],'SIL-010':['semantic']}
+    for cid,row in case_index.items():row['related_form_ids']=secondary.get(cid,[])
+    pilot_index={}
+    for pilot in d['edition_3_1_replay']['pilots']:
+        for bucket in ('new_current_findings','candidate_findings'):
+            for f in pilot[bucket]:
+                fields=list(f['observed_change'])
+                form='semantic' if 'affected_db_specific' in fields else 'representation'
+                pilot_index[f['canonical_source_id']]={'form_id':form,'role':'investigation_target_not_loss','observed_fields':fields,'ci_run':pilot['ci_run'],'bucket':bucket,'review_level':f['review']['level']}
+    return {'version':'1.0','basis':'Five original labels in original_report.extracted_pages (pages 1–4); analytical crosswalk against preserved case categories, evidence and limits.','scope':'Analytical classification for navigation and research questions; does not promote any evidence status. Representation divergence and delivery gaps are neighboring phenomena, not automatically information loss. Primary tags are non-exclusive; related tags indicate additional relevance.','forms':[{'id':i,'name':n,'description':desc,'kind':kind,'primary_case_ids':[c for c,v in case_index.items() if v['form_id']==i],'related_case_ids':[c for c,v in case_index.items() if i in v['related_form_ids']]} for i,n,desc,kind in FORMS],
+            'case_crosswalk':case_index,'pilot_revision_crosswalk':pilot_index,
+            'dimensions':[{'name':name,'short_definition':desc,'evidence_summary':summary} for name,desc,summary in DIMENSION_EVIDENCE]}
+
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def load(p):return json.loads(Path(p).read_bytes())
 def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -158,13 +210,17 @@ def build_data():
     current_amp=d['analytical_framework']['amplification_metrics']
     prior_reason=current_amp['reason']
     current_amp['reason']='No verified multi-consumer causal lineage and complete eligible denominator across the thirteen case studies, comparative study and cross-consumer trace.'
+    d['analytical_framework']['loss_form_model']=loss_form_model(d)
     d['edition_reconciliation']['editorial_revision']={
-        'identifier':'3.1-r2','scope':'Reader-facing composition, technical illustrations, companion navigation and stale wording; evidence records and historical source-page references preserved.',
+        'identifier':'3.1-r3','scope':'General chain problem first; explicit loss forms, mechanisms, case and pilot revision crosswalks, illustrations and companion navigation. Evidence records and historical references preserved.',
+        'prior_editorial_revision':'3.1-r2',
+        'prior_editorial_pdf_sha256':'0167f9f60c5727f39dc9434fefdefc34c9907610e4ae385c30c0c82bc05858f8',
+        'prior_editorial_json_sha256':'e0bbcc8bf8858343e751ca625590cc325bdf3ecbf2ca06d47b2390e7c6332000',
         'previous_amplification_reason':prior_reason,
         'previous_pdf_sha256':'5401270847d37a7f3ceaba6b08ff9609a4e7d09a8e723a8ef808874b02ba9d3c',
         'previous_evidence_json_sha256':'17669df7888c72c49594e31634cd55149be5ca1beb6f25bd5ac3597301d0298c'
     }
-    d['edition_reconciliation']['companion_pdf'].update(editorial_revision='3.1-r2',page_numbering='One-based page numbers in this exact companion PDF. Historical original_pdf_pages refer to prior evidence, not this map.',case_entry_pages={},canonical_source_pages={},section_entry_pages={})
+    d['edition_reconciliation']['companion_pdf'].update(editorial_revision='3.1-r3',page_numbering='One-based page numbers in this exact companion PDF. Historical original_pdf_pages refer to prior evidence, not this map.',case_entry_pages={},canonical_source_pages={},section_entry_pages={},loss_form_entry_pages={})
     assert all(cid in sources for c in d['cases'] for cid in c['canonical_source_ids'])
     assert all(cid in sources for s in sources.values() for cid in s.get('member_ids',[]))
     return d
@@ -202,6 +258,7 @@ def build_pdf(d):
      'source':ParagraphStyle('source',fontName='Sans',fontSize=8.2,leading=11.3,textColor=ink,spaceAfter=3),
     }
     story=[]; src=fitz.open(OLD_PDF); cases={c['id']:c for c in d['cases']}
+    model=d['analytical_framework']['loss_form_model']; forms={f['id']:f for f in model['forms']}
     def P(s,style='body',raw=False):return Paragraph(s if raw else escape(str(s)),styles[style])
     def add(s,st='body',raw=False):story.append(P(s,st,raw))
     def h(s):add(s,'h2')
@@ -217,9 +274,14 @@ def build_pdf(d):
         return P('Evidence register: '+', '.join(f'<link href="#{escape(cid)}" color="#1f3a68">{escape(cid)}</link>' for cid in ids),'small',True)
     def refs(ids):
         story.append(refpara(ids))
+    def case_heading(cid,title=None):
+        return P(f'<a name="{escape(cid)}"/>'+escape(cid+('  |  '+title if title else '')),'h2',True)
+    def case_label(cid):
+        item=model['case_crosswalk'][cid]; c=cases[cid]
+        return P(forms[item['form_id']]['name']+' / '+c['evidence_label_v3_1'],'label')
     def case(cid,page,indices):
         c=cases[cid]
-        items=[P(cid+'  |  '+c['title'],'h2'),P(c['evidence_label_v3_1'],'label')]
+        items=[case_heading(cid,c['title']),case_label(cid)]
         items.extend(P(B(page,i)) for i in indices)
         items.append(refpara(c['canonical_source_ids']))
         # Keep a direct section heading with its first case, and the case with its evidence.
@@ -249,7 +311,7 @@ def build_pdf(d):
     class Art(Flowable):
         def __init__(self,kind,rows=None):
             super().__init__();self.kind=kind;self.rows=rows or [];self.width=CW
-            self.height={'cover':152,'routes':204,'comparison':125,'bar':139,'epss':177,'instructions':153,'chain':338,'kevfork':201,'aliasfork':208,'evidence':64,'pilotflow':94}.get(kind,110+max(0,len(self.rows)-1)*84)
+            self.height={'cover':152,'routes':204,'comparison':125,'bar':139,'epss':177,'instructions':153,'chain':338,'kevfork':201,'aliasfork':208,'evidence':64,'pilotflow':94,'lossforms':440,'mechanisms':228}.get(kind,110+max(0,len(self.rows)-1)*84)
         def label(self,s,x,y,w=100,colour=None,sz=8.2):
             st=ParagraphStyle('fig',fontName='Sans',fontSize=sz,leading=sz+2.6,textColor=colour or blue,alignment=1)
             p=Paragraph(escape(str(s)),st);_,h=p.wrap(w,100);p.drawOn(self.canv,x-w/2,y-h)
@@ -295,8 +357,80 @@ def build_pdf(d):
                 self.line(cols[0]+28,y,cols[1]-27,y,dash=True,arrow=True)
                 self.line(cols[1]+27,y,cols[2]-27,y,dash=True,arrow=True)
                 self.dot((cols[1]+cols[2])/2,y,4.2,True)
-                self.label('Updated source',cols[0],48,112);self.label('Transfer / processing',cols[1],48,121);self.label('Earlier recipient state',cols[2],48,106)
-                self.label('A change may be lost, delayed or retained in an earlier representation.',w/2,24,w-15,muted,7.8)
+                self.label('Source information',cols[0],48,112);self.label('Transfer / processing',cols[1],48,121);self.label('Recipient representation',cols[2],48,106)
+                self.label('At a handoff, meaning, completeness or currency can change.',w/2,24,w-15,muted,7.8)
+            elif self.kind=='lossforms':
+                # Five rows use a visual example, a definition and direct links to matching case entries.
+                # All symbols depict possible mechanisms, not observations.
+                def mini_doc(x,y,lines,red_at=()):
+                    self.pen();c.roundRect(x-14,y-20,28,40,1.3,fill=0,stroke=1)
+                    for i,l in enumerate(lines):
+                        self.pen(i in red_at,1.4);c.line(x-9,y+10-i*9,x-9+l,y+10-i*9)
+                def leftpara(raw,x,y,width,sz=8.3,colour=None,bold=False):
+                    sty=ParagraphStyle('figureText',fontName='SansBold' if bold else 'Sans',fontSize=sz,leading=sz+3,textColor=colour or blue)
+                    p=Paragraph(raw,sty);_,h=p.wrap(width,100);p.drawOn(c,x,y-h);return y-h
+                for i,f in enumerate(model['forms']):
+                    top=self.height-4-i*87; y=top-34; x0=31;x1=96
+                    left,right=('Publication A','Publication B') if f['id']=='representation' else ('Upstream','Device') if f['id']=='delivery' else ('Reference','Recipient')
+                    self.label(left,x0,top-1,65,muted,6.8);self.label(right,x1,top-1,65,muted,6.8)
+                    if f['id']=='temporal':
+                        mini_doc(x0,y,[16,12,17],(1,));mini_doc(x1,y,[16,17,17])
+                        self.line(x0+17,y,x1-17,y,dash=True,arrow=True)
+                        self.dot((x0+x1)/2,y,3.8,True)
+                        self.label('v2',x0,y-23,50,orange,7.2);self.label('v1',x1,y-23,50,orange,7.2)
+                    elif f['id']=='semantic':
+                        for j,x in enumerate((x0,x1)):
+                            self.line(x-16,y-7,x+16,y-7);self.line(x-16,y-10,x-16,y-4);self.line(x+16,y-10,x+16,y-4)
+                            self.line(x-12,y+5,x+(3 if j==0 else 13),y+5,red=j==1)
+                            self.dot(x-12,y+5,2,j==1);self.dot(x+(3 if j==0 else 13),y+5,2,j==1)
+                        self.line(x0+19,y,x1-20,y,arrow=True)
+                        self.label('Affected range',x0,y-19,64,blue,6.7);self.label('Broader range',x1,y-19,64,orange,6.7)
+                    elif f['id']=='instruction':
+                        mini_doc(x0,y,[16,16,14]);mini_doc(x1,y,[16,16])
+                        self.line(x0+17,y,x1-17,y,arrow=True)
+                        self.pen(True,1.25);c.setDash(2,2);c.line(x1-9,y-8,x1+5,y-8);c.setDash()
+                        self.label('3 steps',x0,y-23,60,blue,7.0);self.label('2 steps',x1,y-23,60,orange,7.0)
+                    elif f['id']=='representation':
+                        mini_doc(x0,y,[16,17,12]);mini_doc(x1,y,[16,7,12],(1,))
+                        self.line(x0+17,y,x1-17,y,dash=True)
+                        self.circlecross((x0+x1)/2,y)
+                        self.label('Record A',x0,y-23,66,blue,7.0);self.label('Record B',x1,y-23,66,orange,7.0)
+                    else:
+                        self.box(x0,y);self.display(x1,y,True);self.line(x0+22,y,x1-25,y,dash=True);self.circlecross((x0+x1)/2,y)
+                        self.label('Fix available',x0,y-29,66,blue,6.9);self.label('Fix absent',x1,y-29,66,orange,6.9)
+                    x=144; ww=w-x-3
+                    bottom=leftpara(escape(f['name']),x,top-2,ww,10.5,navy,True)
+                    bottom=leftpara(escape(f['description']),x,bottom-3,ww,8.4)
+                    # Direct link on every primary case ID; retain original evidence ladder.
+                    links=', '.join(f'<link href="#{escape(cid)}" color="#1f3a68"><u>{escape(cid)}</u></link>' for cid in f['primary_case_ids'])
+                    bottom=leftpara('Cases: '+links,x,bottom-4,ww,7.25)
+                    assert bottom>=top-84, f['name']
+                    if i<4:c.setStrokeColor(rule);c.setLineWidth(.55);c.line(0,top-85,w,top-85)
+            elif self.kind=='mechanisms':
+                # Schematic mechanisms, not six established outcomes. Red dots identify discrepancies.
+                for i,(name,desc,_) in enumerate(DIMENSION_EVIDENCE):
+                    j=i%3;k=i//3; x=w*(j+.5)/3; top=self.height-k*114-5; y=top-32
+                    a=x-32;b=x;c0=x+32
+                    if name=='Loss':
+                        self.dot(a,y,5);self.dot(c0,y,5,True);self.line(a+7,y,c0-7,y,arrow=True)
+                    elif name=='Propagation':
+                        for xx in (a,b,c0):self.dot(xx,y,5,True)
+                        self.line(a+7,y,b-7,y,arrow=True);self.line(b+7,y,c0-7,y,arrow=True)
+                    elif name=='Amplification':
+                        self.dot(a,y,5,True)
+                        for yy in (y+15,y-15):self.dot(c0,yy,5,True);self.line(a+7,y,c0-7,yy,arrow=True)
+                    elif name=='Accumulation':
+                        self.dot(a,y+13,5,True);self.dot(a,y-13,5,True)
+                        self.line(a+6,y+13,b-6,y,arrow=True);self.line(a+6,y-13,b-6,y,arrow=True)
+                        self.dot(b,y,5,True);self.dot(c0-5,y+5,4,True);self.dot(c0+5,y-5,4,True);self.line(b+8,y,c0-12,y,arrow=True)
+                    elif name=='Persistence':
+                        for xx in (a,b,c0):self.dot(xx,y,5,True)
+                        self.line(a+7,y,b-7,y,dash=True,arrow=True);self.line(b+7,y,c0-7,y,dash=True,arrow=True)
+                        self.label('time',b,y-10,52,muted,6.7)
+                    elif name=='Recovery':
+                        self.dot(a,y,5,True);self.line(a+7,y,c0-18,y,arrow=True);self.check(c0,y)
+                    self.label(name,x,top-63,w/3-14,navy,8.6)
+                    self.label(desc,x,top-79,w/3-15,muted,7.3)
             elif self.kind=='routes':
                 # Two routes are shown separately, since software and advisory information do not necessarily travel together.
                 y1=167;y2=83
@@ -452,18 +586,25 @@ def build_pdf(d):
     add('Security Information<br/>Loss','title',True)
     add('How security information changes between discovery and verified outcome','subtitle')
     add('Research dossier 3.1  |  Technical review draft','section')
-    add("On 8 December 2026, CISA's Known Exploited Vulnerabilities catalog held 1,815 records, exactly as before. In an existing record, the ransomware-use field had changed from Unknown to Known. A modeled importer that looks only for new CVE identifiers misses that change. A full refresh takes the new value (SIL-001).",'lead')
+    add('A vulnerability may be identified, described and fixed before the organizations that use the affected software can act. Researchers, vendors, advisory services, threat feeds and scanners exchange information about the same issue. The receiving security team must determine which assets are affected, what action is necessary and whether it worked. A field can change meaning along the way. A prerequisite can disappear. An earlier version can remain in use after the source has been corrected.','lead')
     figure('cover')
     add('Security Information Loss (SIL) concerns the accuracy, completeness, applicability and currency of security-relevant facts and instructions as they cross technical and organizational boundaries. An observed difference is a reason to investigate. A legitimate revision, a scope difference or an unavailable source is not proof of loss.')
     add('Evidence cutoff: 20 December 2026 UTC. Edition: 21 December 2026. Thirteen case studies, one comparative study and one cross-consumer trace. Author-side research; not peer reviewed or independently replicated.','small')
     start('01 / The security chain','From discovery to verified security state')
     paras(4,3)
-    figure('chain','Figure 1. Seventeen functions grouped by the information route, software route and local action. The solid arrows show possible handoffs, the dashed arrow a possible feedback path; red marks indicate places to test, not demonstrated failures.')
-    add('The information route can be current while software delivery is incomplete. A fix can reach a device while a recipient retains an earlier advisory. Both routes meet at the actual asset and its assessment. Verification may trigger reassessment or correction; not every participant performs every function.')
+    figure('chain','Seventeen functions grouped by the information route, software route and local action. The solid arrows show possible handoffs, the dashed arrow a possible feedback path; red marks indicate places to test, not demonstrated failures.')
+    add('Researchers and vendors establish scope and disclose evidence. Advisory registers, aggregators and threat feeds publish and enrich records; scanners match them to assets. Security teams assess, prioritize, coordinate and verify action. The information route can be current while software delivery is incomplete. A fix can reach a device while a recipient retains an earlier advisory. Both routes meet at the asset and its assessment. Verification may trigger reassessment or correction.')
     add('The full function definitions and case placements are in Appendix B.','small')
-    start('02 / Evidence and method','Where a correction stops')
-    add('Tracking the same field and version across source records, recipient representations and policy evaluations helps locate where a revision is transferred, missed or retained. The approach also follows the software route to the device where the evidence permits.')
-    add('A new-ID-only import rule diverged from KEV in 39 of 42 reconstructed snapshots. A count-triggered rule would delay the 8 December revision by 26 h 39 min under immediate-access assumptions. A separate public alert retained a former due date 68 complete days after the sampled revised data. In an isolated component replay, two seeded aliases with different EPSS values produced different policy counts. Device tests document a patch-delivery gap. Each is a distinct mechanism; none establishes a complete causal path to a compromised system.')
+    start('02 / Loss forms','Five forms of loss and discrepancy')
+    add('The first three forms describe ways in which data or instructions may lose accuracy, meaning or currency. Representation divergence and delivery gaps are related phenomena; they require separate evidence before attributing information loss.')
+    figure('lossforms','Illustrative handoffs. Red marks the differing, missing or outdated element. Case links identify the primary research question, not a confirmed loss in every case. The categories can overlap.')
+    start('02 / Mechanisms','How discrepancies travel and persist')
+    add('A discrepancy at one point can enter later representations, combine with a new discrepancy or remain after correction. Each mechanism needs its own evidence.')
+    figure('mechanisms','Schematic possibilities. A branching arrow indicates a test for attributable effects, not a measured multiplier.')
+    table(['Mechanism','Evidence across cases'],[[n,e] for n,_,e in DIMENSION_EVIDENCE],[110,CW-110])
+    add('The distinctive research question is how the same field or instruction changes across source, recipient, local decision and verified outcome. A discrepancy identified in two tools may come from independent revision events or shared data. Counting both as independent effects would overstate what has been demonstrated.')
+    start('02 / Evidence and method','Following the same fact')
+    add('Tracking a field and version across source records, recipient representations and policy evaluations helps locate where a revision is transferred, missed or retained. The approach also follows the software route to the device where the evidence permits.')
     add('The unit of analysis is a security-relevant field or instruction, its source version, the recipient representation and the observation time. For software delivery the relevant fix and device or package state are included. A case may span several functions without demonstrating the causal relation between all of them.')
     figure('evidence','Evidence must be established separately at each step. An observed discrepancy alone does not establish a downstream decision or outcome.')
     add('Cases were selected for their mechanisms, not sampled to estimate prevalence. Observation times are distinct from source edit, ingestion and recovery times. Shared records are not independent confirmations. A discrepancy is assessed against a relevant reference, accounting for scoring semantics, applicability and document purpose.')
@@ -490,7 +631,7 @@ def build_pdf(d):
     start('06 / Applicability','Asset matching and policy evaluation')
     case('SIL-007',10,[4]);case('SIL-008',10,[7])
     diagram([['10 Jun: CNA revision','27 Jul: NVD CPE event','24 Aug: Wazuh report'],['13 Aug: CNA revision','15 Sep: curator PR','20 Sep: Grype scan report']],B(10,15))
-    h('TRACE-001  |  Cross-consumer trace');add(LABELS['TRACE-001'],'label');paras(10,16);refs(cases['TRACE-001']['canonical_source_ids'])
+    story.extend([case_heading('TRACE-001','Cross-consumer trace'),case_label('TRACE-001')]);paras(10,16);refs(cases['TRACE-001']['canonical_source_ids'])
     start('06 / Policy continued','A reproduced policy mechanism')
     case('SIL-010',11,[4]);add('CVE-2026-48710. FIRST historical time series confirms the earlier and later values, with three intervening changes.','body')
     figure('epss','Five points from the verified FIRST series. Spacing here is categorical, not an elapsed-time axis; the dashed line is the replay policy threshold.')
@@ -511,10 +652,11 @@ def build_pdf(d):
     case('SIL-012',14,[4]);case('SIL-013',14,[7])
     diagram([['Suppression saved','Audit view updated','Dashboard old count'],['Second scan: 142 findings','Reimport: reported closure','Active state: 1 finding']],B(14,14));paras(14,15)
     start('09 / Comparative study','Advisory labels and scoring semantics')
-    h('STUDY-001');add(LABELS['STUDY-001'],'label');paras(15,3)
+    story.extend([case_heading('STUDY-001'),case_label('STUDY-001')]);paras(15,3)
     table(['Stratum','Sample','Excluded','Match','Diff.'],[['Unreviewed Nov','100','25','68','7'],['Unreviewed Dec','100','23','62','15'],['Reviewed Nov','100','25','74','1'],['Reviewed Dec','100','29','71','0'],['Older Aug 2023','100','1','84','15']],[CW-240,60,60,60,60]);paras(15,10,11);refs(cases['STUDY-001']['canonical_source_ids'])
     start('10 / Synthesis','Where information changes and persists')
-    table(['Mechanism','Evidence across cases'],[['Loss / discrepancy','003 range difference relative to code research; 002 instruction difference; 011 reported feeder failure. No established causal loss in all cases.'],['Propagation','Revision transfer observed (001); inherited error lineage remains limited.'],['Amplification','No verified shared-origin decision multiplier.'],['Accumulation','Combined effects not established.'],['Persistence','Earlier alert text (001); correction paths (007/008); isolated alias state (010).'],['Recovery','Reported scanner and metric recovery; external device tests; Defender comparison.']],[115,CW-115]);paras(16,10);h(B(16,11));paras(16,12)
+    add('The cases locate discrepancies and corrections at specific positions in the chain. Source revisions, reports of consumer behavior and controlled replays address different questions. None establishes a complete causal path to a compromised system. The mechanism comparison above records both findings and unresolved links.')
+    paras(16,10);h(B(16,11));paras(16,12)
     start('10 / Research priorities','From representation to verified outcome')
     table(['Research gap','Decisive next test'],[['Discovery / reporting','Follow a selected disclosure from technical evidence to published scope.'],['Source maintenance','Trace release-to-record reconciliation with actual workflow evidence.'],['Distribution','Obtain recipient ingestion logs and compare complete record revisions.'],['Matching / assessment','Rebuild historical scanner databases; run full Dependency-Track versions with controlled fixtures.'],['Instruction / execution','Compare IIS recovery checklists and redacted operator verification records.'],['Verification / reassessment','Run minimal SARIF and metrics tests; trace actual reopened decisions and verified asset states.']],[150,CW-150]);paras(17,10);h('Conclusion');paras(17,12)
     start('11 / NGBSE live evidence','Two verified pilots')
@@ -546,9 +688,11 @@ def build_pdf(d):
                 ident=f['event'].split(': ')[0].replace(' revised','')
                 fields=', '.join(x.replace('_',' ') for x in f['observed_change'])
                 status='Current' if typ=='new_current_findings' else 'Candidate'
-                rows.append([ident+' / '+f['canonical_source_id'],f['event_date'][:10],status+'; '+fields])
+                form=model['pilot_revision_crosswalk'][f['canonical_source_id']]['form_id']
+                question='Semantic scope' if form=='semantic' else 'Representation'
+                rows.append([ident+' / '+f['canonical_source_id'],f['event_date'][:10],status+'; '+question+'; '+fields])
         table(['Advisory / source ID','UTC event date','Recorded change'],rows,[146,88,CW-234])
-        add('All listed records have the review level observed_information_difference. Current entries had a fresh event, a comparison and a counter-check; candidates lacked at least one of these. See the register and JSON for exact source versions and evidence pointers.','small')
+        add('The form labels identify fields to investigate (semantic scope or representation), not demonstrated loss. All listed records have the review level observed_information_difference. Current entries had a fresh event, a comparison and a counter-check; candidates lacked at least one of these. See the register and JSON for exact source versions and evidence pointers.','small')
     for lim in d['edition_3_1_replay']['limits']:add(lim,'small')
     start('Appendix A / Evidence','Hypotheses, provenance and reproducibility')
     table(['ID','Hypothesis / current evidence'],[[x['id'],x['claim']+' '+x['status'].replace('_',' ')+'.'] for x in d['research_hypotheses']],[50,CW-50])
@@ -574,7 +718,7 @@ def build_pdf(d):
         c.setFillColor(navy);c.setFont('Serif',9);c.drawCentredString(W/2,30,str(doc.page))
     class InvariantCanvas(canvas.Canvas):
         def __init__(self,*args,**kwargs):kwargs['invariant']=1;super().__init__(*args,**kwargs)
-    doc=SimpleDocTemplate(str(NEW_PDF),pagesize=A4,leftMargin=M,rightMargin=M,topMargin=62,bottomMargin=54,title='Security Information Loss | Research dossier 3.1',author='EAI / NGBSE',subject='Security information transfer, revision and verification',creator='NGBSE SIL dossier builder 3.1-r2',pageCompression=1)
+    doc=SimpleDocTemplate(str(NEW_PDF),pagesize=A4,leftMargin=M,rightMargin=M,topMargin=62,bottomMargin=54,title='Security Information Loss | Research dossier 3.1',author='EAI / NGBSE',subject='Security information transfer, revision and verification',creator='NGBSE SIL dossier builder 3.1-r3',pageCompression=1)
     old_epoch=os.environ.get('SOURCE_DATE_EPOCH')
     os.environ['SOURCE_DATE_EPOCH']=str(int(datetime.fromisoformat(d['edition_date']).replace(tzinfo=timezone.utc).timestamp()))
     try:
@@ -590,7 +734,8 @@ def validate(d):
     assert all(c['id'] in text for c in d['cases'])
     assert 'RESEARCH DOSSIER 3.0' not in text and 'CVE-2026-48710' in text
     assert 'what changed in' not in text.lower()
-    assert text.index('THE SECURITY CHAIN') < text.index('NGBSE LIVE EVIDENCE')
+    assert text.index('THE SECURITY CHAIN') < text.index('LOSS FORMS') < text.index('MECHANISMS') < text.index('EVIDENCE AND METHOD') < text.index('NGBSE LIVE EVIDENCE')
+    assert 'CISA' not in pdf[0].get_text()
     assert all(n['id'] in text for n in d['chain_model']['nodes'])
     assert sha(NEW_JSON) in text.replace('\n','')
     assert all(cid in text for cid in d['canonical_sources'])
@@ -623,7 +768,12 @@ def pdf_navigation(d):
         for line in t.splitlines():
             if re.match(r'^(?:0[1-9]|1[01]) / [A-Z]',line) or re.match(r'^APPENDIX [ABC] /',line):
                 sections.setdefault(line,i)
-    return {'case_entry_pages':cases,'canonical_source_pages':sources,'section_entry_pages':sections}
+    form_pages={}
+    for f in d['analytical_framework']['loss_form_model']['forms']:
+        matches=[i+1 for i,t in enumerate(pages) if re.search(r'^'+re.escape(f['name'])+r'$',t,re.M)]
+        assert matches,f['id']
+        form_pages[f['id']]=matches[0]
+    return {'case_entry_pages':cases,'canonical_source_pages':sources,'section_entry_pages':sections,'loss_form_entry_pages':form_pages}
 
 def main():
     d=build_data()
@@ -639,7 +789,7 @@ def main():
         check['pdf_internal_goto_annotations']=sum(1 for p in pdf for link in p.get_links() if link.get('kind')==fitz.LINK_GOTO)
         assert check['pdf_internal_goto_annotations']>0
         # Resolve the source label under every direct internal annotation.
-        resolved=0
+        resolved=0; case_resolved=0; linked_cases=set()
         for p in pdf:
             for link in p.get_links():
                 if link.get('kind')!=fitz.LINK_GOTO:continue
@@ -649,10 +799,18 @@ def main():
                 if matched:
                     assert link['page']+1==companion['canonical_source_pages'][matched[0]],label
                     resolved+=1
-        assert resolved==check['pdf_internal_goto_annotations']
+                elif label in companion['case_entry_pages']:
+                    assert link['page']+1==companion['case_entry_pages'][label],label
+                    linked_cases.add(label);case_resolved+=1
+                else:raise AssertionError(f'Unresolved internal link: {label!r}')
+        assert resolved+case_resolved==check['pdf_internal_goto_annotations']
+        assert linked_cases==set(companion['case_entry_pages'])
         check['verified_internal_source_targets']=resolved
+        check['verified_internal_case_targets']=case_resolved
+        check['mapped_loss_forms']=len(companion['loss_form_entry_pages'])
+        check['mapped_pilot_revision_entries']=len(d['analytical_framework']['loss_form_model']['pilot_revision_crosswalk'])
         check['mapped_case_entries']=len(companion['case_entry_pages'])
         check['mapped_canonical_source_entries']=len(companion['canonical_source_pages'])
-    m={'dossier_version':'3.1','editorial_revision':'3.1-r2','evidence_cutoff_utc':'2026-12-20','edition_date':'2026-12-21','files':{p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in [OLD_JSON,OLD_PDF,NEW_JSON,NEW_PDF,Path(__file__),*sorted(INPUT.iterdir())] if p.is_file()},'checks':check,'independent_replication':False}
+    m={'dossier_version':'3.1','editorial_revision':'3.1-r3','evidence_cutoff_utc':'2026-12-20','edition_date':'2026-12-21','files':{p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in [OLD_JSON,OLD_PDF,NEW_JSON,NEW_PDF,Path(__file__),*sorted(INPUT.iterdir())] if p.is_file()},'checks':check,'independent_replication':False}
     write(MANIFEST,m);print(json.dumps(check,indent=2))
 if __name__=='__main__':main()
