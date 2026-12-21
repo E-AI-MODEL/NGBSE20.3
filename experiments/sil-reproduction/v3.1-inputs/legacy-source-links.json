@@ -1,0 +1,261 @@
+{
+  "source_filename": "Security-Information-Loss-dossier-v1.8-EN.pdf",
+  "source_sha256": "7e977eb4a2a6edc14fe61c793b81f02701317a4ffea5fc777d3b43f86f13c383",
+  "source_pdf_pages": [
+    27,
+    28,
+    29
+  ],
+  "method": "Link annotations assigned to the preceding source index row; historical URLs are not new observations.",
+  "links": {
+    "S24": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-7210"
+    ],
+    "S19": [
+      "https://github.com/wazuh/wazuh/issues/37299",
+      "https://github.com/wazuh/wazuh/issues/37299#issuecomment-5392431872"
+    ],
+    "S18": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-7210"
+    ],
+    "S17": [
+      "https://github.com/CVEProject/cvelistV5/blob/0677d9347730c8a7b4470437a70fa67c8883488b/cves/2026/7xxx/CVE-2026-7210.json"
+    ],
+    "S16": [
+      "https://github.com/CVEProject/cvelistV5/blob/89ecddeb360f6263b38a78990c05ad5c4e5e27ce/cves/2026/7xxx/CVE-2026-7210.json"
+    ],
+    "S15": [
+      "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+    ],
+    "S14": [
+      "https://www.usenix.org/conference/usenixsecurity19/presentation/dong"
+    ],
+    "S13": [
+      "https://projectzero.google/2022/11/mind-the-gap.html"
+    ],
+    "S12": [
+      "https://nvd.nist.gov/vuln/detail/cve-2021-45046"
+    ],
+    "S11": [
+      "https://github.com/advisories/GHSA-7rjr-3q55-vv33"
+    ],
+    "S10": [
+      "https://blogsarchive.apache.org/foundation/entry/apache-log4j-cves",
+      "https://logging.apache.org/security.html"
+    ],
+    "S09": [
+      "https://chenbihuan.github.io/paper/ase24-wu-vision.pdf#page=3",
+      "https://doi.org/10.1145/3691620.3695516"
+    ],
+    "S08": [
+      "https://nvd.nist.gov/vuln/detail/cve-2021-43795"
+    ],
+    "S07": [
+      "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+    ],
+    "S06": [
+      "https://www.cert-in.org.in/s2cMainServlet?CACODE=CICA-2026-3654&pageid=PUBADV01"
+    ],
+    "S05": [
+      "https://www.cert.europa.eu/publications/security-advisories/2026-024"
+    ],
+    "S04": [
+      "https://www.ncsc.nl/alerts/update-actief-misbruik-van-kwetsbaarheid-in-microsoft-net-framework-nemesiis"
+    ],
+    "S02": [
+      "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519/"
+    ],
+    "S01": [
+      "https://github.com/cisagov/kev-data/blob/0bfcf5582b321d47569b480c53a27b90f2f35165/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/21d084304be94e74cca036e28ce1fe7b4948b955/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/3e9ea62d609114762f7e6d3d210bfb89eb8bac66/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/94a835d12dc0693bb20eb910a117d5727c5b2591/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/95d8a491b664e83433f42c1dbbec173a53182d21/known_exploited_vulnerabilities.json",
+      "https://github.com/cisagov/kev-data/blob/ab3a5e4e686c3b4803f8cb8833f3a021fcae8c7c/known_exploited_vulnerabilities.json"
+    ],
+    "S54": [
+      "https://ubuntu.com/security/CVE-2020-19909"
+    ],
+    "S53": [
+      "https://security-tracker.debian.org/tracker/CVE-2020-19909"
+    ],
+    "S52": [
+      "https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/vulnerability-reporting-and-management/github-advisory-database"
+    ],
+    "S49": [
+      "https://daniel.haxx.se/blog/2023/09/05/bogus-cve-follow-ups/"
+    ],
+    "S48": [
+      "https://curl.se/mail/lib-2023-08/0031.html"
+    ],
+    "S47": [
+      "https://www.first.org/cvss/v3.1/specification-document"
+    ],
+    "S46": [
+      "https://cvefeed.io/vuln/detail/CVE-2020-19909"
+    ],
+    "S45": [
+      "https://cve.radiocsirt.org/vuln/CVE-2020-19909"
+    ],
+    "S44": [
+      "https://vulnerability.circl.lu/vuln/ghsa-2792-x8v5-77wp"
+    ],
+    "S43": [
+      "https://github.com/github/advisory-database/blob/main/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json"
+    ],
+    "S38": [
+      "https://github.com/CVEProject/cvelistV5/blob/0677d9347730c8a7b4470437a70fa67c8883488b/cves/2026/7xxx/CVE-2026-7210.json",
+      "https://github.com/CVEProject/cvelistV5/blob/e919b3dde4ec18bbf0798353dc416ac78f3c7cda/cves/2026/7xxx/CVE-2026-7210.json"
+    ],
+    "S37": [
+      "https://github.com/anchore/vulnerability-index-spec-files/blob/9a47c3a1ffd99aa4e59a017f6fd60c823e8f7bcf/data/2026/28/ANCHORE-2026-28892.toml",
+      "https://github.com/anchore/vulnerability-index-spec-files/blob/bfcbe0d1da10c92b43afc17f18b67ef38e9c7414/data/2026/28/ANCHORE-2026-28892.toml",
+      "https://github.com/anchore/vulnerability-index-spec-files/pull/303"
+    ],
+    "S36": [
+      "https://github.com/anchore/grype/issues/3694",
+      "https://github.com/anchore/grype/issues/3694#issuecomment-5677351582",
+      "https://github.com/anchore/grype/issues/3694#issuecomment-5752713526"
+    ],
+    "S33": [
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532738139",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532767403",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532767438",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532767559",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532767745",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80532970917",
+      "https://github.com/python/release-tools/actions/runs/27268822696/job/80533742672",
+      "https://github.com/python/release-tools/actions/runs/27276094977/job/80557720752",
+      "https://github.com/python/release-tools/actions/runs/27276094977/job/80557759959",
+      "https://github.com/python/release-tools/actions/runs/27276094977/job/80557759990",
+      "https://github.com/python/release-tools/actions/runs/27276094977/job/80557993391",
+      "https://github.com/python/release-tools/actions/runs/27276094977/job/80558799204",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443337240",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443437256",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443437361",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443437475",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443437487",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443437533",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147443924280",
+      "https://github.com/python/release-tools/actions/runs/48056522194/job/147447128961",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147453387683",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147453531134",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147453531135",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147453531181",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147453531222",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147454002023",
+      "https://github.com/python/release-tools/actions/runs/48059442104/job/147456210316"
+    ],
+    "S31": [
+      "https://cti.wazuh.com/api/v1/catalog/contexts/vd_1.0.0/consumers/vd_4.8.0",
+      "https://cti.wazuh.com/vulnerabilities/cves/CVE-2026-7210/json5",
+      "https://docs.pharos.wazuh.com/search/corpus",
+      "https://documentation-dev.wazuh.com/current/user-manual/capabilities/vulnerability-detection/configuring-scans.html"
+    ],
+    "S30": [
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/run_release.py#L201-L274"
+    ],
+    "S29": [
+      "https://api.github.com/repos/python/release-tools/actions/runs/27268822696/artifacts?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/27268822696/jobs?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/27276094977/artifacts?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/27276094977/jobs?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/48056522194/artifacts?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/48056522194/jobs?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/48059442104/artifacts?per_page=100",
+      "https://api.github.com/repos/python/release-tools/actions/runs/48059442104/jobs?per_page=100",
+      "https://github.com/python/release-tools/actions/runs/27268822696",
+      "https://github.com/python/release-tools/actions/runs/27276094977",
+      "https://github.com/python/release-tools/actions/runs/48056522194",
+      "https://github.com/python/release-tools/actions/runs/48059442104"
+    ],
+    "S27": [
+      "https://github.com/python/cpython/issues/149018#issuecomment-4690571995"
+    ],
+    "S26": [
+      "https://nvd.nist.gov/developers/vulnerabilities",
+      "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210",
+      "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210&changeStartDate=2026-07-27T17%3A35%3A08.000Z&changeEndDate=2026-07-27T17%3A35%3A09.000Z"
+    ],
+    "S25": [
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/.github/workflows/build-release.yml",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/README.md",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/add_to_pydotorg.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/buildbotapi.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/release.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/run_release.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/run_release.py#L1450-L1548",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/sbom.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/select_jobs.py",
+      "https://github.com/python/release-tools/blob/85a906fbac84a472c423b482d4420e7fabc68e92/update_version_next.py",
+      "https://github.com/python/release-tools/tree/85a906fbac84a472c423b482d4420e7fabc68e92"
+    ],
+    "S72": [
+      "https://blog.github.com/changelog/2026-10-13-improved-detection-for-withdrawn-dependabot-alerts/"
+    ],
+    "S71": [
+      "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/recovering-from-attack-surface-reduction-rule-shortcut-deletions/3716011"
+    ],
+    "S70": [
+      "https://github.com/DefectDojo/django-DefectDojo/issues/11470"
+    ],
+    "S69": [
+      "https://github.com/DefectDojo/django-DefectDojo/issues/14205",
+      "https://github.com/DefectDojo/django-DefectDojo/issues/14205#issuecomment-3822388357",
+      "https://github.com/DefectDojo/django-DefectDojo/issues/14205#issuecomment-4950382798"
+    ],
+    "S68": [
+      "https://github.com/DependencyTrack/dependency-track/blob/5.2.0/apiserver/src/main/java/org/dependencytrack/metrics/FetchProjectMetricsUpdateCandidatesActivity.java",
+      "https://github.com/DependencyTrack/dependency-track/blob/5.2.0/apiserver/src/main/java/org/dependencytrack/persistence/AnalysisQueryManager.java"
+    ],
+    "S67": [
+      "https://github.com/DependencyTrack/dependency-track/issues/7721"
+    ],
+    "S66": [
+      "https://github.com/aquasecurity/trivy/discussions/10600"
+    ],
+    "S65": [
+      "https://github.com/aquasecurity/vuln-list-update/issues/442",
+      "https://github.com/aquasecurity/vuln-list-update/issues/442#issuecomment-4389831114"
+    ],
+    "S64": [
+      "https://github.com/DependencyTrack/dependency-track/blob/57f5422eee74e09c08e347abd0b7b27e1c344e6b/docs/adr/022-read-time-epss-resolution-via-alias.md"
+    ],
+    "S63": [
+      "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&date=2026-09-01",
+      "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&date=2026-10-29",
+      "https://www.first.org/epss/"
+    ],
+    "S62": [
+      "https://github.com/DependencyTrack/dependency-track/blob/4.14.2/src/main/java/org/dependencytrack/parser/epss/EpssParser.java",
+      "https://github.com/DependencyTrack/dependency-track/blob/4.14.2/src/main/java/org/dependencytrack/policy/EpssPolicyEvaluator.java"
+    ],
+    "S61": [
+      "https://github.com/DependencyTrack/dependency-track/issues/7832",
+      "https://github.com/DependencyTrack/dependency-track/issues/7832#issuecomment-6524897673"
+    ],
+    "S60": [
+      "https://github.com/fkie-cad/nvd-json-data-feeds/tree/51b3822eac2efb70c3eaec57f472bfd39508c941"
+    ],
+    "S59": [
+      "https://github.com/RedHatProductSecurity/cvss/tree/2f149099257ae06b98cef252efc440bddafe61e5"
+    ],
+    "S58": [
+      "https://www.first.org/cvss/v4.0/specification-document"
+    ],
+    "S57": [
+      "https://github.com/github/advisory-database/tree/f12e225f9f78f8551b8d118940f4b5a5cc557cf9/advisories"
+    ],
+    "S56": [
+      "https://github.com/github/advisory-database/blob/0adc0aec79c666cd98bbfbc3f0f6354589d7e161/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json",
+      "https://github.com/github/advisory-database/blob/3941c6927c21b72be13ae4bccbdf77eeee9966da/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json",
+      "https://github.com/github/advisory-database/blob/3c422cdcc95dead614f00b0357517c302100fb3c/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json",
+      "https://github.com/github/advisory-database/blob/43d7804d49a9bcb97beb21eb086f96c5fb334d5e/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json",
+      "https://github.com/github/advisory-database/blob/dfabf0789e06b62ced6c0c3caaf6635d308bede8/advisories/unreviewed/2023/08/GHSA-2792-x8v5-77wp/GHSA-2792-x8v5-77wp.json"
+    ],
+    "S55": [
+      "https://www.tenable.com/cve/CVE-2020-19909"
+    ]
+  }
+}
