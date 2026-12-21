@@ -1,0 +1,1323 @@
+{
+  "schema_version": "1.0",
+  "dossier_version": "4.1",
+  "title": "Security Information Loss",
+  "language": "en",
+  "evidence_cutoff_utc": "2026-12-20",
+  "edition_date": "2026-12-21",
+  "scope": {
+    "case_studies": 13,
+    "comparative_studies": 1,
+    "cross_consumer_traces": 1,
+    "independent_replication": false,
+    "representative_sample": false,
+    "confirmed_breach_claim": false
+  },
+  "chain": {
+    "function_count": 17,
+    "interpretation": "Functions are not a fixed sequence. Organisations may combine, repeat or carry out several in parallel.",
+    "functions": [
+      {
+        "id": "N01",
+        "name": "Discovery"
+      },
+      {
+        "id": "N02",
+        "name": "Reporting"
+      },
+      {
+        "id": "N03",
+        "name": "Validation and scope"
+      },
+      {
+        "id": "N04",
+        "name": "Remediation development and testing"
+      },
+      {
+        "id": "N05",
+        "name": "Registration and maintenance"
+      },
+      {
+        "id": "N06",
+        "name": "Publication and representation"
+      },
+      {
+        "id": "N07",
+        "name": "Enrichment and normalization"
+      },
+      {
+        "id": "N08",
+        "name": "Threat and severity assessment"
+      },
+      {
+        "id": "N09",
+        "name": "Distribution and ingestion"
+      },
+      {
+        "id": "N10",
+        "name": "Asset identification and matching"
+      },
+      {
+        "id": "N11",
+        "name": "Local risk assessment"
+      },
+      {
+        "id": "N12",
+        "name": "Decision and prioritization"
+      },
+      {
+        "id": "N13",
+        "name": "Instruction and coordination"
+      },
+      {
+        "id": "N14",
+        "name": "Release and patch delivery"
+      },
+      {
+        "id": "N15",
+        "name": "Execution"
+      },
+      {
+        "id": "N16",
+        "name": "Verification"
+      },
+      {
+        "id": "N17",
+        "name": "Feedback and reassessment"
+      }
+    ],
+    "diagram_groups": [
+      {
+        "id": "origin",
+        "label": "Discover, report and validate",
+        "function_ids": [
+          "N01",
+          "N02",
+          "N03"
+        ]
+      },
+      {
+        "id": "register",
+        "label": "Register and publish",
+        "function_ids": [
+          "N05",
+          "N06"
+        ]
+      },
+      {
+        "id": "enrich",
+        "label": "Enrich and assess severity",
+        "function_ids": [
+          "N07",
+          "N08"
+        ]
+      },
+      {
+        "id": "distribute",
+        "label": "Distribute and ingest",
+        "function_ids": [
+          "N09"
+        ]
+      },
+      {
+        "id": "develop",
+        "label": "Develop and test the fix",
+        "function_ids": [
+          "N04"
+        ]
+      },
+      {
+        "id": "deliver",
+        "label": "Release and deliver",
+        "function_ids": [
+          "N14"
+        ]
+      },
+      {
+        "id": "match",
+        "label": "Match and assess",
+        "function_ids": [
+          "N10",
+          "N11"
+        ]
+      },
+      {
+        "id": "decide",
+        "label": "Decide and coordinate",
+        "function_ids": [
+          "N12",
+          "N13"
+        ]
+      },
+      {
+        "id": "act",
+        "label": "Act",
+        "function_ids": [
+          "N15"
+        ]
+      },
+      {
+        "id": "verify",
+        "label": "Verify and reassess",
+        "function_ids": [
+          "N16",
+          "N17"
+        ]
+      }
+    ],
+    "diagram_paths": [
+      [
+        "origin",
+        "register",
+        "enrich",
+        "distribute",
+        "match",
+        "decide",
+        "act",
+        "verify"
+      ],
+      [
+        "origin",
+        "develop",
+        "deliver",
+        "act",
+        "verify"
+      ]
+    ],
+    "feedback": {
+      "from": "verify",
+      "to": "match"
+    }
+  },
+  "loss_types": [
+    {
+      "id": "temporal_loss",
+      "label": "Temporal loss",
+      "definition": "A relevant update is late or an older value remains in use.",
+      "class": "loss_form"
+    },
+    {
+      "id": "semantic_loss",
+      "label": "Semantic loss",
+      "definition": "A fact changes meaning, scope or applicability.",
+      "class": "loss_form"
+    },
+    {
+      "id": "instruction_loss",
+      "label": "Instruction loss",
+      "definition": "A necessary step, condition or verification instruction is missing or changed.",
+      "class": "loss_form"
+    },
+    {
+      "id": "representation_divergence",
+      "label": "Representation divergence",
+      "definition": "Two records disagree. The difference alone does not establish which record is correct.",
+      "class": "related_phenomenon"
+    },
+    {
+      "id": "delivery_gap",
+      "label": "Delivery gap",
+      "definition": "An upstream fix exists, but it does not reach the relevant software or device.",
+      "class": "related_phenomenon"
+    },
+    {
+      "id": "comparison",
+      "label": "Comparison",
+      "definition": "Two findings are compared. A comparison assigns no loss form of its own.",
+      "class": "comparison"
+    }
+  ],
+  "evidence_statuses": {
+    "source_observed_and_import_modeled": "Source observed; imports modeled",
+    "documents_compared": "Documents compared",
+    "external_research_and_record_recheck": "External research; record rechecked",
+    "disagreement_rechecked": "Publication disagreement rechecked",
+    "external_device_test": "External device test",
+    "source_confirmed_consumer_reported": "Source confirmed; consumer reported",
+    "source_confirmed_outcome_reported": "Source confirmed; outcome reported",
+    "author_side_component_replay": "Author-side component replay",
+    "third_party_report": "Third-party report",
+    "author_side_comparison": "Author-side comparison",
+    "cross_case_comparison": "Cross-case comparison",
+    "hypothesis_with_historical_observations": "Hypothesis with historical observations"
+  },
+  "findings": [
+    {
+      "id": "SIL-001",
+      "kind": "case_study",
+      "title": "An update that did not reach an earlier alert",
+      "loss_type": "temporal_loss",
+      "evidence_status": "source_observed_and_import_modeled",
+      "parties": [
+        {
+          "name": "CISA",
+          "role": "publisher"
+        },
+        {
+          "name": "public dashboard",
+          "role": "recipient"
+        }
+      ],
+      "handoff": "Catalogue revision → published alert",
+      "finding": "The public catalogue changed, while earlier alert text still reflected the older record.",
+      "limit": "The import models illustrate how a difference can persist. They do not show what an operator saw or decided.",
+      "source_ids": [
+        "SRC-J01",
+        "SRC-J36",
+        "SRC-J37",
+        "SRC-J38",
+        "SRC-J39",
+        "SRC-J40",
+        "SRC-J41",
+        "SRC-J42",
+        "SRC-J43",
+        "SRC-J44",
+        "SRC-J45",
+        "SRC-J46",
+        "SRC-J47",
+        "SRC-KEV31-01",
+        "SRC-KEV31-02",
+        "SRC-KEV31-03",
+        "SRC-KEV31-04",
+        "SRC-KEV31-05"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "id": "SIL-002",
+      "kind": "case_study",
+      "title": "Instructions differ between documents",
+      "loss_type": "instruction_loss",
+      "evidence_status": "documents_compared",
+      "parties": [
+        {
+          "name": "Microsoft IIS",
+          "role": "product context"
+        },
+        {
+          "name": "national response team",
+          "role": "guidance publisher"
+        }
+      ],
+      "handoff": "Guidance → recipient instructions",
+      "finding": "The documents communicate different instructions for the same product context.",
+      "limit": "The comparison does not establish what a recipient did or whether the difference changed the outcome.",
+      "source_ids": [
+        "SRC-J02",
+        "SRC-J03",
+        "SRC-J04",
+        "SRC-J05",
+        "SRC-J06",
+        "SRC-J07",
+        "SRC-J15"
+      ],
+      "pdf_page": 8
+    },
+    {
+      "id": "SIL-003",
+      "kind": "case_study",
+      "title": "A published scope needs qualification",
+      "loss_type": "semantic_loss",
+      "evidence_status": "external_research_and_record_recheck",
+      "parties": [
+        {
+          "name": "Armeria",
+          "role": "software project"
+        },
+        {
+          "name": "NVD",
+          "role": "public record"
+        },
+        {
+          "name": "external researchers",
+          "role": "assessment"
+        }
+      ],
+      "handoff": "Technical scope → public record",
+      "finding": "External research and the public record do not express the affected scope in the same way.",
+      "limit": "The record comparison is not a new independent validation of software behaviour.",
+      "source_ids": [
+        "SRC-J08",
+        "SRC-J09",
+        "SRC-R50692925698-05",
+        "SRC-R50695253679-05"
+      ],
+      "pdf_page": 8
+    },
+    {
+      "id": "SIL-004",
+      "kind": "case_study",
+      "title": "Two publications describe different boundaries",
+      "loss_type": "representation_divergence",
+      "evidence_status": "disagreement_rechecked",
+      "parties": [
+        {
+          "name": "Apache Log4j",
+          "role": "software project"
+        },
+        {
+          "name": "advisory publishers",
+          "role": "public records"
+        }
+      ],
+      "handoff": "Source description → parallel published records",
+      "finding": "The public representations disagree about scope.",
+      "limit": "The disagreement does not establish which technical boundary is correct.",
+      "source_ids": [
+        "SRC-J10",
+        "SRC-J11",
+        "SRC-J12",
+        "SRC-R50692925698-01",
+        "SRC-R50692925698-03",
+        "SRC-R50692925698-06",
+        "SRC-R50695253679-01",
+        "SRC-R50695253679-06"
+      ],
+      "pdf_page": 9
+    },
+    {
+      "id": "SIL-005",
+      "kind": "case_study",
+      "title": "An upstream fix is missing downstream",
+      "loss_type": "delivery_gap",
+      "evidence_status": "external_device_test",
+      "parties": [
+        {
+          "name": "Mali GPU",
+          "role": "component"
+        },
+        {
+          "name": "device supplier",
+          "role": "downstream delivery"
+        },
+        {
+          "name": "external researchers",
+          "role": "device check"
+        }
+      ],
+      "handoff": "Upstream repair → downstream device",
+      "finding": "External testing found a difference between the availability of an upstream fix and the state of a device.",
+      "limit": "This is a delivery gap. The case does not establish that advisory information was wrong.",
+      "source_ids": [
+        "SRC-J13"
+      ],
+      "pdf_page": 8
+    },
+    {
+      "id": "SIL-006",
+      "kind": "case_study",
+      "title": "Records and release information can move at different speeds",
+      "loss_type": "temporal_loss",
+      "evidence_status": "hypothesis_with_historical_observations",
+      "parties": [
+        {
+          "name": "CPython",
+          "role": "project release"
+        },
+        {
+          "name": "CVE records",
+          "role": "published descriptions"
+        }
+      ],
+      "handoff": "Release information ↔ public record maintenance",
+      "finding": "The historical records show differences in when information was available.",
+      "limit": "The cause of the timing difference was not established.",
+      "source_ids": [
+        "SRC-J20",
+        "SRC-J21",
+        "SRC-J25",
+        "SRC-J29",
+        "SRC-J30",
+        "SRC-J32",
+        "SRC-J33",
+        "SRC-J34"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "id": "SIL-007",
+      "kind": "case_study",
+      "title": "A correction is visible upstream",
+      "loss_type": "temporal_loss",
+      "evidence_status": "source_confirmed_consumer_reported",
+      "parties": [
+        {
+          "name": "CPython",
+          "role": "project source"
+        },
+        {
+          "name": "NVD",
+          "role": "public record"
+        },
+        {
+          "name": "Wazuh",
+          "role": "consumer"
+        }
+      ],
+      "handoff": "Source correction → public record → consumer",
+      "finding": "The source and public record show a dated correction. The consumer’s behaviour was reported separately.",
+      "limit": "The public correction is confirmed; the consumer outcome was not independently replayed.",
+      "source_ids": [
+        "SRC-J16",
+        "SRC-J17",
+        "SRC-J18",
+        "SRC-J19",
+        "SRC-J22",
+        "SRC-J23",
+        "SRC-J24",
+        "SRC-J26",
+        "SRC-J27",
+        "SRC-J28",
+        "SRC-J31",
+        "SRC-J32",
+        "SRC-J35",
+        "SRC-R50692925698-07",
+        "SRC-R50695253679-07"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "id": "SIL-008",
+      "kind": "case_study",
+      "title": "A curator changes a record before a reported decision",
+      "loss_type": "temporal_loss",
+      "evidence_status": "source_confirmed_outcome_reported",
+      "parties": [
+        {
+          "name": "CPython",
+          "role": "project source"
+        },
+        {
+          "name": "Anchore",
+          "role": "curated record"
+        },
+        {
+          "name": "Grype",
+          "role": "scanner"
+        },
+        {
+          "name": "release team",
+          "role": "decision"
+        }
+      ],
+      "handoff": "Curated record → scanner → release decision",
+      "finding": "The source and curator histories record a change. The scanner behaviour and its effect on a release decision were reported.",
+      "limit": "The reported decision effect was not independently reproduced.",
+      "source_ids": [
+        "SRC-J16",
+        "SRC-J17",
+        "SRC-J18",
+        "SRC-J24",
+        "SRC-J48",
+        "SRC-J49",
+        "SRC-J50",
+        "SRC-J51",
+        "SRC-J52"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "id": "SIL-009",
+      "kind": "case_study",
+      "title": "Published severity differs",
+      "loss_type": "representation_divergence",
+      "evidence_status": "disagreement_rechecked",
+      "parties": [
+        {
+          "name": "curl",
+          "role": "project context"
+        },
+        {
+          "name": "advisory publishers",
+          "role": "public records"
+        }
+      ],
+      "handoff": "Project context → parallel severity representations",
+      "finding": "The same issue appears under different severity representations across publications.",
+      "limit": "Shared infrastructure may account for some agreement; matching records are not automatically independent.",
+      "source_ids": [
+        "SRC-J53",
+        "SRC-J54",
+        "SRC-J55",
+        "SRC-J56",
+        "SRC-J57",
+        "SRC-J58",
+        "SRC-J59",
+        "SRC-J60",
+        "SRC-J61",
+        "SRC-J62",
+        "SRC-J63",
+        "SRC-J64",
+        "SRC-J65",
+        "SRC-J66",
+        "SRC-R50692925698-02"
+      ],
+      "pdf_page": 9
+    },
+    {
+      "id": "SIL-010",
+      "kind": "case_study",
+      "title": "An earlier value remains attached to a record",
+      "loss_type": "temporal_loss",
+      "evidence_status": "author_side_component_replay",
+      "parties": [
+        {
+          "name": "FIRST",
+          "role": "score series"
+        },
+        {
+          "name": "Dependency-Track",
+          "role": "consumer"
+        }
+      ],
+      "handoff": "Score series → consumer alias record",
+      "finding": "An author-side replay reproduced persistence of an earlier value in a component.",
+      "limit": "A component replay does not establish a production outcome or how often this occurs.",
+      "source_ids": [
+        "SRC-J67",
+        "SRC-J68",
+        "SRC-R50692925698-04",
+        "SRC-R50695253679-04",
+        "SRC-P61",
+        "SRC-P62",
+        "SRC-P63",
+        "SRC-P64"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "id": "SIL-011",
+      "kind": "case_study",
+      "title": "A feed is reported to stay stale",
+      "loss_type": "temporal_loss",
+      "evidence_status": "third_party_report",
+      "parties": [
+        {
+          "name": "Trivy",
+          "role": "consumer and feed context"
+        },
+        {
+          "name": "issue reporter",
+          "role": "observation"
+        }
+      ],
+      "handoff": "Feed availability → data used by the consumer",
+      "finding": "A report described retained older data after a feed problem.",
+      "limit": "The behaviour was not independently executed or reproduced.",
+      "source_ids": [
+        "SRC-J69",
+        "SRC-P65",
+        "SRC-P66"
+      ],
+      "pdf_page": 8
+    },
+    {
+      "id": "SIL-012",
+      "kind": "case_study",
+      "title": "Dashboard and underlying state disagree",
+      "loss_type": "representation_divergence",
+      "evidence_status": "third_party_report",
+      "parties": [
+        {
+          "name": "Dependency-Track",
+          "role": "dashboard and underlying records"
+        },
+        {
+          "name": "issue reporter",
+          "role": "observation"
+        }
+      ],
+      "handoff": "Stored finding state → dashboard summary",
+      "finding": "A report describes a difference between the stored state and the dashboard representation.",
+      "limit": "The report does not establish which representation should govern a decision or that the behaviour generalises.",
+      "source_ids": [
+        "SRC-J70",
+        "SRC-P67",
+        "SRC-P68"
+      ],
+      "pdf_page": 9
+    },
+    {
+      "id": "SIL-013",
+      "kind": "case_study",
+      "title": "The same finding is represented differently after import",
+      "loss_type": "semantic_loss",
+      "evidence_status": "third_party_report",
+      "parties": [
+        {
+          "name": "DefectDojo",
+          "role": "finding register"
+        },
+        {
+          "name": "SARIF",
+          "role": "input format"
+        },
+        {
+          "name": "issue reporter",
+          "role": "observation"
+        }
+      ],
+      "handoff": "Imported finding → stored identity and state",
+      "finding": "A report describes a change in how a finding’s identity or state appears after reimport.",
+      "limit": "The outcome was reported and was not independently reproduced.",
+      "source_ids": [
+        "SRC-J71",
+        "SRC-P69",
+        "SRC-P70"
+      ],
+      "pdf_page": 8
+    },
+    {
+      "id": "STUDY-001",
+      "kind": "comparative_study",
+      "title": "Severity labels across advisory collections",
+      "loss_type": "representation_divergence",
+      "evidence_status": "author_side_comparison",
+      "parties": [
+        {
+          "name": "Advisory collections",
+          "role": "published labels"
+        },
+        {
+          "name": "study team",
+          "role": "comparator"
+        }
+      ],
+      "handoff": "Parallel advisory records → comparative sample",
+      "finding": "An author-side sample found differences in the labels attached to advisory records.",
+      "limit": "This is a sample comparison, not an estimate of how often the chain loses information.",
+      "source_ids": [
+        "SRC-J72",
+        "SRC-P57",
+        "SRC-P58",
+        "SRC-P59",
+        "SRC-P60"
+      ],
+      "pdf_page": 9
+    },
+    {
+      "id": "TRACE-001",
+      "kind": "cross_consumer_trace",
+      "title": "Two reports are not necessarily two independent effects",
+      "loss_type": "comparison",
+      "evidence_status": "cross_case_comparison",
+      "parties": [
+        {
+          "name": "Wazuh and Grype",
+          "role": "consumers"
+        },
+        {
+          "name": "source and curated records",
+          "role": "inputs"
+        }
+      ],
+      "handoff": "Two consumer routes concerning the same issue",
+      "finding": "The trace compares two consumer reports against their respective source histories.",
+      "limit": "The comparison does not establish a common origin, independent effects or a multiplier.",
+      "source_ids": [
+        "SRC-J73",
+        "SRC-J19",
+        "SRC-J48",
+        "SRC-J49"
+      ],
+      "pdf_page": 9
+    }
+  ],
+  "references": [
+    {
+      "id": "NG1",
+      "label": "NGBSE20.3 · Security Information Loss evidence register",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/313ed46e7ee1fb6c353c1d571dc5227467b2ed5c/experiments/sil-reproduction/Security-Information-Loss-evidence-v3.1.json",
+      "role": "case and source index",
+      "sha256": "f9fda2a55096b6f52466b3ba843e2ea7b15dc5965e9b001f0ee80147a44d3374"
+    },
+    {
+      "id": "NG2",
+      "label": "Microsoft Security Update Guide",
+      "url": "https://www.microsoft.com/en-us/msrc/faqs-security-update-guide",
+      "role": "example of vendor publication"
+    },
+    {
+      "id": "NG3",
+      "label": "NIST National Vulnerability Database",
+      "url": "https://nvd.nist.gov/general",
+      "role": "example of record enrichment"
+    },
+    {
+      "id": "NG4",
+      "label": "Tenable Nessus vulnerability results",
+      "url": "https://docs.tenable.com/nessus/10_10/Content/Vulnerabilities.htm",
+      "role": "example of scanner results"
+    },
+    {
+      "id": "NG5",
+      "label": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "role": "published catalogue and deadlines"
+    },
+    {
+      "id": "NG6",
+      "label": "NVD CVE Change History",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities#cveChangeHistory",
+      "role": "revisions recorded by NVD"
+    },
+    {
+      "id": "NG7",
+      "label": "GitHub Advisory Database",
+      "url": "https://github.com/advisories",
+      "role": "published advisory records"
+    },
+    {
+      "id": "NG8",
+      "label": "NGBSE agent instructions",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/main/AGENTS.md",
+      "role": "repository agent handbook"
+    },
+    {
+      "id": "NG9",
+      "label": "SIL as an NGBSE research case",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/main/experiments/sil-reproduction/NGBSE-METHOD.md",
+      "role": "method documentation"
+    },
+    {
+      "id": "NG10",
+      "label": "NGBSE Evidence Ledger",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/main/docs/LEDGER.md",
+      "role": "evidence record documentation"
+    },
+    {
+      "id": "NG11",
+      "label": "SIL v3.1 case and source register",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/313ed46e7ee1fb6c353c1d571dc5227467b2ed5c/experiments/sil-reproduction/Security_Information_Loss_v3.1_EN.pdf",
+      "role": "historical case evidence and source locators",
+      "sha256": "87c4287fe11b555ada8eceaf3492d4307a4acff559c062b18a965b81a0ac139f"
+    }
+  ],
+  "source_index": [
+    {
+      "id": "SRC-J01",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J02",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J03",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J04",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J05",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J06",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J07",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J08",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J09",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J10",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J11",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J12",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J13",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J15",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J16",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J17",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J18",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J19",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J20",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J21",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J22",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J23",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J24",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J25",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J26",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J27",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J28",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J29",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J30",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J31",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J32",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J33",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J34",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J35",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J36",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J37",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J38",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J39",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J40",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J41",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J42",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J43",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J44",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J45",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J46",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J47",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J48",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J49",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J50",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J51",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J52",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J53",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J54",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J55",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J56",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J57",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J58",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J59",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J60",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J61",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J62",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J63",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J64",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J65",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J66",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J67",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J68",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J69",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J70",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J71",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J72",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-J73",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-KEV31-01",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-KEV31-02",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-KEV31-03",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-KEV31-04",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-KEV31-05",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P57",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P58",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P59",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P60",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P61",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P62",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P63",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P64",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P65",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P66",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P67",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P68",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P69",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-P70",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-01",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-02",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-03",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-04",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-05",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-06",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50692925698-07",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50695253679-01",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50695253679-04",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50695253679-05",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50695253679-06",
+      "record": "NG1"
+    },
+    {
+      "id": "SRC-R50695253679-07",
+      "record": "NG1"
+    }
+  ],
+  "subtitle": "Tracing information loss from security advisories to the tools teams rely on",
+  "cover_trace": {
+    "case_id": "SIL-001",
+    "stages": [
+      {
+        "name": "CISA KEV",
+        "role": "Source",
+        "observed_state": "Deadline revised"
+      },
+      {
+        "name": "VulnRadar",
+        "role": "Published data",
+        "observed_state": "Data updated"
+      },
+      {
+        "name": "GitHub issues",
+        "role": "Earlier output",
+        "observed_state": "Former date remained"
+      }
+    ],
+    "limit": "Two earlier GitHub issues retained the former date. Human reassessment was not observed."
+  },
+  "abstract": {
+    "pdf_page": 2,
+    "paragraphs": [
+      "Security Information Loss (SIL) occurs when a fact or instruction that matters to a security decision arrives late, changes meaning or is missing from a later record. A source advisory can be correct while the alert someone works from still carries old information.",
+      "We examined 13 case studies, one comparative study and one trace across two consumers. We followed individual facts and instructions through public advisories, data feeds, tools and alerts. In one case, CISA revised a remediation deadline. VulnRadar’s published data reflected the change, but two earlier GitHub issues still showed the former date. Other cases document differences in reported scope or instructions. We examined software delivery separately: publishing information about a fix does not establish that it reached a system.",
+      "Each finding identifies the handoff, the records that support it and what remains unknown. Some observations trace a change through several steps; others establish that records disagree without showing which is right. The cases show that SIL can be documented at several points in the chain. They do not measure its frequency or establish that it caused a breach."
+    ]
+  },
+  "classification_note": "A loss form names the kind of change a finding concerns. The evidence status of each finding says how far loss is established: a third-party report, a hypothesis or a modeled import does not establish it. TRACE-001 compares two findings and carries no form of its own.",
+  "evidence_register": {
+    "file": "Security-Information-Loss-evidence-v3.1.json",
+    "sha256": "f9fda2a55096b6f52466b3ba843e2ea7b15dc5965e9b001f0ee80147a44d3374",
+    "commit": "313ed46e7ee1fb6c353c1d571dc5227467b2ed5c",
+    "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/313ed46e7ee1fb6c353c1d571dc5227467b2ed5c/experiments/sil-reproduction/Security-Information-Loss-evidence-v3.1.json",
+    "rule": "Every source ID in this file resolves in canonical_sources of this register."
+  },
+  "source_notes": {
+    "SRC-R50692925698-01": "In run 50692925698 the predicate only tested that 'CVE-2021-45046' and '2.12.3' occur somewhere on the page. The page bytes are identical in run 50695253679 (raw SHA-256 a5d4c7d73df97da272dbace268f7602fbda2c6960256126f558d07789fa8e3f6), where a section-bounded predicate matched '2.12.3 (for Java 7)' inside the CVE-2021-45046 section (SRC-R50695253679-01)."
+  },
+  "supersedes": {
+    "pdf": {
+      "file": "Security_Information_Loss_v4.0_EN.pdf",
+      "sha256": "8cb8b3842e6f818c6db50aedbbad953c058e0361bf8d0387ba857973554455f7"
+    },
+    "json": {
+      "file": "Security_Information_Loss_v4.0_EN.json",
+      "sha256": "ab7e53fbb7b6b69c87167a5d45336644a7db0aac9681422be82cb6c9c664b5d7"
+    }
+  },
+  "changes_from_4_0": [
+    {
+      "id": "C1",
+      "where": "SIL-004, SIL-009 source IDs (PDF p. 9; JSON findings, source_index)",
+      "change": "Removed SRC-R50695253679-02 and SRC-R50695253679-03.",
+      "basis": "Both have recheck_status not_observed in the 3.1 register: GitHub rate-limited run 50695253679, so the checks did not run. The same statements were checked and confirmed in run 50692925698 (SRC-R50692925698-02 and -03), which stay cited."
+    },
+    {
+      "id": "C2",
+      "where": "SIL-009 source IDs (PDF p. 9; JSON findings, source_index)",
+      "change": "Removed SRC-P72.",
+      "basis": "Dossier 1.7 (SHA-256 4ac2323e013d…) cites S72 as a positive control for Dependabot's withdrawal semantics in finding lifecycles, not for curl severity. The entry stays in the 3.1 register."
+    },
+    {
+      "id": "C3",
+      "where": "TRACE-001 category (PDF p. 9; JSON loss_types, findings)",
+      "change": "Temporal loss replaced by Comparison, a new class that assigns no loss form.",
+      "basis": "The 3.1 register status is multiplier_not_established; TRACE-001 compares SIL-007 and SIL-008."
+    },
+    {
+      "id": "C4",
+      "where": "SIL-006 evidence status (PDF p. 7; JSON evidence_statuses, findings)",
+      "change": "Historical record inspection replaced by Hypothesis with historical observations.",
+      "basis": "The 3.1 register status is hypothesis_with_historical_observations."
+    },
+    {
+      "id": "C5",
+      "where": "Loss-form framing (PDF p. 4; JSON classification_note)",
+      "change": "The related-observations label reads 'not forms of information loss' instead of 'not proof of information loss', and a note states that the evidence status, not the loss form, says how far loss is established.",
+      "basis": "The 4.0 wording implied that the three loss forms are proof of loss, while several are third-party reports, a hypothesis or modeled imports."
+    },
+    {
+      "id": "C6",
+      "where": "NG1, NG11 (PDF pp. 6 and 10 link targets; JSON references, evidence_register)",
+      "change": "The source register and the 3.1 PDF are pinned to commit 313ed46e7ee1 with their SHA-256; 4.0 linked to the moving main branch.",
+      "basis": "Source IDs must resolve to one fixed register."
+    },
+    {
+      "id": "C7",
+      "where": "SIL-001 wording (PDF pp. 1, 2, 6, 11; JSON cover_trace, abstract)",
+      "change": "'GitHub alerts' renamed 'GitHub issues'.",
+      "basis": "The 3.1 register records them as open GitHub issues in two related VulnRadar repositories; 'alerts' could be read as Dependabot alerts."
+    },
+    {
+      "id": "C8",
+      "where": "SIL-001 source line (PDF p. 6)",
+      "change": "Lists SRC-J01 and SRC-KEV31-01 to -05 besides SRC-J36 to J47, as in the JSON.",
+      "basis": "4.0 JSON findings[SIL-001].source_ids."
+    },
+    {
+      "id": "C9",
+      "where": "SRC-R50692925698-01 (JSON source_notes)",
+      "change": "Records that this run tested the Apache page only for two strings anywhere on the page, and that the claim rests on the byte-identical capture checked section by section in SRC-R50695253679-01.",
+      "basis": "pilot/PILOT.md; result.json of both runs (raw SHA-256 a5d4c7d7…)."
+    },
+    {
+      "id": "C10",
+      "where": "PDF fonts",
+      "change": "All fonts are embedded: the code block uses DejaVu Sans Mono instead of Courier, and the unused Helvetica reference is removed.",
+      "basis": "pdffonts on the 4.0 PDF."
+    }
+  ]
+}

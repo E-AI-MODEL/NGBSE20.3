@@ -2,11 +2,13 @@
 
 The dossier follows security information from advisories into later records, tools and alerts. It distinguishes an observed difference from what a team saw or did.
 
-## Dossier 4.0
+## Dossier 4.1
 
-- [Read the English dossier (PDF)](Security_Information_Loss_v4.0_EN.pdf). It includes the full companion JSON as an embedded file. If your PDF reader does not display embedded files, use the separate download below.
-- [Download the companion evidence (JSON)](Security_Information_Loss_v4.0_EN.json). It contains the same 15 findings, source IDs and PDF page references.
-- [Release manifest](Security-Information-Loss-v4.0-manifest.json). The PDF's embedded JSON is byte-for-byte identical to the separate file.
+- [Read the English dossier (PDF)](Security_Information_Loss_v4.1_EN.pdf). It includes the full companion JSON as an embedded file. If your PDF reader does not display embedded files, use the separate download below.
+- [Download the companion evidence (JSON)](Security_Information_Loss_v4.1_EN.json). It contains the same 15 findings, source IDs and PDF page references, and lists every correction to 4.0 under `changes_from_4_0`.
+- [Release manifest](Security-Information-Loss-v4.1-manifest.json). The PDF's embedded JSON is byte-for-byte identical to the separate file.
+- 4.1 is built from the unchanged 4.0 files by `build_v4_1.py` and checked by `tests/test_sil_dossier_v4.py`. Source IDs resolve in the 3.1 evidence register, pinned by commit and SHA-256.
+- Previous edition: [4.0 PDF](Security_Information_Loss_v4.0_EN.pdf), [4.0 JSON](Security_Information_Loss_v4.0_EN.json), [4.0 manifest](Security-Information-Loss-v4.0-manifest.json).
 
 ## Method and evidence
 
