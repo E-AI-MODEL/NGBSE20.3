@@ -26,8 +26,9 @@ sys.path.insert(0, str(HERE))
 from ngbse.ledger import Ledger  # noqa: E402
 import sil_readable  # noqa: E402
 import sil_readable_v1  # noqa: E402
+import sil_readable_v2  # noqa: E402
 
-RENDERERS = {1: sil_readable_v1, 2: sil_readable}
+RENDERERS = {1: sil_readable_v1, 2: sil_readable_v2, 3: sil_readable}
 
 
 def verify_run(run_dir):

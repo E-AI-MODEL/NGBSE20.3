@@ -374,7 +374,7 @@ def cve5_fields(doc):
 KEV_FIELDS = (("dateAdded", "date_added"), ("dueDate", "due_date"), ("requiredAction", "required_action"),
               ("vulnerabilityName", "vulnerability_name"), ("knownRansomwareCampaignUse", "ransomware_use"),
               ("notes", "notes"), ("shortDescription", "short_description"), ("vendorProject", "vendor_project"),
-              ("product", "product"), ("cwes", "cwes"))
+              ("product", "product"), ("cwes", "cwes"), ("forensicTriage", "forensic_triage"))
 KEV_REPO, KEV_JSON, KEV_CSV = "cisagov/kev-data", "known_exploited_vulnerabilities.json", "known_exploited_vulnerabilities.csv"
 KEV_FEED = ("www.cisa.gov", "/sites/default/files/feeds/known_exploited_vulnerabilities.json")
 

@@ -345,10 +345,12 @@ def install_kev_and_cna(world):
     world.issues_extra = {
         "/repos/acme/kev-alerts/issues/7": issue("acme/kev-alerts", 7, "2026-12-20", "2026-12-12T09:00:00Z"),
         "/repos/beta/kev-bot/issues/2": issue("beta/kev-bot", 2, "2026-12-31", "2026-12-19T09:00:00Z"),
+        "/repos/gamma/alerts/issues/4": issue("gamma/alerts", 4, "2026-12-20", "2026-12-19T10:00:00Z"),
         "/repos/RogoLabs/VulnRadar-Demo/issues/251": issue("RogoLabs/VulnRadar-Demo", 251, "2026-10-02", "2026-09-29T15:45:14Z"),
         "/repos/silent1189/VulnRadar/issues/42": issue("silent1189/VulnRadar", 42, "2026-10-02", "2026-09-29T15:48:21Z"),
     }
     world.issues_extra["/repos/beta/kev-bot/issues/2"]["title"] = f"[KEV] {K_REV} Acme Router"
+    world.issues_extra["/repos/gamma/alerts/issues/4"]["title"] = f"[KEV] {K_REV} Acme Router"
 
 
 def kev_cna_routes(world, method, host, path, q):
@@ -375,8 +377,9 @@ def kev_cna_routes(world, method, host, path, q):
         if path == "/search/issues" and K_REV in q.get("q", ""):
             items = [{"html_url": f"https://github.com/{r}/issues/{n}", "title": f"[KEV] {K_REV} Acme Router",
                       "repository_url": f"https://api.github.com/repos/{r}", "created_at": c, "updated_at": c, "state": "open", "body": ""}
-                     for r, n, c in (("acme/kev-alerts", 7, "2026-12-12T09:00:00Z"), ("beta/kev-bot", 2, "2026-12-19T09:00:00Z"))]
-            return world.ok({"total_count": 2, "incomplete_results": False, "items": items})
+                     for r, n, c in (("acme/kev-alerts", 7, "2026-12-12T09:00:00Z"), ("beta/kev-bot", 2, "2026-12-19T09:00:00Z"),
+                                     ("gamma/alerts", 4, "2026-12-19T10:00:00Z"))]
+            return world.ok({"total_count": 3, "incomplete_results": False, "items": items})
         return None
     if host == "services.nvd.nist.gov":
         if path == "/rest/json/cves/2.0" and q.get("cveId") == K_REV:

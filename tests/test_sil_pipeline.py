@@ -479,7 +479,12 @@ class KevAndCnaRouteTests(unittest.TestCase):
         issues = {m["repo"]: m for m in self.findings[K_REV]["downstream_issues"]}
         old, new = issues["acme/kev-alerts"], issues["beta/kev-bot"]
         self.assertTrue(old["shows_old"] and not old["shows_new"] and old["persistence_candidate"])
-        self.assertTrue(new["shows_new"] and not new["persistence_candidate"])
+        self.assertTrue(new["shows_new"] and not new["persistence_candidate"] and not new["stale_after_revision"])
+        stale = issues["gamma/alerts"]  # opened after the revision, still carrying the former due date
+        self.assertTrue(stale["stale_after_revision"] and not stale["persistence_candidate"])
+        report = (self.pipe.dir / "report.md").read_text()
+        self.assertIn("opened after the revision, yet shows the former value", report)
+        self.assertNotIn("shows the neither", report)
 
     def test_cna_chain_to_nvd(self):
         from sil_fixture_world import PSF_CVE

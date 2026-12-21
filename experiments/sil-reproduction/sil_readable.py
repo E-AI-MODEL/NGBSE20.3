@@ -8,7 +8,7 @@ the captured bytes.
 """
 from __future__ import annotations
 
-RENDERER_VERSION = 2  # recorded in result.json; sil_verify re-renders with the version a run used
+RENDERER_VERSION = 3  # recorded in result.json; sil_verify re-renders with the version a run used
 
 import hashlib
 import json
@@ -35,13 +35,13 @@ NAMES = {"summary": "Summary", "details": "Description", "aliases": "Aliases", "
          "dueDate": "Remediation due date", "dateAdded": "Date added", "requiredAction": "Required action",
          "knownRansomwareCampaignUse": "Known ransomware campaign use", "vulnerabilityName": "Vulnerability name",
          "shortDescription": "Short description", "notes": "Notes", "vendorProject": "Vendor", "product": "Product",
-         "cwes": "CWE IDs", "listed": "Listed in the catalog", "state": "Record state", "assigner": "Assigning CNA",
+         "cwes": "CWE IDs", "listed": "Listed in the catalog", "forensicTriage": "Forensic triage", "state": "Record state", "assigner": "Assigning CNA",
          "descriptions": "Description", "metrics": "CVSS vectors", "problemTypes": "Problem types",
          "cna.dateUpdated": "CNA update time", "datePublished": "Published"}
 KEV_PATHS = {"due_date": "dueDate", "date_added": "dateAdded", "required_action": "requiredAction",
              "vulnerability_name": "vulnerabilityName", "ransomware_use": "knownRansomwareCampaignUse", "notes": "notes",
              "short_description": "shortDescription", "vendor_project": "vendorProject", "product": "product",
-             "cwes": "cwes", "listed": "listed"}
+             "cwes": "cwes", "listed": "listed", "forensic_triage": "forensicTriage"}
 CVE5_PATHS = {"cna_affected": lambda p: p.startswith("affected["), "state": lambda p: p == "state",
               "assigner": lambda p: p == "assigner", "cna_cvssv3_1_vector": lambda p: p == "metrics",
               "cna_cvssv3_0_vector": lambda p: p == "metrics", "cna_cvssv4_0_vector": lambda p: p == "metrics"}
@@ -366,12 +366,12 @@ def finding_block(f, caps, n):
         lines.append("Downstream check: " + ("; ".join(down) if down else "none completed in this run") + ".")
         for m in f.get("downstream_issues") or []:
             if m.get("value_checked"):
-                shown = ("former value " + m["old_value"] if m["shows_old"] and not m["shows_new"] else
-                         "new value " + m["new_value"] if m["shows_new"] and not m["shows_old"] else
-                         "both values" if m["shows_old"] else "neither value")
-                lines.append(f"- Issue {m['repo']}#{m['number']} ({m['state']}, opened {when(m['created_at'])}): shows the {shown}"
-                             + (" — earlier alert still showing the former value" if m.get("persistence_candidate") else "")
-                             + f". {m['url']}")
+                shown = ("shows the former value " + m["old_value"] if m["shows_old"] and not m["shows_new"] else
+                         "shows the new value " + m["new_value"] if m["shows_new"] and not m["shows_old"] else
+                         "shows both values" if m["shows_old"] else "shows neither value")
+                note = (" — earlier alert still showing the former value" if m.get("persistence_candidate") else
+                        " — opened after the revision, yet shows the former value" if m.get("stale_after_revision") else "")
+                lines.append(f"- Issue {m['repo']}#{m['number']} ({m['state']}, opened {when(m['created_at'])}): {shown}{note}. {m['url']}")
             else:
                 lines.append(f"- Issue {m['repo']}#{m['number']} ({m['state']}, opened {when(m['created_at'])}) names this record. {m['url']}")
         lines.append(f"Level: {LEVEL_WORDS.get(f['review']['level'], f['review']['level'])}. "

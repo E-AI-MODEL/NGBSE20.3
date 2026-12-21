@@ -56,7 +56,7 @@ REVISION_CHANNELS = {"advisory-db-git", "kev-git", "cvelist-git"}
 PUBLISHERS = {"advisory-db-git": "GitHub Advisory Database", "kev-git": "CISA KEV catalog",
               "cvelist-git": "CVE Program record (CNA)"}
 NON_SUBSTANTIVE = {"published_at", "github_reviewed_at", "adp_containers", "cna_updated_at"}
-KEV_CHANGE_CLASS = {"due_date": "semantic", "required_action": "semantic", "ransomware_use": "semantic", "listed": "semantic",
+KEV_CHANGE_CLASS = {"forensic_triage": "semantic", "due_date": "semantic", "required_action": "semantic", "ransomware_use": "semantic", "listed": "semantic",
                     "date_added": "semantic", "notes": "content", "short_description": "content", "vulnerability_name": "content",
                     "vendor_project": "content", "product": "content", "cwes": "semantic"}
 CHANGE_CLASS = {"cna_affected": "semantic", "state": "semantic", "assigner": "linkage", "cna_cvssv3_1_vector": "semantic",
@@ -763,6 +763,9 @@ class Pipeline:
                             shows_old=old in r["dates"], shows_new=new in r["dates"])
                 item["persistence_candidate"] = item["shows_old"] and not item["shows_new"] and r["state"] == "open" \
                     and item["created_before_revision"]
+                # Opened after the source changed, yet carrying the former value: the alert was built from stale input.
+                item["stale_after_revision"] = item["shows_old"] and not item["shows_new"] and not item["created_before_revision"] \
+                    and bool(r["created_at"] and rev.get("change_at"))
             out.append(item)
         return out
 
