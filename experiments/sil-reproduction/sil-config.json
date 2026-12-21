@@ -12,12 +12,18 @@
     "max_requests": 260,
     "max_model_calls": 2,
     "max_runtime_seconds": 1500,
-    "max_tasks_per_round": 20,
+    "max_tasks_per_round": 36,
     "initial_advisories": 12,
     "history_lookups": 8,
     "issue_reads_per_search": 2,
     "stop_after_empty_rounds": 2,
-    "max_relation_claims": 40
+    "max_relation_claims": 40,
+    "kev_versions": 6,
+    "kev_max_changes": 15,
+    "kev_followups": 8,
+    "downstream_issue_reads": 4,
+    "cna_listing": 20,
+    "cna_followups": 4
   },
   "allowed_categories": [
     "github-advisory-repo",
@@ -33,7 +39,10 @@
     "epss",
     "web-document",
     "exa",
-    "firecrawl"
+    "firecrawl",
+    "cisa-kev",
+    "cve-history",
+    "nvd-cna"
   ],
   "model": {
     "provider": "anthropic",
@@ -133,6 +142,61 @@
       ],
       "documentation": "https://nvd.nist.gov/general/cve-process",
       "relation": "NVD ingests CVE Program records; CNA-provided metrics appear as secondary NVD metrics"
+    },
+    {
+      "id": "E5",
+      "upstream": "kev-git",
+      "downstream": "nvd-api",
+      "expected_lag_hours": 72,
+      "fields": [
+        [
+          "due_date",
+          "cisa_action_due"
+        ],
+        [
+          "date_added",
+          "cisa_exploit_add"
+        ],
+        [
+          "required_action",
+          "cisa_required_action"
+        ],
+        [
+          "vulnerability_name",
+          "cisa_vulnerability_name"
+        ]
+      ],
+      "documentation": "https://nvd.nist.gov/developers/vulnerabilities",
+      "relation": "NVD shows CISA KEV data on CVE records (cisaExploitAdd, cisaActionDue, cisaRequiredAction, cisaVulnerabilityName)"
+    },
+    {
+      "id": "E6",
+      "upstream": "kev-git",
+      "downstream": "kev-csv",
+      "expected_lag_hours": 0,
+      "fields": [
+        "due_date",
+        "date_added",
+        "ransomware_use",
+        "listed"
+      ],
+      "documentation": "https://github.com/cisagov/kev-data",
+      "relation": "CISA publishes the same catalog version as JSON and CSV"
+    },
+    {
+      "id": "E7",
+      "upstream": "kev-git",
+      "downstream": "kev-feed",
+      "expected_lag_hours": 24,
+      "fields": [
+        "due_date",
+        "date_added",
+        "ransomware_use",
+        "required_action",
+        "listed"
+      ],
+      "documentation": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "relation": "The cisagov/kev-data repository mirrors the catalog CISA publishes on cisa.gov"
     }
   ],
   "reproduction": [
@@ -221,6 +285,86 @@
           "CPE Configuration"
         ]
       }
+    },
+    {
+      "case": "SIL-001",
+      "identifier": "CVE-2026-86950",
+      "channel": "kev-commit",
+      "commit": "be330da604b41a3b29c84b3f0a0122d6d2167417",
+      "source": "https://github.com/cisagov/kev-data/commit/be330da604b41a3b29c84b3f0a0122d6d2167417",
+      "register_claim": "CISA's KEV catalog changed the remediation due date of CVE-2026-86950 from 2026-10-02 to 2026-10-13 (mirror commit be330da6)",
+      "expect": {
+        "before": {
+          "due_date": "2026-10-02"
+        },
+        "after": {
+          "due_date": "2026-10-13"
+        }
+      }
+    },
+    {
+      "case": "SIL-001",
+      "identifier": "RogoLabs/VulnRadar-Demo#251",
+      "channel": "github-issue",
+      "source": "https://github.com/RogoLabs/VulnRadar-Demo/issues/251",
+      "register_claim": "The earlier VulnRadar issue for CVE-2026-86950 is open and still shows the former due date 2026-10-02",
+      "expect": {
+        "issue": {
+          "state": "open",
+          "dates": {
+            "contains": [
+              "2026-10-02"
+            ],
+            "absent": [
+              "2026-10-13"
+            ]
+          },
+          "ids": {
+            "contains": [
+              "CVE-2026-86950"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "SIL-001",
+      "identifier": "silent1189/VulnRadar#42",
+      "channel": "github-issue",
+      "source": "https://github.com/silent1189/VulnRadar/issues/42",
+      "register_claim": "The second VulnRadar issue for CVE-2026-86950 is open and still shows the former due date 2026-10-02",
+      "expect": {
+        "issue": {
+          "state": "open",
+          "dates": {
+            "contains": [
+              "2026-10-02"
+            ],
+            "absent": [
+              "2026-10-13"
+            ]
+          },
+          "ids": {
+            "contains": [
+              "CVE-2026-86950"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "SIL-007",
+      "identifier": "CVE-2026-7210",
+      "channel": "cvelist-commit",
+      "commit": "0677d9347730c8a7b4470437a70fa67c8883488b",
+      "source": "https://github.com/CVEProject/cvelistV5/blob/0677d9347730c8a7b4470437a70fa67c8883488b/cves/2026/7xxx/CVE-2026-7210.json",
+      "register_claim": "The PSF CNA revised the CVE-2026-7210 record on 10 June 2026 at 18:57:50.682 UTC (cvelistV5 commit 0677d934)",
+      "expect": {
+        "after": {
+          "cna_updated_at": "2026-06-10T18:57:50.682",
+          "assigner": "PSF"
+        }
+      }
     }
   ],
   "known_inventory": [
@@ -262,5 +406,8 @@
   "vocabulary_anchors": [
     "GHSA",
     "CVE"
+  ],
+  "cna_sources": [
+    "cna@python.org"
   ]
 }

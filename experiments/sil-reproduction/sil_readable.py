@@ -8,6 +8,8 @@ the captured bytes.
 """
 from __future__ import annotations
 
+RENDERER_VERSION = 2  # recorded in result.json; sil_verify re-renders with the version a run used
+
 import hashlib
 import json
 from datetime import datetime
@@ -29,7 +31,22 @@ NAMES = {"summary": "Summary", "details": "Description", "aliases": "Aliases", "
          "database_specific.severity": "Severity label", "database_specific.cwe_ids": "CWE IDs",
          "database_specific.nvd_published_at": "NVD publication date",
          "database_specific.github_reviewed": "Reviewed by GitHub",
-         "database_specific.github_reviewed_at": "GitHub review date"}
+         "database_specific.github_reviewed_at": "GitHub review date",
+         "dueDate": "Remediation due date", "dateAdded": "Date added", "requiredAction": "Required action",
+         "knownRansomwareCampaignUse": "Known ransomware campaign use", "vulnerabilityName": "Vulnerability name",
+         "shortDescription": "Short description", "notes": "Notes", "vendorProject": "Vendor", "product": "Product",
+         "cwes": "CWE IDs", "listed": "Listed in the catalog", "state": "Record state", "assigner": "Assigning CNA",
+         "descriptions": "Description", "metrics": "CVSS vectors", "problemTypes": "Problem types",
+         "cna.dateUpdated": "CNA update time", "datePublished": "Published"}
+KEV_PATHS = {"due_date": "dueDate", "date_added": "dateAdded", "required_action": "requiredAction",
+             "vulnerability_name": "vulnerabilityName", "ransomware_use": "knownRansomwareCampaignUse", "notes": "notes",
+             "short_description": "shortDescription", "vendor_project": "vendorProject", "product": "product",
+             "cwes": "cwes", "listed": "listed"}
+CVE5_PATHS = {"cna_affected": lambda p: p.startswith("affected["), "state": lambda p: p == "state",
+              "assigner": lambda p: p == "assigner", "cna_cvssv3_1_vector": lambda p: p == "metrics",
+              "cna_cvssv3_0_vector": lambda p: p == "metrics", "cna_cvssv4_0_vector": lambda p: p == "metrics"}
+PUBLISHER = {"advisory-db-git": "GitHub Advisory Database", "kev-git": "CISA KEV catalog (cisagov/kev-data mirror)",
+             "cvelist-git": "CVE Program record (CVEProject/cvelistV5)"}
 # Normalized pipeline fields -> raw OSV paths that carry them.
 FIELD_PATHS = {
     "affected_db_specific": lambda p: p.startswith("affected[") and ".database_specific" in p,
@@ -88,6 +105,57 @@ def flatten(doc):
         else:
             out[key] = value
     return out
+
+
+def flatten_kev(record):
+    if record is None:
+        return {"listed": False}
+    out = {"listed": True}
+    for k, v in record.items():
+        if k == "cveID" or v in (None, ""):
+            continue
+        out[k] = sorted(map(str, v)) if isinstance(v, list) else v
+    return out
+
+
+def flatten_cve5(doc):
+    meta = (doc or {}).get("cveMetadata") or {}
+    cna = ((doc or {}).get("containers") or {}).get("cna") or {}
+    out = {"state": meta.get("state"), "assigner": meta.get("assignerShortName"), "datePublished": meta.get("datePublished"),
+           "cna.dateUpdated": (cna.get("providerMetadata") or {}).get("dateUpdated")}
+    for a in cna.get("affected") or []:
+        base = f"affected[{a.get('vendor', '?')}/{a.get('product') or a.get('packageName') or '?'}]"
+        out[base] = sorted(" ".join(f"{k} {v}" for k, v in sorted(ver.items()) if not isinstance(v, (list, dict)))
+                           for ver in a.get("versions") or [] if isinstance(ver, dict))
+        if a.get("defaultStatus"):
+            out[base + ".defaultStatus"] = a["defaultStatus"]
+    out["references"] = sorted(r.get("url", "") for r in cna.get("references") or [] if isinstance(r, dict))
+    out["metrics"] = sorted(m[k]["vectorString"] for m in cna.get("metrics") or [] if isinstance(m, dict)
+                            for k in m if isinstance(m.get(k), dict) and m[k].get("vectorString"))
+    out["descriptions"] = " ".join(d.get("value", "") for d in cna.get("descriptions") or [] if isinstance(d, dict) and d.get("lang", "en").startswith("en"))
+    out["problemTypes"] = sorted(d.get("cweId") or d.get("description", "") for p in cna.get("problemTypes") or [] if isinstance(p, dict)
+                                 for d in p.get("descriptions") or [] if isinstance(d, dict))
+    return {k: v for k, v in out.items() if v not in (None, "", [])}
+
+
+def diff_flat(a, b):
+    rows = []
+    for path in sorted(set(a) | set(b)):
+        va, vb = a.get(path), b.get(path)
+        if va == vb:
+            continue
+        row = {"path": path}
+        if isinstance(va, list) or isinstance(vb, list):
+            la, lb = va or [], vb or []
+            row.update(kind="list", added=[x for x in lb if x not in la], removed=[x for x in la if x not in lb])
+        elif path in a and path not in b:
+            row.update(kind="removed", before=va)
+        elif path in b and path not in a:
+            row.update(kind="added", after=vb)
+        else:
+            row.update(kind="changed", before=va, after=vb)
+        rows.append(row)
+    return rows
 
 
 def diff(before, after):
@@ -166,6 +234,21 @@ class Captures:
                 if m.get("status") == "observed":
                     self.by_url.setdefault(m["url"], m)
 
+    def load_sha(self, sha_):
+        """Parsed JSON of a capture named by its SHA-256 (re-hashed on read)."""
+        if not sha_:
+            return None, None, "no capture recorded"
+        blob = self.dir / f"{sha_}.bin"
+        if not blob.is_file():
+            return sha_, None, "capture file missing"
+        data = blob.read_bytes()
+        if hashlib.sha256(data).hexdigest() != sha_:
+            return sha_, None, "capture hash mismatch"
+        try:
+            return sha_, json.loads(data), None
+        except ValueError:
+            return sha_, None, "capture is not JSON"
+
     def load(self, url):
         """(sha256, parsed JSON, problem) for a captured URL; the bytes are re-hashed on every read."""
         m = self.by_url.get(url)
@@ -181,6 +264,13 @@ class Captures:
             return m["sha256"], json.loads(data), None
         except ValueError:
             return m["sha256"], None, "capture is not JSON"
+
+
+def commit_link(raw_url, sha_):
+    parts = (raw_url or "").split("/")
+    if len(parts) > 4 and parts[2] == "raw.githubusercontent.com":
+        return f"https://github.com/{parts[3]}/{parts[4]}/commit/{sha_}"
+    return None
 
 
 def revision_urls(f):
@@ -199,21 +289,44 @@ def recompute(f, caps):
     if err_a or err_b:
         out.update(status="not_verifiable", problem="; ".join(x for x in (err_a and f"before: {err_a}", err_b and f"after: {err_b}") if x))
         return out
-    rows = diff(doc_a, doc_b)
+    channel = f.get("channel", "advisory-db-git")
+    if channel == "kev-git":
+        pick = lambda doc: next((v for v in (doc or {}).get("vulnerabilities") or [] if isinstance(v, dict) and v.get("cveID") == f["identifier"]), None)
+        rows = diff_flat(flatten_kev(pick(doc_a)), flatten_kev(pick(doc_b)))
+        paths = {k: (lambda p, t=v: p == t) for k, v in KEV_PATHS.items()}
+    elif channel == "cvelist-git":
+        rows = diff_flat(flatten_cve5(doc_a), flatten_cve5(doc_b))
+        paths = CVE5_PATHS
+    else:
+        rows = diff(doc_a, doc_b)
+        paths = FIELD_PATHS
     claimed = sorted((f.get("observed_change") or {}).keys())
     confirmed, unconfirmed, unmapped = [], [], []
     for field in claimed:
-        pred = FIELD_PATHS.get(field)
+        pred = paths.get(field)
         if pred is None:
             unmapped.append(field)
         elif any(pred(r["path"]) for r in rows):
             confirmed.append(field)
         else:
             unconfirmed.append(field)
-    covered = {r["path"] for r in rows if any(FIELD_PATHS[c](r["path"]) for c in confirmed)}
+    covered = {r["path"] for r in rows if any(paths[c](r["path"]) for c in confirmed)}
+    issues = []
+    for m in f.get("downstream_issues") or []:
+        if not m.get("value_checked"):
+            continue
+        sha_i, doc_i, err_i = caps.load_sha(m.get("capture"))
+        if err_i:
+            issues.append({"url": m["url"], "status": "not_verifiable", "problem": err_i})
+            continue
+        text = (doc_i.get("title") or "") + "\n" + (doc_i.get("body") or "")
+        recomputed = {"shows_old": m["old_value"] in text, "shows_new": m["new_value"] in text, "state": doc_i.get("state")}
+        same = all(recomputed[k] == m[k] for k in recomputed)
+        issues.append({"url": m["url"], "status": "confirmed" if same else "mismatch", **recomputed})
+    bad_issue = any(i["status"] != "confirmed" for i in issues)
     out.update(rows=rows, claimed=claimed, confirmed=confirmed, unconfirmed=unconfirmed, unmapped=unmapped,
-               also_changed=[r["path"] for r in rows if r["path"] not in covered],
-               status="confirmed" if claimed and not unconfirmed and not unmapped else "mismatch")
+               also_changed=[r["path"] for r in rows if r["path"] not in covered], issues=issues,
+               status="confirmed" if claimed and not unconfirmed and not unmapped and not bad_issue else "mismatch")
     return out
 
 
@@ -224,14 +337,18 @@ def finding_block(f, caps, n):
         sv = f["source_versions"]
         lines.append(f"### {n}. {ident} — record changed {when(f.get('event_date'))}")
         lines.append("")
-        lines.append(f"`{f['id']}` · GitHub Advisory Database · commit `{(sv.get('previous_commit') or '?')[:10]}` → "
+        lines.append(f"`{f['id']}` · {PUBLISHER.get(f.get('channel', 'advisory-db-git'))} · commit `{(sv.get('previous_commit') or '?')[:10]}` → "
                      f"`{(sv.get('commit') or '?')[:10]}` · published {when(f.get('published_at'))}")
         lines.append("")
         v = recompute(f, caps)
         if v.get("rows"):
             lines.append("What changed (recomputed from the two captured file versions):")
             lines.append("")
-            lines += [f"- {describe(r)}" for r in v["rows"]]
+            removal = next((r for r in v["rows"] if r["path"] == "listed" and r.get("before") is True and r.get("after") is False), None)
+            if removal:
+                lines.append(f"- {describe(removal)}: the entry was removed; its previous values are in the before file.")
+            else:
+                lines += [f"- {describe(r)}" for r in v["rows"]]
         else:
             lines.append(f"What changed (pipeline record; recomputation not possible: {v.get('problem')}): "
                          + "; ".join(sorted((f.get("observed_change") or {}).keys())))
@@ -239,26 +356,47 @@ def finding_block(f, caps, n):
         controls, related = f.get("positive_controls") or [], f.get("downstream") or []
         down = []
         if controls:
-            down.append(f"{len(controls)} downstream copies already carry the new values")
+            down.append(f"{len(controls)} field comparison(s) with downstream copies agree with the source")
         for d in related:
             down.append(f"{d['upstream']} → {d['downstream']} differs on {d['field']} ({d['timing'].replace('_', ' ')})")
+        fu = f.get("nvd_followup")
+        if fu:
+            down.append(f"NVD CPE change after the CNA revision: {when(fu['nvd_cpe_event_at'])} ({fu['lag_days']} days later)"
+                        if fu.get("nvd_cpe_event_at") else f"NVD: {fu['summary']}")
         lines.append("Downstream check: " + ("; ".join(down) if down else "none completed in this run") + ".")
+        for m in f.get("downstream_issues") or []:
+            if m.get("value_checked"):
+                shown = ("former value " + m["old_value"] if m["shows_old"] and not m["shows_new"] else
+                         "new value " + m["new_value"] if m["shows_new"] and not m["shows_old"] else
+                         "both values" if m["shows_old"] else "neither value")
+                lines.append(f"- Issue {m['repo']}#{m['number']} ({m['state']}, opened {when(m['created_at'])}): shows the {shown}"
+                             + (" — earlier alert still showing the former value" if m.get("persistence_candidate") else "")
+                             + f". {m['url']}")
+            else:
+                lines.append(f"- Issue {m['repo']}#{m['number']} ({m['state']}, opened {when(m['created_at'])}) names this record. {m['url']}")
         lines.append(f"Level: {LEVEL_WORDS.get(f['review']['level'], f['review']['level'])}. "
                      f"Change type: {', '.join(f.get('change_classes') or ['unclassified'])}. "
                      f"Freshness: {FRESHNESS_WORDS.get(f['review']['freshness']['status'], f['review']['freshness']['status'])}.")
         lines.append("")
         lines.append("Verify:")
         lines.append("")
-        if sv.get("commit"):
-            lines.append(f"- Commit: https://github.com/github/advisory-database/commit/{sv['commit']}")
+        link = commit_link(f["source_urls"][0], sv.get("commit")) if sv.get("commit") else None
+        if link:
+            lines.append(f"- Commit: {link}")
+        if fu and fu.get("url"):
+            lines.append(f"- NVD change history: {fu['url']} (captured, SHA-256 `{fu.get('capture')}`)")
         lines.append(f"- Before: {v['before_url']}" + (f" (captured, SHA-256 `{v['before_sha256']}`)" if v.get("before_sha256") else ""))
         lines.append(f"- After: {v['after_url']}" + (f" (captured, SHA-256 `{v['after_sha256']}`)" if v.get("after_sha256") else ""))
         if v["status"] == "confirmed":
             note = "every field in the pipeline's change list is present in the recomputed difference"
+            if v.get("issues"):
+                note += f"; {len(v['issues'])} issue value check(s) recomputed from the captured issue text"
             if v["also_changed"]:
                 note += f"; also changed, not normalized by the pipeline: {', '.join(label(p) for p in v['also_changed'])}"
         elif v["status"] == "mismatch":
-            note = (f"MISMATCH: not found in the recomputed difference: {', '.join(v['unconfirmed'] + v['unmapped'])}")
+            note = (f"MISMATCH: not found in the recomputed difference: {', '.join(v['unconfirmed'] + v['unmapped'])}"
+                    if v["unconfirmed"] or v["unmapped"] else
+                    "MISMATCH in a downstream issue check: " + ", ".join(i["url"] for i in v.get("issues", []) if i["status"] != "confirmed"))
         else:
             note = f"not verifiable: {v.get('problem')}"
         lines.append(f"- Check against the captured bytes: {note}.")
@@ -333,6 +471,14 @@ def render(r, run_dir=None):
             lines += block
             if v:
                 verified.append((f["id"], v["status"]))
+    if r.get("kev_pairs"):
+        lines += ["## CISA KEV versions compared", "",
+                  "Consecutive versions of the catalog in the `cisagov/kev-data` mirror, compared entry by entry.", "",
+                  "| From → to (commit) | Date | Entries | Added | Removed | Revised | Whitespace only |", "|---|---|---|---|---|---|---|"]
+        for p in r["kev_pairs"]:
+            lines.append(f"| `{p['from'][:10]}` → `{p['to'][:10]}` | {when(p.get('to_date'))} | {p['count_before']} → {p['count_after']} | "
+                         f"{len(p['added'])} | {len(p['removed'])} | {len(p['changed'])} | {len(p['whitespace_only'])} |")
+        lines.append("")
     lines += ["## Seen in an earlier run", ""]
     if not rep:
         lines += ["None." if ((r.get("carry") or {}).get("previous") or {}).get("previous_run") else "No earlier run was given, so repeats cannot be detected.", ""]

@@ -440,6 +440,73 @@ class PipelineTests(unittest.TestCase):
             self.assertFalse(bad["report_reproduced"])
 
 
+class KevAndCnaRouteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from sil_fixture_world import install_kev_and_cna
+        cls.tmp = tempfile.TemporaryDirectory()
+        world = World()
+        install_kev_and_cna(world)
+        cls.pipe, cls.result, cls.world = run(cls.tmp.name, "kev", world=world, model=False)
+        cats = cls.result["categories"]
+        cls.findings = {f["identifier"]: f for c in ("new_current_findings", "candidate_findings") for f in cats[c] if f.get("identifier")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_kev_versions_compared_entry_by_entry(self):
+        from sil_fixture_world import K_REV, K_WS, K_ADD, K_GONE
+        first, second = self.result["kev_pairs"]
+        self.assertEqual((first["whitespace_only"], first["added"], first["changed"]), ([K_WS], [K_ADD], []))
+        self.assertEqual((second["changed"], second["removed"]), ([K_REV], [K_GONE]))
+        f = self.findings[K_REV]
+        self.assertEqual(f["channel"], "kev-git")
+        self.assertEqual(f["observed_change"]["due_date"], ["2026-12-20", "2026-12-31"])
+        self.assertIn("listed", self.findings[K_GONE]["observed_change"])
+        self.assertNotIn(K_WS, self.findings)  # whitespace-only edits are not revisions
+
+    def test_kev_copies_and_nvd_compared(self):
+        from sil_fixture_world import K_REV
+        f = self.findings[K_REV]
+        diffs = {(d["edge"], d["field"]): d for d in f["downstream"]}
+        self.assertEqual(diffs[("E5", "due_date")]["downstream_value"], "2026-12-20")  # NVD still carries the old due date
+        self.assertEqual(diffs[("E7", "due_date")]["downstream_value"], "2026-12-20")  # the cisa.gov feed lags the mirror
+        self.assertTrue(any(c["edge"] == "E6" and c["field"] == "due_date" for c in f["positive_controls"]))  # CSV agrees
+
+    def test_downstream_alert_persistence(self):
+        from sil_fixture_world import K_REV
+        issues = {m["repo"]: m for m in self.findings[K_REV]["downstream_issues"]}
+        old, new = issues["acme/kev-alerts"], issues["beta/kev-bot"]
+        self.assertTrue(old["shows_old"] and not old["shows_new"] and old["persistence_candidate"])
+        self.assertTrue(new["shows_new"] and not new["persistence_candidate"])
+
+    def test_cna_chain_to_nvd(self):
+        from sil_fixture_world import PSF_CVE
+        f = self.findings[PSF_CVE]
+        self.assertEqual(f["channel"], "cvelist-git")
+        self.assertIn("cna_affected", f["observed_change"])
+        self.assertAlmostEqual(f["nvd_followup"]["lag_days"], 2.25, places=2)
+
+    def test_sil001_and_sil007_rechecks(self):
+        rows = {(r["case"], r["channel"], r["identifier"]): r for r in self.result["reproduction"]}
+        for key in (("SIL-001", "kev-commit", "CVE-2026-86950"), ("SIL-001", "github-issue", "RogoLabs/VulnRadar-Demo#251"),
+                    ("SIL-001", "github-issue", "silent1189/VulnRadar#42"), ("SIL-007", "cvelist-commit", "CVE-2026-7210")):
+            self.assertEqual(rows[key]["status"], "confirmed", (key, rows[key]))
+            self.assertTrue(rows[key]["captures"])
+
+    def test_report_and_verifier(self):
+        import sil_verify
+        report = (self.pipe.dir / "report.md").read_text()
+        self.assertIn("## CISA KEV versions compared", report)
+        self.assertIn("**Remediation due date**: `2026-12-20` → `2026-12-31`", report)
+        self.assertIn("earlier alert still showing the former value", report)
+        self.assertIn("NVD CPE change after the CNA revision", report)
+        self.assertIn("https://github.com/cisagov/kev-data/commit/", report)
+        record = sil_verify.verify_run(self.pipe.dir)
+        self.assertTrue(record["ok"], record["problems"])
+
+
 class CommittedPilotTests(unittest.TestCase):
     def test_latest_pilot_verifies(self):
         """The committed evidence that the next CI run carries from must pass the full verifier."""

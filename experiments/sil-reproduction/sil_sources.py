@@ -341,6 +341,10 @@ def nvd_fields(cve):
     f["cpe_ranges"] = sorted(([m["criteria"], m.get("versionStartIncluding"), m.get("versionStartExcluding"),
                                m.get("versionEndIncluding"), m.get("versionEndExcluding"), m.get("vulnerable")]
                               for m in matches), key=canonical)
+    for key, name in (("cisaActionDue", "cisa_action_due"), ("cisaExploitAdd", "cisa_exploit_add"),
+                      ("cisaRequiredAction", "cisa_required_action"), ("cisaVulnerabilityName", "cisa_vulnerability_name")):
+        if cve.get(key) is not None:
+            f[name] = cve.get(key)
     f["published_at"] = nvd_time(cve.get("published"))
     return f
 
@@ -365,6 +369,39 @@ def cve5_fields(doc):
     f["adp_containers"] = sorted(adp)
     f["published_at"] = iso(meta.get("datePublished"))
     return f
+
+
+KEV_FIELDS = (("dateAdded", "date_added"), ("dueDate", "due_date"), ("requiredAction", "required_action"),
+              ("vulnerabilityName", "vulnerability_name"), ("knownRansomwareCampaignUse", "ransomware_use"),
+              ("notes", "notes"), ("shortDescription", "short_description"), ("vendorProject", "vendor_project"),
+              ("product", "product"), ("cwes", "cwes"))
+KEV_REPO, KEV_JSON, KEV_CSV = "cisagov/kev-data", "known_exploited_vulnerabilities.json", "known_exploited_vulnerabilities.csv"
+KEV_FEED = ("www.cisa.gov", "/sites/default/files/feeds/known_exploited_vulnerabilities.json")
+
+
+def kev_fields(record):
+    """One KEV catalog entry as comparable fields; 'listed' marks presence in that catalog version."""
+    f = {"listed": True}
+    for key, name in KEV_FIELDS:
+        value = record.get(key)
+        if isinstance(value, list):
+            value = sorted(map(str, value))
+        if value not in (None, ""):
+            f[name] = value
+    return f
+
+
+def kev_whitespace_only(old, new):
+    """True when two KEV entries differ only in whitespace (the dossier found 92 such edits in 104)."""
+    norm = lambda r: {k: " ".join(str(v).split()) for k, v in r.items()}
+    return old != new and norm(old) == norm(new)
+
+
+def cvelist_path(cve):
+    m = re.fullmatch(r"CVE-(\d{4})-(\d{4,})", cve)
+    if not m:
+        return None
+    return f"cves/{m.group(1)}/{int(m.group(2)) // 1000}xxx/{cve}.json"
 
 
 # ---------------------------------------------------------------- routes
@@ -487,6 +524,142 @@ class Routes:
                 meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path,
                       "references": sorted({r.get("url") for r in d.get("references") or [] if isinstance(r, dict) and r.get("url")})[:80]}))
         return cap, commits, reps
+
+    # CISA KEV (cisagov/kev-data mirror, CSV and the CISA feed) -------------
+    def _git_commits(self, repo, path, since_iso=None, per_page=30):
+        params = [("path", path), ("per_page", per_page)] + ([("since", since_iso)] if since_iso else [])
+        cap = self.f.get("api.github.com", f"/repos/{repo}/commits", params)
+        commits = []
+        if cap.status == "observed":
+            rows = cap.json()
+            if not isinstance(rows, list):
+                raise ValueError("Unexpected commit list")
+            for c in rows:
+                sha_ = c.get("sha") if isinstance(c, dict) else None
+                commit = (c or {}).get("commit") or {}
+                if isinstance(sha_, str) and re.fullmatch(r"[0-9a-f]{40}", sha_):
+                    commits.append({"sha": sha_, "date": iso((commit.get("committer") or {}).get("date")),
+                                    "message": (commit.get("message") or "").split("\n", 1)[0][:200]})
+        return cap, commits
+
+    def kev_catalog(self, sha_):
+        cap = self.f.get("raw.githubusercontent.com", f"/{KEV_REPO}/{sha_}/{KEV_JSON}", accept={"text/plain", "application/json"})
+        doc = cap.json() if cap.status == "observed" else None
+        if doc is not None and not isinstance(doc.get("vulnerabilities"), list):
+            raise ValueError("Unexpected KEV catalog")
+        return cap, doc
+
+    def kev_history(self, since_iso, max_versions=6, max_changes=15):
+        """Field-level revisions of existing KEV entries between consecutive mirror commits in the window."""
+        cap, commits = self._git_commits(KEV_REPO, KEV_JSON, since_iso)
+        caps, reps, pairs = [cap], [], []
+        chosen = list(reversed(commits[:max_versions]))  # oldest first
+        docs = []
+        for c in chosen:
+            raw, doc = self.kev_catalog(c["sha"])
+            caps.append(raw)
+            if doc is not None:
+                docs.append((c, raw, doc))
+        for (c0, r0, d0), (c1, r1, d1) in zip(docs, docs[1:]):
+            old = {v.get("cveID"): v for v in d0["vulnerabilities"] if isinstance(v, dict)}
+            new = {v.get("cveID"): v for v in d1["vulnerabilities"] if isinstance(v, dict)}
+            pair = {"from": c0["sha"], "to": c1["sha"], "to_date": c1["date"], "count_before": len(old), "count_after": len(new),
+                    "added": sorted(set(new) - set(old)), "removed": sorted(set(old) - set(new)), "changed": [], "whitespace_only": [],
+                    "catalog_version_after": d1.get("catalogVersion")}
+            for cve in sorted(set(old) & set(new)):
+                if old[cve] != new[cve]:
+                    (pair["whitespace_only"] if kev_whitespace_only(old[cve], new[cve]) else pair["changed"]).append(cve)
+            for cve in (pair["changed"] + pair["removed"])[:max_changes]:
+                for commit, raw, rec in ((c0, r0, old.get(cve)), (c1, r1, new.get(cve))):
+                    fields = kev_fields(rec) if rec else {"listed": False}
+                    reps.append(Representation(
+                        cve, "cisa-kev", "kev-git", f"https://github.com/{KEV_REPO}/blob/{commit['sha']}/{KEV_JSON}",
+                        "CISA KEV catalog (cisagov/kev-data mirror)", commit["date"], fields, raw.sha256, raw.url,
+                        meta={"commit": commit["sha"], "commit_date": commit["date"], "commit_message": commit["message"],
+                              "path": KEV_JSON, "pointer": f"/vulnerabilities[cveID={cve}]"}))
+            pairs.append(pair)
+        return caps, reps, pairs
+
+    def kev_csv(self, sha_, date, cves):
+        import csv as _csv
+        import io as _io
+        cap = self.f.get("raw.githubusercontent.com", f"/{KEV_REPO}/{sha_}/{KEV_CSV}", accept={"text/plain", "text/csv"})
+        reps = []
+        if cap.status == "observed":
+            rows = {r.get("cveID"): r for r in _csv.DictReader(_io.StringIO(cap.body.decode("utf-8-sig")))}
+            for cve in cves:
+                rec = rows.get(cve)
+                reps.append(Representation(cve, "cisa-kev", "kev-csv", f"https://github.com/{KEV_REPO}/blob/{sha_}/{KEV_CSV}",
+                                           "CISA KEV catalog CSV (cisagov/kev-data mirror)", date,
+                                           kev_fields({k: ([x.strip() for x in v.split(",") if x.strip()] if k == "cwes" and v else v) for k, v in rec.items()}) if rec else {"listed": False},
+                                           cap.sha256, cap.url, meta={"commit": sha_, "commit_date": date, "path": KEV_CSV}))
+        return cap, reps
+
+    def kev_feed(self, cves):
+        cap = self.f.get(*KEV_FEED, accept={"application/json"})
+        reps = []
+        if cap.status == "observed":
+            doc = cap.json()
+            released = iso(doc.get("dateReleased"))
+            rows = {v.get("cveID"): v for v in doc.get("vulnerabilities") or [] if isinstance(v, dict)}
+            for cve in cves:
+                reps.append(Representation(cve, "cisa-kev", "kev-feed", f"https://{KEV_FEED[0]}{KEV_FEED[1]}", "CISA KEV feed (cisa.gov)",
+                                           released, kev_fields(rows[cve]) if cve in rows else {"listed": False}, cap.sha256, cap.url,
+                                           meta={"catalog_version": doc.get("catalogVersion")}))
+        return cap, reps
+
+    def kev_commit_pair(self, sha_):
+        """A named mirror commit and its first parent, for re-checking a dated catalog revision."""
+        cap = self.f.get("api.github.com", f"/repos/{KEV_REPO}/commits/{sha_}", [("per_page", 1)])
+        if cap.status != "observed":
+            return [cap], None
+        d = cap.json()
+        parents = [p.get("sha") for p in d.get("parents") or [] if isinstance(p, dict)]
+        if not parents or not re.fullmatch(r"[0-9a-f]{40}", str(parents[0])):
+            raise ValueError("Commit without a usable parent")
+        r0, d0 = self.kev_catalog(parents[0])
+        r1, d1 = self.kev_catalog(sha_)
+        date = iso(((d.get("commit") or {}).get("committer") or {}).get("date"))
+        return [cap, r0, r1], {"parent": parents[0], "date": date, "before": d0, "after": d1, "before_capture": r0, "after_capture": r1}
+
+    # CVE Program records in git (CVEProject/cvelistV5) ---------------------
+    def cve_history(self, cve, max_versions=2):
+        path = cvelist_path(cve)
+        if not path:
+            return None, [], []
+        cap, commits = self._git_commits("CVEProject/cvelistV5", path, per_page=10)
+        reps = []
+        for c in commits[:max_versions]:
+            raw = self.f.get("raw.githubusercontent.com", f"/CVEProject/cvelistV5/{c['sha']}/{path}", accept={"text/plain", "application/json"})
+            if raw.status != "observed":
+                continue
+            d = raw.json()
+            reps.append(Representation(cve, "cve-program", "cvelist-git", f"https://github.com/CVEProject/cvelistV5/blob/{c['sha']}/{path}",
+                                       "CVE Program record (CVEProject/cvelistV5 git)",
+                                       iso((d.get("cveMetadata") or {}).get("dateUpdated")), cve5_fields(d), raw.sha256, raw.url,
+                                       published_at=iso((d.get("cveMetadata") or {}).get("datePublished")), event_at=c["date"],
+                                       meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path}))
+        return cap, commits, reps
+
+    def cve_at_commit(self, cve, sha_):
+        path = cvelist_path(cve)
+        cap = self.f.get("raw.githubusercontent.com", f"/CVEProject/cvelistV5/{sha_}/{path}", accept={"text/plain", "application/json"})
+        return cap, (cve5_fields(cap.json()) if cap.status == "observed" else None)
+
+    def nvd_by_source(self, source_identifier, start_iso, end_iso, limit=20):
+        """CVEs of one CNA whose NVD record changed in the window (NVD's own sourceIdentifier filter)."""
+        params = [("sourceIdentifier", source_identifier), ("lastModStartDate", start_iso), ("lastModEndDate", end_iso),
+                  ("resultsPerPage", limit)]
+        cap = self.f.get("services.nvd.nist.gov", "/rest/json/cves/2.0", params)
+        reps = []
+        if cap.status == "observed":
+            for row in (cap.json().get("vulnerabilities") or [])[:limit]:
+                c = (row or {}).get("cve") or {}
+                if CVE.fullmatch(str(c.get("id", ""))):
+                    reps.append(Representation(c["id"], "nvd", "nvd-api", f"https://nvd.nist.gov/vuln/detail/{c['id']}", "NVD CVE API 2.0",
+                                               nvd_time(c.get("lastModified")), nvd_fields(c), cap.sha256, cap.url,
+                                               published_at=nvd_time(c.get("published")), meta={"timezone_basis": NVD_TZ_BASIS}))
+        return cap, reps
 
     # OSV ----------------------------------------------------------------
     def osv(self, vid):
@@ -623,6 +796,7 @@ class Routes:
                      "created_at": iso(it.get("created_at")), "updated_at": iso(it.get("updated_at")),
                      "closed_at": iso(it.get("closed_at")), "labels": sorted(l.get("name") for l in it.get("labels") or [] if isinstance(l, dict) and l.get("name")),
                      "ids": identifiers(text), "comments": it.get("comments"),
+                     "dates": sorted(set(re.findall(r"\b20\d\d-\d\d-\d\d\b", text)))[:60], "capture": cap.sha256,
                      "title": (it.get("title") or "")[:300], "url": it.get("html_url")}
 
     # Optional paid search providers --------------------------------------

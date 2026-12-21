@@ -25,6 +25,9 @@ sys.path.insert(0, str(HERE))
 
 from ngbse.ledger import Ledger  # noqa: E402
 import sil_readable  # noqa: E402
+import sil_readable_v1  # noqa: E402
+
+RENDERERS = {1: sil_readable_v1, 2: sil_readable}
 
 
 def verify_run(run_dir):
@@ -69,7 +72,10 @@ def verify_run(run_dir):
     out["revision_findings"] = findings
 
     report = d / "report.md"
-    out["report_reproduced"] = report.is_file() and report.read_text(encoding="utf-8") == sil_readable.render(result, d)
+    renderer = RENDERERS.get(result.get("report_renderer", 1))
+    out["report_renderer"] = result.get("report_renderer", 1)
+    out["report_reproduced"] = (renderer is not None and report.is_file()
+                                and report.read_text(encoding="utf-8") == renderer.render(result, d))
     if not out["report_reproduced"]:
         out["problems"].append("report.md differs from a fresh rendering of result.json and the captures")
     out["ok"] = not out["problems"]
