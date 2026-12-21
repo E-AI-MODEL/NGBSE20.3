@@ -1,4 +1,44 @@
-# SIL pilot, 20 December 2026
+# SIL pilots
+
+Newest first. Each section names the CI run, the commit, the reference time, the tarball hash and how the evidence was verified.
+
+## Pilot of 21 December 2026, 04:01 UTC: CISA KEV route, CNA chain and SIL-001 re-checks
+
+- CI run [50725104642](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/50725104642), job `sil-pilot` (156526008142), merge commit `0c429c4adebbea91ba6ce4d11552d66a09af9683` (PR #24 head `0f536cf`, base `313ed46`).
+- Frozen reference `2026-12-21T04:01:43+00:00`; `--previous` was `20261221T031819Z-ngbse`.
+- Tarball SHA-256 `c073ea0b8be4abb74603c004ee1d2e6764166ab98d29b2e989ac011cfac32870`; `fetch_ci_pilot.py` exited 0.
+- Verified with `sil_verify.py` on the unpacked and on the committed directories: journals replay (7,564 and 1,925 events) and match `result.json`; all 230 / 180 captures match; 15/15 and 14/14 revision findings recomputed from the captured bytes, including the issue value checks; both reports reproduced (renderer version 2).
+- Directories: `20261221T040143Z-ngbse/`, `20261221T040143Z-notes/`, `20261221T040143Z-comparison.json`, `20261221T040143Z-verification.txt`.
+
+What the run recorded (`20261221T040143Z-ngbse/report.md`):
+
+1. KEV: five consecutive mirror versions (16 to 18 December) compared entry by entry. The 18 December version (`b1ef00331a`) has 1,861 entries: ten additions and two removals (CVE-2026-80325, CVE-2026-80326), the same transition the dossier describes. The CSV of that version and the cisa.gov feed were both retrieved; for the two removed entries both agree with the mirror.
+2. One issue opened on 20 December, after the removal, still lists CVE-2026-80325 with its former due date 2026-12-07 (`alanmesri/centinela#1`). Recorded as a visible discrepancy in a later alert; no decision is observed. (Renderer version 2 printed "shows the neither value" for issues without either date; version 3 fixes the wording, and later runs flag such issues as "opened after the revision, yet shows the former value".)
+3. CNA chain (cna@python.org): CVE-2026-147483 was revised by the CNA on 16 December (affected range `lessThan 3.16.0` → `lessThan 3.16.0a3`, two CPython commit references added). NVD's change history shows no CPE change after that revision as of the reference time.
+4. Twelve repeats of earlier findings, each traced to its first report (two of them from two runs back).
+5. All eleven dossier re-checks matched, among them: the KEV due-date revision of CVE-2026-86950 from 2026-10-02 to 2026-10-13 in mirror commit `be330da6` (both catalog versions captured); both VulnRadar issues (`RogoLabs/VulnRadar-Demo#251`, `silent1189/VulnRadar#42`) still open and still showing 2026-10-02; the PSF CNA revision of CVE-2026-7210 at 18:57:50.682 UTC on 10 June (cvelistV5 commit `0677d934`).
+6. The control arm, without memory, reported the same advisory revisions again as new, plus the two KEV removals and the CVE-2026-138167 CVE record → NVD difference.
+
+Limits: self-review only; no model, Exa or Firecrawl key. KEV's `forensicTriage` field was not yet normalized (shown as "also changed"). The relation-claim cap was hit 1,595 times, so mention searches are noisy.
+
+## Pilot of 21 December 2026: readable report and repeat detection
+
+- CI run [50720195979](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/50720195979), job `sil-pilot` (156510405562), merge commit `bf76e1990dd68410a864560d51ae8c5b5e52863d` (PR #24 head `3035be5`, base `313ed46`).
+- Frozen reference `2026-12-21T03:18:19+00:00`, window 30 days, priority 7 days. `--previous` was `20261220T223522Z-ngbse` (the second pilot below).
+- Tarball SHA-256 `e087ee976a085324197e3af04641c36287e60b92ce9ea4453bcc2ee29103bbfd`, printed in the job log and rebuilt locally by `fetch_ci_pilot.py` (exit 0).
+- Verified locally with `sil_verify.py` on the unpacked directories and again on the copies committed here: both journals replay (2,530 and 950 events) and match `result.json`; all 101 / 69 captures match their SHA-256; all 9 revision findings were recomputed from their two captured file versions and every claimed field was found; both `report.md` files equal a fresh rendering. `20261221T031819Z-verification.txt` is the CI job's own verification output.
+- Directories: `20261221T031819Z-ngbse/`, `20261221T031819Z-notes/` (control arm), `20261221T031819Z-comparison.json`.
+
+What the run recorded (read `20261221T031819Z-ngbse/report.md`):
+
+1. Six new findings with a completed downstream check and two candidates without one. All eight are additions of one `git.kernel.org/stable` reference to an unreviewed GitHub advisory, and all eight come from the same commit (`71fa0aee41`, 21 December 00:35 UTC). Change type linkage only; level `observed_information_difference`. A bulk reference update is the first alternative explanation.
+2. One repeat: GHSA-q92j-grw3-h492 is the same commit the previous run reported as `SIL-20261220T223522Z-010`. It is listed under "Seen in an earlier run", not counted as new.
+3. All seven dossier re-checks (SIL-003, SIL-004 ×3, SIL-007, SIL-009, SIL-010) matched, each with the hash of the bytes read.
+4. The control arm recorded one CVE record → NVD difference. The first two pilots below could not record such differences, because NVD records were dropped as undated before the UTC fix: for CVE-2026-138167 the CNA vector in the CVE record carries temporal metrics (`E:P/RL:X/RC:C`) that NVD's copy omits. Recorded as a difference, not as loss.
+
+Limits: self-review only; no model key, no Exa/Firecrawl key; api.github.com rate-limited 1 request in the NGBSE arm and 2 in the control arm, and 14 lookups were skipped for that reason. The PraisonAI revisions of the earlier pilots were not re-encountered; the repository-change route reads only the two most recent commits of the advisory database.
+
+## First pilot, 20 December 2026
 
 A live, bounded run of `sil_pipeline.py` in GitHub Actions, where public network access is open. It used no model key and no Exa/Firecrawl key; the GitHub token was the workflow's own.
 

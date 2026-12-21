@@ -21,7 +21,7 @@ Read `experiments/sil-reproduction/NGBSE-METHOD.md` for the design. Commands run
 
 ### 1. Before running: check the network
 
-The pipeline needs keyless HTTPS to `api.github.com`, `raw.githubusercontent.com`, `api.osv.dev`, `services.nvd.nist.gov`, `cveawg.mitre.org` and `api.first.org`. Check reachability with the pipeline's own transport (direct, no proxy):
+The pipeline needs keyless HTTPS to `api.github.com`, `raw.githubusercontent.com`, `api.osv.dev`, `services.nvd.nist.gov`, `cveawg.mitre.org` and `api.first.org`; the KEV route also tries `www.cisa.gov` and records a refusal as a failed copy check, not as a finding. Check reachability with the pipeline's own transport (direct, no proxy):
 
     python -c "from ngbse.public_transport import api_request as r; [print(h, r('GET', h, p).status) for h, p in [('api.osv.dev','/v1/vulns/GHSA-jfh8-c2jp-5v3q'),('api.first.org','/data/v1/epss'),('services.nvd.nist.gov','/rest/json/cves/2.0'),('cveawg.mitre.org','/api/cve/CVE-2021-44228'),('raw.githubusercontent.com','/github/advisory-database/main/README.md')]]"
 
@@ -41,13 +41,15 @@ The pipeline needs keyless HTTPS to `api.github.com`, `raw.githubusercontent.com
 
 ### 3. CI run (open network)
 
-Every push to the PR branch `experiment/sil-ngbse-method` triggers the `sil-pilot` job in `.github/workflows/tests.yml`. It runs both arms at one frozen reference time and carries open questions from `pilot/LATEST`. It prints the reports and a base64 tarball, and uploads an artifact for 90 days. Artifacts may not be downloadable from a sandbox; the log is. Fetch and verify with:
+Every push to an open pull request from `experiment/sil-ngbse-method` or a branch starting with `experiment/sil-pipeline` triggers the `sil-pilot` job in `.github/workflows/tests.yml`; once the workflow is on `main` it can also be started by hand (workflow_dispatch). It runs both arms at one frozen reference time and carries open questions from `pilot/LATEST`. It prints the reports and a base64 tarball, and uploads an artifact for 90 days. Artifacts may not be downloadable from a sandbox; the log is. Fetch and verify with:
 
     gh api 'repos/E-AI-MODEL/NGBSE20.3/actions/runs?branch=experiment/sil-ngbse-method&per_page=1' --jq '.workflow_runs[0].id'
     gh api repos/E-AI-MODEL/NGBSE20.3/actions/runs/<run-id>/jobs --jq '.jobs[] | select(.name=="sil-pilot") | [.id,.status,.conclusion]'
     python experiments/sil-reproduction/fetch_ci_pilot.py <job-id> --out /tmp/pilot
 
-`fetch_ci_pilot.py` exits non-zero unless all of these hold: the tarball hash matches the printed hash, every journal replays, its head equals `result.json`, and every capture matches its hash. Report the run id, merge commit, reference time and tarball hash with any result.
+`fetch_ci_pilot.py` exits non-zero unless all of these hold: the tarball hash matches the printed hash, every journal replays, its head equals `result.json`, and every capture matches its hash. For runs with the readable report it also runs `sil_verify.py`: every advisory revision is recomputed from its two captured file versions, and `report.md` must equal a fresh rendering. Report the run id, merge commit, reference time and tarball hash with any result.
+
+To check a run directory yourself: `python experiments/sil-reproduction/sil_verify.py <run-dir>`.
 
 ### 4. Committing pilot evidence (only when asked)
 
@@ -61,6 +63,8 @@ Every push to the PR branch `experiment/sil-ngbse-method` triggers the `sil-pilo
 - `report.md` is the summary; `result.json` holds per-finding evidence. Use `provenance` to trace a finding to its attempt, seed, gap and discovering search.
 - The `review.level` ladder: `observed_information_difference` < `established_relevant_information_loss` < consequence < decision < action < outcome. Report the level as recorded. A revision or a difference is not loss. A third-party issue is not an observed decision.
 - `new_current_findings` require a fresh event or verified change, a comparison and a counter-check. `candidate_findings` lack one of these. Report both, and say which.
+- Revision findings name their `channel`: `advisory-db-git` (GitHub advisories), `kev-git` (CISA KEV mirror) or `cvelist-git` (CNA record). `downstream_issues` lists issues that name the record, with `shows_old`/`shows_new` for a KEV due date and `persistence_candidate` when an earlier open issue still shows the former value; `nvd_followup` gives the first NVD CPE change after a CNA revision. Report these as recorded; an issue showing an old value is a visible discrepancy, not an observed decision.
+- `previously_reported` holds findings an earlier run in the carry chain already reported (same commit for a revision; same edge, field and values for a difference), with `first_reported`. Report them as repeats, not as new.
 - Report what did not run (see `limitations` in `result.json`), and the arm comparison only as countable events, never as superiority.
 - The review is a self-review. Say so.
 

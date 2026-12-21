@@ -98,6 +98,9 @@ class World:
         self.calls.append((method, host, path, q, auth is not None, body))
         if host in self.fail_hosts:
             return ApiReply("unreachable")
+        extra = kev_cna_routes(self, method, host, path, q)
+        if extra is not None:
+            return extra
         if host == "api.github.com":
             return self.github(path, q)
         if host == "raw.githubusercontent.com":
@@ -273,3 +276,126 @@ class World:
 
     def miss(self):
         return ApiReply("no_result", None, None, (), 404)
+
+
+# ---------------------------------------------------------------------- KEV and CNA routes
+KEV_PATH = "known_exploited_vulnerabilities.json"
+K1, K2, K3 = "1" * 40, "2" * 40, "3" * 40
+KEV_PARENT, KEV_OCT = "4" * 40, "be330da604b41a3b29c84b3f0a0122d6d2167417"
+CVL1, CVL2, CVL_JUNE = "5" * 40, "6" * 40, "0677d9347730c8a7b4470437a70fa67c8883488b"
+K_REV, K_WS, K_ADD, K_GONE = "CVE-2026-90001", "CVE-2026-90002", "CVE-2026-90004", "CVE-2026-90003"
+PSF_CVE = "CVE-2026-95001"
+
+
+def kev_entry(cve, due, ransomware="Unknown", notes="See vendor advisory."):
+    return {"cveID": cve, "vendorProject": "Acme", "product": "Router", "vulnerabilityName": f"Acme Router {cve}",
+            "dateAdded": "2026-11-30", "shortDescription": "Command injection.", "requiredAction": "Apply mitigations.",
+            "dueDate": due, "knownRansomwareCampaignUse": ransomware, "notes": notes, "cwes": ["CWE-78"]}
+
+
+def kev_catalog(version, released, entries):
+    return {"title": "CISA Catalog of Known Exploited Vulnerabilities", "catalogVersion": version,
+            "dateReleased": released, "count": len(entries), "vulnerabilities": entries}
+
+
+def cve5(cve, updated, versions, assigner="PSF"):
+    return {"dataType": "CVE_RECORD", "cveMetadata": {"cveId": cve, "state": "PUBLISHED", "assignerShortName": assigner,
+                                                      "dateUpdated": updated, "datePublished": "2026-06-01T00:00:00.000Z"},
+            "containers": {"cna": {"providerMetadata": {"dateUpdated": updated},
+                                   "affected": [{"vendor": "Python Software Foundation", "product": "CPython",
+                                                 "defaultStatus": "unaffected", "versions": versions}],
+                                   "references": [{"url": "https://github.com/python/cpython/issues/1"}]}}}
+
+
+def install_kev_and_cna(world):
+    """Adds the KEV mirror, CSV, CISA feed, a CPython CNA chain and the SIL-001/007 re-check targets."""
+    c1 = [kev_entry(K_REV, "2026-12-20"), kev_entry(K_WS, "2026-12-21", notes="See  vendor advisory."), kev_entry(K_GONE, "2026-12-22")]
+    c2 = [kev_entry(K_REV, "2026-12-20"), kev_entry(K_WS, "2026-12-21", notes="See vendor advisory."), kev_entry(K_GONE, "2026-12-22"),
+          kev_entry(K_ADD, "2026-12-30")]
+    c3 = [kev_entry(K_REV, "2026-12-31"), kev_entry(K_WS, "2026-12-21"), kev_entry(K_ADD, "2026-12-30")]
+    world.raw[(K1, KEV_PATH)] = kev_catalog("2026.12.10", "2026-12-10T17:00:00.000Z", c1)
+    world.raw[(K2, KEV_PATH)] = kev_catalog("2026.12.15", "2026-12-15T17:00:00.000Z", c2)
+    world.raw[(K3, KEV_PATH)] = kev_catalog("2026.12.18", "2026-12-18T17:00:00.000Z", c3)
+    world.raw[(KEV_PARENT, KEV_PATH)] = kev_catalog("2026.10.07", "2026-10-07T17:00:00.000Z", [kev_entry("CVE-2026-86950", "2026-10-02")])
+    world.raw[(KEV_OCT, KEV_PATH)] = kev_catalog("2026.10.08", "2026-10-08T17:00:00.000Z", [kev_entry("CVE-2026-86950", "2026-10-13")])
+    header = "cveID,vendorProject,product,vulnerabilityName,dateAdded,shortDescription,requiredAction,dueDate,knownRansomwareCampaignUse,notes,cwes"
+    rows = [header] + [",".join([e["cveID"], e["vendorProject"], e["product"], e["vulnerabilityName"], e["dateAdded"],
+                                 e["shortDescription"], e["requiredAction"], e["dueDate"], e["knownRansomwareCampaignUse"],
+                                 e["notes"], "CWE-78"]) for e in c3]
+    world.raw_text = {(K3, "known_exploited_vulnerabilities.csv"): "\n".join(rows) + "\n"}
+    # The cisa.gov feed still lags the mirror's latest version.
+    world.kev_feed = kev_catalog("2026.12.15", "2026-12-15T17:00:00.000Z", c2)
+    psf_path = f"cves/2026/95xxx/{PSF_CVE}.json"
+    world.raw[(CVL1, psf_path)] = cve5(PSF_CVE, "2026-11-25T10:00:00.000Z",
+                                       [{"version": "3.13.0", "lessThan": "3.13.3", "status": "affected", "versionType": "python"}])
+    world.raw[(CVL2, psf_path)] = cve5(PSF_CVE, "2026-12-12T10:00:00.000Z",
+                                       [{"version": "3.13.0", "lessThan": "3.13.3", "status": "affected", "versionType": "python"},
+                                        {"version": "3.12.0", "lessThan": "3.12.9", "status": "affected", "versionType": "python"}])
+    world.raw[(CVL_JUNE, "cves/2026/7xxx/CVE-2026-7210.json")] = cve5("CVE-2026-7210", "2026-06-10T18:57:50.682Z",
+                                                                       [{"version": "3.14.0", "lessThan": "3.14.6", "status": "affected"}])
+    world.commits_extra = {
+        ("cisagov/kev-data", KEV_PATH): [(K3, "2026-12-18T18:00:00Z", "Catalog update"), (K2, "2026-12-15T18:00:00Z", "Catalog update"),
+                                         (K1, "2026-12-10T18:00:00Z", "Catalog update")],
+        ("CVEProject/cvelistV5", psf_path): [(CVL2, "2026-12-12T10:05:00Z", "1 updated"), (CVL1, "2026-11-25T10:05:00Z", "1 updated")],
+    }
+    issue = lambda repo, n, due, created: {"title": f"[KEV] {K_REV if repo == 'acme/kev-alerts' else 'CVE-2026-86950'} Acme Router",
+                                           "body": f"| KEV Remediation Due | **{due}** |", "state": "open",
+                                           "created_at": created, "updated_at": created, "closed_at": None, "labels": [], "comments": 1,
+                                           "html_url": f"https://github.com/{repo}/issues/{n}"}
+    world.issues_extra = {
+        "/repos/acme/kev-alerts/issues/7": issue("acme/kev-alerts", 7, "2026-12-20", "2026-12-12T09:00:00Z"),
+        "/repos/beta/kev-bot/issues/2": issue("beta/kev-bot", 2, "2026-12-31", "2026-12-19T09:00:00Z"),
+        "/repos/gamma/alerts/issues/4": issue("gamma/alerts", 4, "2026-12-20", "2026-12-19T10:00:00Z"),
+        "/repos/RogoLabs/VulnRadar-Demo/issues/251": issue("RogoLabs/VulnRadar-Demo", 251, "2026-10-02", "2026-09-29T15:45:14Z"),
+        "/repos/silent1189/VulnRadar/issues/42": issue("silent1189/VulnRadar", 42, "2026-10-02", "2026-09-29T15:48:21Z"),
+    }
+    world.issues_extra["/repos/beta/kev-bot/issues/2"]["title"] = f"[KEV] {K_REV} Acme Router"
+    world.issues_extra["/repos/gamma/alerts/issues/4"]["title"] = f"[KEV] {K_REV} Acme Router"
+
+
+def kev_cna_routes(world, method, host, path, q):
+    """Returns a reply for the KEV/CNA fixture routes, or None to fall through."""
+    if not hasattr(world, "commits_extra"):
+        return None
+    if host == "www.cisa.gov" and path == "/sites/default/files/feeds/known_exploited_vulnerabilities.json":
+        return world.ok(world.kev_feed)
+    if host == "raw.githubusercontent.com":
+        parts = path.split("/", 4)
+        if len(parts) == 5 and (parts[3], parts[4]) in world.raw_text:
+            return ApiReply("observed", world.raw_text[(parts[3], parts[4])].encode("utf-8"), "text/plain",
+                            (("date", "Sun, 20 Dec 2026 12:00:00 GMT"),), 200)
+        return None
+    if host == "api.github.com":
+        for (repo, fpath), rows in world.commits_extra.items():
+            if path == f"/repos/{repo}/commits" and q.get("path") == fpath:
+                return world.ok([{"sha": s, "commit": {"committer": {"date": d}, "message": m}} for s, d, m in rows])
+        if path == f"/repos/cisagov/kev-data/commits/{KEV_OCT}":
+            return world.ok({"sha": KEV_OCT, "parents": [{"sha": KEV_PARENT}],
+                             "commit": {"committer": {"date": "2026-10-08T15:00:00Z"}, "message": "Catalog update"}})
+        if path in world.issues_extra:
+            return world.ok(world.issues_extra[path])
+        if path == "/search/issues" and K_REV in q.get("q", ""):
+            items = [{"html_url": f"https://github.com/{r}/issues/{n}", "title": f"[KEV] {K_REV} Acme Router",
+                      "repository_url": f"https://api.github.com/repos/{r}", "created_at": c, "updated_at": c, "state": "open", "body": ""}
+                     for r, n, c in (("acme/kev-alerts", 7, "2026-12-12T09:00:00Z"), ("beta/kev-bot", 2, "2026-12-19T09:00:00Z"),
+                                     ("gamma/alerts", 4, "2026-12-19T10:00:00Z"))]
+            return world.ok({"total_count": 3, "incomplete_results": False, "items": items})
+        return None
+    if host == "services.nvd.nist.gov":
+        if path == "/rest/json/cves/2.0" and q.get("cveId") == K_REV:
+            return world.ok({"vulnerabilities": [{"cve": {
+                "id": K_REV, "published": "2026-11-30T10:00:00.000", "lastModified": "2026-12-19T08:00:00.000",
+                "vulnStatus": "Analyzed", "metrics": {}, "weaknesses": [], "configurations": [],
+                "cisaExploitAdd": "2026-11-30", "cisaActionDue": "2026-12-20", "cisaRequiredAction": "Apply mitigations.",
+                "cisaVulnerabilityName": f"Acme Router {K_REV}"}}]})
+        if path == "/rest/json/cves/2.0" and q.get("sourceIdentifier") == "cna@python.org":
+            return world.ok({"vulnerabilities": [{"cve": {"id": PSF_CVE, "published": "2026-06-01T00:00:00.000",
+                                                          "lastModified": "2026-12-15T09:00:00.000", "vulnStatus": "Modified",
+                                                          "metrics": {}, "weaknesses": [], "configurations": []}}]})
+        if path == "/rest/json/cvehistory/2.0" and q.get("cveId") == PSF_CVE:
+            return world.ok({"cveChanges": [
+                {"change": {"eventName": "CVE Modified", "created": "2026-12-12T10:20:00.000", "sourceIdentifier": "cna@python.org",
+                            "details": [{"type": "Reference", "action": "Added"}]}},
+                {"change": {"eventName": "Modified Analysis", "created": "2026-12-14T16:00:00.000", "sourceIdentifier": "nvd@nist.gov",
+                            "details": [{"type": "CPE Configuration", "action": "Changed"}]}}]})
+    return None

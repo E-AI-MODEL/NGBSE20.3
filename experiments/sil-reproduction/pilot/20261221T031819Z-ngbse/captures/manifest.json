@@ -1,0 +1,2011 @@
+[
+ {
+  "url": "https://api.github.com/advisories?type=reviewed&sort=updated&direction=desc&updated=>=2026-11-21&per_page=12",
+  "host": "api.github.com",
+  "path": "/advisories",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "89e7ff2c19d8dfe74546631c0d9d122044002d3592ed61add995711bab191f53",
+  "size": 122377,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:20.693656+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "31",
+   "last-modified": "Mon, 21 Dec 2026 01:10:08 GMT",
+   "etag": "W/\"5d5421c87c61b2cdf7d82c52cefb763f69b1725e7af35425d17dd735e0351c01\"",
+   "date": "Mon, 21 Dec 2026 03:18:21 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?since=2026-12-14T03:18:19+00:00&per_page=2",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "1c52bbaf5601b65915a0a4e5d74c0011a9924b03e2d13d9b0985acfcc4f2e648",
+  "size": 7650,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:21.989580+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "30",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"d1faf540ffce7fca3a7d7e0e58a31de4e0da58cabafbcd8b3119b3dd08c86729\"",
+   "date": "Mon, 21 Dec 2026 03:18:22 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits/71fa0aee419834ba9454b33b59d9769fa65e9b75?per_page=300",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits/71fa0aee419834ba9454b33b59d9769fa65e9b75",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f6fc1d0e4c8c6beacde5deef9708367444ed901e66581d73f5309d5c84fc3d8c",
+  "size": 121029,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:22.311643+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "29",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"44f10abe6606e41685e663939b03bec7e32e02c1b95d1b91432c96f41113e3af\"",
+   "date": "Mon, 21 Dec 2026 03:18:22 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits/337171175c45d31448e0a57d5da92a6df08a4546?per_page=300",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits/337171175c45d31448e0a57d5da92a6df08a4546",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a7485c54bedf7c0ee2615282e8a981acf3a0eeb327165e4eada6d2d4b09d879b",
+  "size": 8331,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:22.682603+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "28",
+   "last-modified": "Mon, 21 Dec 2026 00:32:40 GMT",
+   "etag": "W/\"0fe8619e98eb17b0ceb29f48557a85157d9d0ac7fc6598c486e546018e585e1b\"",
+   "date": "Mon, 21 Dec 2026 03:18:22 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-23r2-6gqr-3m38/GHSA-23r2-6gqr-3m38.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ba9d0f5811a715390e33142f043e9a4d2f3a8cd0cc70d1be30edeacb788aa4b7",
+  "size": 18971,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:23.018793+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "27",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"abc6e1f7c6a53961e89ba3815231821295107208b730916a91d42f403e3dc0ab\"",
+   "date": "Mon, 21 Dec 2026 03:18:23 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-23r2-6gqr-3m38/GHSA-23r2-6gqr-3m38.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-23r2-6gqr-3m38/GHSA-23r2-6gqr-3m38.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "c9970fd45c42c3eac32c5bd8c79b59db956c05d59b2a13e362c5846f7579f4cf",
+  "size": 1999,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:23.605129+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"c50a7c1a69cbf0fe8d1e6696cc09cda2ed602780240c05d2f5070ff6211b022f\"",
+   "date": "Mon, 21 Dec 2026 03:18:23 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/bfa910f6e2479f7c1914ae5e85c9ebfb609a3b94/advisories/unreviewed/2026/08/GHSA-23r2-6gqr-3m38/GHSA-23r2-6gqr-3m38.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/bfa910f6e2479f7c1914ae5e85c9ebfb609a3b94/advisories/unreviewed/2026/08/GHSA-23r2-6gqr-3m38/GHSA-23r2-6gqr-3m38.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3cb5ed028b32303aa856b34fb7f63346494c00c89d34f42c7c88284c5b436d61",
+  "size": 1877,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:23.769122+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"ffc8ebcf326e7428c0542b580b69dc0352d52985214a7aa8829fcfb365de04f5\"",
+   "date": "Mon, 21 Dec 2026 03:18:23 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-28cj-v8rj-mq63/GHSA-28cj-v8rj-mq63.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ad19a42ca93e5e952f978253315f0357a8d5dfa31df483ecfc47a43bc819fb94",
+  "size": 11383,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:24.060725+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "26",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"7a5dc75f435686fe7c52ce89814e6c57a6e1f5fb33acd9fa436066ce5c0a8a38\"",
+   "date": "Mon, 21 Dec 2026 03:18:24 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-28cj-v8rj-mq63/GHSA-28cj-v8rj-mq63.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-28cj-v8rj-mq63/GHSA-28cj-v8rj-mq63.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "da96839f21235c1168785c131892da824f90950ad98e5d219abb858d80f8868a",
+  "size": 1761,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:24.641899+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"34897999f7456187c2a5e7591c10ec14509c33a8d50022cf01d5f0c5c1343b5a\"",
+   "date": "Mon, 21 Dec 2026 03:18:24 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/0b8aacbdd9d3b9b15b54257389a20f4607933033/advisories/unreviewed/2026/08/GHSA-28cj-v8rj-mq63/GHSA-28cj-v8rj-mq63.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/0b8aacbdd9d3b9b15b54257389a20f4607933033/advisories/unreviewed/2026/08/GHSA-28cj-v8rj-mq63/GHSA-28cj-v8rj-mq63.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "84d4bdcd6c7e1deb3f214d42ae8d8edcef2a48b335e33c18e618aef5c8965215",
+  "size": 1639,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:24.830265+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"48f4040c6c5a7b2b264feae09e8c116e56cb992ef106f9883e271b2f81756903\"",
+   "date": "Mon, 21 Dec 2026 03:18:25 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-3494-mfxc-798j/GHSA-3494-mfxc-798j.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9caf354f69018ebbdd033ccf564a848bf36981b6282ed55a516ab98424482db1",
+  "size": 15177,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:25.112705+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "25",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"10db3c4aa2f34c5ce5fc9e266e016bc573afe899986e4acec1d1474378a24496\"",
+   "date": "Mon, 21 Dec 2026 03:18:25 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-3494-mfxc-798j/GHSA-3494-mfxc-798j.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-3494-mfxc-798j/GHSA-3494-mfxc-798j.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "43c7aa4262688a7fc384c966406a053f9c0218e38129e417eaf79916577d3860",
+  "size": 2298,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:25.722000+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"f54abcf3c7bd5dca75a0e2df9587039845f83e41bbb939ee20a458d578c20dd8\"",
+   "date": "Mon, 21 Dec 2026 03:18:25 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/30dd725ed991de0747ffadbe4f5585190ce56a34/advisories/unreviewed/2026/08/GHSA-3494-mfxc-798j/GHSA-3494-mfxc-798j.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/30dd725ed991de0747ffadbe4f5585190ce56a34/advisories/unreviewed/2026/08/GHSA-3494-mfxc-798j/GHSA-3494-mfxc-798j.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "180194740e4c00ecefc1a48d7d10dee681f0f67245239f6de5b3e6138f87b0a8",
+  "size": 2176,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:25.911324+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"b70e7fe5380ede7af07645a2ebcdcd20f292e5f992bb3a71f201dac655eb415a\"",
+   "date": "Mon, 21 Dec 2026 03:18:26 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-9v5w-7xmr-346p/GHSA-9v5w-7xmr-346p.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "96dbcfe666ca9de81ff58d2a2bffbb66108f403fd0137ef6c450e16093189edf",
+  "size": 7589,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:26.570507+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "24",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"deef8ba79000586511754e3889a853896b1e23d3c61d4ae240c46a7210013c41\"",
+   "date": "Mon, 21 Dec 2026 03:18:27 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-9v5w-7xmr-346p/GHSA-9v5w-7xmr-346p.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-9v5w-7xmr-346p/GHSA-9v5w-7xmr-346p.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3228e01567d7c6fef1934ac857a742c33cb3ffcf85578be6f6dca95c1f055e87",
+  "size": 3690,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:27.090644+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"65945feb34e399b931e3e767d31b06de8e081e141fa06096faf124a9b7e3801f\"",
+   "date": "Mon, 21 Dec 2026 03:18:27 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/938228bfd59dc20a19c8b500af972d47a529c8ce/advisories/unreviewed/2026/08/GHSA-9v5w-7xmr-346p/GHSA-9v5w-7xmr-346p.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/938228bfd59dc20a19c8b500af972d47a529c8ce/advisories/unreviewed/2026/08/GHSA-9v5w-7xmr-346p/GHSA-9v5w-7xmr-346p.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "4c38f95faf9cb6374f700facb40fabae6bcb7fe32019b04f7973f108350a802a",
+  "size": 3568,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:27.373136+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"73fb1764de08b071ef4dd21df60c8ce10f7a92952da1d906f159c22f296691f2\"",
+   "date": "Mon, 21 Dec 2026 03:18:27 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-g887-j6m8-c6gc/GHSA-g887-j6m8-c6gc.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "96dbcfe666ca9de81ff58d2a2bffbb66108f403fd0137ef6c450e16093189edf",
+  "size": 7589,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:27.695978+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "23",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"deef8ba79000586511754e3889a853896b1e23d3c61d4ae240c46a7210013c41\"",
+   "date": "Mon, 21 Dec 2026 03:18:28 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-g887-j6m8-c6gc/GHSA-g887-j6m8-c6gc.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-g887-j6m8-c6gc/GHSA-g887-j6m8-c6gc.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "358abba2356f56a3938da17b86b27b54225f39e05c8aeb2e686e9fd167b53fbf",
+  "size": 3737,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:28.268208+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"06036116c91582b40d5325bd2eee5467e7ba239fa7cfd89437f0f213910d004d\"",
+   "date": "Mon, 21 Dec 2026 03:18:28 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/938228bfd59dc20a19c8b500af972d47a529c8ce/advisories/unreviewed/2026/08/GHSA-g887-j6m8-c6gc/GHSA-g887-j6m8-c6gc.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/938228bfd59dc20a19c8b500af972d47a529c8ce/advisories/unreviewed/2026/08/GHSA-g887-j6m8-c6gc/GHSA-g887-j6m8-c6gc.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "1107c2863b119e45b863c48736e4ef0c084b49eee632655efc5da1f1c58d5c0f",
+  "size": 3615,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:28.467973+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"5447b385ccd949b4b0729736ae1a203fff1c953f33f58ba9f86c5e506440a26a\"",
+   "date": "Mon, 21 Dec 2026 03:18:28 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-ppqm-p5h9-4x92/GHSA-ppqm-p5h9-4x92.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ad19a42ca93e5e952f978253315f0357a8d5dfa31df483ecfc47a43bc819fb94",
+  "size": 11383,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:28.754963+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "22",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"7a5dc75f435686fe7c52ce89814e6c57a6e1f5fb33acd9fa436066ce5c0a8a38\"",
+   "date": "Mon, 21 Dec 2026 03:18:29 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-ppqm-p5h9-4x92/GHSA-ppqm-p5h9-4x92.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-ppqm-p5h9-4x92/GHSA-ppqm-p5h9-4x92.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "dd5a0ac7470f17c0d1b2dbb9071a4b11c01cfc903d8a10fc59503ba9fd22aa2c",
+  "size": 1799,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:29.317260+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"ffd0c6c2ff2e10af072f6edb65305c662107fa01e56932af10b04085c9c1e0c5\"",
+   "date": "Mon, 21 Dec 2026 03:18:29 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/0b8aacbdd9d3b9b15b54257389a20f4607933033/advisories/unreviewed/2026/08/GHSA-ppqm-p5h9-4x92/GHSA-ppqm-p5h9-4x92.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/0b8aacbdd9d3b9b15b54257389a20f4607933033/advisories/unreviewed/2026/08/GHSA-ppqm-p5h9-4x92/GHSA-ppqm-p5h9-4x92.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "16b44d7dc5b61089697a5e4dc72ee0de8d92cbd2281dacb191e9121854ab61f7",
+  "size": 1677,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:29.511321+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"5f0094a2627e6532b93bdd72d561ff59fdab8d8ad3b121984e598c63460f05c8\"",
+   "date": "Mon, 21 Dec 2026 03:18:29 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-r6m9-5pwq-jfm2/GHSA-r6m9-5pwq-jfm2.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "5c865b643a63d4c2ff0d9c6fa98df0f85778a153ab58427dab8607b08fbe0636",
+  "size": 15177,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:29.813331+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "21",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"668ea8e50f495fcabf7a12d2076e10f29a2ff6089343c2e61bdafa93af0ca211\"",
+   "date": "Mon, 21 Dec 2026 03:18:30 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-r6m9-5pwq-jfm2/GHSA-r6m9-5pwq-jfm2.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-r6m9-5pwq-jfm2/GHSA-r6m9-5pwq-jfm2.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a0e9a22d3920b3f1f26a5ce4b9de6fa065e541900e302dc4bdc73b274352d9bf",
+  "size": 3330,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:30.433295+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"edc3090e62bc6df44aad4ae5952905c1786d6373297898c98bcf51a4b3bf8514\"",
+   "date": "Mon, 21 Dec 2026 03:18:30 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/24c96a666454e3795ad5958231a109328c0d1ae5/advisories/unreviewed/2026/08/GHSA-r6m9-5pwq-jfm2/GHSA-r6m9-5pwq-jfm2.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/24c96a666454e3795ad5958231a109328c0d1ae5/advisories/unreviewed/2026/08/GHSA-r6m9-5pwq-jfm2/GHSA-r6m9-5pwq-jfm2.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "dabe63114980116aa693c8505725bbc7ecc7d6bb2929363a94257088105ec6f9",
+  "size": 3208,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:30.650868+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"576843dfb44e74ae3fab30fa6a35fa07292d464b4245c7e3551ee8f0db126f14\"",
+   "date": "Mon, 21 Dec 2026 03:18:30 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/unreviewed/2026/08/GHSA-xrxg-rjqm-5pr4/GHSA-xrxg-rjqm-5pr4.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "85f1b09075c7bc505eb096e21da3afc43a5433171ea4f5d078f4b06de5466932",
+  "size": 15177,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:30.960143+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "20",
+   "last-modified": "Mon, 21 Dec 2026 00:35:51 GMT",
+   "etag": "W/\"dba03a6accafb63f155824d1828be2c5967c0a0f74c84e4ff82c4e558315b72a\"",
+   "date": "Mon, 21 Dec 2026 03:18:31 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-xrxg-rjqm-5pr4/GHSA-xrxg-rjqm-5pr4.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/71fa0aee419834ba9454b33b59d9769fa65e9b75/advisories/unreviewed/2026/08/GHSA-xrxg-rjqm-5pr4/GHSA-xrxg-rjqm-5pr4.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "94b2ba1584fae631109a87e6ecbec5c834cedf6e63c392bc24ec185b923cf753",
+  "size": 1883,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:31.596027+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"c07c78b6f83515c27e9aa69f9d655ae5a9fb417384f8ccf6f7b016df2953d6d3\"",
+   "date": "Mon, 21 Dec 2026 03:18:31 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/baa787139062dbc7395ef734e0fb297bd7204bb8/advisories/unreviewed/2026/08/GHSA-xrxg-rjqm-5pr4/GHSA-xrxg-rjqm-5pr4.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/baa787139062dbc7395ef734e0fb297bd7204bb8/advisories/unreviewed/2026/08/GHSA-xrxg-rjqm-5pr4/GHSA-xrxg-rjqm-5pr4.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "325f70dc40f980d1d79f5830f42191ad0ebaf80046692776cca5f4752b5f255d",
+  "size": 1761,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:18:31.786333+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"0da34b95a347d4b229b38539d563995ffb99714cba5aea24c116a44f10530122\"",
+   "date": "Mon, 21 Dec 2026 03:18:32 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"database not updated\" GHSA is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f8f51878b9678a0598fc83381e4d9d8e0f5cb1463b207b0a2a2ae3e0375c48ee",
+  "size": 14013,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:32.113547+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "date": "Mon, 21 Dec 2026 03:18:32 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"false positive\" CVE is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a76f7be77645025bff0d15a06ab63bfaa61462171f097cc51e75efc355dde76f",
+  "size": 60567,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:32.771164+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "date": "Mon, 21 Dec 2026 03:18:38 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"severity mismatch\" CVE is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "4734a2cbb80f30be3396128d9bf58885c33f04fb4b2423144241e766d8058a8b",
+  "size": 34419,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:39.234686+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "7",
+   "date": "Mon, 21 Dec 2026 03:18:45 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/edlsh/guildmas-naughty-or-nice/issues/12",
+  "host": "api.github.com",
+  "path": "/repos/edlsh/guildmas-naughty-or-nice/issues/12",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "1b4b926694280327c702e3675316f709c4666adac994a58f7ada27eb91289df7",
+  "size": 9194,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:45.736359+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "19",
+   "last-modified": "Sun, 20 Dec 2026 09:07:39 GMT",
+   "etag": "W/\"18ae8a313ead95f3f8a2aa9359072bcf51399e7701d3d71dea51c00f369adb8c\"",
+   "date": "Mon, 21 Dec 2026 03:18:46 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"wrong version range\" GHSA is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9ab7d9358120af763c358f3c30a8cd0e5635865f820fb0990946bac8646f3f1b",
+  "size": 56359,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:46.537539+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "6",
+   "date": "Mon, 21 Dec 2026 03:18:51 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/ChematWalid/cod-commerce/issues/614",
+  "host": "api.github.com",
+  "path": "/repos/ChematWalid/cod-commerce/issues/614",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "14e98994606c90bbe5a3e7f4554c08b4a00e67dffe6dbbbb3f6f20835f14358f",
+  "size": 3880,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:51.436160+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "18",
+   "last-modified": "Sun, 20 Dec 2026 20:40:28 GMT",
+   "etag": "W/\"8774efb63ad7353f62a23f5bf03156747d7f4023a07e4093095926cdd126b9da\"",
+   "date": "Mon, 21 Dec 2026 03:18:51 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/OWASP/cve-lite-cli/issues/1838",
+  "host": "api.github.com",
+  "path": "/repos/OWASP/cve-lite-cli/issues/1838",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2652dbcd2304416cbb4f3f23a4c05b4962025402e7e5263e516709a0a1b4bcda",
+  "size": 5779,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:52.657278+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "17",
+   "last-modified": "Fri, 18 Dec 2026 06:26:26 GMT",
+   "etag": "W/\"1222a734e3a7e40c4dbacbc32146c53b465a07c91dc38339efa82128424b30e2\"",
+   "date": "Mon, 21 Dec 2026 03:18:52 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/advisories/GHSA-2792-x8v5-77wp",
+  "host": "api.github.com",
+  "path": "/advisories/GHSA-2792-x8v5-77wp",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b04c5ccbfedd2466d276d2353b570f7b37bbaa64f65862bde0b36d64c7cc3c69",
+  "size": 1612,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:53.826583+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "16",
+   "last-modified": "Wed, 14 Oct 2026 12:32:32 GMT",
+   "etag": "W/\"197f88bd50c50efaf7fd8fe1bfa025724d016593a5c6308a703854debb29fdf4\"",
+   "date": "Mon, 21 Dec 2026 03:18:54 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/advisories/GHSA-7rjr-3q55-vv33",
+  "host": "api.github.com",
+  "path": "/advisories/GHSA-7rjr-3q55-vv33",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2784ac1b4bc85b130d719b6390cb42cc95770c460a60c84e451aa7e266638f03",
+  "size": 9502,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:54.327307+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "15",
+   "last-modified": "Fri, 02 Oct 2026 20:21:54 GMT",
+   "etag": "W/\"5908f6c51edad846b75a2b69f91a32ab6bc198e52af86e98c6f304b1165371c3\"",
+   "date": "Mon, 21 Dec 2026 03:18:54 GMT"
+  }
+ },
+ {
+  "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&scope=time-series&date=2026-10-30",
+  "host": "api.first.org",
+  "path": "/data/v1/epss",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b30d0aa92fd3b2de08d9faea56e79b6d8bf7529038b7068479031f7af1447f08",
+  "size": 2261,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:18:54.855666+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:19:05 GMT"
+  }
+ },
+ {
+  "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&scope=time-series&date=2026-09-29",
+  "host": "api.first.org",
+  "path": "/data/v1/epss",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "46f6844a131ae4ad700863f9f8b159fa19741dc018140d6dd5b0d8a207bf4cf4",
+  "size": 2261,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:05.822849+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:19:06 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-43795",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "0099a10ac51498b94746fc2a6665d943e775b0006c946f3f57d73a69aa3f5234",
+  "size": 4058,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:06.531741+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:19:06 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-45046",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ca029e335b831ca355f861454b784bf664ed2bd8eeb2f5522210d46afc481d55",
+  "size": 26544,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:06.943536+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:19:13 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "db7447c6563aec579db817541c68b977e328f7109a0d1d78e2be965e707ca297",
+  "size": 14470,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:13.776812+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:19:19 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=CVE-2026-47378 is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f9d4865f29352f3e3bf786f29ea3edbf9f0baaf34df97767d13a80b260d15186",
+  "size": 5853,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:20.664672+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "5",
+   "date": "Mon, 21 Dec 2026 03:19:20 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-22cj-m4wf-fv2c is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "5ba5531514795ec4789b297910e9d5fdfbebfd90a9fd0e56b60492d34b94b39b",
+  "size": 37421,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:21.221409+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "4",
+   "date": "Mon, 21 Dec 2026 03:19:27 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/benggri/cve-monitoring/issues/33",
+  "host": "api.github.com",
+  "path": "/repos/benggri/cve-monitoring/issues/33",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "0e86a5c8d736e3a66683632f07c42db62ae1d570516eb25d893a7098724c2f07",
+  "size": 13255,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:27.627394+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "13",
+   "last-modified": "Sun, 20 Dec 2026 18:46:39 GMT",
+   "etag": "W/\"e15d07f6e0ce04dd7f2d6da107867f21280b77001294906eb4fb8f61665e48f4\"",
+   "date": "Mon, 21 Dec 2026 03:19:27 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/evigauge-org/community/issues/192",
+  "host": "api.github.com",
+  "path": "/repos/evigauge-org/community/issues/192",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "dad67da8cb67a786777b86338bdd698fa5e70ec1efc4fe7adc2ba138fc35e494",
+  "size": 25067,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:29.727020+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "12",
+   "last-modified": "Fri, 11 Dec 2026 15:11:17 GMT",
+   "etag": "W/\"ee579f89dd3849131fdc3aa1b1e307238e22213cbdb57f3180a0f1cc87eab136\"",
+   "date": "Mon, 21 Dec 2026 03:19:30 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-3924-r96c-gp9w is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "682cdba3ab2ba3eee2f57842087c3b9a23ac17353128a899153a8bc3de7f4e62",
+  "size": 30059,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:30.359408+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "date": "Mon, 21 Dec 2026 03:19:33 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/NormanMul/Pronoia/issues/90",
+  "host": "api.github.com",
+  "path": "/repos/NormanMul/Pronoia/issues/90",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3924300047fbe88a9ae9e2a94eec3cb39af81ffdc3543f5f9d84c67050a6dea0",
+  "size": 7023,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:34.142788+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "11",
+   "last-modified": "Mon, 21 Dec 2026 01:53:36 GMT",
+   "etag": "W/\"ded46887beaefa7656c2b20603e94e10012b0cae7cbaab1493fec6c56d4c9152\"",
+   "date": "Mon, 21 Dec 2026 03:19:34 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/frndchagas/vinext-laravel-starter/issues/126",
+  "host": "api.github.com",
+  "path": "/repos/frndchagas/vinext-laravel-starter/issues/126",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "38647c722fd1ee1a7f676fb87d8f4f690b6f59251450f9c3d3f99ea26ee8049b",
+  "size": 3671,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:34.828064+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "10",
+   "last-modified": "Mon, 21 Dec 2026 00:45:50 GMT",
+   "etag": "W/\"74e711d1eff6c403a20031c4130ccb4fb33db6e6790852ee44cfede3a89023d4\"",
+   "date": "Mon, 21 Dec 2026 03:19:35 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-8579-rgg5-ph2m is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "da1690f7b8cccf71d5cf426569069afb52c0069b771c9e899783fa30b1006f04",
+  "size": 13329,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:35.376273+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "date": "Mon, 21 Dec 2026 03:19:39 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-q92j-grw3-h492 is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "852bce9fbebd5515c282ff47a01dd499260e4aded30eca89303d246e2b669f5e",
+  "size": 10344,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:39.902505+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "7",
+   "date": "Mon, 21 Dec 2026 03:19:45 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/benggri/cve-monitoring/issues/35",
+  "host": "api.github.com",
+  "path": "/repos/benggri/cve-monitoring/issues/35",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b8cae97a36defa0eb449d48d63b54971592206b0191dd8bac0c6d8e2497bc6bd",
+  "size": 10270,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:46.232633+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "last-modified": "Mon, 21 Dec 2026 02:53:51 GMT",
+   "etag": "W/\"c0304e0e552182d89e55f417d84bf5777701abf9eb6175f44bf796d09dac926a\"",
+   "date": "Mon, 21 Dec 2026 03:19:46 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-rfgr-cjwv-66j6 is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "195c7183471372fc56608537bc7d34088e8625c115cdd1246b68db317d7c094d",
+  "size": 28783,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:46.796051+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "6",
+   "date": "Mon, 21 Dec 2026 03:19:52 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/ymm-oss/flutter-mobile-project-template/issues/908",
+  "host": "api.github.com",
+  "path": "/repos/ymm-oss/flutter-mobile-project-template/issues/908",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "df4f4f5bfe44adb0fb52fc41d28b45395b0ea8bb19b95d02532ac9309d668fcf",
+  "size": 3172,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:52.619075+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "last-modified": "Mon, 21 Dec 2026 03:12:38 GMT",
+   "etag": "W/\"3e70dd7318f127cc8317aacd550745df49a667515c7cab22ac849763b6cadba8\"",
+   "date": "Mon, 21 Dec 2026 03:19:52 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/fa0311/test-flutter-mobile-project-template/issues/30",
+  "host": "api.github.com",
+  "path": "/repos/fa0311/test-flutter-mobile-project-template/issues/30",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "916e34e25aacf06ac435c7fcafc788ab72c82ee0e69b9e3eb589cedc00affaa7",
+  "size": 3566,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:53.413279+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "7",
+   "last-modified": "Mon, 21 Dec 2026 03:05:05 GMT",
+   "etag": "W/\"c1a28e4da2e8d5545ab014b4b3c431beff6d12532c99dfed674129a996fd6345\"",
+   "date": "Mon, 21 Dec 2026 03:19:53 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=GHSA-vmf9-xx9w-86wx is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "988bc1f86976ff0f19feb183f4bb2f7d5bd879cb78b39eda2fe422657e037369",
+  "size": 44520,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:53.980088+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "5",
+   "date": "Mon, 21 Dec 2026 03:19:58 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/mahmoudhajripm/repo-guard/issues/12",
+  "host": "api.github.com",
+  "path": "/repos/mahmoudhajripm/repo-guard/issues/12",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "8d60659f00e03ea2b581fef9e4c2cab058f3af490754289958a604c0bb1082a4",
+  "size": 11000,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:58.763076+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "6",
+   "last-modified": "Sat, 19 Dec 2026 10:46:31 GMT",
+   "etag": "W/\"2ed043d0b5074370606cbc0ae4435751574f6649845492a60333a528016e65cd\"",
+   "date": "Mon, 21 Dec 2026 03:19:59 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/evigauge-org/community/issues/60",
+  "host": "api.github.com",
+  "path": "/repos/evigauge-org/community/issues/60",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "88796d5273b0ab03da739ff4f274e80d1a825dc78564e1338756813e436c8800",
+  "size": 21170,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:19:59.488047+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "5",
+   "last-modified": "Tue, 08 Dec 2026 05:40:48 GMT",
+   "etag": "W/\"ff3e8a5cbfa123e6b555fbc0980b8d25646eb477b3d6350ea51f5f1d3a5e4517\"",
+   "date": "Mon, 21 Dec 2026 03:19:59 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2026/12/GHSA-vv34-hm2r-7h59/GHSA-vv34-hm2r-7h59.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "5f80297f6aa107d0239eee4e28361a243e7df93983a060e31782b78ddd24561a",
+  "size": 3919,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:06.103778+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "4",
+   "last-modified": "Wed, 09 Dec 2026 22:52:35 GMT",
+   "etag": "W/\"5ff1a747cb142bb9aba4a25da2518a80917d8cd824a36b723bdbd7d1f595f8b5\"",
+   "date": "Mon, 21 Dec 2026 03:20:06 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/15fa2188e1ac346987fbe06eba67559c9748fc4c/advisories/github-reviewed/2026/12/GHSA-vv34-hm2r-7h59/GHSA-vv34-hm2r-7h59.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/15fa2188e1ac346987fbe06eba67559c9748fc4c/advisories/github-reviewed/2026/12/GHSA-vv34-hm2r-7h59/GHSA-vv34-hm2r-7h59.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f168595b8c531c7754c742db0120fdb34738f632fb318b0413809288f751cf35",
+  "size": 6103,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:06.590378+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"a4fff90724157e2a1be41d7e542689f434d654caf63fa3f246c909a99544ea85\"",
+   "date": "Mon, 21 Dec 2026 03:20:06 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2026/12/GHSA-9239-v992-p74f/GHSA-9239-v992-p74f.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "c21ea1a8f29086865e924364f6107f001cf4eae66bd6487e0ed6a9fe74e7dc01",
+  "size": 3795,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:07.180321+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "3",
+   "last-modified": "Sat, 05 Dec 2026 18:33:13 GMT",
+   "etag": "W/\"dfb9e681aa0b1515d0140d0b6d165197a4b9301e888c035a60fa6d6274c73869\"",
+   "date": "Mon, 21 Dec 2026 03:20:07 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/40fb9db08dfaa019477234a895643cbce2a4e7e7/advisories/github-reviewed/2026/12/GHSA-9239-v992-p74f/GHSA-9239-v992-p74f.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/40fb9db08dfaa019477234a895643cbce2a4e7e7/advisories/github-reviewed/2026/12/GHSA-9239-v992-p74f/GHSA-9239-v992-p74f.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "141248225a3bd8517d98c3b5cf53659c202c56ed26ee7c3581b97f15b564cd4a",
+  "size": 6797,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:07.700985+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"166fe20503dedb609c7afd6f85398cda4b1c8c278747731fa168bbe2392eb0c1\"",
+   "date": "Mon, 21 Dec 2026 03:20:07 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2026/12/GHSA-3pfc-79r8-p8r7/GHSA-3pfc-79r8-p8r7.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b17f7b35508d20aab04d169f566a0afaf42dd6cf960b79cdac7e291b455e40c3",
+  "size": 3919,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:08.305236+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "2",
+   "last-modified": "Wed, 09 Dec 2026 22:56:40 GMT",
+   "etag": "W/\"e3e06bb8f0bfc56a8813113a6f54fbd5968b244ad7bf08e816ae37605581e05f\"",
+   "date": "Mon, 21 Dec 2026 03:20:08 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/60a168acc8fd27d0768858815c0eca115effc602/advisories/github-reviewed/2026/12/GHSA-3pfc-79r8-p8r7/GHSA-3pfc-79r8-p8r7.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/60a168acc8fd27d0768858815c0eca115effc602/advisories/github-reviewed/2026/12/GHSA-3pfc-79r8-p8r7/GHSA-3pfc-79r8-p8r7.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "db488aba3823f4eb32b42bcc14e489cf71ffb2440d5c32825a7406a9ae6a5ee2",
+  "size": 5236,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:08.787218+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"e4edc6f6d238ff0000ee94bd1c45c09e8c9f9b69356d248c9f8620c4aa7102ef\"",
+   "date": "Mon, 21 Dec 2026 03:20:09 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2025/03/GHSA-q92j-grw3-h492/GHSA-q92j-grw3-h492.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "82fe5cbfe694fea3fa18fb4f9443f554aca21b0be5cdd8e5f9f0732bfbbd4f78",
+  "size": 26689,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:09.416330+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "1",
+   "last-modified": "Sun, 20 Dec 2026 21:36:09 GMT",
+   "etag": "W/\"f6fbf92bab9a3b5dccf4a74a2c51f74d1e65f3f1bb287ee2df79f8daa8090beb\"",
+   "date": "Mon, 21 Dec 2026 03:20:09 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/e6271b5757c100ffcc7496740dff9c901137e417/advisories/github-reviewed/2025/03/GHSA-q92j-grw3-h492/GHSA-q92j-grw3-h492.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/e6271b5757c100ffcc7496740dff9c901137e417/advisories/github-reviewed/2025/03/GHSA-q92j-grw3-h492/GHSA-q92j-grw3-h492.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "087e574d090d61009b47347a1637bd4ef3fec28a70e58151bd3798d11192ba14",
+  "size": 5805,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:09.946719+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"cb670c808dcb9af8bbdfdd6488ce0e09743a598c7329bdfcb164f48fa0234444\"",
+   "date": "Mon, 21 Dec 2026 03:20:10 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/d6c3ae353cd54499840ba0d59ecc85fb49130507/advisories/github-reviewed/2025/03/GHSA-q92j-grw3-h492/GHSA-q92j-grw3-h492.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/d6c3ae353cd54499840ba0d59ecc85fb49130507/advisories/github-reviewed/2025/03/GHSA-q92j-grw3-h492/GHSA-q92j-grw3-h492.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9c263f6a5bce3caae8a0db2664fcd4143019529df63a55dfb8802c4c771aa997",
+  "size": 5689,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:10.133306+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"1a0bb78c16700f538133457b163eacbf7d60a692e46656d7f730f69c1dd9cd48\"",
+   "date": "Mon, 21 Dec 2026 03:20:10 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2026/12/GHSA-37mm-jp7f-64jp/GHSA-37mm-jp7f-64jp.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b17f7b35508d20aab04d169f566a0afaf42dd6cf960b79cdac7e291b455e40c3",
+  "size": 3919,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:10.733443+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "0",
+   "last-modified": "Wed, 09 Dec 2026 22:56:40 GMT",
+   "etag": "W/\"e3e06bb8f0bfc56a8813113a6f54fbd5968b244ad7bf08e816ae37605581e05f\"",
+   "date": "Mon, 21 Dec 2026 03:20:11 GMT"
+  }
+ },
+ {
+  "url": "https://raw.githubusercontent.com/github/advisory-database/60a168acc8fd27d0768858815c0eca115effc602/advisories/github-reviewed/2026/12/GHSA-37mm-jp7f-64jp/GHSA-37mm-jp7f-64jp.json",
+  "host": "raw.githubusercontent.com",
+  "path": "/github/advisory-database/60a168acc8fd27d0768858815c0eca115effc602/advisories/github-reviewed/2026/12/GHSA-37mm-jp7f-64jp/GHSA-37mm-jp7f-64jp.json",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "55e0bd98f5e7bde5cf681866257df203c761fcf0d46904845373476a1f551307",
+  "size": 5352,
+  "media_type": "text/plain",
+  "retrieved_at": "2026-12-21T03:20:11.208817+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "\"fd3d0ea609bcef88f7015c888a843a7028716264985527320c9b63b5cfbece84\"",
+   "date": "Mon, 21 Dec 2026 03:20:11 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?path=advisories/github-reviewed/2026/10/GHSA-q84f-53jg-9ppm/GHSA-q84f-53jg-9ppm.json&per_page=10",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "rate_limited",
+  "http_status": 403,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:20:11.818766+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "0",
+   "date": "Mon, 21 Dec 2026 03:20:11 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-7210",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-7210",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "73a19af2d306dc2297f0125580d656fbc64d84583f6b655fa05f0fa9e0825065",
+  "size": 4906,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:12.964555+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"132a-k2OKm2rgeEHNf55KrgDXVtA61zs\"",
+   "date": "Mon, 21 Dec 2026 03:20:13 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-72397",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-72397",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "138a1ba7e6a41cc49bbfedb28ab167f4fbf009f1667d14f4b1b405bdf9ed5b78",
+  "size": 6971,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:13.907369+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1b3b-Es5nybCWv2u4m2431mdz9ehUIBI\"",
+   "date": "Mon, 21 Dec 2026 03:20:14 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-72463",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-72463",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "936bd11991c5eea8c5a574ad498b5ca69de53631e85db0ff852c2e61907d47c0",
+  "size": 7272,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:14.745772+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1c68-W/KOGfvr2ODubI3hdylHQo2Mt7M\"",
+   "date": "Mon, 21 Dec 2026 03:20:15 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-72472",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-72472",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "fff87cd1ac4936feac0ce0401829e6ab4843e87ea5e76a71ddb06e2d91fc9198",
+  "size": 8712,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:15.575301+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"2208-/fEo6D2O84wgzA2v/uNkRy/NFCM\"",
+   "date": "Mon, 21 Dec 2026 03:20:15 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-74638",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-74638",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "dc04ebf47dd7fa065c6374ac1101d009388239ae55892dc8d64f86ba28cb9c1f",
+  "size": 6838,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:16.405407+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1ab6-JlsvN3WTkEqU7gzqaUjaoq2lPfc\"",
+   "date": "Mon, 21 Dec 2026 03:20:16 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-74677",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-74677",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b3e43acf3dfa255846a9ee584c9dda228fad96b3156fd509208a5c068f40baa7",
+  "size": 6977,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:17.255353+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1b41-Mo8aZ5k4iJVd9Uuz3VUei/faOHA\"",
+   "date": "Mon, 21 Dec 2026 03:20:17 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-74752",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-74752",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "dc1fb14815a31608a668ac93292a354b7a01100c10a9afa230f147ec1114e90c",
+  "size": 7606,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:18.081881+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1db6-BySjHW6TuwdzJei72YHYc1TCFpI\"",
+   "date": "Mon, 21 Dec 2026 03:20:18 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-80579",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-80579",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "96136d138824daba20a74beea789d5463b4e6ffbd204bdd0f4b20c659df82d61",
+  "size": 6363,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:18.933781+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"18db-KHxJ1WReLjt82YCVT5uM8jjFyrE\"",
+   "date": "Mon, 21 Dec 2026 03:20:19 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-80580",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-80580",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "acfe10db4844ef3ccef331d59d83eeb3e90144801663def215376996aa00395d",
+  "size": 6251,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:19.776114+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"186b-ef1oa5o4uMJcI1kQsXYs+hsWlWI\"",
+   "date": "Mon, 21 Dec 2026 03:20:20 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-7210",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "fabf6c706cb466a48a705f31b489c2d3b00495ebe4ec6349a75296bf45a59b69",
+  "size": 7419,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:20.617333+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:20 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-72397",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "543b3b7c85a9ce750b875243517a06aa68e7f870fa9a137f1caa31293961b2be",
+  "size": 4266,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:21.386498+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:27 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-72463",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "4670195df481c73d00dfe21a36b2adca0e50ef87a89fe6ef57b59689381f42c0",
+  "size": 4806,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:27.984515+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:34 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2025-27407",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2025-27407",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2b258eab90421fb9e52738b2455874161ceb71e41daad89f5f7961faa110f9ca",
+  "size": 5128,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:36.082209+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1408-XeMHgf2ffoAhklpM8Lp50HsOS2o\"",
+   "date": "Mon, 21 Dec 2026 03:20:36 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-27407",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "184a226ffced12afbbb4c7b80ff6b2792a33ef678a0dbe9c59268df24b74fb3e",
+  "size": 4669,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:36.952164+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:40 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-72472",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "037779a18269d755ec783704814cc7dc6aa08428f077485f4b2d8eb7297bb368",
+  "size": 6031,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:40.892465+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:46 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-74638",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "94153a4cadf09a32b251e495d85a7c6af6feafd5d895e4239f1e1dbd4fab2d3c",
+  "size": 9053,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:47.386889+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:53 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-74677",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "96daaedc4eceee3f00f954a82d4d7217b3f23154f0e51462645f610ab657a75a",
+  "size": 8923,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:20:53.876588+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:20:59 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-74752",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6f1d1d481f2d643f0c1e6236ef35b8422db41a4f02e45e8ef6f2e8fbd237f830",
+  "size": 5013,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:00.378710+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:06 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-80579",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "c816a3a61c4924429fea2de780fec7f0f632394554e247d7da88027ba39df95c",
+  "size": 3936,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:06.944671+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:13 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-80580",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9678a639d32712d433b378a240a7222de6f5bd8138eece47c68d4ecc9353db86",
+  "size": 3902,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:13.625520+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:19 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2025-27407",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "8973ffffd1fbd502248c1f5e06abd53a26f621d93b4479eb63a53828892a24c9",
+  "size": 4283,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:19.930332+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:25 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-72397",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "e9b6c7a412227b263c5aa2b48035e99b79476c9f0974aecb76c7f8bdc8712207",
+  "size": 4403,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:26.404227+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:32 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-72463",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "01d4705ef527ccbc32b500420934c15598299fc794461c0110459ba5466341c8",
+  "size": 5077,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:32.881908+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:38 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-72472",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "df2c87866d7e4e39fcc4fea1426ea79082dc122b44395c3d1f5120c4dbf64181",
+  "size": 6347,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:39.409260+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:45 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-74638",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "78b089fcd6f745352360fb6eb2f754f440b18b99c3b9d3a430e639db5a7ca7ca",
+  "size": 8057,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:45.923414+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:51 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-74677",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2c4a3936fc1c4ef291a6ceb79e0da92a594c3923b6a7044b0328675cdaaf2762",
+  "size": 7424,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:21:52.410136+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:21:58 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-74752",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "46b541e165764e8271567879adc613c0f182890521776495968cbe7bc37d33a5",
+  "size": 4317,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:00.480465+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:04 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-80579",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "0e37f4013a498cb5b9da6cff07b48c7cd3b5fdf733e1ae04ebe0b082804cde8e",
+  "size": 3593,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:05.445507+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:11 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-80580",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "df6e3cf4e6f7f65d212a0fcba1cddf897658031c990cd387cf182ec5538dc781",
+  "size": 3555,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:11.952894+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:17 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-23r2-6gqr-3m38",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-23r2-6gqr-3m38",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:18.432975+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:18 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-28cj-v8rj-mq63",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-28cj-v8rj-mq63",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:19.341731+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:19 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-3494-mfxc-798j",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-3494-mfxc-798j",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:20.220481+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:20 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-9v5w-7xmr-346p",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-9v5w-7xmr-346p",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:21.071420+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:20 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-g887-j6m8-c6gc",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-g887-j6m8-c6gc",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:21.911327+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:21 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-ppqm-p5h9-4x92",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-ppqm-p5h9-4x92",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:22.759791+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:22 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-q92j-grw3-h492",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-q92j-grw3-h492",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "96cfba3ed0214c48774f4f1b200f56a5ab3622b9e796118b54db3afe9ddb9390",
+  "size": 6691,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:23.599071+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:23 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-r6m9-5pwq-jfm2",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-r6m9-5pwq-jfm2",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:24.569488+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:24 GMT"
+  }
+ },
+ {
+  "url": "https://api.osv.dev/v1/vulns/GHSA-xrxg-rjqm-5pr4",
+  "host": "api.osv.dev",
+  "path": "/v1/vulns/GHSA-xrxg-rjqm-5pr4",
+  "status": "no_result",
+  "http_status": 404,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:25.406710+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:22:25 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2025-27407 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "53e5e9b578d0ea2f8cabb8bb44e054d7857817abd1726bc95c9039fb84386ca7",
+  "size": 33506,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:26.108577+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "date": "Mon, 21 Dec 2026 03:22:27 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2026-7210 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "d4d7d028bf09516a7b16457afef22105b27386143896075e20f06e67e3e7b807",
+  "size": 48344,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:30.384192+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "date": "Mon, 21 Dec 2026 03:22:33 GMT"
+  }
+ }
+]

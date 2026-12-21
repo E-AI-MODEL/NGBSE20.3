@@ -1,0 +1,1248 @@
+[
+ {
+  "url": "https://api.github.com/advisories?type=reviewed&sort=updated&direction=desc&updated=>=2026-11-21&per_page=12",
+  "host": "api.github.com",
+  "path": "/advisories",
+  "status": "rate_limited",
+  "http_status": 403,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:48.674024+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "0",
+   "date": "Mon, 21 Dec 2026 03:22:48 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/repos/github/advisory-database/commits?since=2026-12-14T03:18:19+00:00&per_page=2",
+  "host": "api.github.com",
+  "path": "/repos/github/advisory-database/commits",
+  "status": "rate_limited",
+  "http_status": null,
+  "sha256": null,
+  "size": 0,
+  "media_type": null,
+  "retrieved_at": "2026-12-21T03:22:48.859300+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {}
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"database not updated\" GHSA is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f8f51878b9678a0598fc83381e4d9d8e0f5cb1463b207b0a2a2ae3e0375c48ee",
+  "size": 14013,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:48.864547+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "date": "Mon, 21 Dec 2026 03:22:49 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"false positive\" CVE is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "03f4d34365d91f201ee4fb3f8824d759a4798c9f6b4e3cb71e0a540bdfdff3f3",
+  "size": 60567,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:49.636972+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "date": "Mon, 21 Dec 2026 03:22:55 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"severity mismatch\" CVE is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "acd9ec0c6729e83a086a490041800e0aa402a315f92df587697699b615f9efb0",
+  "size": 34419,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:22:55.640452+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "7",
+   "date": "Mon, 21 Dec 2026 03:23:01 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/issues?q=\"wrong version range\" GHSA is:issue created:>=2026-11-21&per_page=5&sort=updated",
+  "host": "api.github.com",
+  "path": "/search/issues",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9ab7d9358120af763c358f3c30a8cd0e5635865f820fb0990946bac8646f3f1b",
+  "size": 56359,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:01.863201+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "6",
+   "date": "Mon, 21 Dec 2026 03:23:07 GMT"
+  }
+ },
+ {
+  "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&scope=time-series&date=2026-10-30",
+  "host": "api.first.org",
+  "path": "/data/v1/epss",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b30d0aa92fd3b2de08d9faea56e79b6d8bf7529038b7068479031f7af1447f08",
+  "size": 2261,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:08.199945+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:08 GMT"
+  }
+ },
+ {
+  "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-48710&scope=time-series&date=2026-09-29",
+  "host": "api.first.org",
+  "path": "/data/v1/epss",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "46f6844a131ae4ad700863f9f8b159fa19741dc018140d6dd5b0d8a207bf4cf4",
+  "size": 2261,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:08.322521+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:08 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-43795",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "7f7ed6b6fb7b2867fe644a866c677553cf53b9a3b9642856307ad905869e50f5",
+  "size": 4058,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:08.447789+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:08 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-45046",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "f2572211d8f9c666ed4492bce0feddcb2d962ec319e33c741678856ba6fc11aa",
+  "size": 26544,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:08.741901+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:15 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "317922e08795c7f890a69307c77e1da2edef7606b04a4a243923bcbeac805171",
+  "size": 14470,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:15.529570+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:21 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123885",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123885",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a82d3bd15d603808b01355b04654317c499592a0210f7e63ae0102233b395ca8",
+  "size": 3130,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:21.880341+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"c3a-QxRXWQfjz/E/JohOdVESFzLlZIc\"",
+   "date": "Mon, 21 Dec 2026 03:23:22 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13341",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-13341",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "d851073a913f8ae502a119f2d9b7b4da39b490d9a135f441bb85657ef2a58d6d",
+  "size": 2670,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:22.302358+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"a6e-UALA7zI1xBgqIENbNVAtHXBE9Gk\"",
+   "date": "Mon, 21 Dec 2026 03:23:22 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-136535",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-136535",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2530e578eee8eaee295099ad2565e87cf8251b9978bc3395668b0c48940a12d4",
+  "size": 2337,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:22.700867+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"921-TkaE7ZP2Pth+VBK+Sm/fU7/PeCY\"",
+   "date": "Mon, 21 Dec 2026 03:23:23 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138167",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-138167",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b2a9ebb236cfaa1f4ce2e14f6542acb0d82a46e994c627a9c1ad0974c2c191e9",
+  "size": 3733,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:23.124563+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"e95-/ab6iTvzalO4K93ggaMSpKj44RY\"",
+   "date": "Mon, 21 Dec 2026 03:23:23 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-140425",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-140425",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3ef24b6c59553b9e9ed8493a48639f55346974a6dad22a726731b3a5e69373b3",
+  "size": 3662,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:23.543377+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"e4e-FvUxdAAfZ+zE5Wc7eJ0pXJELzP8\"",
+   "date": "Mon, 21 Dec 2026 03:23:23 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144411",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-144411",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ba4cfb67b0c3a989a18586ca319eba4aa708244642a83e7fa828bece835d15ca",
+  "size": 3448,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:23.937577+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"d78-LVUS0go4oYGc1nUS+vBiIKgHR38\"",
+   "date": "Mon, 21 Dec 2026 03:23:24 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144435",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-144435",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "863e55c37e8ce72233cf8e32bcb6bc03dfa5d6e286b2065126498a599f5c469c",
+  "size": 4308,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:24.357837+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"10d4-QEHHkzaohbrYGib4PxKnt6Sme7E\"",
+   "date": "Mon, 21 Dec 2026 03:23:24 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145077",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-145077",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "cfe78324c13c11fef25e371b89028bbc594f26b27a53416849a9e2743f942abf",
+  "size": 3954,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:24.794027+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"f72-ZCJxmo8T9IEJj4mcCqD4tuk5BYQ\"",
+   "date": "Mon, 21 Dec 2026 03:23:25 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145672",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-145672",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "c9adc0c18e94250646a48cd8dceb95a50e5f73033a3236bf3fffc8b0cf26ffbf",
+  "size": 4858,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:25.204699+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"12fa-xplitwEOJeNCYpDtlmzQj2Y33Yg\"",
+   "date": "Mon, 21 Dec 2026 03:23:25 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145717",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-145717",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "d174d8066b1e66fd57e4dfac8b3ebb8b110f36011a5fd62c61f262dfd9fbad7a",
+  "size": 4969,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:25.642541+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1369-4/ko4iOhyhSPIVypFUxrna4NVXI\"",
+   "date": "Mon, 21 Dec 2026 03:23:25 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-43284",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-43284",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9e7e96c835b1e1d710805cd4ca679e78fbe18afaa5088783c1337de4dc075dde",
+  "size": 38243,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:26.093113+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"9563-b/LVC539Zk3SV3bLGdV1ptDy9UE\"",
+   "date": "Mon, 21 Dec 2026 03:23:26 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-47378",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-47378",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9e18ca111e31dc3fd3c92e927dd7d1f2e80d69b43a07108578442d01fb2044df",
+  "size": 2517,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:26.563313+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"9d5-UOJVruezKTO9UlvLBvuQeD2q6K0\"",
+   "date": "Mon, 21 Dec 2026 03:23:26 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-123885",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "65e4f76a7f1a670b006238d6fd87247e92a843e42b82d4756a4df8b30f4a2f47",
+  "size": 2225,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:26.993749+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:28 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-13341",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "8d04c14e490f634131f4b73610b519be1d09dadb1a26a4b18ed8da998881cb1e",
+  "size": 2189,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:28.262224+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:34 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136535",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "fb5d5b4262417fc048a067eb80d10437d200ce9b13a8458096c7c0569385f669",
+  "size": 2130,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:34.775618+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:41 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138167",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9be9bcb97e336234c69b4414668b91e79de9ae8522fd09d5dd7228f2930558a9",
+  "size": 4437,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:41.572100+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:47 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-140425",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "216c219d895244f8daba178727f68774744d769d5d47311b744ab73017935bbf",
+  "size": 4172,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:47.809912+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:23:54 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-144411",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3fb3d20af3b1cceb7365cf59eb7a7cc0cfa21472490430190703dde6d5e5e6a7",
+  "size": 2825,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:23:54.283459+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:00 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-144435",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2b017d5a9ea443d2468300af8d9d61d250144f156d6755db51eb49d3305ae8f1",
+  "size": 4888,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:01.064306+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:07 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145077",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3021a9083e7a5f4d759437074ab7ec4617d6970bedca38b51f5a3ae37d793f04",
+  "size": 3991,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:07.254274+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:13 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145672",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "102c203aa00274788fdfa72b8efc135e8d78a59788dcb72a1bc92572906c615a",
+  "size": 4662,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:13.837649+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:20 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145717",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "20e248d0708ef71c74fc44436ddfa403d9cb659484a122f3aff26af57b07c870",
+  "size": 5464,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:20.291261+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:26 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-43284",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "9e8d2ffd07c440a04a66b7a94b503212c48d4a45085e82c667e8cec540ebc6e9",
+  "size": 32713,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:26.760482+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:33 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-47378",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cves/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "cb017c506188aad0b6a57f4ccc1fb44784893ca2f41c72a0d3dc90b9716c6f3e",
+  "size": 3068,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:33.372961+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:39 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-123885",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b8571500cb6bb73d45e989118aefb8c3789e56c8d24c8f3a5d980a557fdb4bcb",
+  "size": 2459,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:39.787624+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:46 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-13341",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "754b70045ff10254b766bd01fe2ef30851cb29e326b6c37af460b528ea9dd63f",
+  "size": 2142,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:46.321719+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:52 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-136535",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "83c18a1c98cc90c5011c0888006543b705a20279ef73ed1d0ebe9b24f277cf10",
+  "size": 2587,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:52.805504+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:24:59 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-138167",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "8dbd6eab768d5e8fb732245b42e87530b957ca7347d0567e0e69af5e8c11df2f",
+  "size": 2581,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:24:59.346804+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:05 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-140425",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a74b0dd6e2b339e88b1a5677c219bf9c93e076fbe9a5f50650873258c11b42b9",
+  "size": 2574,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:05.819301+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:12 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-144411",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "1bcff88fcc8f0226dd7e227ed98de8525ac97db32b1413ece51a0fb61cf8a9c6",
+  "size": 2608,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:12.315671+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:18 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-144435",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "4307954d7ed5f64ad2cad3f607a18a4ad3601b1a41b2eafb3cb271b0469b68c6",
+  "size": 5990,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:19.040971+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:25 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-145077",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2590e9503240e9075cf983e125431c3d9257c42303b3468e46ee77e2c2bbb6a7",
+  "size": 2089,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:25.714197+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:31 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-145672",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6a3e1810cf5ba23abd64f7241cb2733448906b776de919555dbdec2babe57fa0",
+  "size": 2235,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:31.793607+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:38 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-145717",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "32920ecce6c22627946be862ba779a40b3fcb837ff1ba9f74a106834e7f32e66",
+  "size": 6089,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:38.301897+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:44 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-43284",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "87d700864f9f27506b2da8d4d05356fe28a5597de6dc7eece423afd4a2e0ab1e",
+  "size": 34098,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:44.807784+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:51 GMT"
+  }
+ },
+ {
+  "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-47378",
+  "host": "services.nvd.nist.gov",
+  "path": "/rest/json/cvehistory/2.0",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "bf24363a27a0533c9fdb2ba2b3677122f9791b476d10bceff7a186abd6bb8c43",
+  "size": 1962,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:51.353945+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "date": "Mon, 21 Dec 2026 03:25:57 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2026-123885 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "b83a614cfd5c43da2a458304bf572d8aa25cb9861a8038bbf16f297a6733b204",
+  "size": 33071,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:57.810273+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "9",
+   "date": "Mon, 21 Dec 2026 03:25:58 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2026-13341 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6afeadea83230ad1cd2e543852371a44e39e26f89fc532785253fb7b8562685a",
+  "size": 44935,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:25:59.753182+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "8",
+   "date": "Mon, 21 Dec 2026 03:26:04 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2026-136535 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "743b338e98e7521729bf23ffa1cf8108dd0b032759386e1f3e161019e59483d0",
+  "size": 33626,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:05.816765+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "7",
+   "date": "Mon, 21 Dec 2026 03:26:11 GMT"
+  }
+ },
+ {
+  "url": "https://api.github.com/search/commits?q=CVE-2026-138167 committer-date:>=2026-11-21&per_page=5",
+  "host": "api.github.com",
+  "path": "/search/commits",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "0134352bc171b8f2a4e1010aeaf9e710f09880f60bbeffbbb2d40b5704c1a55e",
+  "size": 34401,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:12.537959+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "x-ratelimit-remaining": "6",
+   "date": "Mon, 21 Dec 2026 03:26:16 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-122263",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-122263",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "32231f7318c7d7198859cff6f6c9877e007a6908baa5958dd642f091d2dc567e",
+  "size": 3186,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:18.061860+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"c72-nBPE1hpW4jqExQGVnQMdbxpYjfY\"",
+   "date": "Mon, 21 Dec 2026 03:26:18 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123908",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123908",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "a496599a7f40ad5dc027cf990cd80868748fd79fda62229205c2e5fc01f7279d",
+  "size": 4643,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:18.572580+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1223-wIwQqAn7Oa0w4jE1AwVaLM6034g\"",
+   "date": "Mon, 21 Dec 2026 03:26:18 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123910",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123910",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "54079da1e86b311d6d8506342afdc0f03086ebf425159eb65558fd27be3afe99",
+  "size": 3773,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:19.096166+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"ebd-GBnN9UxPyZbG2Gdk42s5fJQWmic\"",
+   "date": "Mon, 21 Dec 2026 03:26:19 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123911",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123911",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "69f697fa8fbe9d33b7c793869b2f0f29380c2c4f64bbea71d2a5f8e58bb2dc47",
+  "size": 3738,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:19.613875+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"e9a-FbmRS5BV3Q55UkX5AYNaHN+CVK8\"",
+   "date": "Mon, 21 Dec 2026 03:26:19 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123912",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123912",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6606336b5c074fb4f2e5a7a5bc136edd588a9d05c6efca70861c470b92901464",
+  "size": 4633,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:20.138295+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1219-sUQSGGWFrjj7yLRFb4S+EeKfH1o\"",
+   "date": "Mon, 21 Dec 2026 03:26:20 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123913",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123913",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6c28b6e0b0688d467aef029661a1e5e8685483e21e86fa8ca2113d929a9cb513",
+  "size": 3823,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:20.655976+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"eef-ZtMGJLS+8px0XLuL8D18SDPNSMU\"",
+   "date": "Mon, 21 Dec 2026 03:26:20 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123914",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123914",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "128a67c7bc7d9240ff309d28e35249f926c3ff6aa3601a22f536785ae3b3115a",
+  "size": 3845,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:21.196370+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"f05-qiZfJnDoBCh/fob4DLWjRXDHfTQ\"",
+   "date": "Mon, 21 Dec 2026 03:26:21 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123915",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123915",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "3c9f8baa1f4b284c78fa9db524eed6daeabacd1351f04b00d787060bd1a9d039",
+  "size": 3838,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:21.709609+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"efe-Xv8m/8JypyIcmn7d5ZnmAL/7eIE\"",
+   "date": "Mon, 21 Dec 2026 03:26:22 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123919",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123919",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ab350c414b7853ccf14bbd827afafacf52298a8d889cc3281b3170c0b4acda4d",
+  "size": 3435,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:22.232830+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"d6b-cGvRIn3WiwPv3TaHOw/gcXkZKGI\"",
+   "date": "Mon, 21 Dec 2026 03:26:22 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123920",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123920",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "943640578ac037b2da7116122ff6528cf7a4cad08a89e45afb4a94c5e598e50b",
+  "size": 3432,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:22.742145+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"d68-jHCRNV1bnKTmjDOjqDbVCl6yi1I\"",
+   "date": "Mon, 21 Dec 2026 03:26:23 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123921",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-123921",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "641694ab580593550e2d87440290f903ff11d908df29c9c15acb7894031732f5",
+  "size": 3498,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:23.279704+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"daa-jfWsObEirOMvRrD01kNaCTTnVt4\"",
+   "date": "Mon, 21 Dec 2026 03:26:23 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125088",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-125088",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "cab8c04604e0e070649da0e2802232bf406a9f9622ad7771bbd7fac7735854b5",
+  "size": 3735,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:23.782184+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"e97-P4GS/P8VACkxiGA8S+sCtjDlv6k\"",
+   "date": "Mon, 21 Dec 2026 03:26:24 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125160",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-125160",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "ea441ae61b0f8b35137df1e8436d396d32cdd631cdf4831135b0daf81c6ed001",
+  "size": 5767,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:24.308116+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"1687-gWQHYuMvRWHVcf9kCFxO4RT41C4\"",
+   "date": "Mon, 21 Dec 2026 03:26:24 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-127238",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-127238",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "bfe4ce5d8c9546f9496412d2235898303d518c47e8240629f07f40e1be9a3d1d",
+  "size": 2933,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:24.813074+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"b75-nT5t2Ewmnt4PIck3LiwrqIbUvkg\"",
+   "date": "Mon, 21 Dec 2026 03:26:25 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133728",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133728",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "d9b8516a3f0d588444c2dc4df32ddfe6037b598881db466983f8db341ab0caef",
+  "size": 3116,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:25.360277+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"c2c-6l/dgn3p4BFKmgCQgEClMntomLo\"",
+   "date": "Mon, 21 Dec 2026 03:26:25 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133971",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133971",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "055565db1d83da2516280cab9e1f84949b3e1f50209ccdb8c137147d39620da5",
+  "size": 2515,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:25.897151+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"9d3-MeQZqp73cyUmS7BzmfMA+xsxQwg\"",
+   "date": "Mon, 21 Dec 2026 03:26:26 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133972",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133972",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "5478ef43386aaed4ab2bf87928d0addb4737f2b7f07efdad4afec57485c3f086",
+  "size": 2454,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:26.441721+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"996-mYdEuLsmkM3RZYBIr2XjUlpKqpk\"",
+   "date": "Mon, 21 Dec 2026 03:26:26 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133973",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133973",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "e9e2cb684b8c0f3e075ec4bf2f9c963a217e8a720e4d41b29f5b7efb48d40fa0",
+  "size": 2693,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:26.976117+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"a85-JaGkB8MinvzWnMQN17MqPaaDjwY\"",
+   "date": "Mon, 21 Dec 2026 03:26:27 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133974",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133974",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "2778afe2c346b37a7da8cb7c79a5144a87fd978d8b50efc93f2fcbdfa4523e7c",
+  "size": 2594,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:27.510026+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"a22-NKbqInp8FF3FGxlivqivRLAUfgQ\"",
+   "date": "Mon, 21 Dec 2026 03:26:27 GMT"
+  }
+ },
+ {
+  "url": "https://cveawg.mitre.org/api/cve/CVE-2026-133975",
+  "host": "cveawg.mitre.org",
+  "path": "/api/cve/CVE-2026-133975",
+  "status": "observed",
+  "http_status": 200,
+  "sha256": "6fbf76f80c57d2dd560f6b9dfcf6bf5f502675b7ed295281a51304e17a95a914",
+  "size": 2667,
+  "media_type": "application/json",
+  "retrieved_at": "2026-12-21T03:26:28.061952+00:00",
+  "cached": false,
+  "egress": "pinned-direct",
+  "detail": null,
+  "headers": {
+   "etag": "W/\"a6b-99wf6ww8ccDkPnS2DvVaMZxzVng\"",
+   "date": "Mon, 21 Dec 2026 03:26:28 GMT"
+  }
+ }
+]

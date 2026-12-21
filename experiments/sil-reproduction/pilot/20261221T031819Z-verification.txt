@@ -1,0 +1,2 @@
+20261221T031819Z-ngbse: OK — journal 2530 events, head matches result: True; captures 101 (0 bad); revision findings recomputed 9/9; report reproduced: True
+20261221T031819Z-notes: OK — journal 950 events, head matches result: True; captures 69 (0 bad); revision findings recomputed 0/0; report reproduced: True
