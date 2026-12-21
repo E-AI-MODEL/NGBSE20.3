@@ -440,6 +440,19 @@ class PipelineTests(unittest.TestCase):
             self.assertFalse(bad["report_reproduced"])
 
 
+class CommittedPilotTests(unittest.TestCase):
+    def test_latest_pilot_verifies(self):
+        """The committed evidence that the next CI run carries from must pass the full verifier."""
+        import sil_verify
+        pilot = Path(P.__file__).resolve().parent / "pilot"
+        latest = pilot / (pilot / "LATEST").read_text().strip()
+        result = json.loads((latest / "result.json").read_text())
+        if "previously_reported" not in result["categories"]:
+            self.skipTest("latest pilot predates the readable, recomputable report")
+        record = sil_verify.verify_run(latest)
+        self.assertTrue(record["ok"], record["problems"])
+
+
 class FailureBudgetAndResumeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

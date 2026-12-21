@@ -1,4 +1,25 @@
-# SIL pilot, 20 December 2026
+# SIL pilots
+
+Newest first. Each section names the CI run, the commit, the reference time, the tarball hash and how the evidence was verified.
+
+## Pilot of 21 December 2026: readable report and repeat detection
+
+- CI run [50720195979](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/50720195979), job `sil-pilot` (156510405562), merge commit `bf76e1990dd68410a864560d51ae8c5b5e52863d` (PR #24 head `3035be5`, base `313ed46`).
+- Frozen reference `2026-12-21T03:18:19+00:00`, window 30 days, priority 7 days. `--previous` was `20261220T223522Z-ngbse` (the second pilot below).
+- Tarball SHA-256 `e087ee976a085324197e3af04641c36287e60b92ce9ea4453bcc2ee29103bbfd`, printed in the job log and rebuilt locally by `fetch_ci_pilot.py` (exit 0).
+- Verified locally with `sil_verify.py` on the unpacked directories and again on the copies committed here: both journals replay (2,530 and 950 events) and match `result.json`; all 101 / 69 captures match their SHA-256; all 9 revision findings were recomputed from their two captured file versions and every claimed field was found; both `report.md` files equal a fresh rendering. `20261221T031819Z-verification.txt` is the CI job's own verification output.
+- Directories: `20261221T031819Z-ngbse/`, `20261221T031819Z-notes/` (control arm), `20261221T031819Z-comparison.json`.
+
+What the run recorded (read `20261221T031819Z-ngbse/report.md`):
+
+1. Six new findings with a completed downstream check and two candidates without one. All eight are additions of one `git.kernel.org/stable` reference to an unreviewed GitHub advisory, and all eight come from the same commit (`71fa0aee41`, 21 December 00:35 UTC). Change type linkage only; level `observed_information_difference`. A bulk reference update is the first alternative explanation.
+2. One repeat: GHSA-q92j-grw3-h492 is the same commit the previous run reported as `SIL-20261220T223522Z-010`. It is listed under "Seen in an earlier run", not counted as new.
+3. All seven dossier re-checks (SIL-003, SIL-004 ×3, SIL-007, SIL-009, SIL-010) matched, each with the hash of the bytes read.
+4. The control arm recorded one CVE record → NVD difference. The first two pilots below could not record such differences, because NVD records were dropped as undated before the UTC fix: for CVE-2026-138167 the CNA vector in the CVE record carries temporal metrics (`E:P/RL:X/RC:C`) that NVD's copy omits. Recorded as a difference, not as loss.
+
+Limits: self-review only; no model key, no Exa/Firecrawl key; api.github.com rate-limited 1 request in the NGBSE arm and 2 in the control arm, and 14 lookups were skipped for that reason. The PraisonAI revisions of the earlier pilots were not re-encountered; the repository-change route reads only the two most recent commits of the advisory database.
+
+## First pilot, 20 December 2026
 
 A live, bounded run of `sil_pipeline.py` in GitHub Actions, where public network access is open. It used no model key and no Exa/Firecrawl key; the GitHub token was the workflow's own.
 

@@ -1,0 +1,6807 @@
+{
+ "run_id": "20261221T031819Z-notes",
+ "arm": "notes",
+ "window": {
+  "reference_utc": "2026-12-21T03:18:19+00:00",
+  "window_days": 30,
+  "priority_days": 7,
+  "window_start_utc": "2026-11-21T03:18:19+00:00",
+  "priority_start_utc": "2026-12-14T03:18:19+00:00"
+ },
+ "stop_reason": "round_budget",
+ "budgets": {
+  "actions_used": 81,
+  "actions_max": 160,
+  "searches_used": 10,
+  "searches_max": 40,
+  "requests_used": 71,
+  "requests_max": 260,
+  "model_calls_used": 0,
+  "model_calls_max": 2,
+  "runtime_seconds": 220.0,
+  "runtime_max": 1500
+ },
+ "rounds": 4,
+ "categories": {
+  "new_current_findings": [
+   {
+    "id": "SIL-20261221T031819Z-001",
+    "type": "lineage_difference",
+    "edge": "E4",
+    "upstream": "cve-services",
+    "downstream": "nvd-api",
+    "identifier": "CVE-2026-138167",
+    "downstream_identifier": "CVE-2026-138167",
+    "field": "cna_cvssv3_1_vector",
+    "downstream_field": "nvd_cvss31_secondary_vector",
+    "upstream_value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:X/RC:C",
+    "downstream_value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+    "upstream_adopted_at": "2026-11-30T19:44:16.765000+00:00",
+    "downstream_version_at": "2026-11-30T20:17:54.133000+00:00",
+    "timing": "differs_after_refresh",
+    "lag_hours": null,
+    "expected_lag_hours": 72,
+    "documentation": "https://nvd.nist.gov/general/cve-process",
+    "claim": "claim:e99a726ebbb24c8ede5a64bf",
+    "observations": [
+     "obs:17207e9adbed4a09aecbcb9a5452217c",
+     "obs:ff20c7be15e350f44b20add42db3621e"
+    ],
+    "round": 2,
+    "urls": [
+     "https://cveawg.mitre.org/api/cve/CVE-2026-138167",
+     "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138167"
+    ],
+    "provenance": [
+     {
+      "observation": "obs:17207e9adbed4a09aecbcb9a5452217c",
+      "attempt": "attempt:a9d857675fce45c6969e3de863ba16a9",
+      "query": "lookup:cve:CVE-2026-138167",
+      "source": "src:c74d7439945c80f4d63882d0",
+      "source_reference": "https://www.cve.org/CVERecord?id=CVE-2026-138167",
+      "locator": "https://cveawg.mitre.org/api/cve/CVE-2026-138167#sha256=b2a9ebb236cfaa1f4ce2e14f6542acb0d82a46e994c627a9c1ad0974c2c191e9;pointer=/cna_cvssv3_1_vector",
+      "version_at": "2026-11-30T19:44:16.765000+00:00"
+     },
+     {
+      "observation": "obs:ff20c7be15e350f44b20add42db3621e",
+      "attempt": "attempt:ee5f37b24ac54c7792489b4a83bf6c6a",
+      "query": "lookup:nvd:CVE-2026-138167",
+      "source": "src:d2c4ad0830403c08eb679c32",
+      "source_reference": "https://nvd.nist.gov/vuln/detail/CVE-2026-138167",
+      "locator": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-138167#sha256=9be9bcb97e336234c69b4414668b91e79de9ae8522fd09d5dd7228f2930558a9;pointer=/nvd_cvss31_secondary_vector",
+      "version_at": "2026-11-30T20:17:54.133000+00:00"
+     }
+    ],
+    "review": {
+     "level": "observed_information_difference",
+     "level_index": 0,
+     "not_reached": [
+      "established_relevant_information_loss",
+      "possible_operational_consequence",
+      "observed_decision",
+      "executed_action",
+      "verified_security_outcome"
+     ],
+     "level_reasons": [
+      "A difference between representations is not by itself information loss."
+     ],
+     "alternative_explanations": [
+      "Downstream copy not yet refreshed within its normal synchronisation interval",
+      "Intentionally different semantics or an independent assessor (not a copy)",
+      "Normalisation/mapping difference between schemas (e.g. severity labels, vector versions)",
+      "Shared upstream origin: agreement or disagreement between copies is not independent evidence"
+     ],
+     "counter_checks": [
+      "other copies examined: 0 consistent"
+     ],
+     "freshness": {
+      "status": "current",
+      "basis": "change_at",
+      "basis_at": "2026-11-30T19:44:16.765000+00:00",
+      "reasons": []
+     },
+     "chain_functions": [
+      "N05",
+      "N07",
+      "N08"
+     ],
+     "evidence_limits": [
+      "No local decision, executed action or verified security outcome was observed.",
+      "Publisher representations are recorded as served; authenticity is not verified."
+     ],
+     "self_review": true,
+     "independent_validation": false
+    },
+    "alternative_explanations": [
+     "Downstream copy not yet refreshed within its normal synchronisation interval",
+     "Intentionally different semantics or an independent assessor (not a copy)",
+     "Normalisation/mapping difference between schemas (e.g. severity labels, vector versions)",
+     "Shared upstream origin: agreement or disagreement between copies is not independent evidence"
+    ],
+    "key": "difference:4406f4c86062b4f91145867656d35810"
+   }
+  ],
+  "candidate_findings": [],
+  "historical_material": [],
+  "confirmed_prior_findings": [
+   {
+    "case": "SIL-004",
+    "identifier": "https://logging.apache.org/security.html",
+    "channel": "web-document",
+    "register_claim": "Apache's security page names 2.12.3 as the Java 7 fixed version for CVE-2021-45046",
+    "url": "https://logging.apache.org/security.html",
+    "raw_sha256": "a5d4c7d73df97da272dbace268f7602fbda2c6960256126f558d07789fa8e3f6",
+    "document": "document-attempt:85022d4d099c4bb9addd6c656f3b5838:document",
+    "extraction": "html-static",
+    "truncated": false,
+    "status": "confirmed",
+    "checks": [
+     {
+      "predicate": "expect_section",
+      "field": "text",
+      "parts": {
+       "anchor": "CVE-2021-45046 Summary",
+       "until": " References ",
+       "contains": [
+        "Versions fixed",
+        "2.12.3 (for Java 7)"
+       ]
+      },
+      "passed": true,
+      "excerpt": "CVE-2021-45046 Summary Thread Context Lookup is vulnerable to remote code execution in certain configurations CVSS 3.x Score & Vector 9.0 CRITICAL (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H) Components affected log4j-core Versions affected [2.0-beta9, 2.3.1) ∪ [2.4, 2.12.3) ∪ [2.13.0, 2.16.0) Versions fixed 2.3.1 (for Java 6), 2.12.3 (for Java 7), and 2.16.0 (for Java 8 and later) Description It was found that the fix to address CVE-2021-44228 in Log4j 2.15.0 was incomplete in certain non-default configurations. When the logging configuration uses a non-default Pattern Layout with a Thread "
+     }
+    ],
+    "mismatches": {}
+   },
+   {
+    "case": "SIL-010",
+    "identifier": "CVE-2026-48710",
+    "channel": "epss-api",
+    "captures": [
+     "46f6844a131ae4ad700863f9f8b159fa19741dc018140d6dd5b0d8a207bf4cf4",
+     "b30d0aa92fd3b2de08d9faea56e79b6d8bf7529038b7068479031f7af1447f08"
+    ],
+    "status": "confirmed",
+    "register_claim": "EPSS rose from 0.02099 to 0.70288; the PR #19 fixtures carry these values without original observation dates",
+    "observed_dates": {
+     "0.02099": [
+      "2026-08-29",
+      "2026-08-30",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02"
+     ],
+     "0.70288": [
+      "2026-10-25",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+     ]
+    },
+    "series_window": [
+     "2026-08-29",
+     "2026-10-30"
+    ],
+    "windows_requested": [
+     "2026-10-30",
+     "2026-09-29"
+    ],
+    "value_changes": [
+     [
+      "2026-09-03",
+      "0.11042000"
+     ],
+     [
+      "2026-09-04",
+      "0.36257000"
+     ],
+     [
+      "2026-09-24",
+      "0.07056000"
+     ],
+     [
+      "2026-10-25",
+      "0.70288000"
+     ]
+    ],
+    "mismatches": {},
+    "observations": [
+     "obs:f5d6f55850a6622c5e3a00db32c73287",
+     "obs:5e30cba07222fa1bb6be46be74cdc5ec",
+     "obs:135a109adf092cef4af94032059918ed",
+     "obs:90792e3019079726bc2e961790940e7c",
+     "obs:a0abe6e8a21f2e65a1bf3b69c23556da",
+     "obs:e4213c78b0c109f4f3b9e696840d41d2",
+     "obs:90b91b02537aa3d705b47e1b5d6b5aad",
+     "obs:cd5c2c3bcee3a638ad712092f2e2f8bd"
+    ],
+    "source_note": "CVE identifier taken from dossier v1.7 (chapter 6); the v3.0 register does not name it"
+   },
+   {
+    "case": "SIL-003",
+    "identifier": "CVE-2021-43795",
+    "channel": "nvd-api",
+    "register_claim": "NVD lists Armeria versions before 1.13.4 without a lower bound",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-43795",
+    "capture": "7f7ed6b6fb7b2867fe644a866c677553cf53b9a3b9642856307ad905869e50f5",
+    "version_at": "2026-06-17T04:11:27.303000+00:00",
+    "status": "confirmed",
+    "checks": [
+     {
+      "predicate": "expect_entry",
+      "field": "cpe_ranges",
+      "parts": [
+       "linecorp:armeria",
+       "null,null,null,\"1.13.4\""
+      ],
+      "passed": true,
+      "excerpt": "[\"cpe:2.3:a:linecorp:armeria:*:*:*:*:*:*:*:*\",null,null,null,\"1.13.4\",true]"
+     }
+    ],
+    "mismatches": {}
+   },
+   {
+    "case": "SIL-004",
+    "identifier": "CVE-2021-45046",
+    "channel": "nvd-api",
+    "register_claim": "NVD identifies 2.12.2 as a fixed-release boundary for CVE-2021-45046",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-45046",
+    "capture": "f2572211d8f9c666ed4492bce0feddcb2d962ec319e33c741678856ba6fc11aa",
+    "version_at": "2026-06-17T04:13:05.570000+00:00",
+    "status": "confirmed",
+    "checks": [
+     {
+      "predicate": "expect_entry",
+      "field": "cpe_ranges",
+      "parts": [
+       "apache:log4j",
+       "\"2.12.2\""
+      ],
+      "passed": true,
+      "excerpt": "[\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\",\"2.0.1\",null,null,\"2.12.2\",true]"
+     }
+    ],
+    "mismatches": {}
+   },
+   {
+    "case": "SIL-007",
+    "identifier": "CVE-2026-7210",
+    "channel": "nvd-history",
+    "register_claim": "NVD recorded a CPE configuration change for CVE-2026-7210 on 27 July 2026 at 17:35:08.880 UTC",
+    "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210",
+    "capture": "317922e08795c7f890a69307c77e1da2edef7606b04a4a243923bcbeac805171",
+    "status": "confirmed",
+    "checks": [
+     {
+      "predicate": "expect_entry",
+      "field": "events",
+      "parts": [
+       "2026-07-27T17:35:08.88",
+       "CPE Configuration"
+      ],
+      "passed": true,
+      "excerpt": "{\"created\":\"2026-07-27T17:35:08.880000+00:00\",\"event\":\"Modified Analysis\",\"source\":\"nvd@nist.gov\",\"types\":[\"CPE Configuration\"]}"
+     }
+    ],
+    "mismatches": {}
+   }
+  ],
+  "nuanced_or_refuted_prior_findings": [],
+  "new_parties_and_relations": [
+   {
+    "party": "AIFreedomTrustFederation/www.aifreedomtrust.com",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/AIFreedomTrustFederation/www.aifreedomtrust.com/issues/82",
+      "date": "2026-12-01T05:35:45+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "BerriAI/litellm",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/BerriAI/litellm/issues/57510",
+      "date": "2026-12-09T17:07:17+00:00",
+      "ids": [
+       "GHSA-mpqq-3cc5-fgh2"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "CVEProject/cvelistV5",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/CVEProject/cvelistV5/commit/0f463d68cbae4884e0d7d706436f6cb2d4053cb7",
+      "date": "2026-12-12T04:56:33+00:00",
+      "ids": [
+       "CVE-2026-123885",
+       "CVE-2026-127238",
+       "CVE-2026-140097",
+       "CVE-2026-28333"
+      ]
+     },
+     {
+      "url": "https://github.com/CVEProject/cvelistV5/commit/4c4f26c73117637e07ce7ba6f54d53ba9d17c850",
+      "date": "2026-12-14T14:02:15+00:00",
+      "ids": [
+       "CVE-2026-123885",
+       "CVE-2026-135412",
+       "CVE-2026-140097",
+       "CVE-2026-145523",
+       "CVE-2026-146640",
+       "CVE-2026-148804",
+       "CVE-2026-151157"
+      ]
+     },
+     {
+      "url": "https://github.com/CVEProject/cvelistV5/commit/49bf7d63fc3fdad6dc614b5a82bddcd6768c2bad",
+      "date": "2026-12-11T02:53:58+00:00",
+      "ids": [
+       "CVE-2026-123885"
+      ]
+     },
+     {
+      "url": "https://github.com/CVEProject/cvelistV5/commit/f482f73f5de1d10b87cb3675fb285eecef7b614a",
+      "date": "2026-11-30T20:52:20+00:00",
+      "ids": [
+       "CVE-2026-125088",
+       "CVE-2026-136421",
+       "CVE-2026-136422",
+       "CVE-2026-136423",
+       "CVE-2026-136424",
+       "CVE-2026-136425",
+       "CVE-2026-136434",
+       "CVE-2026-136437",
+       "CVE-2026-136438",
+       "CVE-2026-136440",
+       "CVE-2026-136441",
+       "CVE-2026-136534",
+       "CVE-2026-136535"
+      ]
+     },
+     {
+      "url": "https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30",
+      "date": "2026-12-01T05:01:51+00:00",
+      "ids": [
+       "CVE-2026-123908",
+       "CVE-2026-123910",
+       "CVE-2026-123911",
+       "CVE-2026-123912",
+       "CVE-2026-123913",
+       "CVE-2026-123914",
+       "CVE-2026-123915",
+       "CVE-2026-123919",
+       "CVE-2026-123920",
+       "CVE-2026-123921",
+       "CVE-2026-125160",
+       "CVE-2026-133728",
+       "CVE-2026-133971",
+       "CVE-2026-133972",
+       "CVE-2026-133973",
+       "CVE-2026-133974",
+       "CVE-2026-133975",
+       "CVE-2026-133976",
+       "CVE-2026-133978",
+       "CVE-2026-133979",
+       "CVE-2026-136155",
+       "CVE-2026-136156",
+       "CVE-2026-136158",
+       "CVE-2026-136535",
+       "CVE-2026-140052",
+       "CVE-2026-61500",
+       "CVE-2026-80268",
+       "CVE-2026-80448",
+       "CVE-2026-80449"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "ChematWalid/cod-commerce",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/ChematWalid/cod-commerce/issues/614",
+      "date": "2026-12-20T20:40:28+00:00",
+      "ids": [
+       "GHSA-rfgr-cjwv-66j6"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "Continuum-AI-Corp/Orca-AI-Incident-Archive",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": true,
+    "evidence": [
+     {
+      "url": "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/commit/1948e238a8ef241453b5ecc2dd30642929a7bbcf",
+      "date": "2026-12-14T04:22:19+00:00",
+      "ids": [
+       "CVE-2026-13341",
+       "CVE-2026-142748",
+       "CVE-2026-144435",
+       "CVE-2026-149027",
+       "CVE-2026-52910"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "HORKimhab/poc-cve-collection",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/HORKimhab/poc-cve-collection/commit/41ea9548a8baa8f153f2ce16212ff06115727f74",
+      "date": "2026-12-14T03:45:46+00:00",
+      "ids": [
+       "CVE-2026-13341",
+       "CVE-2026-18407",
+       "CVE-2026-43499",
+       "CVE-2026-50656",
+       "CVE-2026-9198"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "M-nj/cvelistv5-cveServicesAdapterTest",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347349f74e02db09f7df",
+      "date": "2026-11-29T11:02:33+00:00",
+      "ids": [
+       "CVE-2026-138107",
+       "CVE-2026-138108",
+       "CVE-2026-138109",
+       "CVE-2026-138110",
+       "CVE-2026-138111",
+       "CVE-2026-138112",
+       "CVE-2026-138113",
+       "CVE-2026-138165",
+       "CVE-2026-138166",
+       "CVE-2026-138167",
+       "CVE-2026-138168",
+       "CVE-2026-138169",
+       "CVE-2026-138170",
+       "CVE-2026-138199",
+       "CVE-2026-138200",
+       "CVE-2026-138201",
+       "CVE-2026-138202",
+       "CVE-2026-138203",
+       "CVE-2026-138205",
+       "CVE-2026-138206",
+       "CVE-2026-138207",
+       "CVE-2026-138208",
+       "CVE-2026-138209",
+       "CVE-2026-138210",
+       "CVE-2026-138211",
+       "CVE-2026-138212",
+       "CVE-2026-138213",
+       "CVE-2026-138214",
+       "CVE-2026-138215",
+       "CVE-2026-138216",
+       "CVE-2026-138217",
+       "CVE-2026-138218",
+       "CVE-2026-138340",
+       "CVE-2026-138341",
+       "CVE-2026-138345",
+       "CVE-2026-138346",
+       "CVE-2026-5418"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "OWASP/cve-lite-cli",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/OWASP/cve-lite-cli/issues/1838",
+      "date": "2026-11-26T18:41:33+00:00",
+      "ids": [
+       "CVE-2026-47378",
+       "GHSA-3644-q5cj-c5c7",
+       "GHSA-4w6r-5c2j-qf5f"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "Rick1330/ibex-harness",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/Rick1330/ibex-harness/issues/1359",
+      "date": "2026-12-05T20:16:00+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "Thmsnrtn/AcreOS",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/Thmsnrtn/AcreOS/issues/1043",
+      "date": "2026-12-05T01:25:40+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "aghdetngf/cybervault-cve-intel",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/aghdetngf/cybervault-cve-intel/commit/f9b75d5e494961bb5e7c393cc1919046ac9c06cf",
+      "date": "2026-12-13T03:31:30+00:00",
+      "ids": [
+       "CVE-2026-123885"
+      ]
+     },
+     {
+      "url": "https://github.com/aghdetngf/cybervault-cve-intel/commit/a5a5b024e95ef48c8627eee2b81705a3b444750f",
+      "date": "2026-11-29T05:30:26+00:00",
+      "ids": [
+       "CVE-2026-138167"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "andreich85/nuclei-templates-auto",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/andreich85/nuclei-templates-auto/commit/422a2e44fe645fbdfe416bf0c4227cab610c75ec",
+      "date": "2026-12-03T05:10:57+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "bolbolabadi/BolbolSec",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/bolbolabadi/BolbolSec/commit/2cce60207232e31982b80e87825de4b68e90ea76",
+      "date": "2026-12-11T05:31:49+00:00",
+      "ids": [
+       "CVE-2026-123885"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "commonfabric/promptinjection-wtf",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/commonfabric/promptinjection-wtf/commit/7c7d01648a87b793758bde514d0dd765b194db48",
+      "date": "2026-12-15T01:03:39+00:00",
+      "ids": [
+       "CVE-2026-13341",
+       "CVE-2026-43284"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "dejavoo21/Enterprise-GRC-Tool",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/dejavoo21/Enterprise-GRC-Tool/issues/2",
+      "date": "2026-11-27T09:31:10+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "edlsh/guildmas-naughty-or-nice",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/edlsh/guildmas-naughty-or-nice/issues/12",
+      "date": "2026-12-20T09:05:38+00:00",
+      "ids": [
+       "GHSA-3924-r96c-gp9w"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "eitri-edd/AI-PDLC",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/eitri-edd/AI-PDLC/issues/264",
+      "date": "2026-12-10T01:57:57+00:00",
+      "ids": [
+       "CVE-2026-123885",
+       "CVE-2026-13341",
+       "CVE-2026-136535",
+       "CVE-2026-138167",
+       "CVE-2026-140425",
+       "CVE-2026-144411",
+       "CVE-2026-144435",
+       "CVE-2026-145077",
+       "CVE-2026-145672",
+       "CVE-2026-145717",
+       "CVE-2026-43284",
+       "GHSA-7767-3m3w-2p44"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "esh1306/ComputeWorksHack",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/esh1306/ComputeWorksHack/commit/a8dc36736ae03001372ad9766c04e28cb0579eeb",
+      "date": "2026-12-12T15:43:22+00:00",
+      "ids": [
+       "CVE-2026-13341"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "hkm665/ADGI-1.0",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/hkm665/ADGI-1.0/issues/1",
+      "date": "2026-12-13T05:22:18+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "jo-duchan/tapflow",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/jo-duchan/tapflow/issues/1477",
+      "date": "2026-12-17T11:04:03+00:00",
+      "ids": [
+       "GHSA-p4f5-76q4-ffq7"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "ktogias/gnostoa",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/ktogias/gnostoa/issues/532",
+      "date": "2026-12-06T12:53:31+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "milanradics89-beep/USEIT",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/milanradics89-beep/USEIT/issues/347",
+      "date": "2026-11-26T17:55:24+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "securezeron/cve_reports",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/securezeron/cve_reports/commit/188bf80988710feeb9343a69dd680627d1b563c5",
+      "date": "2026-11-25T09:40:46+00:00",
+      "ids": [
+       "CVE-2026-136535"
+      ]
+     },
+     {
+      "url": "https://github.com/securezeron/cve_reports/commit/3a5688edc6ee6dcbb737dc65abbf50e36e029b6a",
+      "date": "2026-11-30T00:09:52+00:00",
+      "ids": [
+       "CVE-2026-138167"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "swarm-routing/.github",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/swarm-routing/.github/issues/921",
+      "date": "2026-11-25T13:08:25+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "telegraphprotocol/bounties",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/telegraphprotocol/bounties/issues/266",
+      "date": "2026-12-15T19:47:36+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "therealnoof/comfypwn",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/therealnoof/comfypwn/commit/f0a30e5aa75d2a8e73357534384c7b53fae00a91",
+      "date": "2026-11-26T21:44:09+00:00",
+      "ids": [
+       "CVE-2026-136535",
+       "CVE-2026-37004"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "vincentxuu/quidproquo",
+    "first_round": 3,
+    "via": "github-commits",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/vincentxuu/quidproquo/commit/81ed213b0d1e1cf09980605f1fcfc91e6a4feca8",
+      "date": "2026-12-13T18:48:08+00:00",
+      "ids": [
+       "CVE-2026-13341"
+      ]
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   },
+   {
+    "party": "vonghiazzz/sports-session-platform",
+    "first_round": 1,
+    "via": "github-issues",
+    "in_initial_inventory": false,
+    "evidence": [
+     {
+      "url": "https://github.com/vonghiazzz/sports-session-platform/issues/109",
+      "date": "2026-12-09T02:01:10+00:00",
+      "ids": []
+     },
+     {
+      "url": "https://github.com/vonghiazzz/sports-session-platform/issues/109",
+      "date": "2026-12-09T02:01:10+00:00",
+      "ids": []
+     }
+    ],
+    "relation_status": "mention recorded; data dependency not established"
+   }
+  ],
+  "model_change_candidates": [],
+  "open_questions": [
+   {
+    "category": "reproduction_not_completed",
+    "type": "reproduction",
+    "question": "Re-check SIL-009 (GHSA-2792-x8v5-77wp): GitHub unreviewed advisory carries a LOW label beside an older 9.8 CVSS vector",
+    "detail": "Representation not retrieved in this run"
+   },
+   {
+    "category": "reproduction_not_completed",
+    "type": "reproduction",
+    "question": "Re-check SIL-004 (GHSA-7rjr-3q55-vv33): The reviewed GitHub advisory identifies 2.12.2 as the Java 7 fixed release for CVE-2021-45046",
+    "detail": "No github-api representation retrieved in this run"
+   }
+  ],
+  "negative_results": [
+   {
+    "kind": "provider_not_configured",
+    "provider": "exa",
+    "detail": "EXA_API_KEY not set; web discovery beyond GitHub was not attempted"
+   },
+   {
+    "kind": "provider_not_configured",
+    "provider": "firecrawl",
+    "detail": "FIRECRAWL_API_KEY not set; web discovery beyond GitHub was not attempted"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/edlsh/guildmas-naughty-or-nice/issues/12",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/ChematWalid/cod-commerce/issues/614",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/OWASP/cve-lite-cli/issues/1838",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/jo-duchan/tapflow/issues/1477",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/eitri-edd/AI-PDLC/issues/264",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "target": "https://github.com/BerriAI/litellm/issues/57510",
+    "detail": "GitHub core API rate limited for this run; issue not read"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "route": "advisory",
+    "identifier": "GHSA-2792-x8v5-77wp",
+    "detail": "api.github.com rate limited earlier in this run; lookup not attempted"
+   },
+   {
+    "kind": "skipped_rate_limited",
+    "route": "advisory",
+    "identifier": "GHSA-7rjr-3q55-vv33",
+    "detail": "api.github.com rate limited earlier in this run; lookup not attempted"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T20:52:20+00:00 that names CVE-2026-136441 (https://github.com/CVEProject/cvelistV5/commit/f482f73f5de1d10b87cb3675fb285eecef7b614a). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T20:52:20+00:00 that names CVE-2026-136534 (https://github.com/CVEProject/cvelistV5/commit/f482f73f5de1d10b87cb3675fb285eecef7b614a). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T20:52:20+00:00 that names CVE-2026-136535 (https://github.com/CVEProject/cvelistV5/commit/f482f73f5de1d10b87cb3675fb285eecef7b614a). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "securezeron/cve_reports recorded a commit on 2026-11-25T09:40:46+00:00 that names CVE-2026-136535 (https://github.com/securezeron/cve_reports/commit/188bf80988710feeb9343a69dd680627d1b563c5). A data d"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123908 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123910 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123911 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123912 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123913 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123914 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123915 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123919 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123920 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-123921 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-125160 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133728 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133971 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133972 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133973 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133974 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133975 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133976 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133978 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-133979 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-136155 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-136156 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-136158 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-136535 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-140052 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-61500 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data dependen"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-80268 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data dependen"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-80448 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data dependen"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-12-01T05:01:51+00:00 that names CVE-2026-80449 (https://github.com/CVEProject/cvelistV5/commit/a79b6cf00719c845580b0069c25f177781399c30). A data dependen"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-122263 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-136870 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-136874 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-136945 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-137309 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-138108 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-138112 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-138167 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-30T19:44:38+00:00 that names CVE-2026-66052 (https://github.com/CVEProject/cvelistV5/commit/55cde6265b6b099fadb750ff39381a784bbe6291). A data dependen"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "CVEProject/cvelistV5 recorded a commit on 2026-11-29T05:06:45+00:00 that names CVE-2026-138167 (https://github.com/CVEProject/cvelistV5/commit/9a9f7e28abacd7829e95891ce590767571e0c331). A data depende"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "aghdetngf/cybervault-cve-intel recorded a commit on 2026-11-29T05:30:26+00:00 that names CVE-2026-138167 (https://github.com/aghdetngf/cybervault-cve-intel/commit/a5a5b024e95ef48c8627eee2b81705a3b4447"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "securezeron/cve_reports recorded a commit on 2026-11-30T00:09:52+00:00 that names CVE-2026-138167 (https://github.com/securezeron/cve_reports/commit/3a5688edc6ee6dcbb737dc65abbf50e36e029b6a). A data d"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138107 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138108 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138109 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138110 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138111 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138112 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138113 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138165 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138166 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138167 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138168 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138169 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138170 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138199 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138200 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138201 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138202 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138203 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138205 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138206 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138207 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138208 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138209 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138210 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138211 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138212 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138213 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138214 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138215 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138216 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138217 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138218 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138340 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138341 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138345 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-138346 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec9347"
+   },
+   {
+    "kind": "relation_claim_cap",
+    "detail": "M-nj/cvelistv5-cveServicesAdapterTest recorded a commit on 2026-11-29T11:02:33+00:00 that names CVE-2026-5418 (https://github.com/M-nj/cvelistv5-cveServicesAdapterTest/commit/9ff3407a6b4c40575ec934734"
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-123885:cna_cvssv3_1_vector:2026-12-14T13:56:15.210000+00:00:2026-12-14T14:17:09.720000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-123885",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-14T13:56:15.210000+00:00",
+    "downstream_version_at": "2026-12-14T14:17:09.720000+00:00",
+    "observations": [
+     "obs:b168f5b13d7983871544492e1c76e963",
+     "obs:8afb448982091ea428fa5ecea9e87f1c"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-13341:cna_cvssv3_1_vector:2026-07-06T17:29:24.789000+00:00:2026-10-25T21:10:00.770000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-13341",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N",
+    "upstream_version_at": "2026-07-06T17:29:24.789000+00:00",
+    "downstream_version_at": "2026-10-25T21:10:00.770000+00:00",
+    "observations": [
+     "obs:71f767447cdcbb26c757c533366a5102",
+     "obs:f0cd5a0aa3a56743751f7dc3355c7d7b"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-140425:cna_cvssv3_1_vector:2026-12-03T19:19:47.337000+00:00:2026-12-04T16:38:28.523000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-140425",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-03T19:19:47.337000+00:00",
+    "downstream_version_at": "2026-12-04T16:38:28.523000+00:00",
+    "observations": [
+     "obs:c8280b663a9e2f9fa57a75616122a888",
+     "obs:548a6fae855c0500482b70fc47c44d11"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-144411:cna_cvssv3_1_vector:2026-12-08T17:10:27.492000+00:00:2026-12-18T21:56:21.933000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-144411",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-08T17:10:27.492000+00:00",
+    "downstream_version_at": "2026-12-18T21:56:21.933000+00:00",
+    "observations": [
+     "obs:d015a99b94a5e4d246a9235ba5beec81",
+     "obs:4b6748a6b158c0619c662de5a1e7e8fe"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-144435:cna_cvssv3_1_vector:2026-12-10T18:05:08.801000+00:00:2026-12-11T19:24:06.443000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-144435",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+    "upstream_version_at": "2026-12-10T18:05:08.801000+00:00",
+    "downstream_version_at": "2026-12-11T19:24:06.443000+00:00",
+    "observations": [
+     "obs:ed07e937133ef39b4d13807b1e7e0b4d",
+     "obs:01b15f662e37e52ec34ea04451a0ce05"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-145077:cna_cvssv3_1_vector:2026-12-04T19:01:21.570000+00:00:2026-12-04T20:19:26.123000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-145077",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-04T19:01:21.570000+00:00",
+    "downstream_version_at": "2026-12-04T20:19:26.123000+00:00",
+    "observations": [
+     "obs:a2469e1eaa4db1ec340deb9ffb7bdec0",
+     "obs:6eac27b1a3a49f299f02f5a03fcf35ba"
+    ],
+    "round": 2
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-145672:cna_cvssv3_1_vector:2026-12-07T13:54:51.353000+00:00:2026-12-08T16:11:08.753000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-145672",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-07T13:54:51.353000+00:00",
+    "downstream_version_at": "2026-12-08T16:11:08.753000+00:00",
+    "observations": [
+     "obs:c7a24f5105cea6adae488bac38c3a3e2",
+     "obs:c00a337cc29f38b8311081a5ac1fab94"
+    ],
+    "round": 3
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-145717:cna_cvssv3_1_vector:2026-12-16T01:11:55.676000+00:00:2026-12-16T12:51:29.740000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-145717",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "upstream_version_at": "2026-12-16T01:11:55.676000+00:00",
+    "downstream_version_at": "2026-12-16T12:51:29.740000+00:00",
+    "observations": [
+     "obs:eb480fa8dcb1f60f251424c4b4ee1770",
+     "obs:d54f8593cf92f2ad458d5e334f5e87cc"
+    ],
+    "round": 3
+   },
+   {
+    "kind": "positive_control",
+    "key": "E4:CVE-2026-43284:cna_cvssv3_1_vector:2026-10-15T01:19:19.235000+00:00:2026-11-11T20:10:00.273000+00:00",
+    "edge": "E4",
+    "identifier": "CVE-2026-43284",
+    "field": "cna_cvssv3_1_vector",
+    "value": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "upstream_version_at": "2026-10-15T01:19:19.235000+00:00",
+    "downstream_version_at": "2026-11-11T20:10:00.273000+00:00",
+    "observations": [
+     "obs:620888b38f749c5c42d969c808efd0e5",
+     "obs:a8096a7ea466b0f515f20d9bc874a0c3"
+    ],
+    "round": 3
+   }
+  ],
+  "rejected_stale": [],
+  "limitations": [
+   "Self-review only: the same pipeline proposed, gated and reviewed these items; no independent validation.",
+   "Publisher representations are recorded as served; authenticity and correctness are not verified.",
+   "No local decision, executed action or verified security outcome was observed for any item.",
+   "Search results and model output are leads, not evidence; only retrieved original bytes are cited.",
+   "api.github.com: {'rate_limited': 2, 'observed': 8}"
+  ],
+  "previously_reported": []
+ },
+ "counts": {
+  "new_current_findings": 1,
+  "candidate_findings": 0,
+  "historical_material": 0,
+  "confirmed_prior_findings": 5,
+  "nuanced_or_refuted_prior_findings": 0,
+  "new_parties_and_relations": 28,
+  "model_change_candidates": 0,
+  "open_questions": 2,
+  "negative_results": 101,
+  "rejected_stale": 0,
+  "limitations": 5,
+  "previously_reported": 0
+ },
+ "reproduction": [
+  {
+   "case": "SIL-004",
+   "identifier": "https://logging.apache.org/security.html",
+   "channel": "web-document",
+   "register_claim": "Apache's security page names 2.12.3 as the Java 7 fixed version for CVE-2021-45046",
+   "url": "https://logging.apache.org/security.html",
+   "raw_sha256": "a5d4c7d73df97da272dbace268f7602fbda2c6960256126f558d07789fa8e3f6",
+   "document": "document-attempt:85022d4d099c4bb9addd6c656f3b5838:document",
+   "extraction": "html-static",
+   "truncated": false,
+   "status": "confirmed",
+   "checks": [
+    {
+     "predicate": "expect_section",
+     "field": "text",
+     "parts": {
+      "anchor": "CVE-2021-45046 Summary",
+      "until": " References ",
+      "contains": [
+       "Versions fixed",
+       "2.12.3 (for Java 7)"
+      ]
+     },
+     "passed": true,
+     "excerpt": "CVE-2021-45046 Summary Thread Context Lookup is vulnerable to remote code execution in certain configurations CVSS 3.x Score & Vector 9.0 CRITICAL (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H) Components affected log4j-core Versions affected [2.0-beta9, 2.3.1) ∪ [2.4, 2.12.3) ∪ [2.13.0, 2.16.0) Versions fixed 2.3.1 (for Java 6), 2.12.3 (for Java 7), and 2.16.0 (for Java 8 and later) Description It was found that the fix to address CVE-2021-44228 in Log4j 2.15.0 was incomplete in certain non-default configurations. When the logging configuration uses a non-default Pattern Layout with a Thread "
+    }
+   ],
+   "mismatches": {}
+  },
+  {
+   "case": "SIL-009",
+   "identifier": "GHSA-2792-x8v5-77wp",
+   "status": "not_observed",
+   "register_claim": "GitHub unreviewed advisory carries a LOW label beside an older 9.8 CVSS vector",
+   "detail": "Representation not retrieved in this run"
+  },
+  {
+   "case": "SIL-004",
+   "identifier": "GHSA-7rjr-3q55-vv33",
+   "channel": "github-api",
+   "register_claim": "The reviewed GitHub advisory identifies 2.12.2 as the Java 7 fixed release for CVE-2021-45046",
+   "status": "not_observed",
+   "detail": "No github-api representation retrieved in this run"
+  },
+  {
+   "case": "SIL-010",
+   "identifier": "CVE-2026-48710",
+   "channel": "epss-api",
+   "captures": [
+    "46f6844a131ae4ad700863f9f8b159fa19741dc018140d6dd5b0d8a207bf4cf4",
+    "b30d0aa92fd3b2de08d9faea56e79b6d8bf7529038b7068479031f7af1447f08"
+   ],
+   "status": "confirmed",
+   "register_claim": "EPSS rose from 0.02099 to 0.70288; the PR #19 fixtures carry these values without original observation dates",
+   "observed_dates": {
+    "0.02099": [
+     "2026-08-29",
+     "2026-08-30",
+     "2026-08-31",
+     "2026-09-01",
+     "2026-09-02"
+    ],
+    "0.70288": [
+     "2026-10-25",
+     "2026-10-26",
+     "2026-10-27",
+     "2026-10-28",
+     "2026-10-29",
+     "2026-10-30"
+    ]
+   },
+   "series_window": [
+    "2026-08-29",
+    "2026-10-30"
+   ],
+   "windows_requested": [
+    "2026-10-30",
+    "2026-09-29"
+   ],
+   "value_changes": [
+    [
+     "2026-09-03",
+     "0.11042000"
+    ],
+    [
+     "2026-09-04",
+     "0.36257000"
+    ],
+    [
+     "2026-09-24",
+     "0.07056000"
+    ],
+    [
+     "2026-10-25",
+     "0.70288000"
+    ]
+   ],
+   "mismatches": {},
+   "observations": [
+    "obs:f5d6f55850a6622c5e3a00db32c73287",
+    "obs:5e30cba07222fa1bb6be46be74cdc5ec",
+    "obs:135a109adf092cef4af94032059918ed",
+    "obs:90792e3019079726bc2e961790940e7c",
+    "obs:a0abe6e8a21f2e65a1bf3b69c23556da",
+    "obs:e4213c78b0c109f4f3b9e696840d41d2",
+    "obs:90b91b02537aa3d705b47e1b5d6b5aad",
+    "obs:cd5c2c3bcee3a638ad712092f2e2f8bd"
+   ],
+   "source_note": "CVE identifier taken from dossier v1.7 (chapter 6); the v3.0 register does not name it"
+  },
+  {
+   "case": "SIL-003",
+   "identifier": "CVE-2021-43795",
+   "channel": "nvd-api",
+   "register_claim": "NVD lists Armeria versions before 1.13.4 without a lower bound",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-43795",
+   "capture": "7f7ed6b6fb7b2867fe644a866c677553cf53b9a3b9642856307ad905869e50f5",
+   "version_at": "2026-06-17T04:11:27.303000+00:00",
+   "status": "confirmed",
+   "checks": [
+    {
+     "predicate": "expect_entry",
+     "field": "cpe_ranges",
+     "parts": [
+      "linecorp:armeria",
+      "null,null,null,\"1.13.4\""
+     ],
+     "passed": true,
+     "excerpt": "[\"cpe:2.3:a:linecorp:armeria:*:*:*:*:*:*:*:*\",null,null,null,\"1.13.4\",true]"
+    }
+   ],
+   "mismatches": {}
+  },
+  {
+   "case": "SIL-004",
+   "identifier": "CVE-2021-45046",
+   "channel": "nvd-api",
+   "register_claim": "NVD identifies 2.12.2 as a fixed-release boundary for CVE-2021-45046",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-45046",
+   "capture": "f2572211d8f9c666ed4492bce0feddcb2d962ec319e33c741678856ba6fc11aa",
+   "version_at": "2026-06-17T04:13:05.570000+00:00",
+   "status": "confirmed",
+   "checks": [
+    {
+     "predicate": "expect_entry",
+     "field": "cpe_ranges",
+     "parts": [
+      "apache:log4j",
+      "\"2.12.2\""
+     ],
+     "passed": true,
+     "excerpt": "[\"cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*\",\"2.0.1\",null,null,\"2.12.2\",true]"
+    }
+   ],
+   "mismatches": {}
+  },
+  {
+   "case": "SIL-007",
+   "identifier": "CVE-2026-7210",
+   "channel": "nvd-history",
+   "register_claim": "NVD recorded a CPE configuration change for CVE-2026-7210 on 27 July 2026 at 17:35:08.880 UTC",
+   "url": "https://services.nvd.nist.gov/rest/json/cvehistory/2.0?cveId=CVE-2026-7210",
+   "capture": "317922e08795c7f890a69307c77e1da2edef7606b04a4a243923bcbeac805171",
+   "status": "confirmed",
+   "checks": [
+    {
+     "predicate": "expect_entry",
+     "field": "events",
+     "parts": [
+      "2026-07-27T17:35:08.88",
+      "CPE Configuration"
+     ],
+     "passed": true,
+     "excerpt": "{\"created\":\"2026-07-27T17:35:08.880000+00:00\",\"event\":\"Modified Analysis\",\"source\":\"nvd@nist.gov\",\"types\":[\"CPE Configuration\"]}"
+    }
+   ],
+   "mismatches": {}
+  }
+ ],
+ "tracked_identifiers": 117,
+ "parties": 28,
+ "claims": 41,
+ "trace": [
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-advisories",
+   "query": "type:reviewed updated>=2026-11-21 sort:updated",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:075fec7c7b674fb7bd51a11e5f842e79",
+   "status": "rate_limited",
+   "hits": 0,
+   "capture": null,
+   "purpose": "listing"
+  },
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-advisory-repo",
+   "query": "repo:github/advisory-database modified advisory files since 2026-12-14",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:2d582c246c484317b1606f2b2baca7dd",
+   "status": "rate_limited",
+   "hits": 0,
+   "capture": null,
+   "purpose": "repo-changes"
+  },
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-issues",
+   "query": "\"database not updated\" GHSA",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:072d5c4fdac84594aa068fbb6f3be1ff",
+   "status": "observed",
+   "hits": 2,
+   "capture": "f8f51878b9678a0598fc83381e4d9d8e0f5cb1463b207b0a2a2ae3e0375c48ee",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-issues",
+   "query": "\"false positive\" CVE",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:bc5d72d664be4cd597e8df477b86e781",
+   "status": "observed",
+   "hits": 5,
+   "capture": "03f4d34365d91f201ee4fb3f8824d759a4798c9f6b4e3cb71e0a540bdfdff3f3",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-issues",
+   "query": "\"severity mismatch\" CVE",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:29558771905d4665a916a81437268e92",
+   "status": "observed",
+   "hits": 5,
+   "capture": "acd9ec0c6729e83a086a490041800e0aa402a315f92df587697699b615f9efb0",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 1,
+   "task": "search",
+   "provider": "github-issues",
+   "query": "\"wrong version range\" GHSA",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:d1986b2bcccc46a8b4922b6cc5577a6d",
+   "status": "observed",
+   "hits": 5,
+   "capture": "9ab7d9358120af763c358f3c30a8cd0e5635865f820fb0990946bac8646f3f1b",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 1,
+   "task": "document",
+   "target": "https://logging.apache.org/security.html",
+   "status": "partial",
+   "attempt": "document-attempt:85022d4d099c4bb9addd6c656f3b5838",
+   "reason": "reproduction SIL-004"
+  },
+  {
+   "round": 1,
+   "task": "lookup",
+   "route": "epss-date",
+   "target": "CVE-2026-48710@2026-10-30",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:bc76d981dd2a46aeac15723ac9e63dcd",
+   "status": "observed",
+   "observations": 4,
+   "capture": "b30d0aa92fd3b2de08d9faea56e79b6d8bf7529038b7068479031f7af1447f08",
+   "reason": "reproduction SIL-010"
+  },
+  {
+   "round": 1,
+   "task": "lookup",
+   "route": "epss-date",
+   "target": "CVE-2026-48710@2026-09-29",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:77e8cba7c6d744db8adb6c3cb93015bd",
+   "status": "observed",
+   "observations": 4,
+   "capture": "46f6844a131ae4ad700863f9f8b159fa19741dc018140d6dd5b0d8a207bf4cf4",
+   "reason": "reproduction SIL-010: value not in window"
+  },
+  {
+   "round": 1,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2021-43795",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:6d751a2c6cc245379966637c5a7bb591",
+   "status": "observed",
+   "observations": 7,
+   "capture": "7f7ed6b6fb7b2867fe644a866c677553cf53b9a3b9642856307ad905869e50f5",
+   "reason": "reproduction SIL-003"
+  },
+  {
+   "round": 1,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2021-45046",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:d0c2c1a6312b4908ac9cf5f988f0f20d",
+   "status": "observed",
+   "observations": 9,
+   "capture": "f2572211d8f9c666ed4492bce0feddcb2d962ec319e33c741678856ba6fc11aa",
+   "reason": "reproduction SIL-004"
+  },
+  {
+   "round": 1,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-7210",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:340678617c644ba3900e4e4257ec7a0f",
+   "status": "observed",
+   "observations": 16,
+   "capture": "317922e08795c7f890a69307c77e1da2edef7606b04a4a243923bcbeac805171",
+   "reason": "reproduction SIL-007"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123885",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:a787fd9c78094d57b80311a82a39b284",
+   "status": "observed",
+   "observations": 7,
+   "capture": "a82d3bd15d603808b01355b04654317c499592a0210f7e63ae0102233b395ca8",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-13341",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:038f4e38561e4149bba4c44ac4936bf4",
+   "status": "observed",
+   "observations": 7,
+   "capture": "d851073a913f8ae502a119f2d9b7b4da39b490d9a135f441bb85657ef2a58d6d",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-136535",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:05513f0dbb4f43edb6fef59d2a9133d7",
+   "status": "observed",
+   "observations": 7,
+   "capture": "2530e578eee8eaee295099ad2565e87cf8251b9978bc3395668b0c48940a12d4",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-138167",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:a9d857675fce45c6969e3de863ba16a9",
+   "status": "observed",
+   "observations": 9,
+   "capture": "b2a9ebb236cfaa1f4ce2e14f6542acb0d82a46e994c627a9c1ad0974c2c191e9",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-140425",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:54f5579bb9bf4894a307eeff5424a9ce",
+   "status": "observed",
+   "observations": 8,
+   "capture": "3ef24b6c59553b9e9ed8493a48639f55346974a6dad22a726731b3a5e69373b3",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-144411",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:57f433638e4748e2b5b895bf38256f0b",
+   "status": "observed",
+   "observations": 7,
+   "capture": "ba4cfb67b0c3a989a18586ca319eba4aa708244642a83e7fa828bece835d15ca",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-144435",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:0d41caffd1d44308b254adf988b61380",
+   "status": "observed",
+   "observations": 8,
+   "capture": "863e55c37e8ce72233cf8e32bcb6bc03dfa5d6e286b2065126498a599f5c469c",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-145077",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:5da54755c91448d98076b6eab05b5325",
+   "status": "observed",
+   "observations": 8,
+   "capture": "cfe78324c13c11fef25e371b89028bbc594f26b27a53416849a9e2743f942abf",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-145672",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:467526616dc44e4aa7cc174262a9e123",
+   "status": "observed",
+   "observations": 8,
+   "capture": "c9adc0c18e94250646a48cd8dceb95a50e5f73033a3236bf3fffc8b0cf26ffbf",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-145717",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:554484e8fc84403ebff1bf8519ecd057",
+   "status": "observed",
+   "observations": 8,
+   "capture": "d174d8066b1e66fd57e4dfac8b3ebb8b110f36011a5fd62c61f262dfd9fbad7a",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-43284",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:9f715fcc18c44e73ba7a39f038740c84",
+   "status": "observed",
+   "observations": 7,
+   "capture": "9e7e96c835b1e1d710805cd4ca679e78fbe18afaa5088783c1337de4dc075dde",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-47378",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:8be3f795b6954e838046e26e60cfcda7",
+   "status": "observed",
+   "observations": 7,
+   "capture": "9e18ca111e31dc3fd3c92e927dd7d1f2e80d69b43a07108578442d01fb2044df",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-123885",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:bbeeed098fa646aaa19df145746a2c65",
+   "status": "observed",
+   "observations": 7,
+   "capture": "65e4f76a7f1a670b006238d6fd87247e92a843e42b82d4756a4df8b30f4a2f47",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-13341",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:ea4c7b1ca4fb48e6aabdc518fe2d3fe7",
+   "status": "observed",
+   "observations": 7,
+   "capture": "8d04c14e490f634131f4b73610b519be1d09dadb1a26a4b18ed8da998881cb1e",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-136535",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:442143117b5649c98128d6f650fb0052",
+   "status": "observed",
+   "observations": 5,
+   "capture": "fb5d5b4262417fc048a067eb80d10437d200ce9b13a8458096c7c0569385f669",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-138167",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:ee5f37b24ac54c7792489b4a83bf6c6a",
+   "status": "observed",
+   "observations": 9,
+   "capture": "9be9bcb97e336234c69b4414668b91e79de9ae8522fd09d5dd7228f2930558a9",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-140425",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:c9f37ac9e25a437e8a9496da04f3adc4",
+   "status": "observed",
+   "observations": 9,
+   "capture": "216c219d895244f8daba178727f68774744d769d5d47311b744ab73017935bbf",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-144411",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:87c4e5ce0eaa44629743dd16058c871b",
+   "status": "observed",
+   "observations": 7,
+   "capture": "3fb3d20af3b1cceb7365cf59eb7a7cc0cfa21472490430190703dde6d5e5e6a7",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-144435",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:211438a0d4f647a59fd2d2d0cbde82c2",
+   "status": "observed",
+   "observations": 9,
+   "capture": "2b017d5a9ea443d2468300af8d9d61d250144f156d6755db51eb49d3305ae8f1",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 2,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-145077",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:281ded47aa0149d7b180c0b1cc702e91",
+   "status": "observed",
+   "observations": 9,
+   "capture": "3021a9083e7a5f4d759437074ab7ec4617d6970bedca38b51f5a3ae37d793f04",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-145672",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:70a845b97db2488e82b8bdb01d88fe56",
+   "status": "observed",
+   "observations": 9,
+   "capture": "102c203aa00274788fdfa72b8efc135e8d78a59788dcb72a1bc92572906c615a",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-145717",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:e85d446b8ff1453ebabdd59141a858fa",
+   "status": "observed",
+   "observations": 9,
+   "capture": "20e248d0708ef71c74fc44436ddfa403d9cb659484a122f3aff26af57b07c870",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-43284",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:02f3860e393d4bebad54e6af910c572f",
+   "status": "observed",
+   "observations": 7,
+   "capture": "9e8d2ffd07c440a04a66b7a94b503212c48d4a45085e82c667e8cec540ebc6e9",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd",
+   "target": "CVE-2026-47378",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:9f7a9c1ae06e45af98b3010ca305df17",
+   "status": "observed",
+   "observations": 7,
+   "capture": "cb017c506188aad0b6a57f4ccc1fb44784893ca2f41c72a0d3dc90b9716c6f3e",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-123885",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:436e50dfe80b436ca7a86047a1a1682c",
+   "status": "observed",
+   "observations": 3,
+   "capture": "b8571500cb6bb73d45e989118aefb8c3789e56c8d24c8f3a5d980a557fdb4bcb",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-13341",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:72867af9f8b749188b2279978fe2e5e4",
+   "status": "observed",
+   "observations": 3,
+   "capture": "754b70045ff10254b766bd01fe2ef30851cb29e326b6c37af460b528ea9dd63f",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-136535",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:a0f88e42b1ea4ba2b530357d253d7001",
+   "status": "observed",
+   "observations": 3,
+   "capture": "83c18a1c98cc90c5011c0888006543b705a20279ef73ed1d0ebe9b24f277cf10",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-138167",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:2bc2717718ca478f9d1ac6f87797e7d2",
+   "status": "observed",
+   "observations": 2,
+   "capture": "8dbd6eab768d5e8fb732245b42e87530b957ca7347d0567e0e69af5e8c11df2f",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-140425",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:816377dca96343809fd3423b4edd6a8d",
+   "status": "observed",
+   "observations": 2,
+   "capture": "a74b0dd6e2b339e88b1a5677c219bf9c93e076fbe9a5f50650873258c11b42b9",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-144411",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:1e256d24854a499e8ffe085de0f7e1cc",
+   "status": "observed",
+   "observations": 2,
+   "capture": "1bcff88fcc8f0226dd7e227ed98de8525ac97db32b1413ece51a0fb61cf8a9c6",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-144435",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:b356e02319c14e4fa6ef864aa45218b4",
+   "status": "observed",
+   "observations": 8,
+   "capture": "4307954d7ed5f64ad2cad3f607a18a4ad3601b1a41b2eafb3cb271b0469b68c6",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-145077",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:f2c842a678a64d57925373c1a1bdab48",
+   "status": "observed",
+   "observations": 2,
+   "capture": "2590e9503240e9075cf983e125431c3d9257c42303b3468e46ee77e2c2bbb6a7",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-145672",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:2f766f8087bd46b2b3b66ada32d62a91",
+   "status": "observed",
+   "observations": 2,
+   "capture": "6a3e1810cf5ba23abd64f7241cb2733448906b776de919555dbdec2babe57fa0",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-145717",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:69b085580c224857aef684f0ed5c71b9",
+   "status": "observed",
+   "observations": 9,
+   "capture": "32920ecce6c22627946be862ba779a40b3fcb837ff1ba9f74a106834e7f32e66",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-43284",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:11b82349c1744e33b7892978d4b4571b",
+   "status": "observed",
+   "observations": 26,
+   "capture": "87d700864f9f27506b2da8d4d05356fe28a5597de6dc7eece423afd4a2e0ab1e",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "lookup",
+   "route": "nvd-history",
+   "target": "CVE-2026-47378",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:a7ee54578e6e4f0e907d03d749685c0e",
+   "status": "observed",
+   "observations": 2,
+   "capture": "bf24363a27a0533c9fdb2ba2b3677122f9791b476d10bceff7a186abd6bb8c43",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 3,
+   "task": "search",
+   "provider": "github-commits",
+   "query": "CVE-2026-123885",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:bdd8f1040ce941cbbb363c09bbd29d9b",
+   "status": "observed",
+   "hits": 5,
+   "capture": "b83a614cfd5c43da2a458304bf572d8aa25cb9861a8038bbf16f297a6733b204",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 3,
+   "task": "search",
+   "provider": "github-commits",
+   "query": "CVE-2026-13341",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:cd09b4fbd0414d7e8694bb8ac94f2a7a",
+   "status": "observed",
+   "hits": 5,
+   "capture": "6afeadea83230ad1cd2e543852371a44e39e26f89fc532785253fb7b8562685a",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 3,
+   "task": "search",
+   "provider": "github-commits",
+   "query": "CVE-2026-136535",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:604ee4a0c65e4be1a4cafc344a6f9f9c",
+   "status": "observed",
+   "hits": 5,
+   "capture": "743b338e98e7521729bf23ffa1cf8108dd0b032759386e1f3e161019e59483d0",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 3,
+   "task": "search",
+   "provider": "github-commits",
+   "query": "CVE-2026-138167",
+   "basis": [
+    "run"
+   ],
+   "gap": null,
+   "search": "search:63f916bde0264d33a9698da07126f214",
+   "status": "observed",
+   "hits": 5,
+   "capture": "0134352bc171b8f2a4e1010aeaf9e710f09880f60bbeffbbb2d40b5704c1a55e",
+   "purpose": "follow-up"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-122263",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:f0e01b5c9d7b4aa490423cf3dffd9471",
+   "status": "observed",
+   "observations": 7,
+   "capture": "32231f7318c7d7198859cff6f6c9877e007a6908baa5958dd642f091d2dc567e",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123908",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:b811c54f76d0414cbb291e30ee03b223",
+   "status": "observed",
+   "observations": 7,
+   "capture": "a496599a7f40ad5dc027cf990cd80868748fd79fda62229205c2e5fc01f7279d",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123910",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:9c16b26900984615af591efbc09c6924",
+   "status": "observed",
+   "observations": 7,
+   "capture": "54079da1e86b311d6d8506342afdc0f03086ebf425159eb65558fd27be3afe99",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123911",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:29bb80b2fe9846b09537085240a576e8",
+   "status": "observed",
+   "observations": 7,
+   "capture": "69f697fa8fbe9d33b7c793869b2f0f29380c2c4f64bbea71d2a5f8e58bb2dc47",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123912",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:0f45a81904d64470a4b4fd3e47e29e14",
+   "status": "observed",
+   "observations": 7,
+   "capture": "6606336b5c074fb4f2e5a7a5bc136edd588a9d05c6efca70861c470b92901464",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123913",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:3030676d556d49fa94d464172adbc707",
+   "status": "observed",
+   "observations": 7,
+   "capture": "6c28b6e0b0688d467aef029661a1e5e8685483e21e86fa8ca2113d929a9cb513",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123914",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:e76a7568af864763bbf38dd26b095b36",
+   "status": "observed",
+   "observations": 7,
+   "capture": "128a67c7bc7d9240ff309d28e35249f926c3ff6aa3601a22f536785ae3b3115a",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123915",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:ad9390f25fd54e418a7c3f8059c1d0f7",
+   "status": "observed",
+   "observations": 7,
+   "capture": "3c9f8baa1f4b284c78fa9db524eed6daeabacd1351f04b00d787060bd1a9d039",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123919",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:c0fc61f76c7840f4a62d9d2f1d6bb40f",
+   "status": "observed",
+   "observations": 7,
+   "capture": "ab350c414b7853ccf14bbd827afafacf52298a8d889cc3281b3170c0b4acda4d",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123920",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:fbcb983d054149a0bc474444cfc8b1f4",
+   "status": "observed",
+   "observations": 7,
+   "capture": "943640578ac037b2da7116122ff6528cf7a4cad08a89e45afb4a94c5e598e50b",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-123921",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:1cb60dffa1794d20a99449876b9376f5",
+   "status": "observed",
+   "observations": 7,
+   "capture": "641694ab580593550e2d87440290f903ff11d908df29c9c15acb7894031732f5",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-125088",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:df5af9abe5524f3aba54b8817ebf025a",
+   "status": "observed",
+   "observations": 7,
+   "capture": "cab8c04604e0e070649da0e2802232bf406a9f9622ad7771bbd7fac7735854b5",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-125160",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:21df0e93394b410998f91032f4210ba6",
+   "status": "observed",
+   "observations": 7,
+   "capture": "ea441ae61b0f8b35137df1e8436d396d32cdd631cdf4831135b0daf81c6ed001",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-127238",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:f75f467daa794eada61f34efdd969976",
+   "status": "observed",
+   "observations": 7,
+   "capture": "bfe4ce5d8c9546f9496412d2235898303d518c47e8240629f07f40e1be9a3d1d",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133728",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:5c2d2df69a7f4aeeb1fd495d0878c025",
+   "status": "observed",
+   "observations": 7,
+   "capture": "d9b8516a3f0d588444c2dc4df32ddfe6037b598881db466983f8db341ab0caef",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133971",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:3969b5060f2b4c209d173bb4fc4352f2",
+   "status": "observed",
+   "observations": 7,
+   "capture": "055565db1d83da2516280cab9e1f84949b3e1f50209ccdb8c137147d39620da5",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133972",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:ce7b6f85ae944ddfa9b8d0dab6bc2c6f",
+   "status": "observed",
+   "observations": 7,
+   "capture": "5478ef43386aaed4ab2bf87928d0addb4737f2b7f07efdad4afec57485c3f086",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133973",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:883f42be1f164e83b06efded6f41d329",
+   "status": "observed",
+   "observations": 7,
+   "capture": "e9e2cb684b8c0f3e075ec4bf2f9c963a217e8a720e4d41b29f5b7efb48d40fa0",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133974",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:371dd2ece95f44c4aee6b6c6ae6453ca",
+   "status": "observed",
+   "observations": 7,
+   "capture": "2778afe2c346b37a7da8cb7c79a5144a87fd978d8b50efc93f2fcbdfa4523e7c",
+   "reason": "fixed iteration"
+  },
+  {
+   "round": 4,
+   "task": "lookup",
+   "route": "cve",
+   "target": "CVE-2026-133975",
+   "gap": null,
+   "seed": null,
+   "attempt": "attempt:010c73a09f0040c8987274159e986568",
+   "status": "observed",
+   "observations": 7,
+   "capture": "6fbf76f80c57d2dd560f6b9dfcf6bf5f502675b7ed295281a51304e17a95a914",
+   "reason": "fixed iteration"
+  }
+ ],
+ "agenda": [
+  {
+   "round": 1,
+   "executed": [
+    {
+     "kind": "search",
+     "provider": "github-advisories",
+     "query": "type:reviewed updated>=2026-11-21 sort:updated",
+     "reason": "recent API updates (may be non-substantive)",
+     "priority": 0,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-advisory-repo",
+     "query": "repo:github/advisory-database modified advisory files since 2026-12-14",
+     "reason": "revisions of existing records in the publisher's history",
+     "priority": 0,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-issues",
+     "query": "\"database not updated\" GHSA",
+     "reason": "model-derived exploration of N09",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-issues",
+     "query": "\"false positive\" CVE",
+     "reason": "model-derived exploration of N10",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-issues",
+     "query": "\"severity mismatch\" CVE",
+     "reason": "model-derived exploration of N08",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-issues",
+     "query": "\"wrong version range\" GHSA",
+     "reason": "model-derived exploration of N07",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "document",
+     "url": "https://logging.apache.org/security.html",
+     "reason": "reproduction SIL-004",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "advisory",
+     "target": "GHSA-2792-x8v5-77wp",
+     "reason": "reproduction SIL-009",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "advisory",
+     "target": "GHSA-7rjr-3q55-vv33",
+     "reason": "reproduction SIL-004",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "epss-date",
+     "target": "CVE-2026-48710@2026-10-30",
+     "reason": "reproduction SIL-010",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2021-43795",
+     "reason": "reproduction SIL-003",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2021-45046",
+     "reason": "reproduction SIL-004",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-7210",
+     "reason": "reproduction SIL-007",
+     "priority": 2,
+     "status": "executed"
+    }
+   ],
+   "deferred": [],
+   "new_observations": 40
+  },
+  {
+   "round": 2,
+   "executed": [
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    }
+   ],
+   "deferred": [
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3644-q5cj-c5c7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3924-r96c-gp9w",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-4w6r-5c2j-qf5f",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-7767-3m3w-2p44",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-mpqq-3cc5-fgh2",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-p4f5-76q4-ffq7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-rfgr-cjwv-66j6",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    }
+   ],
+   "new_observations": 153
+  },
+  {
+   "round": 3,
+   "executed": [
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123885",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-13341",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136535",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "executed"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138167",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "executed"
+    }
+   ],
+   "deferred": [
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3644-q5cj-c5c7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3924-r96c-gp9w",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-4w6r-5c2j-qf5f",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-7767-3m3w-2p44",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-mpqq-3cc5-fgh2",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-p4f5-76q4-ffq7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-rfgr-cjwv-66j6",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    }
+   ],
+   "new_observations": 218
+  },
+  {
+   "round": 4,
+   "executed": [
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-122263",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123908",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123911",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123912",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123913",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123914",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123915",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123919",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123920",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-123921",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-125088",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-125160",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-127238",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133728",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133971",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133972",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133973",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133974",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133975",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "executed"
+    }
+   ],
+   "deferred": [
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133976",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133978",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-133979",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-135412",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136155",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136156",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136158",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136421",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136422",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136423",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136424",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136434",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136437",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136438",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136440",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136441",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136534",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136870",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136874",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-136945",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-137309",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138107",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138108",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138109",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138110",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138111",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138112",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138113",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138165",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138166",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138168",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138169",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138170",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138199",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138200",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138201",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138202",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138203",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138205",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138206",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138207",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138208",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138209",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138210",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138211",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138212",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138213",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138214",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138215",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138216",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138217",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138218",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138340",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138345",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-138346",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-140052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-140097",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-142748",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-145523",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-146640",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-148804",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-149027",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-151157",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-18407",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-28333",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-37004",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-43499",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-50656",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-52910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-5418",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-61500",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-66052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-80268",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-80448",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-80449",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "cve",
+     "target": "CVE-2026-9198",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-122263",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123908",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123911",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123912",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123913",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123914",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123915",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123919",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123920",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-123921",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-125088",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-125160",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-127238",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133728",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133971",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133972",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133973",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133974",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133975",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133976",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133978",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-133979",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-135412",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136155",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136156",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136158",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136421",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136422",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136423",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136424",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136434",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136437",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136438",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136440",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136441",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136534",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136870",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136874",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-136945",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-137309",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138107",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138108",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138109",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138110",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138111",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138112",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138113",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138165",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138166",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138168",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138169",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138170",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138199",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138200",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138201",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138202",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138203",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138205",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138206",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138207",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138208",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138209",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138210",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138211",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138212",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138213",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138214",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138215",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138216",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138217",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138218",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138340",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138345",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-138346",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-140052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-140097",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-142748",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-145523",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-146640",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-148804",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-149027",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-151157",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-18407",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-28333",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-37004",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-43499",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-50656",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-52910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-5418",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-61500",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-66052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-80268",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-80448",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-80449",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd",
+     "target": "CVE-2026-9198",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-122263",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123908",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123911",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123912",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123913",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123914",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123915",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123919",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123920",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-123921",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-125088",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-125160",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-127238",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133728",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133971",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133972",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133973",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133974",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133975",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133976",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133978",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-133979",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-135412",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136155",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136156",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136158",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136421",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136422",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136423",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136424",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136425",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136434",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136437",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136438",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136440",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136441",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136534",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136870",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136874",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-136945",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-137309",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138107",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138108",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138109",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138110",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138111",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138112",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138113",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138165",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138166",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138168",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138169",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138170",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138199",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138200",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138201",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138202",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138203",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138205",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138206",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138207",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138208",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138209",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138210",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138211",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138212",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138213",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138214",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138215",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138216",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138217",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138218",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138340",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138341",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138345",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-138346",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-140052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-140097",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-142748",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-145523",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-146640",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-148804",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-149027",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-151157",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-18407",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-28333",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-37004",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-43499",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-50656",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-52910",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-5418",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-61500",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-66052",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-80268",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-80448",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-80449",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "lookup",
+     "route": "nvd-history",
+     "target": "CVE-2026-9198",
+     "reason": "fixed iteration",
+     "priority": 1,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-122263",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123908",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123910",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123911",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123912",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123913",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123914",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123915",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123919",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123920",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-123921",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-125088",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-125160",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-127238",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133728",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133971",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133972",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133973",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133974",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133975",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133976",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133978",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-133979",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-135412",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136155",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136156",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136158",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136421",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136422",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136423",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136424",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136425",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136434",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136437",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136438",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136440",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136441",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136534",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136870",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136874",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-136945",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-137309",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138107",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138108",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138109",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138110",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138111",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138112",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138113",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138165",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138166",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138168",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138169",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138170",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138199",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138200",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138201",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138202",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138203",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138205",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138206",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138207",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138208",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138209",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138210",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138211",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138212",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138213",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138214",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138215",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138216",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138217",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138218",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138340",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138341",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138345",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-138346",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-140052",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-140097",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-140425",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-142748",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144411",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-144435",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145077",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145523",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145672",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-145717",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-146640",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-148804",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-149027",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-151157",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-18407",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-28333",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-37004",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-43284",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-43499",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-47378",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-50656",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-52910",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-5418",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-61500",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-66052",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-80268",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-80448",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-80449",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "CVE-2026-9198",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3644-q5cj-c5c7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-3924-r96c-gp9w",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-4w6r-5c2j-qf5f",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-7767-3m3w-2p44",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-mpqq-3cc5-fgh2",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-p4f5-76q4-ffq7",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    },
+    {
+     "kind": "search",
+     "provider": "github-commits",
+     "query": "GHSA-rfgr-cjwv-66j6",
+     "reason": "fixed iteration",
+     "priority": 2,
+     "status": "budget_deferred"
+    }
+   ],
+   "new_observations": 140
+  }
+ ],
+ "model": [],
+ "interrupted": [],
+ "carry": {
+  "previous": null,
+  "out_entries": 0,
+  "reassessed": {}
+ },
+ "notes_arm_notes": [
+  "Looked at type:reviewed updated>=2026-11-21 sort:updated",
+  "Looked at repo:github/advisory-database modified advisory files since 2026-12-14",
+  "Looked at \"database not updated\" GHSA",
+  "Looked at \"false positive\" CVE",
+  "Looked at \"severity mismatch\" CVE",
+  "Looked at \"wrong version range\" GHSA",
+  "Looked at None",
+  "Looked at GHSA-2792-x8v5-77wp",
+  "Looked at GHSA-7rjr-3q55-vv33",
+  "Looked at CVE-2026-48710@2026-10-30",
+  "Looked at CVE-2021-43795",
+  "Looked at CVE-2021-45046",
+  "Looked at CVE-2026-7210",
+  "Looked at CVE-2026-123885",
+  "Looked at CVE-2026-13341",
+  "Looked at CVE-2026-136535",
+  "Looked at CVE-2026-138167",
+  "Looked at CVE-2026-140425",
+  "Looked at CVE-2026-144411",
+  "Looked at CVE-2026-144435",
+  "Looked at CVE-2026-145077",
+  "Looked at CVE-2026-145672",
+  "Looked at CVE-2026-145717",
+  "Looked at CVE-2026-43284",
+  "Looked at CVE-2026-47378",
+  "Looked at CVE-2026-123885",
+  "Looked at CVE-2026-13341",
+  "Looked at CVE-2026-136535",
+  "Looked at CVE-2026-138167",
+  "Looked at CVE-2026-140425",
+  "Looked at CVE-2026-144411",
+  "Looked at CVE-2026-144435",
+  "Looked at CVE-2026-145077",
+  "Looked at CVE-2026-145672",
+  "Looked at CVE-2026-145717",
+  "Looked at CVE-2026-43284",
+  "Looked at CVE-2026-47378",
+  "Looked at CVE-2026-123885",
+  "Looked at CVE-2026-13341",
+  "Looked at CVE-2026-136535",
+  "Looked at CVE-2026-138167",
+  "Looked at CVE-2026-140425",
+  "Looked at CVE-2026-144411",
+  "Looked at CVE-2026-144435",
+  "Looked at CVE-2026-145077",
+  "Looked at CVE-2026-145672",
+  "Looked at CVE-2026-145717",
+  "Looked at CVE-2026-43284",
+  "Looked at CVE-2026-47378",
+  "Looked at CVE-2026-123885",
+  "Looked at CVE-2026-13341",
+  "Looked at CVE-2026-136535",
+  "Looked at CVE-2026-138167",
+  "Looked at CVE-2026-122263",
+  "Looked at CVE-2026-123908",
+  "Looked at CVE-2026-123910",
+  "Looked at CVE-2026-123911",
+  "Looked at CVE-2026-123912",
+  "Looked at CVE-2026-123913",
+  "Looked at CVE-2026-123914",
+  "Looked at CVE-2026-123915",
+  "Looked at CVE-2026-123919",
+  "Looked at CVE-2026-123920",
+  "Looked at CVE-2026-123921",
+  "Looked at CVE-2026-125088",
+  "Looked at CVE-2026-125160",
+  "Looked at CVE-2026-127238",
+  "Looked at CVE-2026-133728",
+  "Looked at CVE-2026-133971",
+  "Looked at CVE-2026-133972",
+  "Looked at CVE-2026-133973",
+  "Looked at CVE-2026-133974",
+  "Looked at CVE-2026-133975"
+ ],
+ "ledger": {
+  "head": {
+   "count": 949,
+   "digest": "50ec236dd52752c0173f64ed5ed65ad5de7ea115b56b99606f30f65415329ff7"
+  },
+  "event_counts": {
+   "run_started": 1,
+   "discovery_configured": 1,
+   "discovery_search_started": 10,
+   "discovery_search_finished": 10,
+   "source_candidate_reviewed": 30,
+   "source_registered": 81,
+   "document_attempt_started": 1,
+   "document_recorded": 1,
+   "document_attempt_finished": 1,
+   "attempt_started": 80,
+   "observation_recorded": 551,
+   "attempt_finished": 80,
+   "claim_recorded": 41,
+   "claim_linked": 42,
+   "discovery_source_linked": 19
+  },
+  "head_after_stop": {
+   "count": 950,
+   "digest": "fe9ce69ae9207e3654b4d7b61a2d6318b85b1dc4c5cd0dc86107489e81b9175d"
+  }
+ },
+ "captures": {
+  "manifest": "captures/manifest.json",
+  "requests": 71,
+  "hosts": {
+   "api.github.com": {
+    "rate_limited": 2,
+    "observed": 8
+   },
+   "api.first.org": {
+    "observed": 2
+   },
+   "services.nvd.nist.gov": {
+    "observed": 27
+   },
+   "cveawg.mitre.org": {
+    "observed": 32
+   }
+  }
+ }
+}
