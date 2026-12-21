@@ -1,0 +1,17 @@
+{
+  "dossier_version": "4.0",
+  "evidence_cutoff_utc": "2026-12-20",
+  "language": "en",
+  "pdf_pages": 12,
+  "pdf_embedded_file": "Security_Information_Loss_v4.0_EN.json",
+  "files": {
+    "Security_Information_Loss_v4.0_EN.pdf": {
+      "sha256": "8cb8b3842e6f818c6db50aedbbad953c058e0361bf8d0387ba857973554455f7",
+      "bytes": 120246
+    },
+    "Security_Information_Loss_v4.0_EN.json": {
+      "sha256": "ab7e53fbb7b6b69c87167a5d45336644a7db0aac9681422be82cb6c9c664b5d7",
+      "bytes": 30403
+    }
+  }
+}

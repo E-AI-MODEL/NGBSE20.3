@@ -8,12 +8,13 @@
 
 A domain-independent research instrument for finding, investigating and retaining gaps in knowledge.
 
-This private development workspace has a historical repository name, not a product version. Earlier implementations and the Shadowseed research record remain intact.
+This research workspace has a historical repository name, not a product version. Earlier implementations and the Shadowseed research record remain intact.
 
 - [Technisch ontwerp en bouwvolgorde: Gap as a Feature](docs/ARCHITECTURE.md)
 - [Plan van aanpak](docs/PLAN.md)
 - [Optional providers and credentials](docs/PROVIDERS.md)
 - [Local Evidence Ledger](docs/LEDGER.md)
+- [Security Information Loss: dossier and evidence](experiments/sil-reproduction/README.md)
 - [Deterministic Gap Engine](docs/GAPS.md)
 - [Seed Engine and BALLM proposal intake](docs/SEEDS.md)
 - [Bounded Research Loop and local snapshots](docs/RESEARCH.md)
