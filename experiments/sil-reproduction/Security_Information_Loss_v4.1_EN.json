@@ -3,7 +3,7 @@
   "dossier_version": "4.1",
   "title": "Security Information Loss",
   "language": "en",
-  "evidence_cutoff_utc": "2026-12-20",
+  "evidence_cutoff_utc": "2026-12-21",
   "edition_date": "2026-12-21",
   "scope": {
     "case_studies": 13,
@@ -279,7 +279,10 @@
         "SRC-KEV31-02",
         "SRC-KEV31-03",
         "SRC-KEV31-04",
-        "SRC-KEV31-05"
+        "SRC-KEV31-05",
+        "SRC-R50725104642-02",
+        "SRC-R50725104642-03",
+        "SRC-R50725104642-04"
       ],
       "pdf_page": 7
     },
@@ -472,7 +475,8 @@
         "SRC-J32",
         "SRC-J35",
         "SRC-R50692925698-07",
-        "SRC-R50695253679-07"
+        "SRC-R50695253679-07",
+        "SRC-R50725104642-05"
       ],
       "pdf_page": 7
     },
@@ -791,6 +795,13 @@
       "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/313ed46e7ee1fb6c353c1d571dc5227467b2ed5c/experiments/sil-reproduction/Security_Information_Loss_v3.1_EN.pdf",
       "role": "historical case evidence and source locators",
       "sha256": "87c4287fe11b555ada8eceaf3492d4307a4acff559c062b18a965b81a0ac139f"
+    },
+    {
+      "id": "NG12",
+      "label": "SIL pilot of 21 December 2026 · re-check report",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/e21dcca5efb2d0e6a69f1d67d16d1cb3a4e6d4c9/experiments/sil-reproduction/pilot/20261221T040143Z-ngbse/report.md",
+      "role": "re-checks added in 4.1 (GitHub Actions run 50725104642)",
+      "sha256": "0aec8e66bdc627a2d40f9e8dd7a60126ce455e8fd5660f1b934f684fa6cb9727"
     }
   ],
   "source_index": [
@@ -1205,6 +1216,22 @@
     {
       "id": "SRC-R50695253679-07",
       "record": "NG1"
+    },
+    {
+      "id": "SRC-R50725104642-02",
+      "record": "NG12"
+    },
+    {
+      "id": "SRC-R50725104642-03",
+      "record": "NG12"
+    },
+    {
+      "id": "SRC-R50725104642-04",
+      "record": "NG12"
+    },
+    {
+      "id": "SRC-R50725104642-05",
+      "record": "NG12"
     }
   ],
   "subtitle": "Tracing information loss from security advisories to the tools teams rely on",
@@ -1243,7 +1270,274 @@
     "sha256": "f9fda2a55096b6f52466b3ba843e2ea7b15dc5965e9b001f0ee80147a44d3374",
     "commit": "313ed46e7ee1fb6c353c1d571dc5227467b2ed5c",
     "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/313ed46e7ee1fb6c353c1d571dc5227467b2ed5c/experiments/sil-reproduction/Security-Information-Loss-evidence-v3.1.json",
-    "rule": "Every source ID in this file resolves in canonical_sources of this register."
+    "rule": "Every source ID in this file resolves in canonical_sources of this register, except the IDs in added_sources, which resolve in the verified CI archive named there."
+  },
+  "added_sources": {
+    "archive": {
+      "file": "v4.1-inputs/pilot-50725104642.tgz",
+      "sha256": "c073ea0b8be4abb74603c004ee1d2e6764166ab98d29b2e989ac011cfac32870",
+      "ci_run": 50725104642,
+      "ci_run_url": "https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/50725104642",
+      "job": 156526008142,
+      "merge_commit": "0c429c4adebbea91ba6ce4d11552d66a09af9683",
+      "reference_utc": "2026-12-21T04:01:43+00:00",
+      "origin": "Original sil-pilot tarball rebuilt from the job log with fetch_ci_pilot.py; printed and computed SHA-256 are equal.",
+      "verification": [
+        {
+          "run": "20261221T040143Z-ngbse",
+          "events": 7564,
+          "head_matches_result": true,
+          "captures": 230,
+          "bad_captures": []
+        },
+        {
+          "run": "20261221T040143Z-notes",
+          "events": 1925,
+          "head_matches_result": true,
+          "captures": 180,
+          "bad_captures": []
+        }
+      ],
+      "report": {
+        "file": "sil-pilot/20261221T040143Z-ngbse/report.md",
+        "sha256": "0aec8e66bdc627a2d40f9e8dd7a60126ce455e8fd5660f1b934f684fa6cb9727",
+        "url": "https://github.com/E-AI-MODEL/NGBSE20.3/blob/e21dcca5efb2d0e6a69f1d67d16d1cb3a4e6d4c9/experiments/sil-reproduction/pilot/20261221T040143Z-ngbse/report.md"
+      }
+    },
+    "rule": "Each source is a re-check row of this run with recheck_status confirmed. build_v4_1.py replays the archive and recomputes each row from its captured bytes before citing it; recomputed_from_captures holds the values it found. The review of these rows is a self-review of the pipeline's output.",
+    "sources": {
+      "SRC-R50725104642-02": {
+        "title": "CISA's KEV catalog changed the remediation due date of CVE-2026-86950 from 2026-10-02 to 2026-10-13 (mirror commit be330da6)",
+        "kind": "ci_recheck",
+        "case": "SIL-001",
+        "channel": "kev-commit",
+        "identifier": "CVE-2026-86950",
+        "recheck_status": "confirmed",
+        "checks": [
+          {
+            "side": "before",
+            "field": "due_date",
+            "expected": "2026-10-02",
+            "observed": "2026-10-02",
+            "passed": true
+          },
+          {
+            "side": "after",
+            "field": "due_date",
+            "expected": "2026-10-13",
+            "observed": "2026-10-13",
+            "passed": true
+          }
+        ],
+        "recomputed_from_captures": {
+          "commit": "be330da604b41a3b29c84b3f0a0122d6d2167417",
+          "parent": "62fee4f4c6c270f234debba8a62a5a32c57374e3",
+          "due_date_at_parent": "2026-10-02",
+          "due_date_at_commit": "2026-10-13"
+        },
+        "source_urls": [
+          "https://github.com/cisagov/kev-data/commit/be330da604b41a3b29c84b3f0a0122d6d2167417"
+        ],
+        "captures": [
+          {
+            "sha256": "b49fc5422131cfd0a8913033525df7408eed94c92765349df0049d5b1ba721e9",
+            "url": "https://raw.githubusercontent.com/cisagov/kev-data/62fee4f4c6c270f234debba8a62a5a32c57374e3/known_exploited_vulnerabilities.json",
+            "retrieved_at": "2026-12-21T04:02:20.060511+00:00"
+          },
+          {
+            "sha256": "fb1621beec7db19d99c1f919dede3d4cc01ad88acd16f79f1592929c4826dfee",
+            "url": "https://raw.githubusercontent.com/cisagov/kev-data/be330da604b41a3b29c84b3f0a0122d6d2167417/known_exploited_vulnerabilities.json",
+            "retrieved_at": "2026-12-21T04:02:20.301490+00:00"
+          }
+        ],
+        "ci_run": 50725104642,
+        "archive": "v4.1-inputs/pilot-50725104642.tgz",
+        "run_id": "20261221T040143Z-ngbse",
+        "reproduction_row": 2,
+        "record": "NG12"
+      },
+      "SRC-R50725104642-03": {
+        "title": "The earlier VulnRadar issue for CVE-2026-86950 is open and still shows the former due date 2026-10-02",
+        "kind": "ci_recheck",
+        "case": "SIL-001",
+        "channel": "github-issue",
+        "identifier": "RogoLabs/VulnRadar-Demo#251",
+        "recheck_status": "confirmed",
+        "checks": [
+          {
+            "side": "issue",
+            "field": "state",
+            "expected": "open",
+            "observed": "open",
+            "passed": true
+          },
+          {
+            "side": "issue",
+            "field": "dates",
+            "expected": {
+              "contains": [
+                "2026-10-02"
+              ],
+              "absent": [
+                "2026-10-13"
+              ]
+            },
+            "observed": [
+              "2026-10-02"
+            ],
+            "passed": true
+          },
+          {
+            "side": "issue",
+            "field": "ids",
+            "expected": {
+              "contains": [
+                "CVE-2026-86950"
+              ]
+            },
+            "observed": [
+              "CVE-2026-86950"
+            ],
+            "passed": true
+          }
+        ],
+        "recomputed_from_captures": {
+          "state": "open",
+          "cve_in_text": true,
+          "shows": "2026-10-02",
+          "absent": "2026-10-13",
+          "created_at": "2026-09-29T15:45:14Z"
+        },
+        "source_urls": [
+          "https://github.com/RogoLabs/VulnRadar-Demo/issues/251"
+        ],
+        "captures": [
+          {
+            "sha256": "f090e0776d40e75d283f057720a6d773677eab968456c78e0da0d455dfe99a96",
+            "url": "https://api.github.com/repos/RogoLabs/VulnRadar-Demo/issues/251",
+            "retrieved_at": "2026-12-21T04:02:20.691140+00:00"
+          }
+        ],
+        "ci_run": 50725104642,
+        "archive": "v4.1-inputs/pilot-50725104642.tgz",
+        "run_id": "20261221T040143Z-ngbse",
+        "reproduction_row": 3,
+        "record": "NG12"
+      },
+      "SRC-R50725104642-04": {
+        "title": "The second VulnRadar issue for CVE-2026-86950 is open and still shows the former due date 2026-10-02",
+        "kind": "ci_recheck",
+        "case": "SIL-001",
+        "channel": "github-issue",
+        "identifier": "silent1189/VulnRadar#42",
+        "recheck_status": "confirmed",
+        "checks": [
+          {
+            "side": "issue",
+            "field": "state",
+            "expected": "open",
+            "observed": "open",
+            "passed": true
+          },
+          {
+            "side": "issue",
+            "field": "dates",
+            "expected": {
+              "contains": [
+                "2026-10-02"
+              ],
+              "absent": [
+                "2026-10-13"
+              ]
+            },
+            "observed": [
+              "2026-10-02"
+            ],
+            "passed": true
+          },
+          {
+            "side": "issue",
+            "field": "ids",
+            "expected": {
+              "contains": [
+                "CVE-2026-86950"
+              ]
+            },
+            "observed": [
+              "CVE-2026-86950"
+            ],
+            "passed": true
+          }
+        ],
+        "recomputed_from_captures": {
+          "state": "open",
+          "cve_in_text": true,
+          "shows": "2026-10-02",
+          "absent": "2026-10-13",
+          "created_at": "2026-09-29T15:48:21Z"
+        },
+        "source_urls": [
+          "https://github.com/silent1189/VulnRadar/issues/42"
+        ],
+        "captures": [
+          {
+            "sha256": "80129795129746cc6b4b19f4c847061de2fd738c8b717e5ca8b03f96758d3f54",
+            "url": "https://api.github.com/repos/silent1189/VulnRadar/issues/42",
+            "retrieved_at": "2026-12-21T04:02:21.166311+00:00"
+          }
+        ],
+        "ci_run": 50725104642,
+        "archive": "v4.1-inputs/pilot-50725104642.tgz",
+        "run_id": "20261221T040143Z-ngbse",
+        "reproduction_row": 4,
+        "record": "NG12"
+      },
+      "SRC-R50725104642-05": {
+        "title": "The PSF CNA revised the CVE-2026-7210 record on 10 June 2026 at 18:57:50.682 UTC (cvelistV5 commit 0677d934)",
+        "kind": "ci_recheck",
+        "case": "SIL-007",
+        "channel": "cvelist-commit",
+        "identifier": "CVE-2026-7210",
+        "recheck_status": "confirmed",
+        "checks": [
+          {
+            "side": "after",
+            "field": "cna_updated_at",
+            "expected": "2026-06-10T18:57:50.682",
+            "observed": "2026-06-10T18:57:50.682000+00:00",
+            "passed": true
+          },
+          {
+            "side": "after",
+            "field": "assigner",
+            "expected": "PSF",
+            "observed": "PSF",
+            "passed": true
+          }
+        ],
+        "recomputed_from_captures": {
+          "commit": "0677d9347730c8a7b4470437a70fa67c8883488b",
+          "cve_id": "CVE-2026-7210",
+          "assigner": "PSF",
+          "cna_date_updated": "2026-06-10T18:57:50.682Z"
+        },
+        "source_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/0677d9347730c8a7b4470437a70fa67c8883488b/cves/2026/7xxx/CVE-2026-7210.json"
+        ],
+        "captures": [
+          {
+            "sha256": "5cf42845602da7cb0d7f7ccb5f7107f053338f28675fb42c1a6587be1763e699",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/0677d9347730c8a7b4470437a70fa67c8883488b/cves/2026/7xxx/CVE-2026-7210.json",
+            "retrieved_at": "2026-12-21T04:02:21.635716+00:00"
+          }
+        ],
+        "ci_run": 50725104642,
+        "archive": "v4.1-inputs/pilot-50725104642.tgz",
+        "run_id": "20261221T040143Z-ngbse",
+        "reproduction_row": 5,
+        "record": "NG12"
+      }
+    }
   },
   "source_notes": {
     "SRC-R50692925698-01": "In run 50692925698 the predicate only tested that 'CVE-2021-45046' and '2.12.3' occur somewhere on the page. The page bytes are identical in run 50695253679 (raw SHA-256 a5d4c7d73df97da272dbace268f7602fbda2c6960256126f558d07789fa8e3f6), where a section-bounded predicate matched '2.12.3 (for Java 7)' inside the CVE-2021-45046 section (SRC-R50695253679-01)."
@@ -1318,6 +1612,30 @@
       "where": "PDF fonts",
       "change": "All fonts are embedded: the code block uses DejaVu Sans Mono instead of Courier, and the unused Helvetica reference is removed.",
       "basis": "pdffonts on the 4.0 PDF."
+    },
+    {
+      "id": "C11",
+      "where": "SIL-001 source IDs (PDF pp. 6 and 7; JSON findings, source_index, added_sources)",
+      "change": "Adds SRC-R50725104642-02: CISA's kev-data commit be330da6 changes the remediation due date of CVE-2026-86950 from 2026-10-02 to 2026-10-13. Page 6 notes the re-check under stage 01.",
+      "basis": "Re-check row 2 of CI run 50725104642, recheck_status confirmed. The builder found both dates in the catalogue captured at the parent and at the commit (SHA-256 b49fc5422131cfd0…, fb1621beec7db19d…)."
+    },
+    {
+      "id": "C12",
+      "where": "SIL-001 source IDs (PDF pp. 6 and 7; JSON findings, source_index, added_sources)",
+      "change": "Adds SRC-R50725104642-03 and SRC-R50725104642-04: on 21 December 2026 both earlier issues, RogoLabs/VulnRadar-Demo#251 and silent1189/VulnRadar#42, were open and showed 2026-10-02, not 2026-10-13. Page 6 notes the re-check under stage 03.",
+      "basis": "Re-check rows 3 and 4 of CI run 50725104642, recheck_status confirmed. The builder found state, CVE and dates in the captured GitHub API responses (SHA-256 f090e0776d40e75d…, 80129795129746cc…)."
+    },
+    {
+      "id": "C13",
+      "where": "SIL-007 source IDs (PDF p. 7; JSON findings, source_index, added_sources)",
+      "change": "Adds SRC-R50725104642-05: the cvelistV5 record of CVE-2026-7210 at commit 0677d934 shows the PSF CNA's update of 2026-06-10T18:57:50.682Z.",
+      "basis": "Re-check row 5 of CI run 50725104642, recheck_status confirmed. The builder found the assigner and date in the captured record (SHA-256 5cf42845602da7cb…)."
+    },
+    {
+      "id": "C14",
+      "where": "JSON added_sources, references (NG12), evidence_register, evidence_cutoff_utc; PDF pp. 2 and 6",
+      "change": "Records the CI archive in which the added source IDs resolve, links the run's report as NG12, and moves the evidence cutoff from 20 to 21 December 2026.",
+      "basis": "Original tarball of job 156526008142 (merge commit 0c429c4adebb, reference 2026-12-21T04:01:43+00:00), SHA-256 c073ea0b8be4abb7… as printed in the job log. Both journals replay to the head recorded in result.json (7564 and 1925 events) and all 410 captures match their hashes. The re-check captures were retrieved on 21 December 2026 UTC."
     }
   ]
 }

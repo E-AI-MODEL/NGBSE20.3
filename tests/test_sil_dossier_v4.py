@@ -1,10 +1,14 @@
-"""Dossier 4.1 against its inputs: 4.0 (unchanged), the pinned 3.1 register and its own manifest.
+"""Dossier 4.1 against its inputs: 4.0 (unchanged), the pinned 3.1 register, the CI archive of the
+added re-checks and its own manifest.
 
 Standard library only; PDF checks run when pypdf is installed and are skipped otherwise.
 """
 import hashlib
+import importlib.util
 import json
 import re
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,6 +19,13 @@ M41 = DIR / "Security-Information-Loss-v4.1-manifest.json"
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def builder():
+    spec = importlib.util.spec_from_file_location("build_v4_1", DIR / "build_v4_1.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 @unittest.skipUnless(M41.is_file(), "dossier 4.1 not built")
@@ -40,12 +51,48 @@ class Dossier41Tests(unittest.TestCase):
         index = {s["id"] for s in self.j["source_index"]}
         used = {s for f in self.j["findings"] for s in f["source_ids"]}
         self.assertEqual(index, used)
+        added = self.j["added_sources"]["sources"]
         for sid in used:
-            self.assertIn(sid, self.reg, sid)
-            if self.reg[sid].get("kind") == "ci_recheck":
-                self.assertEqual(self.reg[sid].get("recheck_status"), "confirmed", f"{sid} cited but not confirmed")
+            entry = self.reg.get(sid) or added.get(sid)
+            self.assertIsNotNone(entry, sid)
+            self.assertFalse(sid in self.reg and sid in added, f"{sid} in both register and added_sources")
+            if entry.get("kind") == "ci_recheck":
+                self.assertEqual(entry.get("recheck_status"), "confirmed", f"{sid} cited but not confirmed")
+        records = {s["id"]: s["record"] for s in self.j["source_index"]}
+        for sid in added:
+            self.assertIn(sid, used)
+            self.assertEqual(records[sid], "NG12")
         find = {f["id"]: f for f in self.j["findings"]}
         self.assertNotIn("SRC-P72", find["SIL-009"]["source_ids"])
+
+    def test_added_sources_replay_from_the_ci_archive(self):
+        b = builder()
+        arc = self.j["added_sources"]["archive"]
+        self.assertEqual(sha(DIR / arc["file"]), arc["sha256"])
+        self.assertEqual(self.m["inputs"][arc["file"]], arc["sha256"])
+        sys.path.insert(0, str(DIR))
+        from fetch_ci_pilot import verify
+        with tempfile.TemporaryDirectory() as td:
+            b.safe_extract(DIR / arc["file"], td)
+            root = Path(td) / "sil-pilot"
+            checked = [{k: r[k] for k in ("run", "events", "head_matches_result", "captures", "bad_captures")}
+                       for r in verify(root)]
+            self.assertEqual(checked, arc["verification"])
+            self.assertEqual(sha(Path(td) / arc["report"]["file"]), arc["report"]["sha256"])
+            for sid, s in self.j["added_sources"]["sources"].items():
+                run = root / s["run_id"]
+                row = json.loads((run / "result.json").read_text())["reproduction"][s["reproduction_row"] - 1]
+                self.assertEqual((row["identifier"], row["status"], row["checks"]), (s["identifier"], "confirmed", s["checks"]), sid)
+                caps = []
+                for c in s["captures"]:
+                    path = run / "captures" / (c["sha256"] + ".bin")
+                    self.assertEqual(sha(path), c["sha256"], sid)
+                    caps.append(path.read_bytes())
+                exp = b.RECHECK_ROWS[s["reproduction_row"]]
+                self.assertEqual(b.recompute(row, exp, caps, s["captures"]), s["recomputed_from_captures"], sid)
+        refs = {r["id"]: r for r in self.j["references"]}
+        self.assertEqual(refs["NG12"]["url"], arc["report"]["url"])
+        self.assertEqual(refs["NG12"]["sha256"], arc["report"]["sha256"])
 
     def test_categories_and_statuses_are_defined(self):
         types = {t["id"] for t in self.j["loss_types"]}
@@ -93,6 +140,8 @@ class Dossier41Tests(unittest.TestCase):
         refs = {r_["id"]: r_["url"] for r_ in self.j["references"]}
         self.assertIn(refs["NG1"], uris)
         self.assertIn(refs["NG11"], uris)
+        self.assertIn(refs["NG12"], uris)
+        self.assertIn("Evidence through 21 December 2026 UTC", pages[1])
         self.assertFalse(any("/tree/main/" in u or "v3.1_EN.pdf" in u and "/main/" in u for u in uris))
 
 
