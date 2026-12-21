@@ -7355,12 +7355,492 @@
       "decision_reach": "Observed affected unique decisions / inspected eligible decisions; counterfactual modeled decisions reported separately.",
       "multiplier": "Number of unique attributable downstream effects per origin event, per explicitly named level and time window; not a universal or exponential multiplier. Multiple mirrors, repeated scans and reports of the same instance are deduplicated.",
       "observed_multi_consumer_multiplier": null,
-      "reason": "No verified multi-consumer causal lineage and complete eligible denominator in current seven-case dossier."
+      "reason": "No verified multi-consumer causal lineage and complete eligible denominator across the thirteen case studies, comparative study and cross-consumer trace."
     },
     "counterevidence": [
       "Accurate transfer and fast correction; independently curated records; correct package-specific interpretations; justified document scope differences; no changed local decision despite changed input; recipient not applicable; legitimate policy overrides.",
       "Shared underlying source does not constitute independent corroboration. Different representations need not be contradictory if their scope or time differs."
-    ]
+    ],
+    "loss_form_model": {
+      "version": "1.0",
+      "basis": "Five original labels in original_report.extracted_pages (pages 1–4); analytical crosswalk against preserved case categories, evidence and limits.",
+      "scope": "Analytical classification for navigation and research questions; does not promote any evidence status. Representation divergence and delivery gaps are neighboring phenomena, not automatically information loss. Primary tags are non-exclusive; related tags indicate additional relevance.",
+      "forms": [
+        {
+          "id": "temporal",
+          "name": "Temporal loss",
+          "description": "A recipient retains an outdated version or receives a relevant revision late.",
+          "kind": "loss_candidate",
+          "primary_case_ids": [
+            "SIL-001",
+            "SIL-006",
+            "SIL-007",
+            "SIL-008",
+            "SIL-010",
+            "SIL-011",
+            "TRACE-001"
+          ],
+          "related_case_ids": []
+        },
+        {
+          "id": "semantic",
+          "name": "Semantic loss",
+          "description": "The information changes in meaning, scope or applicability.",
+          "kind": "loss_candidate",
+          "primary_case_ids": [
+            "SIL-003",
+            "SIL-013"
+          ],
+          "related_case_ids": [
+            "SIL-007",
+            "SIL-008",
+            "SIL-010"
+          ]
+        },
+        {
+          "id": "instruction",
+          "name": "Instruction loss",
+          "description": "An action, prerequisite, condition or verification step is missing or distorted.",
+          "kind": "loss_candidate",
+          "primary_case_ids": [
+            "SIL-002"
+          ],
+          "related_case_ids": []
+        },
+        {
+          "id": "representation",
+          "name": "Representation divergence",
+          "description": "Records disagree; the correct value or authority may remain unresolved.",
+          "kind": "adjacent_discrepancy",
+          "primary_case_ids": [
+            "SIL-004",
+            "SIL-009",
+            "SIL-012",
+            "STUDY-001"
+          ],
+          "related_case_ids": [
+            "SIL-001"
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "Delivery gap",
+          "description": "A fix is available upstream but absent from the relevant downstream software or device.",
+          "kind": "adjacent_software_state",
+          "primary_case_ids": [
+            "SIL-005"
+          ],
+          "related_case_ids": []
+        }
+      ],
+      "case_crosswalk": {
+        "SIL-001": {
+          "form_id": "temporal",
+          "role": "modeled and observed representations",
+          "rationale": "Modeled importer delay; earlier alert text observed, reliance unknown.",
+          "original_category": "revision timing, recomputation and persistence in prior alerts",
+          "evidence_status": "public_data_refreshed_prior_alert_text_retained_decisions_unknown",
+          "evidence_label": "Source observations and modeled imports; public derived-state persistence",
+          "related_form_ids": [
+            "representation"
+          ]
+        },
+        "SIL-002": {
+          "form_id": "instruction",
+          "role": "observed document difference",
+          "rationale": "Recovery conditions and command defect; operator outcome unknown.",
+          "original_category": "instruction loss",
+          "evidence_status": "document_discrepancy_observed",
+          "evidence_label": "Document comparison; operator outcome unobserved",
+          "related_form_ids": []
+        },
+        "SIL-003": {
+          "form_id": "semantic",
+          "role": "external code-based reference",
+          "rationale": "Affected interval differs from published per-version research.",
+          "original_category": "semantic loss",
+          "evidence_status": "external_code_validation",
+          "evidence_label": "External research and rechecked NVD representation",
+          "related_form_ids": []
+        },
+        "SIL-004": {
+          "form_id": "representation",
+          "role": "unresolved conflict",
+          "rationale": "Fixed version differs by one release; technical boundary unresolved.",
+          "original_category": "representation divergence",
+          "evidence_status": "conflict_observed",
+          "evidence_label": "Rechecked conflicting representations; technical boundary unresolved",
+          "related_form_ids": []
+        },
+        "SIL-005": {
+          "form_id": "delivery",
+          "role": "external device tests",
+          "rationale": "Fixes absent from devices; causal link to missing CVE bulletin information unproven.",
+          "original_category": "delivery gap",
+          "evidence_status": "external_device_test",
+          "evidence_label": "External device test and published bulletin observations",
+          "related_form_ids": []
+        },
+        "SIL-006": {
+          "form_id": "temporal",
+          "role": "hypothesis",
+          "rationale": "Source-release reconciliation is a hypothesis, not a demonstrated missing control.",
+          "original_category": "source synchronization hypothesis",
+          "evidence_status": "hypothesis_with_historical_observations",
+          "evidence_label": "Historical inspection; causal hypothesis not established",
+          "related_form_ids": []
+        },
+        "SIL-007": {
+          "form_id": "temporal",
+          "role": "observed history; reported consumer",
+          "rationale": "Source/CPE revision interval established; scanner classification reported.",
+          "original_category": "downstream persistence after source correction",
+          "evidence_status": "historical_source_and_nvd_change_confirmed_consumer_outcome_reported",
+          "evidence_label": "Pinned source / NVD history; consumer behavior reported",
+          "related_form_ids": [
+            "semantic"
+          ]
+        },
+        "SIL-008": {
+          "form_id": "temporal",
+          "role": "observed history; reported consumer",
+          "rationale": "Curator record retained earlier state; gate effects reported for a batch.",
+          "original_category": "missed revision and reported decision effect",
+          "evidence_status": "historical_source_and_curated_correction_confirmed_consumer_and_decision_effect_reported",
+          "evidence_label": "Pinned source / curator revision; scanner and gate effects reported",
+          "related_form_ids": [
+            "semantic"
+          ]
+        },
+        "SIL-009": {
+          "form_id": "representation",
+          "role": "observed discrepancy",
+          "rationale": "Two publications reproduce the same label/vector difference; shared infrastructure possible.",
+          "original_category": "representation divergence",
+          "evidence_status": "two_matching_publications_shared_infrastructure_possible",
+          "evidence_label": "Rechecked representation; shared origin possible",
+          "related_form_ids": []
+        },
+        "SIL-010": {
+          "form_id": "temporal",
+          "role": "author-run component replay",
+          "rationale": "Stale seeded alias produced different threshold results; production behavior unmeasured.",
+          "original_category": "stale alias record",
+          "evidence_status": "component_replay_reproduced_author_side",
+          "evidence_label": "Author-run component replay; dated FIRST series rechecked",
+          "related_form_ids": [
+            "semantic"
+          ]
+        },
+        "SIL-011": {
+          "form_id": "temporal",
+          "role": "reported feeder behavior",
+          "rationale": "Fresh artifact reported to contain stale vulnerability data.",
+          "original_category": "feeder failure",
+          "evidence_status": "reported",
+          "evidence_label": "Reported feeder behavior; no independent execution",
+          "related_form_ids": []
+        },
+        "SIL-012": {
+          "form_id": "representation",
+          "role": "reported derived-state difference",
+          "rationale": "Suppression state and aggregate display reported inconsistent.",
+          "original_category": "snapshot semantics",
+          "evidence_status": "reported",
+          "evidence_label": "Reported derived-state inconsistency; not independently reproduced",
+          "related_form_ids": []
+        },
+        "SIL-013": {
+          "form_id": "semantic",
+          "role": "reported identity mismatch",
+          "rationale": "Finding identity and lifecycle counts reported inconsistent; operational effect unknown.",
+          "original_category": "identity collision",
+          "evidence_status": "reported",
+          "evidence_label": "Reported reimport outcomes; not independently reproduced",
+          "related_form_ids": []
+        },
+        "STUDY-001": {
+          "form_id": "representation",
+          "role": "comparative sample",
+          "rationale": "Label/base-band differences; none establishes a missed update.",
+          "original_category": "label divergence",
+          "evidence_status": "measured_author_side",
+          "evidence_label": "Author-side comparative sample; not rerun",
+          "related_form_ids": []
+        },
+        "TRACE-001": {
+          "form_id": "temporal",
+          "role": "cross-case comparison",
+          "rationale": "Separate revision events; no verified common-origin multiplier.",
+          "original_category": "multiplier test",
+          "evidence_status": "multiplier_not_established",
+          "evidence_label": "Cross-case comparison; common-origin multiplier not established",
+          "related_form_ids": []
+        }
+      },
+      "pilot_revision_crosswalk": {
+        "SRC-F50692925698-001": {
+          "form_id": "semantic",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "affected_db_specific",
+            "nvd_published_at",
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-002": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-003": {
+          "form_id": "semantic",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "affected_db_specific",
+            "nvd_published_at",
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-005": {
+          "form_id": "semantic",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "affected_db_specific",
+            "nvd_published_at",
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-006": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-007": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-008": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-010": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-011": {
+          "form_id": "semantic",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "affected_db_specific",
+            "nvd_published_at",
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-004": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-009": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50692925698-012": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50692925698,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-001": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-003": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-004": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-005": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-007": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "new_current_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-002": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-006": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        },
+        "SRC-F50695253679-008": {
+          "form_id": "representation",
+          "role": "investigation_target_not_loss",
+          "observed_fields": [
+            "references",
+            "references_count"
+          ],
+          "ci_run": 50695253679,
+          "bucket": "candidate_findings",
+          "review_level": "observed_information_difference"
+        }
+      },
+      "dimensions": [
+        {
+          "name": "Loss",
+          "short_definition": "Difference against a relevant reference.",
+          "evidence_summary": "SIL-003: external affected-range research; SIL-002: instruction differences."
+        },
+        {
+          "name": "Propagation",
+          "short_definition": "The same discrepancy is carried through a verified relation.",
+          "evidence_summary": "SIL-001: revision transfer observed; inherited error lineage remains limited."
+        },
+        {
+          "name": "Amplification",
+          "short_definition": "One origin has multiple attributable downstream effects.",
+          "evidence_summary": "TRACE-001 / SIL-009: shared origin or independent decisions not established."
+        },
+        {
+          "name": "Accumulation",
+          "short_definition": "A separate discrepancy combines with an inherited one.",
+          "evidence_summary": "No combined causal effect established in the cases."
+        },
+        {
+          "name": "Persistence",
+          "short_definition": "A discrepancy survives time or a relevant correction.",
+          "evidence_summary": "SIL-001: earlier alert text; SIL-007/008: recorded correction paths; SIL-010: isolated stale alias."
+        },
+        {
+          "name": "Recovery",
+          "short_definition": "A recipient corrects, blocks or reassesses the discrepancy.",
+          "evidence_summary": "SIL-007/008/012: reported recovery; separate Defender comparison."
+        }
+      ]
+    }
   },
   "previous_dataset_version": "0.9.0",
   "dossier_version": "3.1",
@@ -7683,7 +8163,192 @@
     "companion_pdf": {
       "filename": "Security_Information_Loss_v3.1_EN.pdf",
       "manifest": "Security-Information-Loss-v3.1-manifest.json",
-      "hash_location": "Pair manifest, avoiding a circular digest"
+      "hash_location": "Pair manifest, avoiding a circular digest",
+      "editorial_revision": "3.1-r3",
+      "page_numbering": "One-based page numbers in this exact companion PDF. Historical original_pdf_pages refer to prior evidence, not this map.",
+      "case_entry_pages": {
+        "SIL-001": 8,
+        "SIL-002": 14,
+        "SIL-003": 6,
+        "SIL-004": 6,
+        "SIL-005": 15,
+        "SIL-006": 6,
+        "SIL-007": 10,
+        "SIL-008": 11,
+        "SIL-009": 7,
+        "SIL-010": 12,
+        "SIL-011": 10,
+        "SIL-012": 16,
+        "SIL-013": 16,
+        "STUDY-001": 17,
+        "TRACE-001": 11
+      },
+      "canonical_source_pages": {
+        "SRC-J01": 28,
+        "SRC-J02": 28,
+        "SRC-J03": 28,
+        "SRC-J04": 28,
+        "SRC-J05": 28,
+        "SRC-J06": 28,
+        "SRC-J07": 28,
+        "SRC-J08": 28,
+        "SRC-J09": 28,
+        "SRC-J10": 28,
+        "SRC-J11": 28,
+        "SRC-J12": 28,
+        "SRC-J13": 28,
+        "SRC-J14": 28,
+        "SRC-J15": 28,
+        "SRC-J16": 28,
+        "SRC-J17": 28,
+        "SRC-J18": 28,
+        "SRC-J19": 28,
+        "SRC-J24": 28,
+        "SRC-J25": 28,
+        "SRC-J26": 29,
+        "SRC-J27": 29,
+        "SRC-J29": 29,
+        "SRC-J30": 29,
+        "SRC-J31": 29,
+        "SRC-J33": 29,
+        "SRC-J48": 30,
+        "SRC-J49": 30,
+        "SRC-J50": 30,
+        "SRC-J53": 30,
+        "SRC-J54": 31,
+        "SRC-J55": 31,
+        "SRC-J56": 31,
+        "SRC-J57": 31,
+        "SRC-J58": 31,
+        "SRC-J59": 31,
+        "SRC-J62": 31,
+        "SRC-J63": 31,
+        "SRC-J64": 31,
+        "SRC-J65": 31,
+        "SRC-J66": 31,
+        "SRC-P57": 32,
+        "SRC-P58": 32,
+        "SRC-P59": 32,
+        "SRC-P60": 32,
+        "SRC-P61": 32,
+        "SRC-P62": 32,
+        "SRC-P63": 32,
+        "SRC-P64": 32,
+        "SRC-P65": 32,
+        "SRC-P66": 32,
+        "SRC-P67": 32,
+        "SRC-P68": 32,
+        "SRC-P69": 32,
+        "SRC-P70": 32,
+        "SRC-P71": 32,
+        "SRC-P72": 32,
+        "SRC-J20": 28,
+        "SRC-J21": 28,
+        "SRC-J22": 28,
+        "SRC-J23": 28,
+        "SRC-J28": 29,
+        "SRC-J32": 29,
+        "SRC-J34": 29,
+        "SRC-J35": 29,
+        "SRC-J36": 29,
+        "SRC-J37": 29,
+        "SRC-J38": 29,
+        "SRC-J39": 30,
+        "SRC-J40": 30,
+        "SRC-J41": 30,
+        "SRC-J42": 30,
+        "SRC-J43": 30,
+        "SRC-J44": 30,
+        "SRC-J45": 30,
+        "SRC-J46": 30,
+        "SRC-J47": 30,
+        "SRC-J51": 30,
+        "SRC-J52": 30,
+        "SRC-J60": 31,
+        "SRC-J61": 31,
+        "SRC-J72": 31,
+        "SRC-J73": 31,
+        "SRC-L01": 32,
+        "SRC-L02": 32,
+        "SRC-J67": 31,
+        "SRC-J68": 31,
+        "SRC-J69": 31,
+        "SRC-J70": 31,
+        "SRC-J71": 31,
+        "SRC-F50692925698-001": 27,
+        "SRC-F50692925698-002": 27,
+        "SRC-F50692925698-003": 27,
+        "SRC-F50692925698-005": 27,
+        "SRC-F50692925698-006": 27,
+        "SRC-F50692925698-007": 27,
+        "SRC-F50692925698-008": 27,
+        "SRC-F50692925698-010": 27,
+        "SRC-F50692925698-011": 27,
+        "SRC-F50692925698-004": 27,
+        "SRC-F50692925698-009": 27,
+        "SRC-F50692925698-012": 27,
+        "SRC-R50692925698-01": 32,
+        "SRC-R50692925698-02": 32,
+        "SRC-R50692925698-03": 32,
+        "SRC-R50692925698-04": 32,
+        "SRC-R50692925698-05": 33,
+        "SRC-R50692925698-06": 33,
+        "SRC-R50692925698-07": 33,
+        "SRC-RUN-50692925698": 33,
+        "SRC-F50695253679-001": 27,
+        "SRC-F50695253679-003": 27,
+        "SRC-F50695253679-004": 27,
+        "SRC-F50695253679-005": 27,
+        "SRC-F50695253679-007": 27,
+        "SRC-F50695253679-002": 27,
+        "SRC-F50695253679-006": 27,
+        "SRC-F50695253679-008": 27,
+        "SRC-R50695253679-01": 33,
+        "SRC-R50695253679-02": 33,
+        "SRC-R50695253679-03": 33,
+        "SRC-R50695253679-04": 33,
+        "SRC-R50695253679-05": 33,
+        "SRC-R50695253679-06": 33,
+        "SRC-R50695253679-07": 33,
+        "SRC-RUN-50695253679": 33,
+        "SRC-KEV31-01": 31,
+        "SRC-KEV31-02": 31,
+        "SRC-KEV31-03": 31,
+        "SRC-KEV31-04": 32,
+        "SRC-KEV31-05": 32
+      },
+      "section_entry_pages": {
+        "01 / THE SECURITY CHAIN": 2,
+        "02 / LOSS FORMS": 3,
+        "02 / MECHANISMS": 4,
+        "02 / EVIDENCE AND METHOD": 5,
+        "03 / ORIGIN AND SCOPE": 6,
+        "04 / REPRESENTATION": 7,
+        "05 / TRANSFER": 8,
+        "05 / TRANSFER CONTINUED": 9,
+        "06 / APPLICABILITY": 10,
+        "06 / POLICY CONTINUED": 12,
+        "07 / INSTRUCTIONS AND ACTION": 14,
+        "07 / SOFTWARE DELIVERY": 15,
+        "08 / VERIFICATION": 16,
+        "09 / COMPARATIVE STUDY": 17,
+        "10 / SYNTHESIS": 18,
+        "10 / RESEARCH PRIORITIES": 19,
+        "11 / NGBSE LIVE EVIDENCE": 19,
+        "11 / CASE RECHECKS": 21,
+        "11 / LIVE FINDINGS": 22,
+        "11 / LIVE FINDINGS CONTINUED": 23,
+        "APPENDIX A / EVIDENCE": 24,
+        "APPENDIX B / REFERENCE MODEL": 25,
+        "APPENDIX C / SOURCE REGISTER": 27
+      },
+      "loss_form_entry_pages": {
+        "temporal": 3,
+        "semantic": 3,
+        "instruction": 3,
+        "representation": 3,
+        "delivery": 3
+      }
     },
     "supersedes_pdf": {
       "filename": "Security_Information_Loss_v3.0_EN 2.pdf",
@@ -8029,7 +8694,17 @@
       ],
       "method": "Link annotations assigned to the preceding source index row; historical URLs are not new observations."
     },
-    "stage_mapping_rule": "The existing case_placements map is authoritative for display and inverse lookup; historical differences retained under v3_0_record. Functional relevance is not proof of failure."
+    "stage_mapping_rule": "The existing case_placements map is authoritative for display and inverse lookup; historical differences retained under v3_0_record. Functional relevance is not proof of failure.",
+    "editorial_revision": {
+      "identifier": "3.1-r3",
+      "scope": "General chain problem first; explicit loss forms, mechanisms, case and pilot revision crosswalks, illustrations and companion navigation. Evidence records and historical references preserved.",
+      "prior_editorial_revision": "3.1-r2",
+      "prior_editorial_pdf_sha256": "0167f9f60c5727f39dc9434fefdefc34c9907610e4ae385c30c0c82bc05858f8",
+      "prior_editorial_json_sha256": "e0bbcc8bf8858343e751ca625590cc325bdf3ecbf2ca06d47b2390e7c6332000",
+      "previous_amplification_reason": "No verified multi-consumer causal lineage and complete eligible denominator in current seven-case dossier.",
+      "previous_pdf_sha256": "5401270847d37a7f3ceaba6b08ff9609a4e7d09a8e723a8ef808874b02ba9d3c",
+      "previous_evidence_json_sha256": "17669df7888c72c49594e31634cd55149be5ca1beb6f25bd5ac3597301d0298c"
+    }
   },
   "canonical_sources": {
     "SRC-J01": {
