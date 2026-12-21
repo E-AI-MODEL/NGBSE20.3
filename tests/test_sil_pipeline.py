@@ -406,8 +406,38 @@ class PipelineTests(unittest.TestCase):
             if m["status"] == "observed" and not m["cached"]:
                 self.assertTrue((d / "captures" / (m["sha256"] + ".bin")).is_file())
         report = (d / "report.md").read_text()
-        for section in ("New current findings", "Open questions", "Negative results", "Limitations", "Trace"):
+        for section in ("How to verify this run", "New findings", "Candidates", "Seen in an earlier run",
+                        "Dossier findings re-checked", "What did not work", "Limitations"):
             self.assertIn(section, report)
+
+    def test_report_recomputes_changes_from_captured_bytes(self):
+        report = (self.pipe.dir / "report.md").read_text()
+        # Plain-language difference recomputed from the two captured file versions, not copied from the pipeline.
+        self.assertIn("last known affected version range**: removed (was `<= 1.9.9`)", report)
+        self.assertIn("**References**: added 1: `WEB https://github.com/pypa/advisory-database", report)
+        self.assertIn("https://github.com/github/advisory-database/commit/" + "a" * 40, report)
+        self.assertIn("Recomputation from captured bytes: 1 of 1 revision findings confirmed.", report)
+        self.assertIn("nobody validated it independently", report)
+
+    def test_verifier_passes_and_detects_tampering(self):
+        import shutil
+        import sil_verify
+        ok = sil_verify.verify_run(self.pipe.dir)
+        self.assertTrue(ok["ok"], ok["problems"])
+        self.assertTrue(ok["report_reproduced"])
+        self.assertEqual([f["status"] for f in ok["revision_findings"]], ["confirmed"])
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "run"
+            shutil.copytree(self.pipe.dir, copy)
+            after = self.result["categories"]["new_current_findings"][0]["source_urls"][0]
+            m = next(x for x in json.loads((copy / "captures" / "manifest.json").read_text()) if x["url"] == after)
+            blob = copy / "captures" / f"{m['sha256']}.bin"
+            blob.write_bytes(blob.read_bytes().replace(b"HIGH", b"LOW!"))
+            bad = sil_verify.verify_run(copy)
+            self.assertFalse(bad["ok"])
+            self.assertIn(m["sha256"], bad["bad_captures"])
+            self.assertEqual(bad["revision_findings"][0]["status"], "not_verifiable")
+            self.assertFalse(bad["report_reproduced"])
 
 
 class FailureBudgetAndResumeTests(unittest.TestCase):
@@ -462,6 +492,31 @@ class FailureBudgetAndResumeTests(unittest.TestCase):
         lookups = [a["query"] for a in s["attempts"].values() if a["query"].startswith("lookup:")]
         self.assertEqual(len(lookups), len(set(lookups)))
         self.assertIsNotNone(s["stop"])
+
+    def test_repeats_against_previous_run(self):
+        import shutil
+        p1, r1, _ = run(self.tmp.name, "first", model=False)
+        first = r1["categories"]["new_current_findings"] + r1["categories"]["candidate_findings"]
+        self.assertTrue(first)
+        carry = json.loads((p1.dir / "carry.json").read_text())
+        self.assertEqual(set(carry["reported"]), {f["key"] for f in first})
+        p2, r2, _ = run(self.tmp.name, "second", model=False, previous=str(p1.dir))
+        self.assertEqual(r2["categories"]["new_current_findings"] + r2["categories"]["candidate_findings"], [])
+        rep = r2["categories"]["previously_reported"]
+        self.assertEqual({f["key"] for f in rep}, {f["key"] for f in first})
+        self.assertEqual({f["first_reported"]["id"] for f in rep}, {f["id"] for f in first})
+        self.assertIn("same change as `" + first[0]["id"] + "` in run first", (p2.dir / "report.md").read_text())
+        # The chain continues: a third run still points at the first report.
+        p3, r3, _ = run(self.tmp.name, "third", model=False, previous=str(p2.dir))
+        self.assertEqual({f["first_reported"]["run"] for f in r3["categories"]["previously_reported"]}, {"first"})
+        # A previous result.json that does not match its journal is not used.
+        bad = Path(self.tmp.name) / "tampered"
+        shutil.copytree(p1.dir, bad)
+        r = json.loads((bad / "result.json").read_text())
+        r["ledger"]["head_after_stop"]["count"] += 1
+        (bad / "result.json").write_text(json.dumps(r))
+        p4, r4, _ = run(self.tmp.name, "fourth", model=False, previous=str(bad))
+        self.assertTrue(any(n.get("kind") == "previous_result_unverified" for n in r4["categories"]["negative_results"]))
 
     def test_carry_dormancy_reactivation_and_expiry(self):
         p1, r1, _ = run(self.tmp.name, "a", model=False)

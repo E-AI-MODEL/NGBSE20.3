@@ -38,6 +38,8 @@ Runtime needs: outbound HTTPS to api.github.com, raw.githubusercontent.com, api.
 
 ## Known limits
 
+- Repeats: a run that carries from an earlier run (`--previous`) moves findings that an earlier run in the chain already reported to `previously_reported`, with the first report. The keys travel in `carry.json` (`reported`); a previous `result.json` is used only if it matches its journal head.
+- Report: `report.md` is rendered by `sil_readable.py` from `result.json` and the captures only. Each advisory revision is recomputed from the two captured file versions and shown in plain words, with the commit link, both raw URLs and the SHA-256 of the captured bytes. `sil_verify.py` repeats every check and re-renders the report byte for byte.
 - Self-review only. Proposer, gatekeeper and reviewer are separate code paths, not separate parties.
 - Lineage edges are configured with a documentation link. Mentions found at runtime are recorded as relation hypotheses, never as dependencies.
 - Search relevance is lexical. Hits without an advisory identifier are deferred as leads.

@@ -41,13 +41,15 @@ The pipeline needs keyless HTTPS to `api.github.com`, `raw.githubusercontent.com
 
 ### 3. CI run (open network)
 
-Every push to the PR branch `experiment/sil-ngbse-method` triggers the `sil-pilot` job in `.github/workflows/tests.yml`. It runs both arms at one frozen reference time and carries open questions from `pilot/LATEST`. It prints the reports and a base64 tarball, and uploads an artifact for 90 days. Artifacts may not be downloadable from a sandbox; the log is. Fetch and verify with:
+Every push to an open pull request from `experiment/sil-ngbse-method` or a branch starting with `experiment/sil-pipeline` triggers the `sil-pilot` job in `.github/workflows/tests.yml`; once the workflow is on `main` it can also be started by hand (workflow_dispatch). It runs both arms at one frozen reference time and carries open questions from `pilot/LATEST`. It prints the reports and a base64 tarball, and uploads an artifact for 90 days. Artifacts may not be downloadable from a sandbox; the log is. Fetch and verify with:
 
     gh api 'repos/E-AI-MODEL/NGBSE20.3/actions/runs?branch=experiment/sil-ngbse-method&per_page=1' --jq '.workflow_runs[0].id'
     gh api repos/E-AI-MODEL/NGBSE20.3/actions/runs/<run-id>/jobs --jq '.jobs[] | select(.name=="sil-pilot") | [.id,.status,.conclusion]'
     python experiments/sil-reproduction/fetch_ci_pilot.py <job-id> --out /tmp/pilot
 
-`fetch_ci_pilot.py` exits non-zero unless all of these hold: the tarball hash matches the printed hash, every journal replays, its head equals `result.json`, and every capture matches its hash. Report the run id, merge commit, reference time and tarball hash with any result.
+`fetch_ci_pilot.py` exits non-zero unless all of these hold: the tarball hash matches the printed hash, every journal replays, its head equals `result.json`, and every capture matches its hash. For runs with the readable report it also runs `sil_verify.py`: every advisory revision is recomputed from its two captured file versions, and `report.md` must equal a fresh rendering. Report the run id, merge commit, reference time and tarball hash with any result.
+
+To check a run directory yourself: `python experiments/sil-reproduction/sil_verify.py <run-dir>`.
 
 ### 4. Committing pilot evidence (only when asked)
 
@@ -61,6 +63,7 @@ Every push to the PR branch `experiment/sil-ngbse-method` triggers the `sil-pilo
 - `report.md` is the summary; `result.json` holds per-finding evidence. Use `provenance` to trace a finding to its attempt, seed, gap and discovering search.
 - The `review.level` ladder: `observed_information_difference` < `established_relevant_information_loss` < consequence < decision < action < outcome. Report the level as recorded. A revision or a difference is not loss. A third-party issue is not an observed decision.
 - `new_current_findings` require a fresh event or verified change, a comparison and a counter-check. `candidate_findings` lack one of these. Report both, and say which.
+- `previously_reported` holds findings an earlier run in the carry chain already reported (same commit for a revision; same edge, field and values for a difference), with `first_reported`. Report them as repeats, not as new.
 - Report what did not run (see `limitations` in `result.json`), and the arm comparison only as countable events, never as superiority.
 - The review is a self-review. Say so.
 

@@ -25,6 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 STAMP = re.compile(r"^\ufeff?(?:\d{4}-\d{2}-\d{2}T[0-9:.]+Z )?")
 
@@ -60,10 +62,16 @@ def verify(run_root):
         bodies = [m for m in manifest if m["status"] == "observed" and not m["cached"]]
         bad = [m["sha256"] for m in bodies
                if hashlib.sha256((d / "captures" / (m["sha256"] + ".bin")).read_bytes()).hexdigest() != m["sha256"]]
-        report.append({"run": d.name, "events": snap["head"]["count"],
-                       "head_matches_result": snap["head"] == result["ledger"]["head_after_stop"],
-                       "captures": len(bodies), "bad_captures": bad, "stop": result["stop_reason"],
-                       "counts": result["counts"]})
+        entry = {"run": d.name, "events": snap["head"]["count"],
+                 "head_matches_result": snap["head"] == result["ledger"]["head_after_stop"],
+                 "captures": len(bodies), "bad_captures": bad, "stop": result["stop_reason"],
+                 "counts": result["counts"]}
+        if "previously_reported" in result["categories"]:  # runs with the readable, recomputable report
+            import sil_verify
+            full = sil_verify.verify_run(d)
+            entry.update(findings_recomputed=full["revision_findings"], report_reproduced=full["report_reproduced"],
+                         problems=full["problems"])
+        report.append(entry)
     return report
 
 
@@ -90,7 +98,7 @@ def main(argv=None):
         tar.extractall(out)
     report = verify(out / "sil-pilot")
     print(json.dumps({"tarball_sha256": digest, "runs": report}, indent=1))
-    ok = all(r["head_matches_result"] and not r["bad_captures"] for r in report) and report
+    ok = all(r["head_matches_result"] and not r["bad_captures"] and not r.get("problems") for r in report) and report
     return 0 if ok else 1
 
 

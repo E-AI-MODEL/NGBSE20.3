@@ -45,6 +45,7 @@ from ngbse import gaps as gap_engine  # noqa: E402
 import sil_sources as S  # noqa: E402
 import sil_freshness as F  # noqa: E402
 import sil_review as R  # noqa: E402
+import sil_readable  # noqa: E402
 
 SEARCH_PROVIDERS = {"github-advisories", "github-advisory-repo", "github-issues", "github-prs", "github-commits", "exa", "firecrawl"}
 STATUS = {"observed": "observed", "no_result": "no_result", "blocked": "blocked", "unreachable": "unreachable",
@@ -184,6 +185,7 @@ class Pipeline:
         self.model_log = []
         self.notes = []          # control-arm plain notes
         self.carry = {}          # key -> carried entry
+        self.reported_before = {}  # finding key -> first report in an earlier run
         self.interrupted = []
         self.pending = []        # tasks produced by analysis (not by a gap) for the next round
         self.empty_rounds = 0
@@ -218,6 +220,9 @@ class Pipeline:
             setattr(self, k, st[k])
         self.done = {tuple(x) for x in st["done"]}
         self.ids, self.alias, self.carry = st["ids"], st["alias"], st["carry"]
+        self.reported_before = st.get("reported_before", {})
+        if st.get("carry_meta"):
+            self.carry_meta = st["carry_meta"]
         self.trace, self.agenda = st["trace"], st["agenda"]
         self.parties, self.claims = st["parties"], st["claims"]
         self.revisions, self.differences = st["revisions"], st["differences"]
@@ -254,6 +259,7 @@ class Pipeline:
         st = {"reference": self.window.reference.isoformat(), "arm": self.arm, "round": self.round,
               "empty_rounds": self.empty_rounds, "done": sorted(list(x) for x in self.done),
               "ids": self.ids, "alias": self.alias, "carry": self.carry, "trace": self.trace,
+              "reported_before": self.reported_before, "carry_meta": getattr(self, "carry_meta", None),
               "agenda": self.agenda, "parties": self.parties, "claims": self.claims,
               "revisions": self.revisions, "differences": self.differences, "controls": self.controls,
               "reports": self.reports, "reproduction": self.reproduction, "negatives": self.negatives,
@@ -821,6 +827,19 @@ class Pipeline:
         if entries:
             self.ledger.append_many(entries)
         self.carry_meta = {"previous_run": prior["run_id"], "verified_events": snap["head"]["count"]}
+        self.reported_before = dict(prior.get("reported", {}))
+        result_file = previous / "result.json"
+        if result_file.is_file():
+            r = json.loads(result_file.read_text())
+            if r.get("ledger", {}).get("head_after_stop") != Ledger(journal).read()["head"]:
+                self.negatives.append({"kind": "previous_result_unverified",
+                                       "detail": "result.json of the previous run does not match its journal head; its findings are not used"})
+            else:
+                for cat in ("new_current_findings", "candidate_findings", "previously_reported"):
+                    for f in r["categories"].get(cat, []):
+                        first = f.get("first_reported") or {"id": f["id"], "run": r["run_id"], "category": cat}
+                        self.reported_before.setdefault(f.get("key") or finding_key(f), first)
+        self.carry_meta["reported_keys"] = len(self.reported_before)
 
     def carry_reassess(self, final=False):
         if not self.carry:
@@ -1224,7 +1243,9 @@ class Pipeline:
                 series = sorted({(d, e) for d, e in series + [tuple(x) for x in more]})
                 dates = {val: sorted(d for d, e in series if norm(e) == val) for val in rep["expect_values"]}
                 found = all(dates.values())
-            self.reproduction.append({"case": rep["case"], "identifier": rep["identifier"],
+            versions = self.obs.get((rep["identifier"], channel), [])
+            self.reproduction.append({"case": rep["case"], "identifier": rep["identifier"], "channel": channel,
+                                      "captures": sorted({v["capture"] for v in versions if v.get("capture")}),
                                       "status": "confirmed" if found else "nuanced_or_refuted",
                                       "register_claim": rep["register_claim"], "observed_dates": dates,
                                       "series_window": [series[0][0], series[-1][0]] if series else None,
@@ -1246,7 +1267,7 @@ class Pipeline:
         self.reproduction.append({"case": rep["case"], "identifier": rep["identifier"], "status": status,
                                   "register_claim": rep["register_claim"], "observed_version_at": v["version_at"],
                                   "mismatches": mismatches, "observations": [x[1] for x in v["fields"].values()][:8],
-                                  "url": v["url"]})
+                                  "url": v["url"], "capture": v.get("capture"), "channel": channel})
 
     def _check_predicates(self, rep, result):
         """Deterministic register re-checks against the full captured representation."""
@@ -1343,8 +1364,15 @@ class Pipeline:
         result = self.result(current, carry)
         self.ledger.append("stop", "run_stopped", {"reason": self.stop_reason or "finished"})
         result["ledger"]["head_after_stop"] = self.ledger.read()["head"]
+        if carry is not None:
+            reported = dict(self.reported_before)
+            for cat in ("new_current_findings", "candidate_findings", "historical_material"):
+                for f in result["categories"][cat]:
+                    reported.setdefault(f["key"], {"id": f["id"], "run": self.dir.name, "category": cat})
+            carry["reported"] = reported
+            (self.dir / "carry.json").write_text(json.dumps(carry, indent=1, ensure_ascii=False))
         (self.dir / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
-        (self.dir / "report.md").write_text(render_report(result), encoding="utf-8")
+        (self.dir / "report.md").write_text(sil_readable.render(result, self.dir), encoding="utf-8")
         self._save()
         return result
 
@@ -1377,7 +1405,7 @@ class Pipeline:
         s = self.ledger.read()["state"]
         cats = {k: [] for k in ("new_current_findings", "candidate_findings", "historical_material", "confirmed_prior_findings",
                                 "nuanced_or_refuted_prior_findings", "new_parties_and_relations", "model_change_candidates",
-                                "open_questions", "negative_results", "rejected_stale", "limitations")}
+                                "open_questions", "negative_results", "rejected_stale", "limitations", "previously_reported")}
         n = 0
         for key, rev in sorted(self.revisions.items()):
             ident = rev["identifier"]
@@ -1394,6 +1422,7 @@ class Pipeline:
             rev_review = R.review(item, rev["freshness"])
             n += 1
             finding = {"id": f"SIL-{self.dir.name[:16]}-{n:03d}", "type": "source_revision_with_propagation_check",
+                       "identifier": ident,
                        "event": f"{ident} revised: " + "; ".join(f"{f}: {v[0]} -> {v[1]}" for f, v in sorted(rev["changed"].items())),
                        "parties": ["GitHub Advisory Database"] + sorted({d["downstream"] for d in related}) + sorted(p_name for p_name, p in self.parties.items() if p in mentions),
                        "chain_functions": rev_review["chain_functions"],
@@ -1426,6 +1455,16 @@ class Pipeline:
                      "provenance": self.provenance(d["observations"]), "review": rev_review,
                      "alternative_explanations": rev_review["alternative_explanations"]}
             cats[R.disposition(item, rev_review)].append(entry)
+        for cat in ("new_current_findings", "candidate_findings", "historical_material"):
+            keep = []
+            for f in cats[cat]:
+                f["key"] = finding_key(f)
+                first = self.reported_before.get(f["key"])
+                if first:
+                    cats["previously_reported"].append({**f, "first_reported": first, "status_now": cat})
+                else:
+                    keep.append(f)
+            cats[cat] = keep
         for rep in self.reproduction:
             if rep["status"] == "confirmed":
                 cats["confirmed_prior_findings"].append(rep)
@@ -1528,49 +1567,19 @@ def lineage_count(f):
     return len(d) if isinstance(d, list) else (1 if d else 0)
 
 
-def render_report(r):
-    c = r["categories"]
-    lines = [f"# SIL research run {r['run_id']} ({r['arm']} arm)", "",
-             f"Window: {r['window']['window_start_utc']} to {r['window']['reference_utc']} (priority from {r['window']['priority_start_utc']}).",
-             f"Stop reason: {r['stop_reason']}. Rounds: {r['rounds']}. Budget use: {json.dumps(r['budgets'])}.", "",
-             "Every item below is a recorded representation or an inference from recorded representations. None is an observed "
-             "decision, action or security outcome. The review is a self-review, not independent validation.", ""]
-    lines += ["## Counts", ""] + [f"- {k.replace('_', ' ')}: {v}" for k, v in r["counts"].items()] + [""]
+def finding_key(f):
+    """Stable identity of a finding across runs: a revision is its commit; a difference its edge, field and values."""
+    if f.get("type") == "source_revision_with_propagation_check":
+        ident = f.get("identifier") or (f.get("event") or "").split(" ", 1)[0]
+        return f"revision:{ident}:{(f.get('source_versions') or {}).get('commit')}"
+    if f.get("type") == "lineage_difference":
+        return "difference:" + sha(canonical([f.get("edge"), f.get("identifier"), f.get("field"),
+                                              f.get("upstream_value"), f.get("downstream_value")]))[:32]
+    return "other:" + sha(f.get("event") or canonical({k: v for k, v in f.items() if k not in {"id", "key"}}))[:32]
 
-    def block(title, items, fmt):
-        lines.extend([f"## {title}", ""])
-        if not items:
-            lines.extend(["None in this run.", ""])
-            return
-        for it in items[:25]:
-            lines.append("- " + fmt(it))
-        lines.append("")
 
-    fmt_f = lambda f: (f"**{f['id']}** {f.get('event') or (f.get('identifier', '') + ' ' + f.get('field', ''))} — level "
-                       f"`{f['review']['level']}`, freshness `{f['review']['freshness']['status']}`"
-                       + (f", event {f.get('event_date')}" if f.get("event_date") else "")
-                       + (f". Downstream: {downstream_text(f)}" if f.get("downstream") else "")
-                       + (f". Positive controls: {len(f.get('positive_controls', []))}" if f.get("positive_controls") is not None else "")
-                       + (f". Timing: {f['timing']}" if f.get("timing") else ""))
-    block("New current findings", c["new_current_findings"], fmt_f)
-    block("Candidate findings (incomplete checks)", c["candidate_findings"], fmt_f)
-    block("Historical comparison material", c["historical_material"], fmt_f)
-    block("Prior SIL findings re-checked: confirmed", c["confirmed_prior_findings"], lambda x: f"{x['case']} {x['identifier']}: {x['register_claim']} — {x['status']}")
-    block("Prior SIL findings re-checked: nuanced, refuted or not observed", c["nuanced_or_refuted_prior_findings"],
-          lambda x: f"{x['case']} {x['identifier']}: {x['status']} {json.dumps(x.get('mismatches', {}))[:300]}")
-    block("New parties and relations (mentions, not dependencies)", c["new_parties_and_relations"],
-          lambda x: f"{x['party']} (round {x['first_round']}, via {x['via']}, in initial inventory: {x['in_initial_inventory']})")
-    block("SIL model change candidates", c["model_change_candidates"], lambda x: x["statement"])
-    block("Open questions", c["open_questions"], lambda x: f"[{x['category']}] {x['question']}" + (f" — {x['claim'][:300]}" if x.get("claim") else ""))
-    block("Negative results and positive controls", c["negative_results"], lambda x: json.dumps(x, ensure_ascii=False)[:300])
-    block("Rejected stale results", c["rejected_stale"], lambda x: json.dumps(x, ensure_ascii=False)[:300])
-    block("Limitations", c["limitations"], lambda x: x)
-    lines += ["## Trace", "", "Executed tasks in order, with the gap or seed that motivated them:", ""]
-    for t in r["trace"][:200]:
-        lines.append(f"- r{t['round']} {t['task']} {t.get('route') or t.get('provider')} `{t.get('target') or t.get('query')}` → {t['status']}"
-                     + (f" (gap {t['gap'][:18]}…)" if t.get("gap") else ""))
-    lines.append("")
-    return "\n".join(lines)
+def render_report(r, run_dir=None):
+    return sil_readable.render(r, run_dir)
 
 
 def compare_arms(run_dirs):

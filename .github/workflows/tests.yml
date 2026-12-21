@@ -1,6 +1,7 @@
 name: NGBSE foundation tests
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main, development/foundation]
 permissions:
@@ -401,7 +402,11 @@ jobs:
     # Live, read-only SIL pilot for the research PR. Public sources only; optional keys come
     # from repository secrets and are absent unless the owner adds them. Results are printed
     # (report and a base64 tarball of the run directories) and uploaded as an artifact.
-    if: github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-ngbse-method'
+    # Runs for pull requests from experiment/sil-ngbse-method or experiment/sil-pipeline*, and on manual dispatch.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+       (github.head_ref == 'experiment/sil-ngbse-method' || startsWith(github.head_ref, 'experiment/sil-pipeline')))
     runs-on: ubuntu-latest
     timeout-minutes: 55
     permissions:
@@ -432,6 +437,7 @@ jobs:
           python experiments/sil-reproduction/sil_pipeline.py run --out sil-pilot --reference "$REF" --previous "$PREV"
           python experiments/sil-reproduction/sil_pipeline.py run --out sil-pilot --reference "$REF" --arm notes
           python experiments/sil-reproduction/sil_pipeline.py compare sil-pilot/*/ | tee sil-pilot/comparison.json
+          python experiments/sil-reproduction/sil_verify.py sil-pilot/*/ | tee sil-pilot/verification.txt
       - name: Print reports and tarball
         if: always()
         run: |
