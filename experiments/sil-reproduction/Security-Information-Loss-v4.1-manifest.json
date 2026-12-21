@@ -1,0 +1,28 @@
+{
+  "dossier_version": "4.1",
+  "evidence_cutoff_utc": "2026-12-21",
+  "language": "en",
+  "pdf_pages": 12,
+  "pdf_embedded_file": "Security_Information_Loss_v4.1_EN.json",
+  "files": {
+    "Security_Information_Loss_v4.1_EN.pdf": {
+      "sha256": "e01f29e5ab5db0d70260b2017c1e3d63b557ae520001ccad2903f009d49d60f8",
+      "bytes": 203062
+    },
+    "Security_Information_Loss_v4.1_EN.json": {
+      "sha256": "56190e16712c3e243f4b73b0e80c4cfc8a8127b9faaa483ae0383e457afee733",
+      "bytes": 48345
+    }
+  },
+  "inputs": {
+    "Security_Information_Loss_v4.0_EN.pdf": "8cb8b3842e6f818c6db50aedbbad953c058e0361bf8d0387ba857973554455f7",
+    "Security_Information_Loss_v4.0_EN.json": "ab7e53fbb7b6b69c87167a5d45336644a7db0aac9681422be82cb6c9c664b5d7",
+    "Security-Information-Loss-evidence-v3.1.json": "f9fda2a55096b6f52466b3ba843e2ea7b15dc5965e9b001f0ee80147a44d3374",
+    "Security_Information_Loss_v3.1_EN.pdf": "87c4287fe11b555ada8eceaf3492d4307a4acff559c062b18a965b81a0ac139f",
+    "v4.1-inputs/pilot-50725104642.tgz": "c073ea0b8be4abb74603c004ee1d2e6764166ab98d29b2e989ac011cfac32870"
+  },
+  "builder": {
+    "file": "build_v4_1.py",
+    "sha256": "6509a146fc617920adeba1a1fd53dd61d7963629b1f738f61f8e5fc9d1c2a0ee"
+  }
+}
