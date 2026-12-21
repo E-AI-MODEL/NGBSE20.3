@@ -1,0 +1,2 @@
+20261221T040143Z-ngbse: OK — journal 7564 events, head matches result: True; captures 230 (0 bad); revision findings recomputed 15/15; report reproduced: True
+20261221T040143Z-notes: OK — journal 1925 events, head matches result: True; captures 180 (0 bad); revision findings recomputed 14/14; report reproduced: True

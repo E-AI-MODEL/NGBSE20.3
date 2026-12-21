@@ -1,0 +1,2305 @@
+{
+ "run_id": "20261221T040143Z-ngbse",
+ "journal_head": {
+  "count": 7563,
+  "digest": "37d6f90c592c6397d51115a105d6ddef9d8db83c2d0ff83d578771a550a93111"
+ },
+ "entries": [
+  {
+   "key": "version_conflict:4c1d0f62280bb7af040cdb44799bba79a39469db2a8b5fac938e72c8855c4b6b",
+   "question": "Why do records for CVE-2025-13836 / nvd_change:2026-06-17T08:34:50.760000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2025-13836"
+   ],
+   "origin_gap": "gap:0d3b083e17db3dc8f7f40f9893ee5af95924fbeac4f298efca4d40c72f3c1da9",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:73c6c39ba5ecdea33022bbbe82808c1205d45b2913fabeb5d0c12adfd6ccf1dc",
+   "question": "Why do records for CVE-2026-72472 / nvd_change:2026-10-16T19:17:32.030000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2026-72472"
+   ],
+   "origin_gap": "gap:f5a803ea08b4d71bc394c32a0e38b22cc8aef9baf8eee3e426318edca058a8e1",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:7dae913f9fb4e79330946c7e39a42a2c74182f81121da18cdb5853894e129511",
+   "question": "Why do records for CVE-2026-72397 / nvd_change:2026-10-16T19:17:27.313000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2026-72397"
+   ],
+   "origin_gap": "gap:8b259ac6b160fc18e435d048b862a5fe17435edc1d5bab63dcb0689935557817",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:ad3aaba577ca254a4ada26fd6af96ee83c3d3c046309d6129bed04674ca75cc8",
+   "question": "Why do records for CVE-2026-7210 / nvd_change:2026-10-02T01:16:44.320000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2026-7210"
+   ],
+   "origin_gap": "gap:a17a516272792cd584eaf4bc2e454f45f2577f8acafcd69fd27d3c2154ef028b",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "version_conflict:b63d5947a508f5973c4825fc3199398b14fb143b5ce6f5b2d446fae2780c18ad",
+   "question": "Why do records for CVE-2025-27407 / nvd_change:2026-06-17T09:03:31.773000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2025-27407"
+   ],
+   "origin_gap": "gap:82ac917e9d277188d981b3404a1224b2634c3812b688c33041c02f745c0d3416",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:ba72a8c729a7a7e76cdb69cbc7266f249606cfb2760ee746fc5153eee483601e",
+   "question": "Why do records for CVE-2025-13837 / nvd_change:2026-09-03T03:15:21.037000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2025-13837"
+   ],
+   "origin_gap": "gap:18646afbc4edb03660259f267582313a559a37e3f8d69fc235eadec4ebd2b558",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:ed538bc88142e27121574c39e41c9c422322ddae6046b90391b75f88699bc42a",
+   "question": "Why do records for CVE-2025-13836 / nvd_change:2026-09-03T03:15:20.653000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2025-13836"
+   ],
+   "origin_gap": "gap:2881326de70a5322437b1b365647225b1ca1caa7aa5d7d6210d074f3be45b033",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:ff782532263a17abad273c9a6807d1fa7afd18d92ff7787ef7b441a8deaa2553",
+   "question": "Why do records for CVE-2025-13837 / nvd_change:2026-06-17T08:34:50.890000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2025-13837"
+   ],
+   "origin_gap": "gap:a8df92bdefa0ff6fe91b1aec98249f9d1e5b7e42d1ebaf9102e380cb7d646a32",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "version_conflict:ffcece04e0d027a4012f6c41b13e5ac7424f766f165fd9bf84ab33b4e067327b",
+   "question": "Why do records for CVE-2026-7210 / nvd_change:2026-06-17T11:02:00.563000+00:00 disagree at the same declared version time?",
+   "expected": "Original version identifiers, exact locators and a reconciled field definition",
+   "terms": [
+    "CVE-2026-7210"
+   ],
+   "origin_gap": "gap:2e8e97ca81513ad249a5c1c993f4a92c13d43a8ad4cbf06204e1db35c0ed8d2f",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:0338cf1a4b1978f5259b5d6a9d281b1645fc22c9d55c9a0a979a49ba26e2d91b",
+   "question": "What explains the recorded change in CVE-2026-147483 / commit_mention:CVEProject/cvelistV5 between 2026-12-12T00:38:04+00:00 and 2026-12-16T00:37:42+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-147483"
+   ],
+   "origin_gap": "gap:24a0c776f2066271f44eca4c9fb5dcb85559d266c31490fcbd4033794d0ec4e5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:1855940446acd41ca50092ccbd34b3742256ce1e8541bee77bbe3d2be8828d97",
+   "question": "What explains the recorded change in GHSA-23r2-6gqr-3m38 / references between 2026-10-03T12:31:03+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-23r2-6gqr-3m38"
+   ],
+   "origin_gap": "gap:03c7680118ea24e62a5aeb52f976233f2c175dfc9760b850009404608058a1af",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:1e212cd21918dfa572b1dd1fc77f43289da6fda4466496ca8cb7d5ec0d57fa59",
+   "question": "What explains the recorded change in GHSA-8579-rgg5-ph2m / references_count between 2026-07-20T21:23:11+00:00 and 2026-12-19T01:23:10+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-8579-rgg5-ph2m"
+   ],
+   "origin_gap": "gap:0b7c0814524d243a2c419da930c9bcb894331ef1ac76acd650e022ea23586a70",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:1ed1e94c6589474dda55c300efa9bf0192e011436d57e8989e8a6667bf2e3399",
+   "question": "What explains the recorded change in GHSA-28cj-v8rj-mq63 / references between 2026-11-30T12:30:26+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-28cj-v8rj-mq63"
+   ],
+   "origin_gap": "gap:b804203625f4d768b1cf9a55b825ee635f84f8ec07f2104e908e2d505f3218a4",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:1efcad5234fcb91518c4b7f5231e3dd7e7c7e57a44d8cb7a7586706fb6ef4a86",
+   "question": "What explains the recorded change in GHSA-q92j-grw3-h492 / references between 2025-11-03T21:33:11+00:00 and 2026-12-20T21:30:25+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-q92j-grw3-h492"
+   ],
+   "origin_gap": "gap:5c0f393ebd0c851af10358b80b418efdc9b8e9c4a382623254ba79e4c1cd8516",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:202921c04e75bf4885991cc27bfff93598bcd63ef4b9524fd6d381f0e1cb2d36",
+   "question": "What explains the recorded change in GHSA-8579-rgg5-ph2m / references between 2026-07-20T21:23:11+00:00 and 2026-12-19T01:23:10+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-8579-rgg5-ph2m"
+   ],
+   "origin_gap": "gap:2b68990a8f3e8a0dac476384b8e3938a8ba60fa27b5743d1ef3aa327bc9d0bf8",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:2142882fca3bdb1deb670df3ef1346fe6c5d0195399a90d9a8167a1ba1a76f9d",
+   "question": "What explains the recorded change in GHSA-xrxg-rjqm-5pr4 / references_count between 2026-10-21T15:40:52+00:00 and 2026-12-21T00:30:27+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-xrxg-rjqm-5pr4"
+   ],
+   "origin_gap": "gap:9b2ac650f4f2d6421717a1c6c610b0ecf294eeb9fc1c30cee89adec4b89826aa",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:21a2f19910d6ea481cc0b954b8f9a75dfddf25a90bbe99ab6a33139fb7ce058b",
+   "question": "What explains the recorded change in GHSA-vmf9-xx9w-86wx / references between 2026-07-20T21:23:59+00:00 and 2026-12-19T01:21:47+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:98b29726e5fa905d106f1d73e4e8ad3382230f6da6e3c462d61e7c244b5cf2ec",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:2c436ecb93e34d554b4be2438e1a6eef7318bd220116f33ed3c5ffd46a0f303f",
+   "question": "What explains the recorded change in GHSA-9v5w-7xmr-346p / references between 2026-08-22T18:30:29+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-9v5w-7xmr-346p"
+   ],
+   "origin_gap": "gap:2c30504d1dadd013d27af35c6a3245a39301574a4ce592aef9322d638be010ac",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:302eb8d57b5e51f2919ab00a21ab21c8b450b5863e427fd38a2b8b2ee84dae6f",
+   "question": "What explains the recorded change in GHSA-3494-mfxc-798j / references between 2026-12-06T03:30:28+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-3494-mfxc-798j"
+   ],
+   "origin_gap": "gap:0db84874dca8171b8f3fb7432a796128be0f6f14a8ec538564c7b6e62c3f4598",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:3a5c696518073e804571c1b35ddff5e6a6b86ac831fa2ac746dd8d219c7b455d",
+   "question": "What explains the recorded change in CVE-2026-48710 / epss_percentile between 2026-08-29T00:00:00+00:00 and 2026-09-29T00:00:00+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-48710"
+   ],
+   "origin_gap": "gap:3f3f0afacf06b17ba9811fc6d368265b7b684eabe5f1c67fa45b9fc7e0e0a5fb",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:3f52a0bd398b420e4d0a073afd8bfbbe4b77e98574ca9fbb0121f7028fc3801c",
+   "question": "What explains the recorded change in GHSA-ppqm-p5h9-4x92 / references between 2026-11-30T12:30:26+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-ppqm-p5h9-4x92"
+   ],
+   "origin_gap": "gap:4c5cfd7989e4a4a13af90d3ca03d6f0b16f49e7beea83f7ad68dfcf36dcfc967",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:493d74cb8b0bca6891d7af710da91817f7a7fda4c3e03d579cd07a9306fb73e0",
+   "question": "What explains the recorded change in CVE-2026-48710 / epss_percentile between 2026-09-30T00:00:00+00:00 and 2026-10-30T00:00:00+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-48710"
+   ],
+   "origin_gap": "gap:f225b4439119c54136ba0315214d262c8715b95606e6f5d543562cc529a9666b",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:49d51021cadcf0a2aa6ee1e85fb6dd56dcfd0df045a9ff278af78aa03fe6fa36",
+   "question": "What explains the recorded change in GHSA-28cj-v8rj-mq63 / references_count between 2026-11-30T12:30:26+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-28cj-v8rj-mq63"
+   ],
+   "origin_gap": "gap:ecf0792fcd2a947c71b324173fc2388ff7081e8bc26adab5734a4facd479fd97",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:4c51d9f542fade634aa2da56624326d9d2f743ed7a43f91708dadabca1c34417",
+   "question": "What explains the recorded change in GHSA-9v5w-7xmr-346p / references_count between 2026-08-22T18:30:29+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-9v5w-7xmr-346p"
+   ],
+   "origin_gap": "gap:7f1957660f46aed86d5c42b1e27d352c7794283d5af7644191ecd1d9f9a73435",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:4f66782b8bcd94cb780b7e9a4158db3dc7382e06012db88f4e3aed94ff929819",
+   "question": "What explains the recorded change in CVE-2026-80325 / listed between 2026-12-17T22:40:50+00:00 and 2026-12-18T19:46:51.561700+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-80325"
+   ],
+   "origin_gap": "gap:90c2e796ea428ce649c478ac657100288666cda7f275ff6cfa3ad41c6397cec6",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:52a8883e3aa2de604e69f9790a337eadb349da74d4e17bde535bb50a57eedf17",
+   "question": "What explains the recorded change in CVE-2025-13837 / cna_affected between 2026-01-07T15:16:47.344000+00:00 and 2026-03-03T14:41:54.597000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2025-13837"
+   ],
+   "origin_gap": "gap:0723dc72ec23772d0c648db7abe050dec56ec57f48fe15ca7e60e781998dbf86",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:5ade34f742eab163c0355bb635b240162bd9b51bff9bfa66976c37bdde7a2f9c",
+   "question": "What explains the recorded change in GHSA-g887-j6m8-c6gc / references between 2026-08-22T18:30:27+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-g887-j6m8-c6gc"
+   ],
+   "origin_gap": "gap:b50d1100c553230cab55c49ab5ef1c8b294e2b81b621727929ceb12b9e582e19",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:5afd3805d3715c7056356dce7020f613d8cd0ca5970894b41b46cbd9d4d2df4e",
+   "question": "What explains the recorded change in GHSA-8579-rgg5-ph2m / affected_db_specific between 2026-07-20T21:23:11+00:00 and 2026-12-19T01:23:10+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-8579-rgg5-ph2m"
+   ],
+   "origin_gap": "gap:e8e1adbc3e8c42a01335e227e2af31b86420db046269b19d9f0763dc753c4d50",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:5f55655219d1484ef0b4f7b8197f6ba4856c09754f138df0a37a1d42e44ec162",
+   "question": "What explains the recorded change in GHSA-22cj-m4wf-fv2c / references_count between 2026-07-20T21:23:20+00:00 and 2026-12-19T01:22:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-22cj-m4wf-fv2c"
+   ],
+   "origin_gap": "gap:51407e0bf2879da06a6a79e1bcd528baf38a18b99f2a365cf4ff561c44d92521",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:5ff344709f92e2846054e1993bc23a15d9d8a57320d366df4314e5900e0ba11a",
+   "question": "What explains the recorded change in CVE-2026-147483 / commit_mention:CVEProject/cvelistV5 between 2026-12-11T14:48:06+00:00 and 2026-12-12T00:38:04+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-147483"
+   ],
+   "origin_gap": "gap:caeb311c00513b85620794d449c5421877124a6e9de2169a48481ce684bcf9c3",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:6015fbf127e603222bdc70ad8744de9d3a0824c1285fdbf7e3f3505d39b7de2e",
+   "question": "What explains the recorded change in GHSA-r6m9-5pwq-jfm2 / references between 2026-10-30T15:33:06+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-r6m9-5pwq-jfm2"
+   ],
+   "origin_gap": "gap:d9e7313f7af2b201facd3a5c0b8cc1476c513bf2d676cba592d26b64abf25b23",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:71d5664573dabacb45da937bed871a4379ceca8c1d9463753bfb615fcefbe433",
+   "question": "What explains the recorded change in CVE-2025-13836 / cna_affected between 2026-01-26T14:18:39.099000+00:00 and 2026-03-03T14:41:48.702000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2025-13836"
+   ],
+   "origin_gap": "gap:9c5e93ed197b2f7cb8f1417f5d1084335e92922ef338807295654c316343b138",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:763019d85abab80e76d619363bfc4803365ad5132309388e4a1b7ce801f01773",
+   "question": "What explains the recorded change in CVE-2026-48710 / epss_percentile between 2026-09-29T00:00:00+00:00 and 2026-09-30T00:00:00+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-48710"
+   ],
+   "origin_gap": "gap:40620db43957ccd541e2f26a67935223aa96a8eb1a735d1de1d355bd82578c5e",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:7f9afd8df32e22bea4fce90cb922c9fba424d347b86a88999672d1c4c01494aa",
+   "question": "What explains the recorded change in GHSA-22cj-m4wf-fv2c / affected_db_specific between 2026-07-20T21:23:20+00:00 and 2026-12-19T01:22:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-22cj-m4wf-fv2c"
+   ],
+   "origin_gap": "gap:7a27675219def3d4e1154ee60b85e853933aeb2d2808cf28fae754e440c7b125",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:8068237b63cf177cd3e4bd59f7e2e1c6d5ebeac433f889a87fc70498918200c6",
+   "question": "What explains the recorded change in GHSA-vmf9-xx9w-86wx / affected_db_specific between 2026-07-20T21:23:59+00:00 and 2026-12-19T01:21:47+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:2853d0bf8f8219b8bd10f4e5b03d5f77255e9a4afcad7caffc414807e33df0a5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:81daf278c7fc94b6b274c1845bd93f0babafce16b9d3824112127bfc95f3c246",
+   "question": "What explains the recorded change in GHSA-xrxg-rjqm-5pr4 / references between 2026-10-21T15:40:52+00:00 and 2026-12-21T00:30:27+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-xrxg-rjqm-5pr4"
+   ],
+   "origin_gap": "gap:8cd55684b52e5b0f5fc1eac21c8d4877ec7f6f2ff82621fb0120bb679fd37a81",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:99a1637a20b6b10186c26871284d2ca8c6a08f0cf2027db9bf28d00353326b36",
+   "question": "What explains the recorded change in GHSA-vmf9-xx9w-86wx / references_count between 2026-07-20T21:23:59+00:00 and 2026-12-19T01:21:47+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:cad835bf4286b1f1494285b26117a34d4afae70cae89309edece49760a7a0fc2",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:a3ce107b33acd28dd0e825ae76c1f5b66cb731f1887b83481015894c82b10e82",
+   "question": "What explains the recorded change in CVE-2026-80326 / listed between 2026-12-17T22:40:50+00:00 and 2026-12-18T19:46:51.561700+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-80326"
+   ],
+   "origin_gap": "gap:35f81750863710a0079fa4fb2ce03d62e1e31578f1b6a549fbd14bf6cc3dc82e",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:a852fe93dc6e0abaf1374ff888f8dbbedd6cb4ecdc75089ec449eb1228af4440",
+   "question": "What explains the recorded change in GHSA-g887-j6m8-c6gc / references_count between 2026-08-22T18:30:27+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-g887-j6m8-c6gc"
+   ],
+   "origin_gap": "gap:48741b82385c95ed30252078a9b3b337d8c2f4170e6c5b5aa9d07fb3f5cb4012",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:ab3d256e1d37c517dbf189b389042068519e54fb91b042d417ee7c5345186c80",
+   "question": "What explains the recorded change in CVE-2026-147483 / cna_affected between 2026-12-12T00:28:20.808000+00:00 and 2026-12-16T00:26:55.189000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-147483"
+   ],
+   "origin_gap": "gap:6872d5d1eef4fd6973094d62b5b1b7d23aed8e0c56e592635a9d30b2ad21f4b9",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:ad052999679d918eaabce677c61e665d2ee7ee3c7db5981361dcb754caba35bd",
+   "question": "What explains the recorded change in GHSA-22cj-m4wf-fv2c / references between 2026-07-20T21:23:20+00:00 and 2026-12-19T01:22:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-22cj-m4wf-fv2c"
+   ],
+   "origin_gap": "gap:8f5dfcb33b5ba87aaa4d28a1ed6204ed9042265163c44613045f8fe8b3f7d92d",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:afa099c46d14e84a9ad1d0e46951a620b65b167f84fba616bd9bfc983bd68d5e",
+   "question": "What explains the recorded change in GHSA-q92j-grw3-h492 / references_count between 2025-11-03T21:33:11+00:00 and 2026-12-20T21:30:25+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-q92j-grw3-h492"
+   ],
+   "origin_gap": "gap:a8ba6c48fee96dc0572d3764ce50c01519d5abc894e9506518d86fe9ca1fd236",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:b23ca295866689029077ca5fa7211eb2330e83517538d830e61fd46c33a5fb5b",
+   "question": "What explains the recorded change in CVE-2025-13837 / cna_updated_at between 2026-01-07T15:16:47.344000+00:00 and 2026-03-03T14:41:54.597000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2025-13837"
+   ],
+   "origin_gap": "gap:3eda91dec4e91916789e20c8874d0674f8dbff1b0d4f82c8f1b14fc72812d319",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:b33d0b169e9ba462965fe68805da3be2284e9c449afa9877b352290abdce3e57",
+   "question": "What explains the recorded change in CVE-2026-147483 / cna_updated_at between 2026-12-12T00:28:20.808000+00:00 and 2026-12-16T00:26:55.189000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-147483"
+   ],
+   "origin_gap": "gap:fcb90199453a8764d534470dd25c327c78056866a00300baaa0441632f2d07ed",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:b48455b6db267dbc16cfd783acaae7303a52e62274db7a587de4f23da9d687c0",
+   "question": "What explains the recorded change in CVE-2026-19552 / cna_updated_at between 2026-11-12T16:30:53.287000+00:00 and 2026-12-18T00:22:09.612000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-19552"
+   ],
+   "origin_gap": "gap:38f98148edfa12f0f7c72058c77296cff5f412444e32fe6ecb659c3ed4bf3067",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:b64b3d1ff0de1205c0dcb9d3fde04fd4a0bdc7c3299694e8dd490e1101c7398d",
+   "question": "What explains the recorded change in CVE-2026-48710 / epss_percentage between 2026-08-29T00:00:00+00:00 and 2026-09-29T00:00:00+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-48710"
+   ],
+   "origin_gap": "gap:287ebf6d50897f16c294135590863ac2591a741ca0ce397fd16bc04fd1c74af4",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:cc6feecde6e268d28e1148d3647f44f13ad21d949b115cbf5b2f02b53d1ba3a7",
+   "question": "What explains the recorded change in GHSA-23r2-6gqr-3m38 / references_count between 2026-10-03T12:31:03+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-23r2-6gqr-3m38"
+   ],
+   "origin_gap": "gap:99684e5c1e9c4bee6b8da2ab2ecc8b96119b008073b642026c2d22b79aef8d1f",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:d591cb15d1598aa0eafbdcccab8740259b7cdc32dee856ff3a44a231335af55f",
+   "question": "What explains the recorded change in CVE-2025-13836 / cna_updated_at between 2026-01-26T14:18:39.099000+00:00 and 2026-03-03T14:41:48.702000+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2025-13836"
+   ],
+   "origin_gap": "gap:991df104022e58ec8475907be32e04d5655cb0044eb4480a0ca8721da78cce2e",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:d7f6369e675f2245c1576bfac6f5a8e2eb0647c3339c3356ced421164f574088",
+   "question": "What explains the recorded change in GHSA-r6m9-5pwq-jfm2 / references_count between 2026-10-30T15:33:06+00:00 and 2026-12-21T00:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-r6m9-5pwq-jfm2"
+   ],
+   "origin_gap": "gap:7181e4dc652a320eec5cba4f1e05ecde917db3e929cc400409a27395d03a90c9",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:d9ea9570e33a431a17ade92683df42ea11e43ec6520d2b6bfb76e544cefa7166",
+   "question": "What explains the recorded change in GHSA-ppqm-p5h9-4x92 / references_count between 2026-11-30T12:30:26+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-ppqm-p5h9-4x92"
+   ],
+   "origin_gap": "gap:6e748236485b84cc3f62a7d89cd3d194ec44b630e4408d8d8fdecdda003e6772",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:efcd95fe868f5e61de36f4d3a03b6cc318946a26a7dc124150adbd0d98d4b913",
+   "question": "What explains the recorded change in GHSA-3494-mfxc-798j / references_count between 2026-12-06T03:30:28+00:00 and 2026-12-21T00:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-3494-mfxc-798j"
+   ],
+   "origin_gap": "gap:30d86a559f1f28c8df87ffac6e98ce67241ae3558ebbd83f8ba91569691d93ea",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:fd4d48164480fe58caa33da7fb5ba29eea7d4c78829e80d0f8861972c65eb6eb",
+   "question": "What explains the recorded change in CVE-2026-48710 / epss_percentage between 2026-09-30T00:00:00+00:00 and 2026-10-30T00:00:00+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "CVE-2026-48710"
+   ],
+   "origin_gap": "gap:6df38093f8061dfbbf31bff536d8e29df6e4ec3bfcaacc81ba0b8a95a7166db8",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:052540aa9d742944414e13e48b98994cb35e0eb21b98368e64ddbf3702c48643",
+   "question": "What recorded evidence would support or refute claim claim:662b102a12c98305ec4fbaaf?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:01e286ec709cee9876984464b3c55a0edb3ad7cf2a182286662e6204300e44a5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:0dfd35ea5d5325a7f9ca132db92613cc183886d8af992533242ee05235143ef6",
+   "question": "What recorded evidence would support or refute claim claim:922a67630dcca7704fefa27b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:a34b511b83951e3dc2550640113115e957d23475d5aeca0c042155d3a8ec7b9c",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:0fb5a2caa762e9be467ae9473466e6e5da097a47ad7f8f9c7786adc640ab1b3a",
+   "question": "What recorded evidence would support or refute claim claim:efd751db6fe84e51a6b2df8d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:58154c569f4df930a47a6b96b96cf31cf744017158a3c5a37b13c6ee2697baa5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:104ce2a728456f443c42fc6dbed66dc5d3ec85a8278c03a8bfe393dbde3a4ace",
+   "question": "What recorded evidence would support or refute claim claim:0519c8f129350fdc11d5ab61?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:c99ccd23a36be775b5e9ecf353a3b14bf7b0e22078e927d1502b2340cea8393d",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:1c7ada98ae1ec20bc532950dd0f79cf1ddc3440e75777684fc21e50f929ff1e4",
+   "question": "What recorded evidence would support or refute claim claim:268c5e95590b6fd41a6f180c?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-80325",
+    "CVE-2026-80326",
+    "GHSA-23r2-6gqr-3m38"
+   ],
+   "origin_gap": "gap:5cb61d6a0e5c77ca189c0f3be7a71132d1eaa03e6df896c2ea13e64dad048713",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:39fb91c1d1750ded98f751b1e38e5d75717aed7611c1f9939b734bba3251e8bb",
+   "question": "What recorded evidence would support or refute claim claim:6c52868f119f9c18e87eb428?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:fb000550aa917e6274e95710400dbe6688a12e5579630f6125abe58bf0efebad",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4928075cdeaee5432303c270f642839be8967e5a5c63c25a72e05dd8bc470408",
+   "question": "What recorded evidence would support or refute claim claim:20b6f9cbd72c7520420a8456?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:cb08b71af235b8600c8f202f3623c0a1c66438cbf827c8d10ca2e48454c83083",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4a689c705d15e8bcf8ef3bc2803e6fdba1a696dd69193eb31bc730f6a5bf278a",
+   "question": "What recorded evidence would support or refute claim claim:ee507aec896944ebd5a40745?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:b3df308bd1748235e9854420db1c166aebdfacf7c13cc40931845a4d07087590",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4c0dfbedc2f9e6a8b6e7137b00ec51811db217c6eaabcb8d702fa2afbb2bced3",
+   "question": "What recorded evidence would support or refute claim claim:4f0ed1cb2202fb8c2df78e4b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:33f98b794e6ab1c0bfbf4a8529e4f32f2623fde8f109bc5ad186ac68906e19a0",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:58bc0690b663c5af6d9bcc8001b5319ae8d7f11fcdc283bd196cd5ff5c4e1396",
+   "question": "What recorded evidence would support or refute claim claim:a14839a3e106e8b991a50dac?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:06644c34ef6ca78b3424c7d38bebe1eb18579255023f278f8ec058d6f00c68f0",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:597e1e7123b2ddce1b1f9c2df34297ba2ba6ded5c2d007db71ca4a6d8ee853a9",
+   "question": "What recorded evidence would support or refute claim claim:1c7b39d4a6ec5faa3ddbea72?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:abd7c1db8b0a883f2d0585382a4199e0b0048b8a694257cdca4ef870c7b63bf5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:668952aebddaf77380f19ee92b645f50963ec562a3df410adbb483775f856407",
+   "question": "What recorded evidence would support or refute claim claim:aa4be596a0b801a3e0fad13d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:03204ed523dbf0dd1e87462c84301a469124207b812adf36e331c56f01e21754",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:67a105679b2ab47f049f3611f79e52b184f4f08b433c2613fb302cfbe099a874",
+   "question": "What recorded evidence would support or refute claim claim:61639e0787f077035a2bb045?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:347d58b2c799a63b76306f6c6b9fa3d24bb7ab648ea1b458eb6fc9d662668056",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:6818038dd0ddd67607f583e7294272b24cddafd5a2f4c61d1a9df0b59c042b64",
+   "question": "What recorded evidence would support or refute claim claim:fbd0513c942373b6c5029a45?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:db38f02234a4c9125e73d12c02edcb743ab101c06931d61d73f3ba78152fde80",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:697d59742090bf7d5ec457e669ab0abda93a29e138cf0358b433f7468281bcd3",
+   "question": "What recorded evidence would support or refute claim claim:2284e1fa9287255137847c75?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:dbcedb7e445e1970bdc873732ab48712f30c6a7cf878734474ce8c7471473863",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:6bc52cb643c591075bd60464d9a56ee59f1ac4a7cb4862e52d48c7354768bdd8",
+   "question": "What recorded evidence would support or refute claim claim:e89174f99c0eb6fb3c010056?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:178ff2a6aaa3adb63fe1e77b74651cd7c09647dab63d6bd05fe8beb1aa49e7eb",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:6c6de0c11cb7757d7e89b81df9b28bc42c04d5f03927c49b5edd940ce29d690b",
+   "question": "What recorded evidence would support or refute claim claim:0719b529f3915de7f2fd257c?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:1591b3d36aea365a355a64b4fc1e9d85a1423d05762a8c2ecb4479d2f15634c4",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:70cba166d06b429e11e1dbe8628970dddcf90db81342ea749025d796053b69dd",
+   "question": "What recorded evidence would support or refute claim claim:336820408aa5b70e54c540a7?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:c154c3277d1e34652e3613590b68036eb308102078739ded23136fd6c84124bd",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:791fd706d79c1771bc06a2064189c20e191fde59ac328cf7b4a55f3d5df26189",
+   "question": "What recorded evidence would support or refute claim claim:a72dfcaf599ff76677974049?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:348163f3ee84dbfdc204470b674388affd717d5ee204091a39fdbf9b823c882d",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:7fa9cedf67550bac2033dac3caceac8af7d70b3b7907610f95a0b35d360abfba",
+   "question": "What recorded evidence would support or refute claim claim:c5991cf2daf2c5ac54311e26?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-3924-r96c-gp9w"
+   ],
+   "origin_gap": "gap:6692cc7d83bcd2d10e193423343fea3506a71e3a0eeaad4e461bac34177e1cdf",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:7fadb2599fd0bcf3dfecbe5bee47171625b4e65dcd2009205e901e7ee6545b18",
+   "question": "What recorded evidence would support or refute claim claim:97f0aef40d06953b093fbf42?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:61eb3ddb43269f7acfcca4f45afeb6331a115c219035105f8c5ae1189bf6a6c1",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:824c9989cbbe8be6c58d73842d4f8dfcf20f342b9f9d89597502f569e46f073f",
+   "question": "What recorded evidence would support or refute claim claim:1843a103e43a5efd1bb8eb66?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-47378"
+   ],
+   "origin_gap": "gap:8912a0cc924d00ed7f59b9a53b1e1cba731cf9bfce2400aaa5535d00f89b7495",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:93c04dfd7affc11be11a0a8f1c97aec4ec0a9ad5b89fe61fa35ef7936673fd7c",
+   "question": "What recorded evidence would support or refute claim claim:848b9f34613791892067ea4c?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-47378"
+   ],
+   "origin_gap": "gap:a6eadd4d085f436792b4ed1b860e014df53226ddb475a06e0fb0d63ec3b7e31b",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:9e0109c4aad3ec0ab775720fb39c481035a8c82a03101e906afe16809f142c41",
+   "question": "What recorded evidence would support or refute claim claim:db45cc470e502ab692a69f17?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:49ca911b3a9d2dd52ced220189c0b17310793cb2b116dd3860f9b75b9874ea14",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:9e6d88646dcbd951fdf4395abeddfd467a184afbf5ef9e17fd4c60a5c3fb00b8",
+   "question": "What recorded evidence would support or refute claim claim:ad58d23610399fecaeb49924?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:b2af195f9cab4c623b26872be0eaef65ce989e6d87ca5ac7f291e4008cc2aa48",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:abee5133da5d8ba54ea7fca57ab2875a48b583023df8fdb737d6e2cadae4202f",
+   "question": "What recorded evidence would support or refute claim claim:3a2891e79fc3ff92ae737352?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:697d78effe96ddf04a4f867652ee77b7897be5b525672d582132cd8ae636fec8",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:b845ed8328b78a5c34fc58a299720bd64410c5057fab4d5fe72d022d16fcc34d",
+   "question": "What recorded evidence would support or refute claim claim:76459cbaaa147f4038c79131?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:644deb53d6e99de64706d5c9bb18e791d56bbe3877ae2ede194baab57fb6205d",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:bb9d0e135fdc05bd56545f99daf7cbae574201758af93ebc436239344093abb4",
+   "question": "What recorded evidence would support or refute claim claim:54f16660cfe9b1ef533686e3?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-47378"
+   ],
+   "origin_gap": "gap:a17e4c38ebbe4c7fd7fd9399cc5d73c4c760b565258f93ed3406687403bba5bd",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:bd9f935a8e34cec9eb94d9adb37c19d4cb1e459397dc3ea3a3a8c87c606265af",
+   "question": "What recorded evidence would support or refute claim claim:2e8046a70ff9c8da257b982d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:0fd02fab92b8313eaec7a8cfe6f9554b487b59eac7d8c8bb3915fa03eeda352d",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c6ea59def6ebd72eb5327d7b7e073af3df06b723fac21613c3f39c55e79f3b6b",
+   "question": "What recorded evidence would support or refute claim claim:a27f28c0ef8a83aff48c028d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-rfgr-cjwv-66j6"
+   ],
+   "origin_gap": "gap:9b1073839a9d7c87d487023f2389c1f502590ea58c474620ca4d1f28e59044a6",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c76dc2d819351cec067c3dbffcafd9bf6fc85780caaa5b2f00cf060cfab2ebd8",
+   "question": "What recorded evidence would support or refute claim claim:aed42a1c479567a8ba28df85?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:1a667852e8fd80b9f18adcf31632832766bc5f4a51020a709d765e39e0072520",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c902d9de3d79ded620803c9ff49c32d8b85137318437a902a4d16e92141e4cd6",
+   "question": "What recorded evidence would support or refute claim claim:a30f1266d2459e9f76b3dcf1?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:2ebe119ef890781d75266e1880b23b4613a6db1b404f1378305f80a7274a195f",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:cb9ec6aa06f889d70393fd2731a926bc84b6299b985dccd33af82e14a08667b5",
+   "question": "What recorded evidence would support or refute claim claim:b2de6a3f0a8b109843077ab3?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:29bb1b7851dd2458f5d94243b18a8a7361cf9af19836bce2d7b6fdb3b92390c5",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:cfe6ee94af0cab73a6031ac96f5c9a0cefbd8eb9f44a02a4d9a92962be69de18",
+   "question": "What recorded evidence would support or refute claim claim:ff07a01497746a0ebe1a7cbd?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:4c53acd0f54a34fd25f357765700c8a8d8cdc7823c3cfa99bd720ade2a405e6e",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:d3032bbec672e3e4cec72d477bab87fbb066ed7626c86af48c55015a80570ec6",
+   "question": "What recorded evidence would support or refute claim claim:c225a679102fda3ef3605129?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:649382ed6315f492a154ccaddb426de0c62daba3a6598b8abad69254b1861a68",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:d48db2db21025e565edd76d8d217d4975ce267fd3b6ffae83be8741682573586",
+   "question": "What recorded evidence would support or refute claim claim:eb100241c29952d268b7347d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:0bcb1937e75891130b87dc4e05e076a8ead16d8a42e5af54ad30a057d1755d38",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:d87df527f347b94d873ccf4c49d0cb409bdd2e075c5ee3bd0e636af4d797c2a7",
+   "question": "What recorded evidence would support or refute claim claim:66c8729c9e79b3be1f59f0cf?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:79b3bc5b6f56c1c8ec5f51241abaab401f1c8810206ad8e15e86531a851d9a11",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:e70a9eb251ce05b25af7364777018ed2e3cfe3ab90ebaf8ef0670a7441ea8f97",
+   "question": "What recorded evidence would support or refute claim claim:1e61c3b28898f28f5592966b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:9e9e04f968d8d3b9da381fea87187c67752b50bfec1b7263750dd673b56bb5eb",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:fc01f99c8aff6461d9f175eb8e41cb6a4225045186084b82110cd3c3950ef0d8",
+   "question": "What recorded evidence would support or refute claim claim:0b3e1ed52f6d6fee491102d6?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:3c2a02e444750bfbb5451f4e30a6be16875614c25a954155301bc4e694ca65c7",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:fdbd710d727744f77a5fba4cd3a736edc4d71f704a72e1f416ca10edf0450011",
+   "question": "What recorded evidence would support or refute claim claim:0ea5adb9aa195a3c7ac90847?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:8a37e2aff705a65ef660df4e8bea1012fcac32547e134351eee94dcd8c69207b",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:fdf442c1801d6d38f68654f5167788522711883630eac5f0adb376ff359c3367",
+   "question": "What recorded evidence would support or refute claim claim:0ea7e374427e84e3cd833b76?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:a275f13484c3808199a656b419dc008c4f16f65c67a0f093cde9ca22585d7a91",
+   "origin_run": "20261221T040143Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:cfa46bfa90d231a609887df757f72bf6121599263deadeb85211e20f796d0a80",
+   "question": "What recorded evidence would support or refute claim claim:4d59b0035f8067efa3bf5974?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-23r2-6gqr-3m38",
+    "GHSA-28cj-v8rj-mq63",
+    "GHSA-3494-mfxc-798j"
+   ],
+   "origin_gap": "gap:5ee8b30dde666eb6cf7f11eed886d45999f84738ce3a93ad4864d34e14d14236",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:4ae0f9aa67be0cf1f2102732b6a59fc5e4bc6add4550356fcb4b57d2866d3dd7",
+   "question": "What recorded observation can meet expectation expect:GHSA-9j5h-q8xc-hppq: GHSA-9j5h-q8xc-hppq / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-9j5h-q8xc-hppq"
+   ],
+   "origin_gap": "gap:54c5ab5e1bc0f9697fcb9590791bbd3d32c05b99d2377856b3f162d4d229b18d",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:889920fc50376368324b87f00256d3da64024f2a6a9c14e473a92b4a6d68f397",
+   "question": "What recorded observation can meet expectation expect:GHSA-22cj-m4wf-fv2c: GHSA-22cj-m4wf-fv2c / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-22cj-m4wf-fv2c"
+   ],
+   "origin_gap": "gap:6755c0d6544aec08e29e5f9c1a292bf6444fc0643e09c3c029eb385c30b8e2fc",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:8edb4aef524d620536623518b15e9d2902405dab9a585d047eea59df8b365d4e",
+   "question": "What recorded observation can meet expectation expect:GHSA-vmf9-xx9w-86wx: GHSA-vmf9-xx9w-86wx / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:e589018d3f041d4ff3f7950b18c9764c78827634c99ed56565b15053aa8daeb9",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:9025d7ea8e6509dddcbd43143e80ca68ee30602b62c922ac086b429820cbf9cc",
+   "question": "What recorded observation can meet expectation expect:GHSA-8qpj-27x8-pwpq: GHSA-8qpj-27x8-pwpq / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-8qpj-27x8-pwpq"
+   ],
+   "origin_gap": "gap:629e72382a1372fdf3debfe64b227d988053b8e905ba2a6cbbf8348cd0681627",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:ca59e96c802c24dd2fa0b0e1d9e3d0cbffcf6eaaa9311646846e85f50b9976f5",
+   "question": "What recorded observation can meet expectation expect:GHSA-q84f-53jg-9ppm: GHSA-q84f-53jg-9ppm / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-q84f-53jg-9ppm"
+   ],
+   "origin_gap": "gap:64ff7edc7c5de4dfac9413f621af3588a09d5936157b0ab14fcded3aa9974094",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:f560d8230f98c1e8a2e5ceddf334585b54a13da34886a809abaee07a89d14c8d",
+   "question": "What recorded observation can meet expectation expect:GHSA-8579-rgg5-ph2m: GHSA-8579-rgg5-ph2m / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-8579-rgg5-ph2m"
+   ],
+   "origin_gap": "gap:948862039c20918c69c71d0c34f5c10baafb1dcb52f6edffb99895e53bfc7851",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "expected_temporal:f571e61072a14a127dfb29251f75f1069ef994bc2ca2e19a6f7e447c47b20263",
+   "question": "What recorded observation can meet expectation expect:GHSA-8w5h-q76f-7mc7: GHSA-8w5h-q76f-7mc7 / severity?",
+   "expected": "2 distinct dated version(s) of the specified field; Two dated versions of the advisory, to test whether the recent update changed substantive fields",
+   "terms": [
+    "GHSA-8w5h-q76f-7mc7"
+   ],
+   "origin_gap": "gap:a8e438ee1d875830872e431ac1f75aa2f67c86c709a4a2c950f80d6bb30e71e0",
+   "origin_run": "20261221T031819Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:066bf01ce191ba8800f4f00643d1edde3e38fc28e17942adbe3d5cd8613b7e6c",
+   "question": "What explains the recorded change in GHSA-5qw8-f2g9-ff29 / affected_db_specific between 2026-07-20T21:23:33+00:00 and 2026-12-19T01:20:37+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-5qw8-f2g9-ff29"
+   ],
+   "origin_gap": "gap:2d8b66b04a7632f260752593c20b15e49411e689126bcafbcfc8cdf32738caaa",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:26a079c84f9c3f35e9fe1baf22f85dc6786135ed04fee6b446702683a1ab0c74",
+   "question": "What explains the recorded change in GHSA-xrf5-hv85-5f65 / references_count between 2026-10-21T15:39:56+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-xrf5-hv85-5f65"
+   ],
+   "origin_gap": "gap:c016d2a0bf3de9eeb77bce4095891abdd77e8bb98a705421ad4ccd8ff9565ada",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:34e93ac3f0b2b168e964dcdfafeb389789f6dad8a9c96a85a6365e08b9e33960",
+   "question": "What explains the recorded change in GHSA-f5p7-fm92-q7hr / references_count between 2026-12-11T12:30:32+00:00 and 2026-12-20T21:30:26+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-f5p7-fm92-q7hr"
+   ],
+   "origin_gap": "gap:04fab659edd2f22b48d035329258d8045b00fd687c54759c03722b38271f9108",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:3765993d2db705d6cf934e9ffb9059bd2fa5e649939adf87e6feae33100750fe",
+   "question": "What explains the recorded change in GHSA-pc2w-7g9p-pr43 / references_count between 2026-12-18T06:30:43+00:00 and 2026-12-20T21:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-pc2w-7g9p-pr43"
+   ],
+   "origin_gap": "gap:7137d819232774d98618b719701f6a5dcacf6c3048495f20087b1055dba51060",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:4151526ed7308bdfdc20817ea3781c657d94e23b10221891dd798e254f196bbe",
+   "question": "What explains the recorded change in GHSA-3mg7-wf33-wpf5 / references between 2026-12-18T06:30:49+00:00 and 2026-12-20T21:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-3mg7-wf33-wpf5"
+   ],
+   "origin_gap": "gap:25cc08c7eb1310254ef6ddf1d447600d8e46ea89e229877694205f2859ee8ef6",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:485a6af78918da2b948ce68de33687546051d8c7fecbd240cbccf7137dee636a",
+   "question": "What explains the recorded change in GHSA-5qw8-f2g9-ff29 / references between 2026-07-20T21:23:33+00:00 and 2026-12-19T01:20:37+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-5qw8-f2g9-ff29"
+   ],
+   "origin_gap": "gap:03d607b64c3ce91c5e52e3fcebf8780b4b43075bc3be4f29890353440bd452b3",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:5e2cf3a0cfccd6f10c61b55986e0b8c958a473adf5a0f28e09e70b9751153384",
+   "question": "What explains the recorded change in GHSA-jc8g-4mch-vjcv / references_count between 2026-02-03T15:30:20+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-jc8g-4mch-vjcv"
+   ],
+   "origin_gap": "gap:d4296aeaad27d1807703e08f063a0eca25bdbccf68df802f4266e414e9b10044",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:874a997f584a3a73b13bf9585e6fc494f9521c2f2c1293fbc1fdff30b4ed173f",
+   "question": "What explains the recorded change in GHSA-f5p7-fm92-q7hr / references between 2026-12-11T12:30:32+00:00 and 2026-12-20T21:30:26+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-f5p7-fm92-q7hr"
+   ],
+   "origin_gap": "gap:d6580885d5c4ae242f8c0efe5e6d361a44e51555436cccaa6bb5e887782ddc5a",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:95a9db0c9b92d7019aba0ff5a9f305194a8769dd27dfee23e2439288ac089e43",
+   "question": "What explains the recorded change in GHSA-q6gm-wm39-84ch / references_count between 2025-11-14T18:31:21+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-q6gm-wm39-84ch"
+   ],
+   "origin_gap": "gap:d4055a8e50215d5eb503ee4abab0324f90f9777b95dd61cbb2807b30696d2edb",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:96c90313437958dff6dad9572d5128fd9525591d35dae1ab3d54ac5639b04ecd",
+   "question": "What explains the recorded change in GHSA-6wrv-26wj-mm4c / references between 2026-11-30T15:32:21+00:00 and 2026-12-20T21:30:30+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-6wrv-26wj-mm4c"
+   ],
+   "origin_gap": "gap:399bd7121f9cb6b836f41ea8871fc98166ab13086fdbfbf56d9dc1dea52bbb1c",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": true
+  },
+  {
+   "key": "temporal_change:9e5c6b4cfca60799840c476d9616b292453d511febbec906242dd4906e0928d1",
+   "question": "What explains the recorded change in GHSA-jc8g-4mch-vjcv / references between 2026-02-03T15:30:20+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-jc8g-4mch-vjcv"
+   ],
+   "origin_gap": "gap:3c39fe823694448b231fbf09cb5b5be542e6715cbbcd29b6261fc0779fcae1fb",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:a5988d60838c1bb9ba6926c92fe9e056b4073727f4148902b95025ac8e2acf74",
+   "question": "What explains the recorded change in GHSA-6wrv-26wj-mm4c / references_count between 2026-11-30T15:32:21+00:00 and 2026-12-20T21:30:30+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-6wrv-26wj-mm4c"
+   ],
+   "origin_gap": "gap:3e05237b07a7afdca934f4d2a91f02009b6ac18db514339dbafe6ef5807c8d41",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:b09d230d293d367364c3294b1d5eb4c37badff1c518be48babad72138a6db0b3",
+   "question": "What explains the recorded change in GHSA-3mg7-wf33-wpf5 / references_count between 2026-12-18T06:30:49+00:00 and 2026-12-20T21:30:29+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-3mg7-wf33-wpf5"
+   ],
+   "origin_gap": "gap:d8b7ffa3fa3c9fcabd761db3d9aa4cb419bd9e3eff9d345b3871bd7dc7f63eb3",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:c5bbf4bd7f4384754b3d1d8c875ce5bd7e07135cfa7659dc24f61a398342d6e8",
+   "question": "What explains the recorded change in GHSA-5qw8-f2g9-ff29 / references_count between 2026-07-20T21:23:33+00:00 and 2026-12-19T01:20:37+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-5qw8-f2g9-ff29"
+   ],
+   "origin_gap": "gap:c87647a38c30fa5389bdfdd0e397a3ab41a5b437b467cbe6bc5f864298353a57",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:c72180a15896c78e5ac90aa2f3db834dd789f76e3463a4d798867d18a51ad878",
+   "question": "What explains the recorded change in GHSA-pc2w-7g9p-pr43 / references between 2026-12-18T06:30:43+00:00 and 2026-12-20T21:30:28+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-pc2w-7g9p-pr43"
+   ],
+   "origin_gap": "gap:df39f0150155dd8964f9990ccb3ab49c52e17aa2b212c2ec2cfc5e808097c11e",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:e38dc77905e6f8330d9734d34190fbd1af251b92aaf000e1fe2dd74be5d12a4c",
+   "question": "What explains the recorded change in GHSA-q6gm-wm39-84ch / references between 2025-11-14T18:31:21+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-q6gm-wm39-84ch"
+   ],
+   "origin_gap": "gap:6a5ce7a70729a099bfc2242c221aab9c6165b7d5a9dd9ef4c93f4b83a7ada74a",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "temporal_change:ff63e7d8bbbf89348bd4c753247a1e471483198c17a3d6b567456e6b7cfeda17",
+   "question": "What explains the recorded change in GHSA-xrf5-hv85-5f65 / references between 2026-10-21T15:39:56+00:00 and 2026-12-20T21:30:23+00:00?",
+   "expected": "A dated source revision or authoritative change record, with its documented reason if available",
+   "terms": [
+    "GHSA-xrf5-hv85-5f65"
+   ],
+   "origin_gap": "gap:f1bb91d25e5d1994b3a8bc0cad5a8b9b503ecbb35885945a337ecbc29d0dc809",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:77e6bf4855112d7ecff241f2ac6145ab46f4674ab00bc9fec408db462e279658",
+   "question": "What recorded evidence would support or refute claim claim:74a57975b2bff6679be5b690?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-q6gm-wm39-84ch",
+    "GHSA-q92j-grw3-h492",
+    "GHSA-xrf5-hv85-5f65"
+   ],
+   "origin_gap": "gap:44f0856d2869ab2d5b5af4749a6aaf083937f2a896bcd8edbcdc4e74c116558d",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:aceed9fff6917e2f41d759ab0ae19249b71a159ff23e573c2e5905032f67ee76",
+   "question": "What recorded evidence would support or refute claim claim:5cd828719be625bb0c0d43e3?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-mrhx-c7xc-m3w5"
+   ],
+   "origin_gap": "gap:c7670ee986a2fc6a66d7e2f67a859226eb3464795595d08a9a0c88adc6f4f587",
+   "origin_run": "20261220T223522Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:01b1cbc6133ae52372edd8e2de3e14ad7d1c3e01cb49ff5b2a4ed4ee86e885ec",
+   "question": "What recorded evidence would support or refute claim claim:50a4406819cf4dda4b63ecae?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-136270"
+   ],
+   "origin_gap": "gap:dedfe4969f22d2b52d73cb8b4b7c39d0eae6264d71b6cb83eaade9c8206f5fb3",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:0506814bfa08277e7e41cf44bab08a1240c56bf1239f6188c7515b42c17c5921",
+   "question": "What recorded evidence would support or refute claim claim:ba25e452ed109c6a498d971a?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:649f5a6540d6ddd143a2d3f930cf92dbbb5088755bfec357ffb21f13193154bd",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:062dac6d480e7f762489050d0aec344ee1bd339c66d60a56a26e52a3ee83299b",
+   "question": "What recorded evidence would support or refute claim claim:4f1d3a3a508fa680824add03?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-3mg7-wf33-wpf5"
+   ],
+   "origin_gap": "gap:2d3a8d75c0801ebbec25e9c8582f623891bb51c2e3e7231d2abc55317cf35366",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:08943aeffeb3fd9b58f25101327a391c63e44d8e29090c988bc34a104ea1b910",
+   "question": "What recorded evidence would support or refute claim claim:50ca2fe4fe2509118042a749?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:aefd1e46a8e65d216b242584d13bd5f91d5909e154dcf0b6560a20a2417ab404",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:166f0e0be8d5188595f985ded32b887f651faa9b9dc92889497eedf12558516b",
+   "question": "What recorded evidence would support or refute claim claim:b220f1f737fea39a567ff58a?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:450955265364c693a8e1777088d25f352f8e31fbf1d53ca9e2ba90f987882e7f",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:1c04458a73149ad656979b672e6b070f1d7e2413cc56000ccc959220a0248b4d",
+   "question": "What recorded evidence would support or refute claim claim:ad3905ebbea3ded4c825899d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:924acc63889f75706390572bea2a0ce7f2a093c6bf3238385e8a7922102b5a0f",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:1fdfe92a5a11e1f04a861f8336fdbfad73f5833213304206ab667bbd9c49a451",
+   "question": "What recorded evidence would support or refute claim claim:535e1e0e37c707be388c3a2d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:4af0846661b4f995c90e84a2111ea93c4a035ab1cd17bc3b85cdc7f4fc00593b",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:1ffd7a109e0f093e3c316ee22c811325a6056365c3860e995d8ccb15c19edc83",
+   "question": "What recorded evidence would support or refute claim claim:e2a7064a74f2f3345b610331?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:db267079445a9eff1f5b153246875f350fce883390c97cd2cbe8590faea69090",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:21388db9918cf8f27e3ed86faa809a6dd5e73b5a6554b832ff68a75e3d4d581c",
+   "question": "What recorded evidence would support or refute claim claim:13c9e37c7aa21d714699ee62?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:385f148b9ac3bd5bc2fd0907e9cddf2fdc631bbcdfa85201a479bf337606f345",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:27a0216aa3345a3310882af6b3adcd2e55c9625e22ed7030e2f2426a0cad42a3",
+   "question": "What recorded evidence would support or refute claim claim:7f3f47849e91770ba09bea4b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:e12f01e4f309d3cbdb32ad636b048b93f1e787b58ab87b1dc77619079a74ec08",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:2b2dac7af34990f6fe03f108e8a4bca6658a820f8751092c4bf5d2152330c7d9",
+   "question": "What recorded evidence would support or refute claim claim:44e6c5a197b38cf013e25e4b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:eeca0c41aea0dc62528b730053f1b3bf09c0895f019d7c30660f94f9b3a97c12",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:2c7abc366b11c03a8ef4611c79cbd2cc10fa4e5108515b8a1e9b8aa065463c0e",
+   "question": "What recorded evidence would support or refute claim claim:196e014141ab771a8c4229d0?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-57112"
+   ],
+   "origin_gap": "gap:26e6db8a24c861bbe8db71eab07440549fb3fe4ac35897bc7a3115b2d516b253",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:2d568756cfd091ec73dbf00847f1c6ed66380c50bd72ab9b632a3116bb3643c2",
+   "question": "What recorded evidence would support or refute claim claim:8cb9d555418c34be24c58351?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:f9905c90f2f43a24e9950620c6420adaf0491049afec2b7802d66a1725153b9a",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:2f6fb81b39f304e35e1d20d2b5e898494e5898b9586131e1cc70dc5261194c3e",
+   "question": "What recorded evidence would support or refute claim claim:4452c335a171e42e9f25e347?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:a6e79e659b5231baca51faf8a69c28780d6c010a44e8af1253f0041a0b4eb6fc",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:30ffea2d005b809a3b4634475aa2d3f3a73959018ef18c80d0eb4b2ad22e5f06",
+   "question": "What recorded evidence would support or refute claim claim:7e96284f91d0641951998539?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:03e6101d14862d8d5a9f46edcc4b4c305e1126534dcfac817a45f9bdbea56fb2",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:375196242e65a76cac2be0899a35f85448d943cb5c28f2b6e922744d503b9b8f",
+   "question": "What recorded evidence would support or refute claim claim:a830c516d2893bf428f18fde?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:50da5aa8f5678a5ec7bba7bd1ae5e22e86aea4e9ab5af5c2494901d083ecb0d9",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:3bc537654e80b8257a6399f5573f06b39dc9d56cba0666add29769d90675661d",
+   "question": "What recorded evidence would support or refute claim claim:809cd30414584d1057a5f992?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:518d8087c5afd955970715e3bc7746ff1cc9057f62c0b3e3a6a833243a4bdbad",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:442a09976f26979655e8ea9ece0a8d1bdedba652a76bf6faf594d06e6a89f7d0",
+   "question": "What recorded evidence would support or refute claim claim:e702c918e5ee66402c3eb122?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:915913c3edbcfa770f13a20db7f1a0dbb7f1b36761d4177668f56493c342a1da",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4ac172ac59bfc511cb07fab0248ad53446fb3a48203de8d22b62a75331b9a5fe",
+   "question": "What recorded evidence would support or refute claim claim:768d7488274bc905579a5693?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:2ddedd5b04f59064740bcb7139bd28965d6d5743354b8b3e39ed9207ff7c2206",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4ceeb04fe4dabde71fb1dfa2033ce84cfe410ed4d1f1143e4e29bf0b0ff74f76",
+   "question": "What recorded evidence would support or refute claim claim:5d4e68a309fa5d33e9da638b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:ca04f0c71fba1f599465f82824c549c988dbe136ac66b3639fd32c1544271538",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:4f36977698666c7f0e3769bfd08934afc2f5dee5c8c1bba67310279c32601609",
+   "question": "What recorded evidence would support or refute claim claim:1d719cf9c1c75d72cf447b27?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:6ee4b26de3d3d569b8a1ce25e6afd14c94725f0bf1fc941c362c16fc45b8aee3",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:541e949cf5c9c36525bf6258b52d680d3340556d782d86bdeeeb2bf56ba7dd0e",
+   "question": "What recorded evidence would support or refute claim claim:0a76d09cc943f9f89a54d50e?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:8243e8c61ebde295b9af95925c7db8d14719888201378032c9087bce49a8f808",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:54ff729a607d3834df3622431f2c59eaa261fb241d1f73f9b04a2a934cba8b67",
+   "question": "What recorded evidence would support or refute claim claim:ad65ae285ceec0d1c4b4293e?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:7cd207dbdc7f877f0937bfe0f20047328541b2e9b70f2063605e6a3b332771f0",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:5b1f4739302e7a0856097be41cc8b273326a8e6687f606b77bcc4b1edb647d11",
+   "question": "What recorded evidence would support or refute claim claim:69ad2a7386bfffb997111d92?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:444fd5ff7236250fb7f23a5937473031130123672a48441b154081e22aef3dbf",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:5f3aa9610fcd078407720938997ac02a3053022cd663e565aa01adb64a189d02",
+   "question": "What recorded evidence would support or refute claim claim:d71a66cbed13430888e65b01?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-f5p7-fm92-q7hr"
+   ],
+   "origin_gap": "gap:0033b0fc51a8f5fcde0427497d539a94a12e4e1a40d78214f324283c7e6ad52e",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:61113bd87bd08b650fab84fc4eb2611e1d50f1fec5e54169c1aaa454fefbeb48",
+   "question": "What recorded evidence would support or refute claim claim:4bf5b63a72c1ee2bad61458b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:1d85dd9ff3cafef7e737ac0403269b7699724a68a47f4c0bd2c030b4489aaaa1",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:628bc9e56c7bd1ba00f52db9a1d27d06ca4cd5a9de92e9fb950e3138705b5b87",
+   "question": "What recorded evidence would support or refute claim claim:52645e55bf4bb2aa0b0de5c4?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:fd2a0cbe7a6c26267efc8d53b3781b1d8e3b4595dfa2992e3a2d6b57a9df2ba2",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:6429535ce18c71098ca23160caa96f6c09b5c7efe22a15a4f5ccd6935b1416f4",
+   "question": "What recorded evidence would support or refute claim claim:39c9ac487791b37a072289ee?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:8c758e97b577b669b826a3378d9296a2d87309b4e2236ec4f5a58004196f43db",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:64fe7efe41a1a3c501b73b1eac4f7fc5e00fb1334c06f1d3bfe0807c7e014f7a",
+   "question": "What recorded evidence would support or refute claim claim:3e0683b91902d6d295128eab?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:89bbeeb289157300595284362b0dc111507654e1b90679cc23d74b23fd3186c6",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:67e5b431d7a57ac6f7977f9c45c4259eafa4764d3ec09105da1f2eab49a1241a",
+   "question": "What recorded evidence would support or refute claim claim:805c87a56692ab150df8f2fb?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-4565"
+   ],
+   "origin_gap": "gap:cda9cf7dc723a01529c3eae44089cb10b64b9582868f992f502db74121f69178",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:72a3aecce4bcd0a7b92ff980b02f8fb8773c8731c106fc366dcfc38c0364a2da",
+   "question": "What recorded evidence would support or refute claim claim:167c7628e80615a0d677a822?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:78e78f7236f6c2da00978f4e516b81fecc22ee97d6bb3e8c3f9adafde38d3d02",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:7ccf571c87533db1244443e00b61760ac0f0b7973278c3ea65fc45186299997a",
+   "question": "What recorded evidence would support or refute claim claim:4c2214e2feb720cdd3f43173?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:48319b95e1626d33cdafe432e33d6d09123cda001564e68d1afeb6c0d910bcd0",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:844acfbc059c7e995b1955e8690fa6e8e5591e78f191f35f6e1f780140e5dc93",
+   "question": "What recorded evidence would support or refute claim claim:3711cb5943faaa1c394cbd8e?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-5qw8-f2g9-ff29"
+   ],
+   "origin_gap": "gap:e21abe037b6236f92984311be7997f28e73127a67737e4ed7f8d6360585e192c",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:87ebae523f2afaae3e98c52703a08195b8c42186ad884e314860992fddd1346e",
+   "question": "What recorded evidence would support or refute claim claim:5b9883532d24aed28d8268e8?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:279e40c6b3a8f93a902b5eacf0f38c34dc95e60af035f1d56bed3cd3693a5be0",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:8acf44eb15af29493917f68c46220b86d82697ad909d8b1cf2809f969b00e3f5",
+   "question": "What recorded evidence would support or refute claim claim:7bce7c9dab622bb829fd28b9?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:4c10069089e25ef8ad139f8b5322c1eac5ca4f9db577235cbbe7f1cd4bd041b8",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:8ad0c33550ba78e41fb50f9b5e3213804b8b3b6f3511e0e769c4c16586d8f3ff",
+   "question": "What recorded evidence would support or refute claim claim:855cf8a5188c2b80ad8a0cde?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:674fcae597ff125a4bb546825458d015283359082ea27fd2cf5f9229dd392ca4",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:8dbaa8aeac2ba34bf6d471acd6a8fd37a21f3804c8e1e03286a0c8a5030d15bb",
+   "question": "What recorded evidence would support or refute claim claim:bd8f7452056c0d83febb9250?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:62547c8ccbf5e0f6858791c2524e721929d665b0f28ebbb2feabf92a7bc320ee",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:929043717c55533b83e18ee6c703614d7941806178496459fbce8196bf04bb6f",
+   "question": "What recorded evidence would support or refute claim claim:0bc83a4961fd77c1c0a50418?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:33055b5393b0ddac90765cbab725dcd8e721782120fc3e96f8a1966f93655afa",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:93addc9d0949efb042e45978b9dc45fb5931e8e28b609bab61365722ae54d496",
+   "question": "What recorded evidence would support or refute claim claim:03352b520e497dfc0bf2f2d9?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:0dd8dcdb8c78ae6e0ac8125bbef5c4c7d03591b00f34a5202d03aa4cbc65722d",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:951d7211ded0ee5a22f63dd52274be37baaa774172b68919d3c264e5bb000100",
+   "question": "What recorded evidence would support or refute claim claim:cec463be7ade41952701e65a?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:5e30a896408247c1659cfab04d549679545d38b183366e33407e39c56f053a90",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:965097e5ffc46a0e6143bc40a5d1618c698b40f39816e87f98c498ffafb8e459",
+   "question": "What recorded evidence would support or refute claim claim:689f811a95aed9b1203d9e12?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:4babf53de009b6bbe99e5e35320457cc6e50f299e22edfd3766b5e9fd50b14c4",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:a28329aa0250e728a28b42097cb3f3fad1be308caa2a8a6aba792dd51e16123a",
+   "question": "What recorded evidence would support or refute claim claim:707ca94b956a3c8e6ebebb4c?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:7b92c103d5f3842b9569d6fbfe71e8c67db6fb13703aee996594ff9b8ab17fb7",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:a306fc983985ba9ea42a06bdca2a1e485dc7b8dbcc5fd554099aa62d5f04c80e",
+   "question": "What recorded evidence would support or refute claim claim:f86ab8c422f0dfa127edde45?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:42444f481fdabfcae5f306d396a1f7034e5b75a6010c6bdc9220a1537116f2b1",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:a52a1bbadcbb9415189f8b982e87ee3665028a5f529f492966272cd01b17b18b",
+   "question": "What recorded evidence would support or refute claim claim:2bf26d453bb6c9aaa03418cd?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:a6a6bdcc22219c64c1dd7077b9b02e11d3909065ff21e5e2b616379f6a250669",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:a7ef61d1c86cfcd1490b7bb870de7e7c7d6f32c7707f3c41310d8ed541666584",
+   "question": "What recorded evidence would support or refute claim claim:4c87db07afade8543762216a?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:af3df8f39650a3c70c42040db9713a8e0a32937aa5f8c86e227be1af86d59878",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:af857c8cef3af7930fe48d0877bd085298060fec78d92dc511093ecd77fe489a",
+   "question": "What recorded evidence would support or refute claim claim:c1793b248ce501e998c5eb5b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:a9cb47ab74b857037dca722117ffa37d75df4eca59c137179b0579a213cd0fb5",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:b83d05899c8cf5aebd1d7a148460e9d897ddae5186cd543f342c1bbf71e75676",
+   "question": "What recorded evidence would support or refute claim claim:27cc3a8bb9c3dcb7f4f06b1b?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-8579-rgg5-ph2m"
+   ],
+   "origin_gap": "gap:9b9f3636efb95eaefd443f52e5019cd690ec20630510c7b90cb79f2bebc6b9b5",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c253be460dc3a39218cf8754f299f87338761bc32289d5ade81c38ad5d144bd0",
+   "question": "What recorded evidence would support or refute claim claim:934f5bb147651f9190d2f090?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:7e5bcc5183c7b29527439c8724a5cb94fa27393bc99b23cc43e297108aaf713f",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c6430272f940d67bdf32f8f55f765cb5b1d5d19cc12a99a18260b03a340fb8f3",
+   "question": "What recorded evidence would support or refute claim claim:c0fd0b0acbaa124c439e5830?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-22cj-m4wf-fv2c"
+   ],
+   "origin_gap": "gap:4f5ec268f5b9418a1420f3eaf49a3087b1fb4f9d7ed11dc73b75da88adf093e1",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:c8335808c31901682d7a816149893293a01c9bb03f87a3749c4bfd5f9e9ec213",
+   "question": "What recorded evidence would support or refute claim claim:c78b249df2b7326b790c3db8?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-3mg7-wf33-wpf5"
+   ],
+   "origin_gap": "gap:670cfb8e46e54ed13a650fe296bc233958083c53c5fccdbf7db53ea983d152d6",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:d175a1300f0124b45bd41b0c0e35d790cb28be5f818daf942c24f1607ababc31",
+   "question": "What recorded evidence would support or refute claim claim:cc81e9c22997398ddcf6f04a?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:05dcfcdacacec5b60c08da99d5bae9d5f5cd154fc677054e5fdfaa0e2792777b",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:d4d144a4c35a43ff992580215c779434bcf8e1938d0fe8aad22d63319f744856",
+   "question": "What recorded evidence would support or refute claim claim:9d5717c8d65f1c49e4ad6e5f?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:3fed182bd25b73ed8ae471405c5c8ed71d475ae53f0834496b6b8efc00761822",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:dab484910f5c95212fa8d10366de906e3fe67ffb8e16e48a93c5236578e946f8",
+   "question": "What recorded evidence would support or refute claim claim:b69a01b4419249f8f0e947f6?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-pc2w-7g9p-pr43"
+   ],
+   "origin_gap": "gap:f97a39ea506accd795df8ad1d885fc91e8cac7408d1b241ef5fff7038a7b8520",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:e02c9c402ad3fdb53ef4353c0c79a5a680b3106dbbd5d6826e501e784a98f0b9",
+   "question": "What recorded evidence would support or refute claim claim:13edb036eef0b37f16a9da98?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:c4714e156b2c87ed6bf17e606839c7f5a2c180d80fe6b7bb11b92d719def436c",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:e29693c4f2f49dd284ba4e0a2e0789ca584857db6f46fa386860997b9cd87d26",
+   "question": "What recorded evidence would support or refute claim claim:c963978a5a25a15bb20b75ea?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2026-136270"
+   ],
+   "origin_gap": "gap:43c5259d74f085af1a1d3ecc335abd7c7b43023d7fdfc6a8983526a98e22d154",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 2,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:e83e04883de4021838d6cee836598b355763f4b96ab367fe10d6bd6ee8b9c907",
+   "question": "What recorded evidence would support or refute claim claim:9a18e11ad7f5bf8e8d6984ef?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "GHSA-vmf9-xx9w-86wx"
+   ],
+   "origin_gap": "gap:b2133a8180f9ec22b1d3d09fa5ab42bd3e2c3fd251cbc4f91db9a06c7e71c62c",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:e9ef2e33281b5fc0edec9eeca2925540e9fc45cf151bff27f03906f88105062a",
+   "question": "What recorded evidence would support or refute claim claim:91d9354178f51866fcd466f3?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:18c4f4839ce6329437e9d16bd4323bbaf3e5537c2aef2b14d00d4bb914645e8a",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:eb95ba33ad799df6192b3bf2a2b6468cd07893a211b3ce956cdbd6fd6cc65712",
+   "question": "What recorded evidence would support or refute claim claim:0cfdff4b00ab6ecbc8e45749?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:ba1ffae4fa23737b25594636825ca8310b3aa9717dbbf6c5b1961b13f1154be6",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:f6306228b52497135f1205048095997c1aeeaf4ee83e6728c4eb2446d54975a0",
+   "question": "What recorded evidence would support or refute claim claim:6a81cc2c11b1a1920dfef480?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:9a8040c64a8dbb7913d258470d56cf5d688bccada6c0c40b4d3f55550dd1eaca",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:f87f078aed7d8ae4409c5af2ea2ffedf0304ba45079c67e99caf00e3a504fd6d",
+   "question": "What recorded evidence would support or refute claim claim:64b1c084a5c7e2789515ac90?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:0105fc6e57c98765d896661e8a19a9b4d8c4be6b864ff1fbf4e7e252a372d2bf",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  },
+  {
+   "key": "claim_evidence:fd6626bf85095f8f2b713cf8bd5f09a8e7c75f9e7d0e59eb979ccbe76f37abc4",
+   "question": "What recorded evidence would support or refute claim claim:269a02a5aa2bd6d52685c55d?",
+   "expected": "A traceable observation linked to the specific claim, including counterevidence where relevant",
+   "terms": [
+    "CVE-2025-26625"
+   ],
+   "origin_gap": "gap:100f8879a77c6dbddf882d000c5474b052c48180d52767b9a03532133ec2be66",
+   "origin_run": "20261220T221542Z-ngbse",
+   "dormant_runs": 0,
+   "executed_this_run": false
+  }
+ ],
+ "note": "Weightless candidates: remembered, not believed. No authority to act.",
+ "reported": {
+  "revision:GHSA-22cj-m4wf-fv2c:cc21b0e9e94335d8580bfdf1f787b855fc207bda": {
+   "id": "SIL-20261220T223522Z-001",
+   "run": "20261220T223522Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-5qw8-f2g9-ff29:034068f6f237700c53bcfdffc6256a72718ed91b": {
+   "id": "SIL-20261220T223522Z-003",
+   "run": "20261220T223522Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-8579-rgg5-ph2m:cc21b0e9e94335d8580bfdf1f787b855fc207bda": {
+   "id": "SIL-20261220T223522Z-005",
+   "run": "20261220T223522Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-q92j-grw3-h492:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-010",
+   "run": "20261220T223522Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-vmf9-xx9w-86wx:034068f6f237700c53bcfdffc6256a72718ed91b": {
+   "id": "SIL-20261220T223522Z-011",
+   "run": "20261220T223522Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-3mg7-wf33-wpf5:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-002",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-6wrv-26wj-mm4c:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-004",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-f5p7-fm92-q7hr:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-006",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-jc8g-4mch-vjcv:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-007",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-pc2w-7g9p-pr43:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-008",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-q6gm-wm39-84ch:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-009",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-xrf5-hv85-5f65:e6271b5757c100ffcc7496740dff9c901137e417": {
+   "id": "SIL-20261220T223522Z-012",
+   "run": "20261220T223522Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-23r2-6gqr-3m38:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-001",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-28cj-v8rj-mq63:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-002",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-3494-mfxc-798j:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-003",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-ppqm-p5h9-4x92:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-006",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-r6m9-5pwq-jfm2:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-008",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-xrxg-rjqm-5pr4:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-009",
+   "run": "20261221T031819Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:GHSA-9v5w-7xmr-346p:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-004",
+   "run": "20261221T031819Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:GHSA-g887-j6m8-c6gc:71fa0aee419834ba9454b33b59d9769fa65e9b75": {
+   "id": "SIL-20261221T031819Z-005",
+   "run": "20261221T031819Z-ngbse",
+   "category": "candidate_findings"
+  },
+  "revision:CVE-2026-147483:dca80cb2da71c2db47249e8e295a5daf0607c2ae": {
+   "id": "SIL-20261221T040143Z-003",
+   "run": "20261221T040143Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:CVE-2026-80325:b1ef00331a9d0310564b42d15796615e02b73a28": {
+   "id": "SIL-20261221T040143Z-004",
+   "run": "20261221T040143Z-ngbse",
+   "category": "new_current_findings"
+  },
+  "revision:CVE-2026-80326:b1ef00331a9d0310564b42d15796615e02b73a28": {
+   "id": "SIL-20261221T040143Z-005",
+   "run": "20261221T040143Z-ngbse",
+   "category": "new_current_findings"
+  }
+ }
+}
