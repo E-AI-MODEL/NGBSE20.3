@@ -155,6 +155,16 @@ def build_data():
         d['edition_reconciliation']['stage_mapping_rule']='The existing case_placements map is authoritative for display and inverse lookup; historical differences retained under v3_0_record. Functional relevance is not proof of failure.'
         d['edition_reconciliation']['evidence_limits']+=rep['limits']
         d['maintainer_note']='v3.1 preserves v3.0 records and historic provenance; adds replay evidence and edition corrections. See manifest and limitations.'
+    current_amp=d['analytical_framework']['amplification_metrics']
+    prior_reason=current_amp['reason']
+    current_amp['reason']='No verified multi-consumer causal lineage and complete eligible denominator across the thirteen case studies, comparative study and cross-consumer trace.'
+    d['edition_reconciliation']['editorial_revision']={
+        'identifier':'3.1-r2','scope':'Reader-facing composition, technical illustrations, companion navigation and stale wording; evidence records and historical source-page references preserved.',
+        'previous_amplification_reason':prior_reason,
+        'previous_pdf_sha256':'5401270847d37a7f3ceaba6b08ff9609a4e7d09a8e723a8ef808874b02ba9d3c',
+        'previous_evidence_json_sha256':'17669df7888c72c49594e31634cd55149be5ca1beb6f25bd5ac3597301d0298c'
+    }
+    d['edition_reconciliation']['companion_pdf'].update(editorial_revision='3.1-r2',page_numbering='One-based page numbers in this exact companion PDF. Historical original_pdf_pages refer to prior evidence, not this map.',case_entry_pages={},canonical_source_pages={},section_entry_pages={})
     assert all(cid in sources for c in d['cases'] for cid in c['canonical_source_ids'])
     assert all(cid in sources for s in sources.values() for cid in s.get('member_ids',[]))
     return d
@@ -169,93 +179,309 @@ def build_pdf(d):
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether, Flowable
     from reportlab.pdfgen import canvas
-    fontdir=next(p for p in (Path('/usr/share/fonts/truetype/liberation2'),Path('/usr/share/fonts/truetype/liberation')) if (p/'LiberationSans-Regular.ttf').is_file())
-    for name,file in [('Sans','LiberationSans-Regular.ttf'),('SansBold','LiberationSans-Bold.ttf'),('SansItalic','LiberationSans-Italic.ttf')]:pdfmetrics.registerFont(TTFont(name,str(fontdir/file)))
+    fontdir=Path('/usr/share/fonts/truetype/dejavu')
+    for name,file in [('Sans','DejaVuSans.ttf'),('SansBold','DejaVuSans-Bold.ttf'),('SansItalic','DejaVuSans-Oblique.ttf'),('Serif','DejaVuSerif.ttf'),('SerifBold','DejaVuSerif-Bold.ttf'),('SerifItalic','DejaVuSerif-Italic.ttf'),('SerifBoldItalic','DejaVuSerif-BoldItalic.ttf')]:
+        pdfmetrics.registerFont(TTFont(name,str(fontdir/file)))
     pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SansBold',italic='SansItalic',boldItalic='SansBold')
-    navy=colors.HexColor('#172A3C'); teal=colors.HexColor('#167B83'); orange=colors.HexColor('#C15B35'); ink=colors.HexColor('#253949'); muted=colors.HexColor('#56707F'); soft=colors.HexColor('#EEF4F5'); rule=colors.HexColor('#CAD9DF')
-    W,H=A4; M=52; CW=W-2*M
+    pdfmetrics.registerFontFamily('Serif',normal='Serif',bold='SerifBold',italic='SerifItalic',boldItalic='SerifBoldItalic')
+    navy=colors.HexColor('#1f2633'); blue=colors.HexColor('#1f3a68'); orange=colors.HexColor('#e8593a'); ink=navy; muted=colors.HexColor('#7a8290'); rule=colors.HexColor('#dce1e8')
+    W,H=A4; M=89; CW=W-2*M-12
     styles={
-     'title':ParagraphStyle('title',fontName='SansBold',fontSize=34,leading=38,textColor=navy,spaceAfter=12),
-     'h1':ParagraphStyle('h1',fontName='SansBold',fontSize=23,leading=27,textColor=navy,spaceAfter=13,keepWithNext=True),
-     'h2':ParagraphStyle('h2',fontName='SansBold',fontSize=14,leading=18,textColor=teal,spaceBefore=10,spaceAfter=6,keepWithNext=True),
-     'body':ParagraphStyle('body',fontName='Sans',fontSize=10.6,leading=14.5,textColor=ink,spaceAfter=8),
-     'small':ParagraphStyle('small',fontName='Sans',fontSize=9,leading=12,textColor=muted,spaceAfter=6),
-     'label':ParagraphStyle('label',fontName='SansBold',fontSize=9,leading=12,textColor=orange,spaceAfter=9),
-     'cell':ParagraphStyle('cell',fontName='Sans',fontSize=9.6,leading=13,textColor=ink),
-     'head':ParagraphStyle('head',fontName='SansBold',fontSize=9.6,leading=13,textColor=colors.white),
-     'source':ParagraphStyle('source',fontName='Sans',fontSize=9,leading=12,textColor=ink,spaceAfter=4),
+     'title':ParagraphStyle('title',fontName='SansBold',fontSize=28,leading=32.8,textColor=navy,spaceAfter=9,keepWithNext=True),
+     'subtitle':ParagraphStyle('subtitle',fontName='SerifItalic',fontSize=14,leading=19,textColor=blue,spaceAfter=12,keepWithNext=True),
+     'h1':ParagraphStyle('h1',fontName='SansBold',fontSize=16,leading=19.5,textColor=navy,spaceAfter=10,keepWithNext=True),
+     'h2':ParagraphStyle('h2',fontName='SansBold',fontSize=12.4,leading=16.1,textColor=navy,spaceBefore=11,spaceAfter=6,keepWithNext=True),
+     'body':ParagraphStyle('body',fontName='Serif',fontSize=10.5,leading=15.0,textColor=ink,spaceAfter=9,allowWidows=0,allowOrphans=0),
+     'lead':ParagraphStyle('lead',fontName='Serif',fontSize=11.5,leading=16.1,textColor=blue,spaceAfter=11,allowWidows=0,allowOrphans=0),
+     'small':ParagraphStyle('small',fontName='Sans',fontSize=8.1,leading=11.4,textColor=muted,spaceAfter=7),
+     'caption':ParagraphStyle('caption',fontName='SerifItalic',fontSize=8.8,leading=12.2,textColor=blue,spaceAfter=8),
+     'label':ParagraphStyle('label',fontName='SerifItalic',fontSize=9.0,leading=12.5,textColor=blue,spaceAfter=8,keepWithNext=True),
+     'section':ParagraphStyle('section',fontName='SansBold',fontSize=7.8,leading=10.2,textColor=muted,spaceAfter=4,keepWithNext=True),
+     'cell':ParagraphStyle('cell',fontName='Serif',fontSize=9.0,leading=12.2,textColor=ink),
+     'head':ParagraphStyle('head',fontName='SansBold',fontSize=8.2,leading=11,textColor=blue),
+     'source':ParagraphStyle('source',fontName='Sans',fontSize=8.2,leading=11.3,textColor=ink,spaceAfter=3),
     }
     story=[]; src=fitz.open(OLD_PDF); cases={c['id']:c for c in d['cases']}
     def P(s,style='body',raw=False):return Paragraph(s if raw else escape(str(s)),styles[style])
     def add(s,st='body',raw=False):story.append(P(s,st,raw))
     def h(s):add(s,'h2')
     def start(k,title,break_=True):
-        if break_:story.append(PageBreak())
-        add(k.upper(),'label');add(title,'h1')
+        if k.startswith('Appendix C'):story.append(PageBreak())
+        else:story.append(Spacer(1,11))
+        story.append(RedMark());add(k.upper(),'section');add(title,'h1')
     def B(page,i):
         b=src[page-1].get_text('dict')['blocks'][i];return ' '.join(''.join(x['text'] for x in l['spans']).strip() for l in b['lines']).strip()
     def paras(page,*ids):
         for i in ids:add(B(page,i))
+    def refpara(ids):
+        return P('Evidence register: '+', '.join(f'<link href="#{escape(cid)}" color="#1f3a68">{escape(cid)}</link>' for cid in ids),'small',True)
     def refs(ids):
-        add('Evidence register: '+', '.join(ids),'small')
+        story.append(refpara(ids))
     def case(cid,page,indices):
-        c=cases[cid];h(cid+'  |  '+c['title']);add(c['evidence_label_v3_1'],'label')
-        paras(page,*indices);refs(c['canonical_source_ids'])
+        c=cases[cid]
+        items=[P(cid+'  |  '+c['title'],'h2'),P(c['evidence_label_v3_1'],'label')]
+        items.extend(P(B(page,i)) for i in indices)
+        items.append(refpara(c['canonical_source_ids']))
+        # Keep a direct section heading with its first case, and the case with its evidence.
+        if story and isinstance(story[-1],Paragraph) and story[-1].style.name=='h1':
+            prefix=[]
+            while story and (isinstance(story[-1],RedMark) or (isinstance(story[-1],Paragraph) and story[-1].style.name in ('h1','section'))):
+                prefix.insert(0,story.pop())
+            items=prefix+items
+        story.append(KeepTogether(items))
     def table(headers,rows,widths=None):
         data=[[P(x,'head') for x in headers]]+[[P(x,'cell') for x in r] for r in rows]
         t=Table(data,colWidths=widths or [CW/len(headers)]*len(headers),repeatRows=1,hAlign='LEFT')
-        t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),navy),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,soft]),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),8),('RIGHTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5),('LINEBELOW',(0,0),(-1,0),1,teal)]))
-        story.extend([t,Spacer(1,10)])
-    class RouteFigure(Flowable):
-        def __init__(self,rows):
-            super().__init__();self.rows=rows;self.width=CW-12;self.height=47*len(rows)+5
+        t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),3),('RIGHTPADDING',(0,0),(-1,-1),6),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5),('LINEBELOW',(0,0),(-1,0),.9,blue),('LINEBELOW',(0,1),(-1,-1),.38,rule)]))
+        if len(rows)<=7:
+            items=[t,Spacer(1,11)]
+            prefix=[]
+            while story and (isinstance(story[-1],RedMark) or (isinstance(story[-1],Paragraph) and story[-1].style.name in ('h1','h2','section'))):
+                prefix.insert(0,story.pop())
+            story.append(KeepTogether(prefix+items))
+        else:story.extend([t,Spacer(1,11)])
+    # Editorial line art: the same dark blue and coral as the reference essay.
+    # A red mark denotes the actual missing or conflicting element, not a verdict.
+    class RedMark(Flowable):
+        def __init__(self):super().__init__();self.width=31;self.height=11;self.keepWithNext=True
         def draw(self):
-            c=self.canv;g=14;w=(self.width-2*g)/3
-            for i,row in enumerate(self.rows):
-                y=self.height-44-i*47
-                for j,content in enumerate(row):
-                    x=j*(w+g);c.setFillColor(soft if j!=1 else colors.HexColor('#DCECED'));c.setStrokeColor(rule)
-                    c.roundRect(x,y,w,42,5,fill=1,stroke=1)
-                    c.setFillColor(teal if j==1 else navy);c.rect(x+5,y+5,3,32,fill=1,stroke=0)
-                    para=P(content,'cell');_,ph=para.wrap(w-23,40);para.drawOn(c,x+13,y+(42-ph)/2)
-                    if j<2:
-                        a=x+w+2;b=x+w+g-2;mid=y+21;c.setStrokeColor(teal);c.setLineWidth(1)
-                        c.line(a,mid,b,mid);c.line(b-4,mid+3,b,mid);c.line(b-4,mid-3,b,mid)
+            c=self.canv;c.setStrokeColor(orange);c.setLineWidth(2.6);c.line(0,5,30,5)
+    class Art(Flowable):
+        def __init__(self,kind,rows=None):
+            super().__init__();self.kind=kind;self.rows=rows or [];self.width=CW
+            self.height={'cover':152,'routes':204,'comparison':125,'bar':139,'epss':177,'instructions':153,'chain':338,'kevfork':201,'aliasfork':208,'evidence':64,'pilotflow':94}.get(kind,110+max(0,len(self.rows)-1)*84)
+        def label(self,s,x,y,w=100,colour=None,sz=8.2):
+            st=ParagraphStyle('fig',fontName='Sans',fontSize=sz,leading=sz+2.6,textColor=colour or blue,alignment=1)
+            p=Paragraph(escape(str(s)),st);_,h=p.wrap(w,100);p.drawOn(self.canv,x-w/2,y-h)
+        def pen(self,red=False,weight=1.15):
+            c=self.canv;c.setLineWidth(weight);c.setStrokeColor(orange if red else blue);c.setFillColor(orange if red else blue)
+        def line(self,x,y,x2,y2,red=False,dash=False,arrow=False):
+            c=self.canv;self.pen(red);c.setDash(2.8,2.2) if dash else c.setDash();c.line(x,y,x2,y2);c.setDash()
+            if arrow:
+                import math
+                a=math.atan2(y2-y,x2-x)
+                for da in (-.48,.48):c.line(x2,y2,x2-5*math.cos(a+da),y2-5*math.sin(a+da))
+        def dot(self,x,y,r=3.1,red=False,fill=True):
+            self.pen(red);self.canv.circle(x,y,r,stroke=1,fill=int(fill))
+        def doc(self,x,y,redline=False,stack=False):
+            c=self.canv;self.pen()
+            if stack:
+                for off in (9,5):c.rect(x-17+off,y-24+off,34,48,stroke=1,fill=0)
+            c.setFillColor(colors.white);c.roundRect(x-19,y-25,35,48,1.3,fill=1,stroke=1)
+            for i,l in enumerate((21,21,21,14)):
+                self.pen(redline and i==2);c.line(x-12,y+13-i*10,x-12+l,y+13-i*10)
+        def db(self,x,y,red=False):
+            c=self.canv;self.pen(red);c.ellipse(x-19,y+13,x+19,y+26,stroke=1,fill=0)
+            c.line(x-19,y+19,x-19,y-23);c.line(x+19,y+19,x+19,y-23)
+            for yy in (5,-9,-23):c.arc(x-19,y+yy-6,x+19,y+yy+6,180,180)
+        def display(self,x,y,red=False,number=None):
+            c=self.canv;self.pen(red);c.roundRect(x-24,y-17,48,35,2,stroke=1,fill=0);c.line(x,y-17,x,y-25);c.line(x-12,y-25,x+12,y-25)
+            if number is not None:
+                c.setFont('SansBold',12);c.drawCentredString(x,y-4,str(number))
+            else:
+                for i,l in enumerate((17,27,21)):c.line(x-15,y+9-i*9,x-15+l,y+9-i*9)
+        def box(self,x,y,red=False):
+            c=self.canv;self.pen(red);c.rect(x-17,y-15,34,30,stroke=1,fill=0);c.line(x-17,y+15,x,y+24);c.line(x+17,y+15,x,y+24);c.line(x,y+24,x,y-4);c.line(x-17,y-15,x,y-4);c.line(x+17,y-15,x,y-4)
+        def check(self,x,y,red=False):
+            self.pen(red);c=self.canv;c.circle(x,y,18,stroke=1,fill=0);c.line(x-9,y,x-2,y-7);c.line(x-2,y-7,x+10,y+8)
+        def circlecross(self,x,y,red=True):
+            self.pen(red);c=self.canv;c.circle(x,y,8,stroke=1,fill=0);c.line(x-3.5,y-3.5,x+3.5,y+3.5);c.line(x-3.5,y+3.5,x+3.5,y-3.5)
+        def draw(self):
+            c=self.canv;w=self.width;cols=[w*.16,w*.50,w*.84]
+            if self.kind=='cover':
+                c.setStrokeColor(rule);c.setLineWidth(.55);c.rect(0,10,w,self.height-14,stroke=1,fill=0)
+                y=94;self.doc(cols[0],y,redline=True,stack=True);self.db(cols[1],y)
+                self.display(cols[2],y)
+                self.line(cols[0]+28,y,cols[1]-27,y,dash=True,arrow=True)
+                self.line(cols[1]+27,y,cols[2]-27,y,dash=True,arrow=True)
+                self.dot((cols[1]+cols[2])/2,y,4.2,True)
+                self.label('Updated source',cols[0],48,112);self.label('Transfer / processing',cols[1],48,121);self.label('Earlier recipient state',cols[2],48,106)
+                self.label('A change may be lost, delayed or retained in an earlier representation.',w/2,24,w-15,muted,7.8)
+            elif self.kind=='routes':
+                # Two routes are shown separately, since software and advisory information do not necessarily travel together.
+                y1=167;y2=83
+                self.doc(cols[0],y1);self.db(cols[1],y1);self.display(cols[2],y1)
+                self.box(cols[0],y2);self.box(cols[1],y2);self.check(cols[2],y2)
+                for y in (y1,y2):
+                    self.line(cols[0]+27,y,cols[1]-27,y,arrow=True)
+                    self.line(cols[1]+27,y,cols[2]-27,y,arrow=True)
+                self.label('Discover / validate',cols[0],y1-28,115,sz=7.7)
+                self.label('Register / enrich',cols[1],y1-28,115,sz=7.7)
+                self.label('Distribute / ingest',cols[2],y1-28,115,sz=7.7)
+                self.label('Develop / test fix',cols[0],y2-28,115,sz=7.7)
+                self.label('Release / deliver',cols[1],y2-28,115,sz=7.7)
+                self.label('Verify / reassess',cols[2],y2-28,115,sz=7.7)
+                self.label('Assess, decide, instruct, execute and match assets across both routes.',w/2,14,w-12,muted,7.8)
+            elif self.kind=='chain':
+                # Directed functional map, not a claim that one recipient traverses every node.
+                # Place the information and fix routes on separate rows; converge at the asset.
+                x0=w*.13; x1=w*.43; x2=w*.73; right=w-7
+                def node(x,y,t,sub,kind='doc',red=False):
+                    self.pen(red);c.setFillColor(colors.white)
+                    c.roundRect(x-53,y-22,106,44,4,fill=1,stroke=1)
+                    self.label(t,x,y+14,100,orange if red else blue,8.0)
+                    self.label(sub,x,y-2,100,muted,6.8)
+                node(w/2,305,'Discovery / reporting','N01-N03 · validate scope')
+                node(x0+10,235,'Record / enrich','N05-N08')
+                node(x2,235,'Develop / test fix','N04')
+                self.line(w/2-30,283,x0+10,258,arrow=True)
+                self.line(w/2+30,283,x2,258,arrow=True)
+                node(x0+10,165,'Distribute / ingest','N09')
+                node(x2,165,'Release / deliver','N14')
+                self.line(x0+10,213,x0+10,188,arrow=True)
+                self.line(x2,213,x2,188,arrow=True)
+                node(w/2,98,'Match assets / assess','N10-N11')
+                self.line(x0+10,143,w/2-40,121,arrow=True)
+                self.line(x2,143,w/2+40,121,arrow=True)
+                # Show local operational sequence as a row, not a single merged stage.
+                xs=[w*.14,w*.50,w*.82]
+                for x,t,sub in zip(xs,['Decide / instruct','Execute','Verify / reassess'],['N12-N13','N15','N16-N17']):
+                    node(x,29,t,sub)
+                self.line(w/2-40,76,xs[0],52,arrow=True)
+                self.line(xs[0]+53,29,xs[1]-53,29,arrow=True)
+                self.line(xs[1]+53,29,xs[2]-53,29,arrow=True)
+                # Feedback may trigger reconsideration/re-ingestion; dashed to indicate optional path.
+                self.line(xs[2]+53,29,right,29,dash=True)
+                self.line(right,29,right,305,dash=True)
+                self.line(right,305,w/2+54,305,dash=True,arrow=True)
+                c.setFont('Sans',7.0);c.setFillColor(muted);c.drawRightString(right-3,293,'feedback')
+                self.dot(x0+10,199,3.8,True)
+                self.dot(w/2-57,128,3.8,True)
+                self.label('Information route',x0+10,278,108,blue,7.6)
+                self.label('Software route',x2,278,108,blue,7.6)
+            elif self.kind=='kevfork':
+                # A modeled importer, not observed production behavior.
+                self.doc(w*.50,162,redline=True)
+                self.label('KEV revision · count 1,815 unchanged',w*.50,131,w-6,blue,8)
+                self.label('Existing field: Unknown → Known',w*.50,119,w-6,orange,8)
+                self.line(w*.5-12,106,w*.24,79,arrow=True)
+                self.line(w*.5+12,106,w*.76,79,arrow=True)
+                self.db(w*.24,55)
+                self.db(w*.76,55,True)
+                self.label('Full refresh',w*.24,23,w*.45,blue,8)
+                self.label('Count-triggered refresh',w*.76,23,w*.45,blue,8)
+                self.label('Known',w*.24,11,w*.45,blue,8)
+                self.label('Old value retained: Unknown',w*.76,11,w*.47,orange,7.5)
+            elif self.kind=='aliasfork':
+                self.doc(w*.50,173)
+                self.label('Seeded alias relationship',w*.50,143,w-4,blue,8)
+                self.line(w*.5-16,130,w*.23,104,arrow=True)
+                self.line(w*.5+16,130,w*.77,104,arrow=True)
+                self.db(w*.23,79);self.db(w*.77,79,True)
+                self.label('NVD record: 0.70288',w*.23,48,w*.46,blue,8)
+                self.label('GHSA alias: 0.02099',w*.77,48,w*.46,orange,8)
+                self.line(w*.23,35,w*.23,25,arrow=True)
+                self.line(w*.77,35,w*.77,25,arrow=True)
+                self.label('1 policy violation',w*.23,14,w*.47,orange,8)
+                self.label('0 policy violations',w*.77,14,w*.47,blue,8)
+            elif self.kind=='evidence':
+                # Distinguish observation from escalating claims. Dotted lines indicate further evidence required.
+                labs=[('Recorded','difference'),('Relevant','loss'),('Consequence','/ decision'),('Action /','verified outcome')]
+                xx=[w*(.125+.25*i) for i in range(4)]
+                for i,(x,lab) in enumerate(zip(xx,labs)):
+                    self.dot(x,49,6,i>0,fill=(i==0))
+                    self.label(' '.join(lab),x,31,w*.24,orange if i>0 else blue,7.7)
+                for i in range(3):self.line(xx[i]+8,49,xx[i+1]-8,49,dash=True,arrow=True)
+            elif self.kind=='pilotflow':
+                xs=[w*.12,w*.37,w*.63,w*.88]
+                self.doc(xs[0],57);self.db(xs[1],57);self.doc(xs[2],57,True);self.check(xs[3],57)
+                for i in range(3):self.line(xs[i]+26,57,xs[i+1]-26,57,dash=i==2,arrow=True)
+                for x,t in zip(xs,('Discover identifiers','Capture and hash','Compare versions','Review evidence')):self.label(t,x,24,w*.24,blue,7.2)
+                self.dot((xs[2]+xs[3])/2,57,3.1,True)
+            elif self.kind=='comparison':
+                self.doc(w*.23,85);self.doc(w*.77,85,redline=True)
+                self.line(w*.33,85,w*.67,85,dash=True);self.circlecross(w*.50,85)
+                self.label('NVD revised score: 3.3',w*.23,51,w*.42)
+                self.label('GitHub label: LOW; vector: 9.8',w*.77,51,w*.42,orange)
+                self.label('Different published representations; correctness and cause not resolved.',w/2,22,w-12,muted,7.7)
+            elif self.kind=='bar':
+                labels=[('New IDs only',39),('Version-triggered',5),('Count-triggered',4),('Count or version',2),('Full refresh',0)]
+                x0=136;span=w-x0-32
+                c.setFont('Sans',8.4)
+                for i,(name,v) in enumerate(labels):
+                    y=114-i*22;self.pen();c.setFont('Sans',8.4);c.drawRightString(x0-10,y-3,name)
+                    c.setStrokeColor(rule);c.line(x0,y,x0+span,y)
+                    self.pen(v>0);c.setLineWidth(3.2)
+                    if v:c.line(x0,y,x0+span*v/42,y);self.dot(x0+span*v/42,y,2.5,v>0)
+                    else:self.dot(x0,y,2.7,False,False)
+                    c.setFont('SansBold',8.7);c.drawString(x0+span*v/42+7,y-3,str(v))
+                c.setFont('Sans',7.4);c.setFillColor(muted);c.drawString(x0,7,'0');c.drawRightString(x0+span,7,'42 snapshots')
+            elif self.kind=='epss':
+                x0=35;x1=w-25;y0=33;y1=139
+                c.setFont('Sans',7.7)
+                for val in (0,.4,.8):
+                    y=y0+val/.8*(y1-y0);c.setStrokeColor(orange if val==.4 else rule);c.setLineWidth(.8);c.setDash(3,3) if val==.4 else c.setDash();c.line(x0,y,x1,y);c.setDash();c.setFillColor(muted);c.drawRightString(x0-5,y-3,f'{val:.1f}')
+                dates=['2 Sep','3 Sep','4 Sep','24 Sep','25 Oct']; values=[.02099,.11042,.36257,.07056,.70288]
+                # Equally spaced categorical positions; not a continuous daily curve.
+                xx=[x0+20+i*(x1-x0-40)/4 for i in range(5)]
+                for i,(x,v,label) in enumerate(zip(xx,values,dates)):
+                    y=y0+v/.8*(y1-y0);self.dot(x,y,3.8,v>.4);self.pen(v>.4);c.setFont('SansBold',8);c.drawCentredString(x,y+7,f'{v:.5f}');c.setFont('Sans',8);c.setFillColor(muted);c.drawCentredString(x,16,label)
+                self.label('Recorded dates (not equally spaced in time)',w/2,11,w-10,muted,7.2)
+            elif self.kind=='instructions':
+                for x in (w*.25,w*.75):self.doc(x,108)
+                self.label('Decision guide',w*.25,75,w*.42);self.label('Hunting guide recovery',w*.75,75,w*.42)
+                for i,(left,right) in enumerate((('Both updates named','One CVE named'),('Check last boot time','Restart check not explicit'),('Recovery conditions stated','Conditions not explicit'))):
+                    y=43-i*17;self.dot(w*.04,y,2.2);self.pen();c.setFont('Sans',7.2);c.drawString(w*.04+8,y-2,left)
+                    self.pen(True);x=w*.55;c.line(x-2.6,y-2.6,x+2.6,y+2.6);c.line(x-2.6,y+2.6,x+2.6,y-2.6);c.setFont('Sans',7.2);c.drawString(x+9,y-2,right)
+                self.line(w*.35,108,w*.65,108,dash=True)
+            else:
+                for i,row in enumerate(self.rows):
+                    y=self.height-40-i*84
+                    labels=list(row)
+                    if 'Catalog:' in labels[0]:
+                        self.doc(cols[0],y);self.db(cols[1],y);self.doc(cols[2],y,True)
+                    elif 'CNA' in labels[0]:
+                        for j,x in enumerate(cols):self.dot(x,y,5,j==2,False)
+                    elif labels[0].startswith('Upstream'):
+                        self.box(cols[0],y) if i==0 else self.doc(cols[0],y)
+                        self.box(cols[1],y,True) if i==0 else self.doc(cols[1],y,True)
+                        self.display(cols[2],y,i==0) if i==0 else self.circlecross(cols[2],y)
+                    elif labels[0].startswith('Suppression') or labels[0].startswith('Second scan'):
+                        self.doc(cols[0],y);self.db(cols[1],y);self.display(cols[2],y,True,'1' if i else None)
+                    else:
+                        self.doc(cols[0],y);self.db(cols[1],y);self.display(cols[2],y,True)
+                    for j in (0,1):self.line(cols[j]+28,y,cols[j+1]-28,y,dash=j==1,arrow=True)
+                    for j,s in enumerate(row):self.label(s,cols[j],y-29,w/3-9,orange if j==2 else blue,7.7)
+    def figure(kind,caption=None,rows=None,heading=None):
+        items=([P(heading,'h2')] if heading else [])+[Spacer(1,8),Art(kind,rows),Spacer(1,6)]
+        if caption:items.append(P(caption,'caption'))
+        story.append(KeepTogether(items));story.append(Spacer(1,6))
     def diagram(rows,caption):
-        story.extend([RouteFigure(rows),Spacer(1,6)]);add(caption,'small')
-    add('EAI  /  NGBSE  /  SECURITY RESEARCH','label');story.append(Spacer(1,36))
-    add('Security Information<br/>Loss','title',True);add('From vulnerability discovery to verified security outcomes','h2')
-    story.append(Spacer(1,22));add('Research dossier 3.1  |  Technical review draft','label')
-    add('A chain-wide study of record changes, conflicts, propagation, processing and recovery.','body')
-    story.append(Spacer(1,22))
-    diagram([['Discovery and validation','Registration and enrichment','Distribution and ingestion'],['Remediation development','Release and delivery','Asset matching'],['Assessment and decision','Instruction and execution','Verification and reassessment']], 'Functional routes may branch, converge and repeat. The figure is not a universal sequence.')
-    story.append(Spacer(1,16));add('13 case studies  /  1 comparative study  /  1 cross-consumer trace','h2')
-    add('Evidence cutoff: 20 December 2026 UTC. Edition: 21 December 2026. Author-side checks and preserved evidence; not peer reviewed or independently replicated.','small')
-    start('Overview','Abstract')
-    paras(2,3,4,5)
-    h('What changed in edition 3.1')
-    add('Two preserved NGBSE CI runs have been replayed and their capture hashes verified. Five pinned CISA KEV snapshots were fetched and compared again; source links and version metadata have been reconciled. This edition does not turn a reported consequence into an observed outcome.')
-    table(['Reading guide','Subject'],[['01–02','Research design and reference model'],['03–04','Discovery, validation, publication and scoring'],['05–06','Transfer, ingestion, applicability and policy'],['07–08','Instruction, delivery and verification'],['09–10','Comparative study and synthesis'],['11','NGBSE pilot and targeted rechecks'],['Appendices','Hypotheses, stage crosswalk, evidence and source register']],[100,CW-100])
-    start('01 / Research design','Research question and method')
-    paras(3,3,4);table(['Evidence type','Interpretation'],[['Preserved source observation','Recorded content and provenance'],['Author-run replay','Behavior under defined conditions'],['External test or report','Documented test or reported experience; independence varies'],['Modeled consumer','Consequence of an explicit hypothetical rule'],['Unresolved conflict','Competing representations; correctness and cause unknown']],[155,CW-155])
-    paras(3,12,13,14)
-    start('02 / Reference model','The information and software routes')
+        figure('routes' if rows[0][0].startswith('N01') else 'flow',caption,rows)
+    story.append(Spacer(1,16))
+    add('Security Information<br/>Loss','title',True)
+    add('How security information changes between discovery and verified outcome','subtitle')
+    add('Research dossier 3.1  |  Technical review draft','section')
+    add("On 8 December 2026, CISA's Known Exploited Vulnerabilities catalog held 1,815 records, exactly as before. In an existing record, the ransomware-use field had changed from Unknown to Known. A modeled importer that looks only for new CVE identifiers misses that change. A full refresh takes the new value (SIL-001).",'lead')
+    figure('cover')
+    add('Security Information Loss (SIL) concerns the accuracy, completeness, applicability and currency of security-relevant facts and instructions as they cross technical and organizational boundaries. An observed difference is a reason to investigate. A legitimate revision, a scope difference or an unavailable source is not proof of loss.')
+    add('Evidence cutoff: 20 December 2026 UTC. Edition: 21 December 2026. Thirteen case studies, one comparative study and one cross-consumer trace. Author-side research; not peer reviewed or independently replicated.','small')
+    start('01 / The security chain','From discovery to verified security state')
     paras(4,3)
-    diagram([['N01–03 Discover / validate','N05–08 Register / enrich','N09 Distribute / ingest'],['N04 Develop / test fix','N14 Release / deliver','N10 Match assets'],['N11–12 Assess / decide','N13 / N15 Instruct / execute','N16–17 Verify / reassess']],B(4,13))
-    table(['Function','Purpose'],[[n['id']+' '+n['name'],n['scope']] for n in d['chain_model']['nodes'][:9]],[158,CW-158])
-    start('02 / Reference model continued','Functions and verified outcomes')
-    table(['Function','Purpose'],[[n['id']+' '+n['name'],n['scope']] for n in d['chain_model']['nodes'][9:]],[158,CW-158]);paras(5,11)
+    figure('chain','Figure 1. Seventeen functions grouped by the information route, software route and local action. The solid arrows show possible handoffs, the dashed arrow a possible feedback path; red marks indicate places to test, not demonstrated failures.')
+    add('The information route can be current while software delivery is incomplete. A fix can reach a device while a recipient retains an earlier advisory. Both routes meet at the actual asset and its assessment. Verification may trigger reassessment or correction; not every participant performs every function.')
+    add('The full function definitions and case placements are in Appendix B.','small')
+    start('02 / Evidence and method','Where a correction stops')
+    add('Tracking the same field and version across source records, recipient representations and policy evaluations helps locate where a revision is transferred, missed or retained. The approach also follows the software route to the device where the evidence permits.')
+    add('A new-ID-only import rule diverged from KEV in 39 of 42 reconstructed snapshots. A count-triggered rule would delay the 8 December revision by 26 h 39 min under immediate-access assumptions. A separate public alert retained a former due date 68 complete days after the sampled revised data. In an isolated component replay, two seeded aliases with different EPSS values produced different policy counts. Device tests document a patch-delivery gap. Each is a distinct mechanism; none establishes a complete causal path to a compromised system.')
+    add('The unit of analysis is a security-relevant field or instruction, its source version, the recipient representation and the observation time. For software delivery the relevant fix and device or package state are included. A case may span several functions without demonstrating the causal relation between all of them.')
+    figure('evidence','Evidence must be established separately at each step. An observed discrepancy alone does not establish a downstream decision or outcome.')
+    add('Cases were selected for their mechanisms, not sampled to estimate prevalence. Observation times are distinct from source edit, ingestion and recovery times. Shared records are not independent confirmations. A discrepancy is assessed against a relevant reference, accounting for scoring semantics, applicability and document purpose.')
+    add('Evidence types: preserved source observations, author-run replays, external tests or reports, modeled consumers and unresolved conflicts. Those categories mark the evidential limits of each case.')
+    paras(3,13,14)
     start('03 / Origin and scope','Discovery, validation and source maintenance')
     paras(6,3);case('SIL-003',6,[5]);case('SIL-004',6,[8]);case('SIL-006',6,[11]);paras(6,13)
     start('04 / Representation','Publication, enrichment and scoring')
     case('SIL-009',7,[4])
+    figure('comparison','Published scoring representations may disagree; the drawing does not determine which score is correct.')
     table(['Recorded date','Representation','Value'],[['25 Aug 2023','GitHub vector','9.8'],['5 Sep 2023','NVD revised vector','3.3'],['21 Mar 2024','GitHub label / vector','LOW / 9.8'],['14 Oct 2026','GitHub label / vector','LOW / 9.8']],[112,CW-212,100]);paras(7,11)
     start('05 / Transfer','Distribution, ingestion and persistence')
     case('SIL-001',8,[4,6])
-    table(['Measure','Count'],[['Field edits','104'],['Whitespace-only edits','92'],['Other field edits','12'],['Unique revised CVE IDs','85'],['CSV/JSON pairs with membership differences','2'],['Pairs differing only in whitespace','1']],[CW-75,75])
-    table(['Modeled import rule','Divergent snapshots (out of 42)'],[['New IDs only','39'],['Version-triggered','5'],['Count-triggered','4'],['Count or version','2'],['Full refresh','0']],[CW-170,170]);add(B(8,20),'small')
+    figure('kevfork','Modeled rules for the 8 December field revision. The count-triggered rule waits for a count change; a full refresh takes the new value. The comparison is not an observed deployed importer.')
+    add('The 42-snapshot reconstruction found 104 field edits: 92 whitespace-only and 12 other edits, across 85 unique revised CVE IDs. Two CSV/JSON pairs differed in membership and one differed only in whitespace.')
+    figure('bar',B(8,20),heading='Divergent snapshots under five modeled import rules')
     start('05 / Transfer continued','Revisions, removals and alert persistence')
-    add(B(9,3).replace('are retained observations, not freshly replayed here.', 'have been rechecked against the five pinned mirror snapshots in this edition.'))
+    add(B(9,3).replace('are retained observations, not freshly replayed here.', 'were verified against five pinned mirror snapshots.'))
     table(['Transition','Added','Revised','Removed','Count'],[[f"{x['from'][5:]} to {x['to'][5:]}",str(len(x['added'])),str(len(x['revised'])),str(len(x['removed'])),f"{x['before_count']} → {x['after_count']}"] for x in d['edition_3_1_replay']['kev']['transitions']],[110,65,65,68,CW-308])
     add('Exact pinned snapshot replay, not an observed deployed importer. The full per-ID changes, URLs, source times and hashes are in the JSON.','small')
     h(B(9,4));paras(9,5,6)
@@ -267,12 +493,14 @@ def build_pdf(d):
     h('TRACE-001  |  Cross-consumer trace');add(LABELS['TRACE-001'],'label');paras(10,16);refs(cases['TRACE-001']['canonical_source_ids'])
     start('06 / Policy continued','A reproduced policy mechanism')
     case('SIL-010',11,[4]);add('CVE-2026-48710. FIRST historical time series confirms the earlier and later values, with three intervening changes.','body')
-    table(['Recorded score date','EPSS'],[['2 Sep 2026 (last old value)','0.02099'],['3 Sep','0.11042'],['4 Sep','0.36257'],['24 Sep','0.07056'],['25 Oct (first later value)','0.70288']],[CW-90,90])
+    figure('epss','Five points from the verified FIRST series. Spacing here is categorical, not an elapsed-time axis; the dashed line is the replay policy threshold.')
+    figure('aliasfork','Rising-score condition in the isolated component replay (EPSS > 0.4). The seeded alias relationship and policy configuration are test conditions, not measurements of deployed policy behavior.')
     add('At the reported 30 October observation, the date on which the old score was last observed was 58 days earlier. Actual cache staleness duration was not measured. The series verifies score revision, not a decision or operational outcome.')
     table(['Replay condition','NVD only','GHSA only','Both'],[['Baseline 0.02099','0','0','0'],['Rise to 0.70288','1','0','1'],['Fresh GHSA control','—','1','—'],['Synthetic fall to 0.10','0','1','—']],[CW-195,65,65,65])
-    add('Counts are violations of EPSS > 0.4. The falling score and alias relationships are synthetic. Version 5 documents read-time alias resolution (SRC-P64); full-system behavior remains untested.');paras(11,19)
+    add('The counts show violations of EPSS > 0.4. The falling score and alias relationships are synthetic. Version 5 documents read-time alias resolution (SRC-P64). We have not tested full-system behavior.');paras(11,19)
     start('07 / Instructions and action','From guidance to recovery')
     case('SIL-002',12,[4])
+    figure('instructions','Document comparison: the three differences recorded in the recovery guidance. The drawing does not establish that an operator missed a step.')
     table(['Requirement','Decision guide','Hunting guide recovery'],[['Update coverage','Names both 8 and 10 December updates','Names one CVE associated with 8 December'],['Restart and verification','Asks whether server restarted; check last boot time','Does not explicitly mention restart or boot-time check'],['Credential recovery','Ties replacement to end of access; coordinate web farm','Calls for replacement; does not explicitly state those conditions']],[110,(CW-110)/2,(CW-110)/2])
     paras(12,14,15);h('Document identity');add(B(12,17),'small');add(B(12,18),'small');add(B(12,19),'small');add(B(12,20),'small');add(B(12,21),'small')
     start('07 / Software delivery','The fix and the information travel separately')
@@ -290,14 +518,15 @@ def build_pdf(d):
     start('10 / Research priorities','From representation to verified outcome')
     table(['Research gap','Decisive next test'],[['Discovery / reporting','Follow a selected disclosure from technical evidence to published scope.'],['Source maintenance','Trace release-to-record reconciliation with actual workflow evidence.'],['Distribution','Obtain recipient ingestion logs and compare complete record revisions.'],['Matching / assessment','Rebuild historical scanner databases; run full Dependency-Track versions with controlled fixtures.'],['Instruction / execution','Compare IIS recovery checklists and redacted operator verification records.'],['Verification / reassessment','Run minimal SARIF and metrics tests; trace actual reopened decisions and verified asset states.']],[150,CW-150]);paras(17,10);h('Conclusion');paras(17,12)
     start('11 / NGBSE live evidence','Two verified pilots')
-    add('Both CI tarballs were reconstructed from their printed base64 logs and SHA-256 values. The native Ledger replayed both arms of each run; captured original response bodies match their manifests. The primary run retains more checks; the supplementary run supplies the stricter Apache predicate.')
+    add('The searches identify recent source revisions and follow references to alternate representations. The comparison records specific changed fields, positive controls and unresolved gaps. The two preserved pilots supply dated checks; they do not establish superiority over ordinary notes.')
+    figure('pilotflow','The pilot follows a candidate from identifier discovery to preserved source, version comparison and review. A failed retrieval stays an access gap; model output is not evidence.')
     pilots=d['edition_3_1_replay']['pilots']
     table(['Measure','Primary NGBSE / notes','Supplementary NGBSE / notes'],[[k.replace('_',' '),f"{pilots[0]['ngbse_counts'][k]} / {pilots[0]['notes_counts'][k]}",f"{pilots[1]['ngbse_counts'][k]} / {pilots[1]['notes_counts'][k]}"] for k in ('new_current_findings','candidate_findings','confirmed_prior_findings','new_parties_and_relations','open_questions','negative_results','limitations')],[CW-230,115,115])
     for p in pilots:
         h(f"CI {p['ci_run']}  |  {p['role']}")
         add(' / '.join(f"{r['run']}: {r['events']} journal events, {r['captures']} capture hashes checked" for r in p['verification']),'small')
         add('Archive SHA-256: '+p['sha256'],'small');refs([f"SRC-RUN-{p['ci_run']}"])
-    add('Findings are dated representation changes, not established losses or verified consequences. The two arms share mechanisms; the windows are close and not independent. No superiority or prevalence claim.')
+    add('Both arms use some of the same mechanisms and ran within close, non-independent windows. The findings establish dated differences in representations. They do not establish information loss, verified consequences, prevalence or superiority.')
     start('11 / Case rechecks','Targeted evidence and negative checks')
     rows=[]
     for cid,entries in d['edition_3_1_replay']['recheck_index'].items():
@@ -323,29 +552,29 @@ def build_pdf(d):
     for lim in d['edition_3_1_replay']['limits']:add(lim,'small')
     start('Appendix A / Evidence','Hypotheses, provenance and reproducibility')
     table(['ID','Hypothesis / current evidence'],[[x['id'],x['claim']+' '+x['status'].replace('_',' ')+'.'] for x in d['research_hypotheses']],[50,CW-50])
-    add('The original PDF and JSON remain immutable. The new JSON retains original claims, evidence boundaries and aliases, adds verified CI and KEV data, and identifies the companion manifest. All hashes and archives are recorded in the manifest.')
+    add('Evidence provenance: both CI archives were recovered from their printed bytes and verified against their recorded SHA-256 values. Four journals replayed and 433 capture hashes matched. Five pinned CISA KEV snapshots were retrieved and replayed offline. The companion JSON records the original evidence, prior editions, case and source locations and the manifest; archive hashes and reproduction instructions are in V3.1-RELEASE.md.')
     add('Companion evidence register SHA-256: '+sha(NEW_JSON),'small')
     start('Appendix B / Reference model','Functional case placements')
-    table(['Function','Case relevance'],[[n['id']+' '+n['name'],', '.join(n['case_ids']) or 'Not directly tested'] for n in d['chain_model']['nodes']],[180,CW-180])
+    table(['Function / purpose','Case relevance'],[[n['id']+' '+n['name']+' - '+n['scope'],', '.join(n['case_ids']) or 'Not directly tested'] for n in d['chain_model']['nodes']],[CW-110,110])
     add('These are functional placements, not evidence that every stage failed. Previous differences between stage lists are retained in the JSON history.','small')
     start('Appendix C / Source register','Canonical source register')
     add('Source identifiers reconcile the historical PDF and JSON. Multiple links, mirrored records and grouped identifiers do not establish independent evidence. Historical URLs are retained without claiming new retrieval. CI links identify the preserved archive; source captures and entry predicates are in the JSON.')
     for cid,s in sorted(d['canonical_sources'].items()):
-        parts=[f'<b>{escape(cid)}</b> &nbsp; {escape(s["title"])}']
+        parts=[f'<a name="{escape(cid)}"/><b>{escape(cid)}</b> &nbsp; {escape(s["title"])}']
         links=s.get('source_urls',[])
         if links:
-            parts.append(' '.join(f'<link href="{escape(u,{"\"":"&quot;"})}" color="#167B83"><u>record {i}</u></link>' for i,u in enumerate(links,1)))
+            parts.append(' '.join(f'<link href="{escape(u,{"\"":"&quot;"})}" color="#1f3a68"><u>record {i}</u></link>' for i,u in enumerate(links,1)))
         else:parts.append(escape('See companion evidence register; no direct URL retained.'))
         if s.get('member_ids'):parts.append('Members: '+escape(', '.join(s['member_ids'])))
-        story.append(KeepTogether([P('<br/>'.join(parts),'source',True),Spacer(1,4)]))
+        story.append(KeepTogether([P('<br/>'.join(parts),'source',True),Spacer(1,2)]))
     def header(c,doc):
-        c.setFillColor(navy);c.rect(0,H-8,W,8,fill=1,stroke=0)
-        c.setFont('SansBold',8);c.setFillColor(muted);c.drawString(M,H-30,'EAI     /     SECURITY INFORMATION LOSS')
-        c.setStrokeColor(rule);c.line(M,40,W-M,40)
-        c.setFont('Sans',8);c.drawString(M,26,'RESEARCH DOSSIER 3.1   |   TECHNICAL REVIEW DRAFT');c.drawRightString(W-M,26,str(doc.page))
+        c.setFont('SansBold',7);c.setFillColor(muted);c.drawString(M+6,H-36,'SECURITY INFORMATION LOSS')
+        c.setStrokeColor(rule);c.setLineWidth(.6);c.line(M+6,H-44,W-M-6,H-44)
+        c.setFillColor(orange);c.circle(W-M-6,H-34,3,stroke=0,fill=1)
+        c.setFillColor(navy);c.setFont('Serif',9);c.drawCentredString(W/2,30,str(doc.page))
     class InvariantCanvas(canvas.Canvas):
         def __init__(self,*args,**kwargs):kwargs['invariant']=1;super().__init__(*args,**kwargs)
-    doc=SimpleDocTemplate(str(NEW_PDF),pagesize=A4,leftMargin=M,rightMargin=M,topMargin=55,bottomMargin=57,title='Security Information Loss | Research dossier 3.1',author='EAI / NGBSE',subject='Security information transfer, revision and verification',creator='NGBSE SIL dossier builder 3.1',pageCompression=1)
+    doc=SimpleDocTemplate(str(NEW_PDF),pagesize=A4,leftMargin=M,rightMargin=M,topMargin=62,bottomMargin=54,title='Security Information Loss | Research dossier 3.1',author='EAI / NGBSE',subject='Security information transfer, revision and verification',creator='NGBSE SIL dossier builder 3.1-r2',pageCompression=1)
     old_epoch=os.environ.get('SOURCE_DATE_EPOCH')
     os.environ['SOURCE_DATE_EPOCH']=str(int(datetime.fromisoformat(d['edition_date']).replace(tzinfo=timezone.utc).timestamp()))
     try:
@@ -360,6 +589,9 @@ def validate(d):
     pdf=fitz.open(NEW_PDF); text='\n'.join(p.get_text() for p in pdf)
     assert all(c['id'] in text for c in d['cases'])
     assert 'RESEARCH DOSSIER 3.0' not in text and 'CVE-2026-48710' in text
+    assert 'what changed in' not in text.lower()
+    assert text.index('THE SECURITY CHAIN') < text.index('NGBSE LIVE EVIDENCE')
+    assert all(n['id'] in text for n in d['chain_model']['nodes'])
     assert sha(NEW_JSON) in text.replace('\n','')
     assert all(cid in text for cid in d['canonical_sources'])
     assert all(n['case_ids']==next(s['pdf_case_links'] for s in d['edition_reconciliation']['stages'] if s['id']==n['id']) for n in d['chain_model']['nodes'])
@@ -369,8 +601,58 @@ def validate(d):
     result={'pdf_pages':len(pdf),'case_count':len(d['cases']),'canonical_sources':len(d['canonical_sources']),'unique_source_urls':len(expected),'pdf_uri_annotations':len(links)}
     pdf.close();return result
 
+def pdf_navigation(d):
+    import fitz
+    with fitz.open(NEW_PDF) as pdf:
+        pages=[p.get_text() for p in pdf]
+    cases={}
+    for c in d['cases']:
+        cid=c['id']; pat=re.compile(r'^'+re.escape(cid)+r'(?:\s*\||\s*$)',re.M)
+        matches=[i+1 for i,t in enumerate(pages) if pat.search(t)]
+        assert matches,cid
+        cases[cid]=matches[0]
+    start=next(i for i,t in enumerate(pages) if 'Canonical source register' in t and 'APPENDIX C' in t)
+    sources={}
+    for cid in d['canonical_sources']:
+        pat=re.compile(r'^'+re.escape(cid)+r'(?:\s|$)',re.M)
+        matches=[i+1 for i,t in enumerate(pages) if i>=start and pat.search(t)]
+        assert matches,cid
+        sources[cid]=matches[0]
+    sections={}
+    for i,t in enumerate(pages,1):
+        for line in t.splitlines():
+            if re.match(r'^(?:0[1-9]|1[01]) / [A-Z]',line) or re.match(r'^APPENDIX [ABC] /',line):
+                sections.setdefault(line,i)
+    return {'case_entry_pages':cases,'canonical_source_pages':sources,'section_entry_pages':sections}
+
 def main():
-    d=build_data();write(NEW_JSON,d);build_pdf(d);check=validate(d)
-    m={'dossier_version':'3.1','evidence_cutoff_utc':'2026-12-20','edition_date':'2026-12-21','files':{p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in [OLD_JSON,OLD_PDF,NEW_JSON,NEW_PDF,Path(__file__),*sorted(INPUT.iterdir())] if p.is_file()},'checks':check,'independent_replication':False}
+    d=build_data()
+    # First composition establishes actual page positions; second composition embeds the final JSON digest.
+    write(NEW_JSON,d);build_pdf(d)
+    companion=d['edition_reconciliation']['companion_pdf']
+    companion.update(pdf_navigation(d))
+    write(NEW_JSON,d);build_pdf(d)
+    assert all(companion[k]==v for k,v in pdf_navigation(d).items())
+    check=validate(d)
+    import fitz
+    with fitz.open(NEW_PDF) as pdf:
+        check['pdf_internal_goto_annotations']=sum(1 for p in pdf for link in p.get_links() if link.get('kind')==fitz.LINK_GOTO)
+        assert check['pdf_internal_goto_annotations']>0
+        # Resolve the source label under every direct internal annotation.
+        resolved=0
+        for p in pdf:
+            for link in p.get_links():
+                if link.get('kind')!=fitz.LINK_GOTO:continue
+                assert 0<=link['page']<len(pdf)
+                label=p.get_textbox(link['from']).strip().rstrip(',')
+                matched=[cid for cid in companion['canonical_source_pages'] if cid==label]
+                if matched:
+                    assert link['page']+1==companion['canonical_source_pages'][matched[0]],label
+                    resolved+=1
+        assert resolved==check['pdf_internal_goto_annotations']
+        check['verified_internal_source_targets']=resolved
+        check['mapped_case_entries']=len(companion['case_entry_pages'])
+        check['mapped_canonical_source_entries']=len(companion['canonical_source_pages'])
+    m={'dossier_version':'3.1','editorial_revision':'3.1-r2','evidence_cutoff_utc':'2026-12-20','edition_date':'2026-12-21','files':{p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in [OLD_JSON,OLD_PDF,NEW_JSON,NEW_PDF,Path(__file__),*sorted(INPUT.iterdir())] if p.is_file()},'checks':check,'independent_replication':False}
     write(MANIFEST,m);print(json.dumps(check,indent=2))
 if __name__=='__main__':main()

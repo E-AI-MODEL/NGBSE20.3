@@ -66,3 +66,21 @@ class TestSILRegister(unittest.TestCase):
         transitions = self.data["edition_3_1_replay"]["kev"]["transitions"]
         self.assertEqual([(len(t["added"]), len(t["revised"]), len(t["removed"])) for t in transitions],
                          [(11, 2, 0), (2, 2, 0), (25, 0, 0), (10, 0, 2)])
+
+    def test_exact_companion_navigation(self):
+        pdf = self.data["edition_reconciliation"]["companion_pdf"]
+        checks = self.manifest["checks"]
+        self.assertEqual(pdf["editorial_revision"], "3.1-r2")
+        self.assertEqual(self.manifest["editorial_revision"], pdf["editorial_revision"])
+        self.assertEqual(set(pdf["case_entry_pages"]), {c["id"] for c in self.data["cases"]})
+        self.assertEqual(set(pdf["canonical_source_pages"]), set(self.data["canonical_sources"]))
+        for key in ("case_entry_pages", "canonical_source_pages", "section_entry_pages"):
+            for name, page in pdf[key].items():
+                self.assertIsInstance(page, int, name)
+                self.assertTrue(1 <= page <= checks["pdf_pages"], name)
+        sections = pdf["section_entry_pages"]
+        self.assertLess(sections["01 / THE SECURITY CHAIN"], sections["11 / NGBSE LIVE EVIDENCE"])
+        self.assertEqual(min(pdf["canonical_source_pages"].values()), sections["APPENDIX C / SOURCE REGISTER"])
+        self.assertEqual(checks["mapped_case_entries"], len(pdf["case_entry_pages"]))
+        self.assertEqual(checks["mapped_canonical_source_entries"], len(pdf["canonical_source_pages"]))
+        self.assertEqual(checks["verified_internal_source_targets"], checks["pdf_internal_goto_annotations"])
