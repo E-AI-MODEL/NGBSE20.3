@@ -200,9 +200,11 @@ After a finished run, `--archive-fallback` spends only the actions that run left
 
 Limits:
 
-- Only pages with the status `unreachable`. The transport records a refusal (401, 403) and a redirect both as `blocked`; the fallback leaves both alone, because it must not go around a refusal. Pages that vanished behind a redirect are therefore missed.
+- Only pages that were `unreachable`, or whose address now redirects to a different page. A redirect is still not followed and keeps the status `blocked`, with the reason `retrieval_redirected`. A refusal (401, 403), a redirect to a sign-in or challenge page (recognised by words in the address) and a rate limit are left alone. So is a redirect to the same page with another scheme, `www` or closing slash, because that page still exists.
+- Journals written before this distinction carry `retrieval_blocked` for redirects too; those stay excluded.
 - A copy carries the original address as its declared origin, stays `unverified` and has no version date. It is not independent confirmation.
 - A different digest means different bytes, possibly only a banner or a script. Ten contents at most from the newest 500 index rows; more is reported as `partial`.
+- The archive can refuse an address itself: it answered `blocked` once for the OSVDB page.
 - The page address is sent to `web.archive.org`. One request per three seconds in one process, no retries.
 
 ### Live comparison on frozen questions
@@ -215,6 +217,9 @@ The ten questions in `benchmarks/archive_v1.py` (SHA-256 `d8afffe3bd7dd9d95c3fdb
 | [51426469115](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51426469115) | 2 | 4 | Bug fixed; one SecurityFocus record and the petitions site recovered; four index requests unreachable |
 | [51427556866](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51427556866), first | 2 | 2 | Time limit raised from 8 to 22 seconds; four index requests still unreachable |
 | the same run, second | 2 | 2 | Same settings; three index requests unreachable |
-| [51428960369](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51428960369) | 2 | 2 | The version kept, same engine code as the second comparison; one listing found but its copy unreachable, other index requests unreachable |
+| [51428960369](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51428960369) | 2 | 2 | Same engine code as the second comparison; one listing found but its copy unreachable, other index requests unreachable |
+| [51430780814](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51430780814), first | 2 | 3 | Redirects told apart from refusals; one SecurityFocus record recovered after a redirect |
+| the same run, second | 2 | 3 | Freebase recovered |
+| the same run, third | 2 | 4 | Freebase and the petitions site recovered |
 
-So two of five comparisons gained two answers and three gained none. The longer time limit was not kept, because it showed no benefit. The original sites also answered differently between runs (`unreachable` or `blocked`). What this supports: the route can recover the right page, and it never answered the control for a page that was never published. What it does not support: that it does so dependably, or how often it would help on other questions. The author chose the pages and knew the archive existed, so this is a development set. Every recorded fallback report replayed equal. Reproduce with `python -m benchmarks.archive_compare new-directory`.
+So five of eight comparisons gained one or two answers and three gained none; none lost an answer. The three with the current code were announced before they ran. Only one of their four extra answers came through a redirect; the others depended on the archive answering in time, so the higher totals are not all due to that change. The longer time limit was not kept, because it showed no benefit. The original sites also answered differently between runs (`unreachable` or `blocked`). What this supports: the route can recover the right page, and it never answered the control for a page that was never published. What it does not support: that it does so dependably, or how often it would help on other questions. The author chose the pages and knew the archive existed, so this is a development set. Every recorded fallback report replayed equal. Reproduce with `python -m benchmarks.archive_compare new-directory`.
