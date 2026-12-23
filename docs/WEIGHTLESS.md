@@ -45,11 +45,30 @@ Since then a seed carries `about`: the kind of gap, the records, the field and t
 
 It keeps what it has asked and never repeats it. A seed that is met again but has nothing left to ask sleeps, and after three such runs expires; its topic is not born again in that chain. A seed met too late in a run waits. The weight stays zero: an answer closes no gap. Seeds from older runs that did not keep what was absent, such as a claim known only by its number, have nothing to ask and will expire.
 
-### Comparison, rules fixed before the run
+### Comparison, rules fixed before the run and not changed after
 
 One run plants the seeds. The same seeds then travel into two runs with the same reference time and budget: *before* (code of `dcec9146b87e949317e283eb96363ae72b92d9d9`) and *after*. Counted with `sil_seed_lives.py`.
 
 The change **helps** only if, after against before, a smaller share of the seeds' searches repeats an earlier run **and** the seeds reach more pages that nothing else listed. Citations in findings are reported beside it. The run takes place once and is reported whatever it shows. The runs follow each other within an hour, so this says nothing about later days or about expiry, and nobody judges relevance.
+
+### Result: it helped by the rule, on small numbers
+
+[Run 51454939733](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51454939733), commit `a10ba1aaec7b9b8e1ebdcf720df0a478b6db9084`, archive SHA-256 `1fa7755be7cf3046a27edeba056f24d8c140a3a9f44840ed3949d06a62db4d4b`. All journals passed `sil_verify.py`. The same 261 seeds travelled into both runs.
+
+| | Before | After |
+|---|---:|---:|
+| Woke / slept | 116 / 145 | 58 / 203 |
+| Searches made for seeds | 14 | 8 |
+| Of those, repeats of an earlier run | 4 | 0 |
+| Pages reached that nothing else listed | 10 | 15 |
+| Of those, read | 2 | 3 |
+| Of those, cited in a new finding | 0 | 0 |
+| Of those, cited in a finding reported before | 0 | 2 |
+
+- Before, 11 of the 14 searches were bare record numbers for version conflicts. After, 4 of the 8 asked why the affected versions of a record had changed and reached all but one of the 15 pages; the other 4 asked about a relation.
+- **Seeds about a version conflict went silent.** None of the 28 put a question. Their questions are lookups that the run had already made, and the field in conflict (`nvd_change` at one moment) has no word to search with. Several NVD changes at one moment may also not be a conflict at all. This is open.
+- No page led to a new finding in either run, but neither did the pages of any other search, so this says nothing about seeds.
+- One comparison, ten minutes after planting. Expiry over real days is still untested, and nobody judged relevance.
 
 ## Two attempts that did not work
 
