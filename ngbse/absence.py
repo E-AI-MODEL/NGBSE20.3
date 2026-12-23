@@ -1,12 +1,15 @@
 """What the captured texts leave open about the question, as gaps for weightless seeds.
 
-Three absences can be read without a model: a word of the question that no captured text mentions, two words
+Four absences can be read without a model. The first goes beyond the question: a theme that one source connects
+with it while the others stay silent. What is said often starts to pass for what is true, so a weightless seed
+follows what is hardly said. The others are a word of the question that no captured text mentions, two words
 that never meet in one passage, and an index that returned nothing. Words are compared by a crude stem, so a
 synonym or a translation counts as absent. Each is a reason to ask, never a finding that something is missing.
 """
 from __future__ import annotations
 
 import re
+from collections import Counter
 from functools import lru_cache
 from itertools import combinations
 
@@ -14,7 +17,8 @@ MAX_TERMS = 8
 WINDOW, STEP = 800, 600          # the passage size of document_contract.ranked_ranges
 TTL_ROUNDS = 2                   # a seed that has not led to a search two rounds after its birth expires
 WEIGHT = 0                       # nothing in this code can raise it: remembered is not believed
-RULES = {"question_term_absent": 3, "question_relation_absent": 4, "index_silent": 5}
+RULES = {"lone_voice": 3, "question_term_absent": 4, "question_relation_absent": 5, "index_silent": 6}
+VOICES, MENTIONS, THEMES = 3, 3, 8     # texts needed to speak of silence, uses in the one text, seeds kept per moment
 COMMON = frozenset("""a about after again all also am an and any are as at be been before being between both but by can come could
 did do does done during each else ever every few first for from get give go goes had has have he her here hers him his how i if in into
 is it its just last like made make many may me might more most much must my new no nor not now of off on once one only or other our out
@@ -49,6 +53,59 @@ def windows(text):
     return tuple(frozenset(stem(w) for w in re.findall(r"\w+", text[i:i + WINDOW])) for i in range(0, max(1, len(text)), STEP))
 
 
+@lru_cache(maxsize=512)
+def words(text):
+    """How often each stem is used, and its most used form."""
+    forms = {}
+    for word in re.findall(r"[^\W\d_]{5,30}", text):
+        forms.setdefault(stem(word), Counter())[word.casefold()] += 1
+    return {s: (sum(c.values()), min(c, key=lambda w: (-c[w], w))) for s, c in forms.items()}
+
+
+@lru_cache(maxsize=512)
+def connected(text, question):
+    """Stems that share a passage with at least two words of the question, and in how many passages."""
+    own = [s for s, _ in terms(question)]
+    near = Counter()
+    for window in windows(text):
+        if sum(s in window for s in own) >= min(2, len(own)):
+            near.update(window)
+    for s in own:
+        near.pop(s, None)
+    return dict(near)
+
+
+def voices(state):
+    """Texts that speak: extracted prose, not metadata records."""
+    return {did: d["text"] for did, d in read_documents(state).items() if d["format"] in {"text", "html"}}
+
+
+def themes(state):
+    """Every theme a text uses often enough and connects with the question: stem -> (its texts, form, passages)."""
+    question, found = state["run"]["question"], {}
+    skip = {stem(w) for w in COMMON}
+    texts = voices(state)
+    for did, text in texts.items():
+        used = words(text)
+        for s, passages in connected(text, question).items():
+            if s in used and s not in skip:
+                row = found.setdefault(s, {"by": [], "loud": [], "form": used[s][1], "passages": 0})
+                row["by"].append(did)
+                row["passages"] += passages
+                if used[s][0] >= MENTIONS:
+                    row["loud"].append(did)
+    return texts, found
+
+
+def lone_voices(state):
+    """Themes that exactly one text raises, the most connected first."""
+    texts, found = themes(state)
+    if len(texts) < VOICES:
+        return texts, []
+    rows = [(s, r) for s, r in found.items() if len(r["by"]) == 1 and r["loud"]]
+    return texts, sorted(rows, key=lambda x: (-x[1]["passages"], x[0]))
+
+
 def read_documents(state):
     return {did: d for did, d in state["documents"].items()
             if state["attempts"][d["attempt_id"]]["status"] in {"observed", "partial"}}
@@ -58,6 +115,15 @@ def absences(state):
     """(rule, topic, question, expected, rationale, basis, query) in the order in which they may be searched."""
     wanted, docs = terms(state["run"]["question"]), read_documents(state)
     out = []
+    texts, lone = lone_voices(state)
+    core = [w for _, w in wanted][:2]
+    for s, row in lone[:THEMES]:
+        source = state["sources"][state["documents"][row["by"][0]]["source_id"]]["reference"]
+        out.append(("lone_voice", [s], f"Why does only one source connect '{row['form']}' with this question?",
+                    f"A second source that treats '{row['form']}' together with the question, or a reason why the others leave it out",
+                    f"{source[:300]} raises it; the other {len(texts) - 1} captured texts do not connect it with the question."
+                    + (f" {len(lone) - THEMES} more such themes were not kept as seeds." if len(lone) > THEMES else ""),
+                    [row["by"][0]], " ".join([row["form"], *core])))
     if docs:
         texts = {did: windows(d["text"]) for did, d in docs.items()}
         seen = frozenset().union(*(w for ws in texts.values() for w in ws))

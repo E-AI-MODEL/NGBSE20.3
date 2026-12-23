@@ -99,6 +99,25 @@ class WeightlessSeedTests(unittest.TestCase):
         self.run_with({"a": "Nurses."}, {QUESTION: ["a"]})
         self.assertTrue(seen)
 
+    def test_seed_follows_what_one_source_raises_and_the_others_leave_out(self):
+        base = "Night shift work and glucose tolerance change in nurses. Sleep, sleep and sleep matter."
+        lone = base + " Night shift glucose follows melatonin. Melatonin at night. Melatonin again."
+        r = self.run_with({"a": base, "b": lone, "c": base, "d": "Melatonin in night shift work.", "e": "Melatonin in sheep."},
+                          {QUESTION: ["a", "b", "c"], "melatonin night shift": ["d"]}, rounds=2)
+        self.assertEqual([q for _, q in self.asked], [QUESTION, "melatonin night shift"])
+        seed, = [s for s in r["weightless_seeds"] if s["state"] == "searched"]
+        self.assertEqual((seed["type"], seed["weight"], seed["outcome"]), ("lone_voice", 0, "absence_lifted"))
+        self.assertIn("Why does only one source connect 'melatonin'", seed["question"])
+        self.path.unlink()
+        r = self.run_with({"a": base, "b": lone, "c": base, "e": "Melatonin in sheep."},
+                          {QUESTION: ["a", "b", "c"], "melatonin night shift": ["e"]}, rounds=2)
+        self.assertEqual(r["weightless_seeds"][0]["outcome"], "still_absent")     # the word alone is not a second voice
+
+    def test_two_texts_are_too_few_to_speak_of_silence(self):
+        base = "Night shift work and glucose tolerance change in nurses."
+        r = self.run_with({"a": base, "b": base + " Melatonin melatonin melatonin."}, {QUESTION: ["a", "b"]})
+        self.assertNotIn("lone_voice", [s["type"] for s in r["weightless_seeds"]])
+
     def test_words_are_compared_by_a_crude_stem(self):
         self.assertEqual([w for _, w in absence.terms(QUESTION)], ["night", "shift", "work", "change", "glucose", "tolerance", "nurses"])
         for a, b in (("Nurses", "nurse"), ("changing", "change"), ("studies", "studied"), ("study", "studies"), ("works", "work")):
@@ -118,9 +137,20 @@ class InquiryComparisonTests(unittest.TestCase):
         for name, group in json.loads(data)["sets"].items():
             used = {c["id"] for c in old[name]["practice"] + old[name]["test"]}
             self.assertEqual((len(group["test"]), used & {c["id"] for c in group["test"]}), (15, set()))
-        state = {"run": {"question": "night shift glucose"}, "attempts": {"a": {"status": "observed"}},
-                 "documents": {"d": {"text": "Night shifts." + " x" * 900 + " glucose", "attempt_id": "a"}}}
-        self.assertEqual(inquiry.left_open(state), {"words": 3, "words_open": 0, "pairs": 3, "pairs_open": 2})
+        with inquiry.arm("notes"):
+            self.assertIs(absence.lone_voices, inquiry.common_voices)
+        self.assertIsNot(absence.lone_voices, inquiry.common_voices)
+
+    def test_only_new_angles_beside_the_searched_word_count(self):
+        from benchmarks import inquiry
+
+        def state(*texts):
+            return {"run": {"question": "night shift glucose"}, "attempts": {"a": {"status": "observed"}},
+                    "documents": {str(i): {"text": t, "attempt_id": "a", "format": "text"} for i, t in enumerate(texts)}}
+        first = "night shift melatonin sleep"
+        after = state(first, first, "night shift melatonin insulin", "glucose shift insulin")
+        self.assertEqual(inquiry.new_angles(after, {"0", "1"}, []), ["insulin"])
+        self.assertEqual(inquiry.new_angles(after, {"0", "1"}, ["insulin night shift"]), [])
 
 
 if __name__ == "__main__":
