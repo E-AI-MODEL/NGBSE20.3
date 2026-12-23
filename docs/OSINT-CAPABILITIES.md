@@ -4,7 +4,7 @@
 
 This experiment extends native domain-independent discovery and the specialised SIL pipeline, without changing Studio or the 4.1 dossier. The reviewed NGBSE baseline is `abe9474f46ad8dbd976ba674055d6fdd9c93deb5` (main, no open pull requests at initial inspection). The reference catalogue is [Awesome OSINT at a31c2c688f855732e59edd3e5ba6a7f89ee1898f](https://github.com/jivoi/awesome-osint/tree/a31c2c688f855732e59edd3e5ba6a7f89ee1898f). The entire README was inventoried structurally: 1,779 lines, 75 category headings, 1,405 bullet rows with standard HTTP(S) Markdown links, 1,409 link occurrences and 1,377 exact distinct URLs. These are counts of the pinned document, not independently verified sources. Different URLs can identify the same service. Not all 1,377 links were visited; this is a targeted capability experiment, not an exhaustive service-by-service verification.
 
-The catalogue README declares CC BY-SA 4.0; it has no standalone LICENSE at this revision. No list, wording, code, collection, submodule or dependency is copied. The upstream link documents discovery provenance; individual provider terms govern use of provider results. Source metadata below is independently authored. No run retrieves or depends on the catalogue.
+The catalogue is licensed CC BY-SA 4.0, stated in its README and in `LICENSE.txt` at this revision (an earlier edition of this document wrongly said there was no licence file). No list, wording, code, collection, submodule or dependency is copied. The upstream link documents discovery provenance; individual provider terms govern use of provider results. Source metadata below is independently authored. No run retrieves or depends on the catalogue.
 
 ## What the baseline implements
 
