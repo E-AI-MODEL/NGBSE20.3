@@ -282,8 +282,13 @@ def _advance(ledger, *, policy, providers, query, candidate_id=None, index_start
                                 + int(open_discovery))
             research.run(ledger, field_collector, allowed_sources=sorted(field_ids),
                          max_new_calls=left - reserve_other)
+        # Searching must not crowd out reading: once there is a lead to read, at most half of the
+        # round goes to searches. Indexes left out stay visible as not attempted in the coverage report.
+        search_cap, searched = (round_remaining(ledger.read()["state"]) + 1) // 2, 0
         for provider, adapter in providers.items():
             state = ledger.read()["state"]
+            if open_discovery and searched >= search_cap and available(state, rid):
+                break
             if provider not in productive.providers_for(state, seed):
                 continue
             reserve_direct = int(available_direct(state))
@@ -292,6 +297,7 @@ def _advance(ledger, *, policy, providers, query, candidate_id=None, index_start
                 break
             discovery.search(ledger, adapter, provider=provider, query=query,
                              basis=basis, limit=policy.hits_per_search)
+            searched += 1
 
         # Only exact matches against trusted caller bindings can be read.
         # All other candidates remain visible and unverified.
