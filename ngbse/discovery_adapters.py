@@ -9,9 +9,10 @@ from urllib.parse import quote
 
 from .collectors import unique_object
 from .discovery import SearchResult
-from .public_transport import Download, MAX_BYTES, download_datacite, download_wikipedia
+from .public_transport import Download, MAX_BYTES, download_datacite, download_wikipedia, download_pubmed, download_crossref
 from .discovery_contract import safe_url, text_ok
 from .structured import doi_reference
+from .open_contract import endpoint_for
 
 
 def datacite(query, limit, *, transport=download_datacite):
@@ -167,6 +168,85 @@ def datacite_metadata(query, limit, *, transport=download_datacite):
                     raise ValueError("Invalid record")
                 hits.append({"url": url, "title": title})
             except (KeyError, IndexError, TypeError, ValueError):
+                hits.append(None)
+        return SearchResult("observed" if hits else "no_result", hits)
+    except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return SearchResult("error", [])
+
+def _public_json(reply):
+    if not isinstance(reply, Download) or reply.status != "observed":
+        return None
+    if not isinstance(reply.body, bytes) or not 1 <= len(reply.body) <= MAX_BYTES:
+        raise ValueError("Invalid body")
+    return json.loads(reply.body.decode("utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+
+def pubmed(query, limit, *, transport=download_pubmed):
+    """Discover published research record IDs, not inferred titles or claims.
+
+    ESearch returns IDs, not document text. Each ID yields a canonical PubMed
+    record reference; generic discovery separately accounts for any retrieval.
+    """
+    reply = transport(query, limit)
+    if not isinstance(reply, Download):
+        return SearchResult("error", [])
+    if reply.status != "observed":
+        return SearchResult(reply.status, [])
+    try:
+        root = _public_json(reply)
+        row = root["esearchresult"]
+        if not isinstance(row, dict) or root.get("error") or row.get("errorlist") or row.get("ERROR"):
+            raise ValueError("ESearch error")
+        ids, count = row["idlist"], row["count"]
+        if (not isinstance(ids, list) or len(ids) > limit or not isinstance(count, str)
+                or not re.fullmatch(r"[0-9]{1,15}", count) or int(count) < len(ids)
+                or (int(count) > 0 and not ids)):
+            raise ValueError("Invalid ESearch page")
+        hits = [{"url": "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/", "title": "PMID " + pmid}
+                if isinstance(pmid, str) and re.fullmatch(r"[1-9][0-9]{0,11}", pmid) else None
+                for pmid in ids]
+        # Warnings are preserved as partial, without exporting the provider's
+        # raw error or query text or pretending the page exhausts the index.
+        return SearchResult("partial" if row.get("warninglist") else ("observed" if hits else "no_result"), hits)
+    except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return SearchResult("error", [])
+
+
+def crossref_reference(doi):
+    # The reviewed static HTTPS contract intentionally excludes DOI suffixes
+    # needing percent encoding, query syntax, path traversal or double slashes.
+    if not isinstance(doi, str) or not re.fullmatch(r"10\.\d{4,9}/[A-Za-z0-9._~/-]+", doi):
+        return None
+    url = "https://api.crossref.org/works/" + doi.lower()
+    return url if endpoint_for(url) else None
+
+
+def crossref_metadata(query, limit, *, transport=download_crossref):
+    """Crossref member-deposited DOI metadata leads, not independent evidence."""
+    reply = transport(query, limit)
+    if not isinstance(reply, Download):
+        return SearchResult("error", [])
+    if reply.status != "observed":
+        return SearchResult(reply.status, [])
+    try:
+        root = _public_json(reply)
+        if root["status"] != "ok" or root["message-type"] != "work-list":
+            raise ValueError("Unexpected Crossref response")
+        message = root["message"]
+        rows, total = message["items"], message["total-results"]
+        if (not isinstance(rows, list) or len(rows) > limit
+                or type(total) is not int or total < len(rows) or (total and not rows)):
+            raise ValueError("Invalid Works page")
+        hits = []
+        for row in rows:
+            try:
+                url = crossref_reference(row["DOI"])
+                titles = row["title"]
+                if not isinstance(titles, list) or not titles or not text_ok(titles[0], 500) or url is None:
+                    raise ValueError("Invalid record")
+                hits.append({"url": url, "title": titles[0]})
+            except (KeyError, TypeError, ValueError):
                 hits.append(None)
         return SearchResult("observed" if hits else "no_result", hits)
     except (ValueError, KeyError, TypeError, UnicodeError, RecursionError):

@@ -498,6 +498,21 @@ def render(r, run_dir=None):
     not_done = [q for q in c["open_questions"] if q.get("category") == "reproduction_not_completed"]
     for q in not_done:
         lines.append(f"| {q['question'].split(':')[0].replace('Re-check ', '')} | {q['question'].split(': ', 1)[-1]} | not run: {q.get('detail')} | |")
+    metadata = r.get("source_metadata_observations", []) + r.get("release_metadata_evidence", []) + r.get("archive_metadata_evidence", [])
+    if metadata:
+        lines += ["", "## Published advisory and release metadata", "",
+                  "Source dates and references, not proof of propagation or information loss. Package release events do not establish registry-response version dates.", "",
+                  "| Record | Field | Recorded value | Source |", "|---|---|---|---|"]
+        for row in metadata:
+            lines.append(f"| {row['record']} | {row['field']} | {row['value']} | {row['source_reference']} |")
+        lines.append("Exact field-observation or document IDs and capture locators are available in result.json.")
+    coverage = r.get("discovery_coverage")
+    if coverage and (coverage["incomplete_searches"] or coverage["unsearched_providers"]):
+        lines += ["", "## Search coverage", "",
+                  f"Incomplete searches: {len(coverage['incomplete_searches'])}; "
+                  f"configured indexes not attempted: {len(coverage['unsearched_providers'])}.",
+                  "See result.json for the status and identifier of each incomplete search. "
+                  "No search result is evidence of absence."]
     lines += ["", "## What did not work or was not reached", ""]
     lines += summarize_negatives(c["negative_results"]) or ["Nothing recorded."]
     lines += ["", "## Limitations", ""] + [f"- {x}" for x in dict.fromkeys(c["limitations"])]

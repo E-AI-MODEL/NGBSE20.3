@@ -42,6 +42,7 @@ from ngbse.collectors import LocalSnapshots, CollectionResult  # noqa: E402
 from ngbse.discovery_contract import source_candidate_id  # noqa: E402
 from ngbse import research, seeds, ballm, discovery, documents, model_runtime  # noqa: E402
 from ngbse import gaps as gap_engine  # noqa: E402
+from ngbse.public_transport import Download
 import sil_sources as S  # noqa: E402
 import sil_freshness as F  # noqa: E402
 import sil_review as R  # noqa: E402
@@ -83,9 +84,25 @@ def load_config(path):
         raise ValueError("Budgets outside the ledger's accepted range")
     unknown = set(cfg["allowed_categories"]) - (SEARCH_PROVIDERS | {"advisory-history", "osv", "nvd", "nvd-history",
                                                                    "cve-record", "epss", "web-document",
-                                                                   "cisa-kev", "cve-history", "nvd-cna"})
+                                                                   "cisa-kev", "cve-history", "nvd-cna", "ncsc-csaf", "redhat-vex", "pypi-release", "deps-release", "redhat-archive"})
     if unknown:
         raise ValueError(f"Unknown source categories: {sorted(unknown)}")
+    cases = cfg.get("public_csaf_cases", [])
+    if (not isinstance(cases, list) or len(cases) > 10 or any(
+            not isinstance(c, dict) or set(c) != {"route", "target"} or
+            not isinstance(c["route"], str) or not isinstance(c["target"], str) or
+            c["route"] not in cfg["allowed_categories"] or
+            S.csaf_target(c["route"], c["target"]) is None for c in cases)):
+        raise ValueError("Invalid explicit public CSAF case")
+    cases = cfg.get("public_release_cases", [])
+    if (not isinstance(cases, list) or len(cases) > 10 or any(
+            not isinstance(c, dict) or set(c) != {"route", "target"} or
+            not isinstance(c["route"], str) or not isinstance(c["target"], str) or
+            c["route"] not in cfg["allowed_categories"] or
+            S.release_target(c["route"], c["target"]) is None for c in cases)):
+        raise ValueError("Invalid explicit public release case")
+    if cfg.get("public_archive_cases", []) not in ([], ["advisories"]):
+        raise ValueError("Invalid explicit public archive case")
     return cfg
 
 
@@ -254,7 +271,12 @@ class Pipeline:
             self.done.add(("search", search["provider"], search["query"]))
         for a in s["attempts"].values():
             if "document_format" in a and a["source_id"] in s["sources"]:
-                self.done.add(("document", s["sources"][a["source_id"]]["reference"]))
+                reference = s["sources"][a["source_id"]]["reference"]
+                self.done.add(("document", reference))
+                for case in self.cfg.get("public_release_cases", []):
+                    spec = S.release_target(case["route"], case["target"])
+                    if spec and reference == f"https://{spec[0]}{spec[1]}":
+                        self.done.add(("lookup", case["route"], case["target"]))
         # Explicit interruption accounting: pending actions are closed as interrupted, never re-run.
         for aid, a in s["attempts"].items():
             if a["status"] == "pending" and "document_format" not in a and "loop_id" not in a:
@@ -347,7 +369,8 @@ class Pipeline:
                 v = S.compact(value)
                 # The record is part of the identity: one capture (a catalog, a CNA listing) can carry many records.
                 oid = "obs:" + sha(canonical([aid, rep.identifier, rep.channel, rep.version_at, name, v, rep.meta.get("commit")]))[:32]
-                locator = (f"{rep.url}#sha256={rep.capture_sha256};pointer={rep.meta.get('pointer', '')}/{name}"
+                pointer = rep.meta.get("field_pointers", {}).get(name, f"{rep.meta.get('pointer', '')}/{name}")
+                locator = (f"{rep.url}#sha256={rep.capture_sha256};pointer={pointer}"
                            + (f";commit={rep.meta['commit']}" if rep.meta.get("commit") else ""))
                 entries.append((oid, "observation_recorded", {"attempt_id": aid, "record": rep.identifier, "field": name,
                                                               "value": v, "version_at": rep.version_at, "locator": locator[:2000]}))
@@ -400,12 +423,32 @@ class Pipeline:
             return None
         cat = {"history": "advisory-history", "osv": "osv", "nvd": "nvd", "nvd-history": "nvd-history",
                "cve": "cve-record", "epss": "epss", "epss-date": "epss", "advisory": "github-advisories",
-               "cve-history": "cve-history"}[route]
+               "cve-history": "cve-history", "ncsc-csaf": "ncsc-csaf", "redhat-vex": "redhat-vex", "pypi-release": "pypi-release", "deps-release": "deps-release"}[route]
         if cat not in self.cfg["allowed_categories"]:
             self.done.add(key)
             self.negatives.append({"kind": "category_not_allowed", "route": route, "identifier": ident})
             return None
-        if route == "history":
+        if route in {"pypi-release", "deps-release"}:
+            if {"route": route, "target": ident} not in self.cfg.get("public_release_cases", []):
+                self.negatives.append({"kind": "undeclared_public_release", "route": route, "identifier": ident})
+                return None
+            spec = S.release_target(route, ident)
+            if spec is None:
+                return None
+            host, path, _, _ = spec
+            ref, pub, origin = f"https://{host}{path}", ("PyPI" if route == "pypi-release" else "deps.dev"), None
+        elif route in {"ncsc-csaf", "redhat-vex"}:
+            # Even an allowed category does not authorize an arbitrary model or
+            # discovered identifier. The exact declared case must be configured.
+            if {"route": route, "target": ident} not in self.cfg.get("public_csaf_cases", []):
+                self.negatives.append({"kind": "undeclared_public_case", "route": route, "identifier": ident})
+                return None
+            parsed = S.csaf_target(route, ident)
+            if parsed is None:
+                return None
+            host, path, _, _ = parsed
+            ref, pub, origin = f"https://{host}{path}", ("NCSC-NL" if route == "ncsc-csaf" else "Red Hat Product Security"), None
+        elif route == "history":
             if path is None:
                 dt = datetime.fromisoformat(published_at)
                 path = f"advisories/{'github-reviewed' if reviewed else 'unreviewed'}/{dt.year:04d}/{dt.month:02d}/{ident}/{ident}.json"
@@ -432,17 +475,31 @@ class Pipeline:
             ref, pub, origin = f"https://api.first.org/data/v1/epss#cve={ident}", "FIRST EPSS API", "first-epss"
         host = {"history": "api.github.com", "advisory": "api.github.com", "osv": "api.osv.dev", "nvd": "services.nvd.nist.gov",
                 "nvd-history": "services.nvd.nist.gov", "cve": "cveawg.mitre.org", "epss": "api.first.org",
-                "epss-date": "api.first.org", "cve-history": "api.github.com"}[route]
+                "epss-date": "api.first.org", "cve-history": "api.github.com",
+                "ncsc-csaf": "advisories.ncsc.nl", "redhat-vex": "security.access.redhat.com", "pypi-release": "pypi.org", "deps-release": "api.deps.dev"}[route]
         if self.fetcher.bucket(host, "/x") in self.fetcher.disabled_hosts:
             self.negatives.append({"kind": "skipped_rate_limited", "route": route, "identifier": ident,
                                    "detail": f"{host} rate limited earlier in this run; lookup not attempted"})
             return None
-        sid = self.source(ref, pub, origin)
+        sid = self.source(ref, pub, origin, kind="unverified" if route in {"ncsc-csaf", "redhat-vex", "pypi-release", "deps-release"} else "external")
+        if route in {"pypi-release", "deps-release"}:
+            # Publication is an event; no mutable registry-response version is
+            # declared. Record the actual bytes as a document with null version.
+            aid = documents.reserve(self.ledger, sid, "text", "public", ["run"], (sid,))
+            cap, reps = self.routes.release_metadata(route, ident)
+            outcome = documents.finish(self.ledger, aid, Download(cap.status, cap.body), version_at=None)
+            self.done.add(key)
+            self.trace.append({"round": self.round, "task": "lookup", "route": route, "target": ident,
+                               "attempt": aid, "status": outcome["status"], "document": outcome["document_id"],
+                               "capture": cap.sha256, "reason": reason})
+            return outcome["status"], reps if outcome["document_id"] else []
         seed = self.seed_for(gap_id, f"Retrieve the {route} representation of {ident}: {reason}", sid) if gap_id else None
         aid = self.reserve(sid, f"lookup:{route}:{ident}", seed)
         cap, reps, extra = None, [], []
         try:
-            if route == "history":
+            if route in {"ncsc-csaf", "redhat-vex"}:
+                cap, reps = self.routes.csaf_metadata(route, ident)
+            elif route == "history":
                 cap, commits, reps = self.routes.advisory_history(ident, published_at, reviewed, path=path)
             elif route == "advisory":
                 cap, reps = self.routes.advisory(ident)
@@ -1226,7 +1283,44 @@ class Pipeline:
                            "attempt": result["attempt_id"], "reason": reason})
         return result
 
+    def archive_metadata(self, reason=""):
+        """The published archive pointer, then the checksum declared for that archive.
+
+        The date comes from the recorded pointer, checked against the fixed file name; the
+        address is a template and the archive itself is never requested.
+        """
+        if ("redhat-archive" not in self.cfg["allowed_categories"]
+                or "advisories" not in self.cfg.get("public_archive_cases", [])):
+            self.negatives.append({"kind": "undeclared_public_archive", "identifier": "advisories"})
+            return None
+        self.archive_step("redhat-archive-pointer", "advisories", reason)
+        dates = [r["value"] for r in self.archive_metadata_evidence() if r["field"] == "archive_date"]
+        if dates:
+            self.archive_step("redhat-archive-checksum", dates[-1], reason)
+        return self.archive_metadata_evidence()
+
+    def archive_step(self, route, target, reason):
+        host, path = S.archive_target(route, target)
+        ref = f"https://{host}{path}"
+        if ("document", ref) in self.done or not self.can_act():
+            return
+        if self.fetcher.bucket(host, path) in self.fetcher.disabled_hosts:
+            self.negatives.append({"kind": "skipped_rate_limited", "route": route, "identifier": target,
+                                   "detail": f"{host} rate limited earlier in this run; lookup not attempted"})
+            return
+        sid = self.source(ref, "Red Hat Product Security", None, kind="unverified")
+        aid = documents.reserve(self.ledger, sid, "text", "public", ["run"], (sid,))
+        cap, _ = self.routes.archive_metadata(route, target)
+        outcome = documents.finish(self.ledger, aid, Download(cap.status, cap.body), version_at=None)
+        self.done.add(("document", ref))
+        self.trace.append({"round": self.round, "task": "archive", "route": route, "target": target,
+                           "attempt": aid, "status": outcome["status"], "document": outcome["document_id"],
+                           "retrieval": cap.status, "http_status": cap.http_status,   # the journal has no status for a missing document
+                           "capture": cap.sha256, "detail": cap.detail, "reason": reason})
+
     def execute(self, task):
+        if task["kind"] == "archive":
+            return self.archive_metadata(task.get("reason", ""))
         if task["kind"] == "kev":
             return self.kev_history()
         if task["kind"] == "kev-copies":
@@ -1360,6 +1454,14 @@ class Pipeline:
             tasks.append({"kind": "kev", "priority": 0, "reason": "revisions of existing KEV entries in the mirror history"})
         for source in self.cfg.get("cna_sources", []):
             tasks.append({"kind": "cna", "source": source, "target": source, "priority": 0, "reason": f"CNA chain: records of {source} changed in NVD"})
+        for case in self.cfg.get("public_release_cases", []):
+            tasks.append({"kind": "lookup", "route": case["route"], "target": case["target"],
+                          "priority": 2, "reason": "explicit published release metadata comparison"})
+        for name in self.cfg.get("public_archive_cases", []):
+            tasks.append({"kind": "archive", "target": name, "priority": 2, "reason": "declared archive pointer and checksum"})
+        for case in self.cfg.get("public_csaf_cases", []):
+            tasks.append({"kind": "lookup", "route": case["route"], "target": case["target"],
+                          "priority": 2, "reason": "explicit published CSAF metadata comparison"})
         for rep in self.cfg.get("reproduction", []):
             if rep["channel"] in {"kev-commit", "cvelist-commit", "github-issue"}:
                 tasks.append({"kind": "recheck", "reproduction": rep, "priority": 2, "reason": f"reproduction {rep['case']}",
@@ -1639,8 +1741,21 @@ class Pipeline:
             out.append(step)
         return out
 
+    def release_metadata_evidence(self):
+        rows, negatives = replay_release_metadata(self.ledger, self.fetcher.dir,
+                                                  self.cfg.get("public_release_cases", []))
+        self.negatives.extend(negatives)
+        return rows
+
+    def archive_metadata_evidence(self):
+        rows, negatives = replay_archive_metadata(self.ledger, self.fetcher.dir)
+        self.negatives.extend(n for n in negatives if n not in self.negatives)
+        return rows
+
     def result(self, current, carry):
         s = self.ledger.read()["state"]
+        release_evidence = self.release_metadata_evidence()
+        archive_evidence = self.archive_metadata_evidence()
         cats = {k: [] for k in ("new_current_findings", "candidate_findings", "historical_material", "confirmed_prior_findings",
                                 "nuanced_or_refuted_prior_findings", "new_parties_and_relations", "model_change_candidates",
                                 "open_questions", "negative_results", "rejected_stale", "limitations", "previously_reported")}
@@ -1758,6 +1873,16 @@ class Pipeline:
         return {"run_id": self.dir.name, "arm": self.arm, "window": self.window.manifest(), "stop_reason": self.stop_reason,
                 "budgets": self.budget_state(), "rounds": self.round, "categories": cats,
                 "counts": {k: len(v) for k, v in cats.items()},
+                "source_metadata_observations": [
+                    {"observation": oid, "record": o["record"], "field": o["field"], "value": o["value"],
+                     "version_at": o["version_at"], "locator": o["locator"],
+                     "source_reference": s["sources"][o["source_id"]]["reference"],
+                     "origin": s["sources"][o["source_id"]]["origin"]}
+                    for oid, o in s["observations"].items()
+                    if o["field"].startswith(("csaf_", "release_"))],
+                "release_metadata_evidence": release_evidence,
+                "archive_metadata_evidence": archive_evidence,
+                "discovery_coverage": discovery.coverage(s),
                 "reproduction": self.reproduction,
                 "kev_pairs": [{k: (v if not isinstance(v, list) else v[:40]) for k, v in p.items()} for p in self.kev_pairs],
                 "tracked_identifiers": len(self.ids), "parties": len(self.parties), "claims": len(self.claims),
@@ -1767,6 +1892,77 @@ class Pipeline:
                 "notes_arm_notes": self.notes if self.arm == "notes" else None,
                 "ledger": {"head": self.ledger.read()["head"], "event_counts": ledger_counts},
                 "captures": {"manifest": "captures/manifest.json", "requests": self.fetcher.requests, "hosts": hosts}}
+
+
+def replay_release_metadata(ledger, capture_dir, cases):
+    """Recompute release-event fields from hashed bytes tied to native docs.
+
+    This projection is not a dated field observation. It can be reproduced
+    from the ledger, declared scope and capture bytes after restart.
+    """
+    state = ledger.read()["state"]
+    out, negatives = [], []
+    for case in cases:
+        spec = S.release_target(case["route"], case["target"])
+        if not spec:
+            continue
+        url = f"https://{spec[0]}{spec[1]}"
+        for did, doc in state["documents"].items():
+            source = state["sources"][doc["source_id"]]
+            if source["reference"] != url or doc["version_at"] is not None:
+                continue
+            digest = doc["raw_sha256"]
+            path = Path(capture_dir) / (digest + ".bin")
+            try:
+                raw = path.read_bytes()
+            except OSError:
+                negatives.append({"kind": "release_capture_missing", "source": url, "capture": digest})
+                continue
+            if S.sha(raw) != digest:
+                negatives.append({"kind": "release_capture_hash_mismatch", "source": url, "capture": digest})
+                continue
+            cap = S.Capture("observed", url, doc["captured_at"], sha256=digest, body=raw)
+            for rep in S.release_publication(cap, case["route"], case["target"]):
+                for field_name, v in sorted(rep.fields.items()):
+                    out.append({"document": did, "record": rep.identifier, "field": field_name,
+                                "value": S.compact(v), "version_at": None, "published_at": rep.published_at,
+                                "event_at": rep.event_at, "captured_at": doc["captured_at"],
+                                "locator": f"{url}#sha256={digest};pointer={rep.meta['field_pointers'][field_name]}",
+                                "source_reference": url, "origin": None})
+    return out, negatives
+
+
+def replay_archive_metadata(ledger, capture_dir):
+    """Recompute the archive pointer and declared checksum from hashed capture bytes, in journal order."""
+    state = ledger.read()["state"]
+    out, negatives, dates = [], [], []
+
+    def read(route, target):
+        url = "https://" + "".join(S.archive_target(route, target))
+        for did, doc in state["documents"].items():
+            if state["sources"][doc["source_id"]]["reference"] != url:
+                continue
+            digest = doc["raw_sha256"]
+            try:
+                raw = (Path(capture_dir) / (digest + ".bin")).read_bytes()
+            except OSError:
+                negatives.append({"kind": "archive_capture_missing", "source": url, "capture": digest})
+                continue
+            if S.sha(raw) != digest:
+                negatives.append({"kind": "archive_capture_hash_mismatch", "source": url, "capture": digest})
+                continue
+            cap = S.Capture("observed", url, doc["captured_at"], sha256=digest, body=raw)
+            for name, value in S.archive_publication(cap, route, target).items():
+                if name == "archive_date":
+                    dates.append(value)
+                out.append({"document": did, "record": "redhat-csaf-archive:advisories", "field": name, "value": value,
+                            "version_at": None, "captured_at": doc["captured_at"],
+                            "locator": f"{url}#sha256={digest};line=1", "source_reference": url, "origin": None})
+
+    read("redhat-archive-pointer", "advisories")
+    for date in dict.fromkeys(dates):
+        read("redhat-archive-checksum", date)
+    return out, negatives
 
 
 def gap_category(gap, s):

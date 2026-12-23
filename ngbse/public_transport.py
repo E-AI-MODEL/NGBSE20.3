@@ -9,6 +9,8 @@ import socket
 import ssl
 import subprocess
 import sys
+import threading
+import time
 from urllib.parse import urlencode
 from dataclasses import dataclass
 from pathlib import Path
@@ -353,6 +355,39 @@ def download_wikipedia(query, limit):
         return Download("blocked")
     return _worker(["--wikipedia", query, str(limit)])
 
+
+# Respect the documented anonymous per-process list/search request limits.
+# Separate processes are not coordinated; callers must not parallelize runs
+# beyond the provider's shared-IP limits. No retry is performed.
+_DISCOVERY_LOCK = threading.Lock()
+_DISCOVERY_LAST = {}
+
+
+def _keyless_metadata(provider, interval, host, path, params):
+    with _DISCOVERY_LOCK:
+        elapsed = time.monotonic() - _DISCOVERY_LAST.get(provider, -1e9)
+        if elapsed < interval:
+            time.sleep(interval - elapsed)
+        _DISCOVERY_LAST[provider] = time.monotonic()
+        result = api_request("GET", host, path, params=params, accept={"application/json"})
+    return Download(result.status, result.body, result.media_type)
+
+
+def download_pubmed(query, limit):
+    """One ESearch JSON call, no authentication, history or follow-up calls."""
+    if not valid_search(query, limit):
+        return Download("blocked")
+    return _keyless_metadata("pubmed", 0.35, "eutils.ncbi.nlm.nih.gov", "/entrez/eutils/esearch.fcgi",
+                            (("db", "pubmed"), ("term", query), ("retmode", "json"), ("retmax", limit),
+                             ("retstart", 0), ("sort", "relevance")))
+
+
+def download_crossref(query, limit):
+    """One Works list call; request only DOI/title metadata."""
+    if not valid_search(query, limit):
+        return Download("blocked")
+    return _keyless_metadata("crossref", 1.05, "api.crossref.org", "/works",
+                            (("query.bibliographic", query), ("rows", limit), ("select", "DOI,title")))
 
 def _api_main():
     import json as _json
