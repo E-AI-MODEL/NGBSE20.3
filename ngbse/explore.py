@@ -3,6 +3,7 @@ import argparse
 import json
 
 from .discovery_adapters import datacite_sources, datacite_metadata, wikipedia, pubmed, crossref_metadata
+from . import archive
 from .ledger import Ledger
 from .orchestrator import Policy, execute, report, resume
 
@@ -66,6 +67,9 @@ def main():
     run.add_argument("--ballm-runtime", choices=["webllm", "ollama", "external"], default="webllm")
     run.add_argument("--ballm-jobs", type=int, default=1)
     run.add_argument("--ballm-tokens", type=int, default=1024)
+    run.add_argument("--archive-fallback", action="store_true",
+                     help="Afterwards, spend the remaining actions on archived copies of pages that were unreachable; "
+                          "sends those addresses to web.archive.org and writes JOURNAL.archive")
     run.add_argument("--rounds", type=int, default=None)
     run.add_argument("--actions", type=int, default=6)
     run.add_argument("--hits", type=int, default=5)
@@ -97,6 +101,8 @@ def main():
     elif args.command == "inspect":
         result = report(Ledger(args.journal))
     else:
+        if args.archive_fallback and args.ballm_model:
+            parser.error("--archive-fallback cannot follow a paused model run")
         rounds = args.rounds if args.rounds is not None else (2 if args.productive else 1)
         if args.productive and not args.structured:
             parser.error("--productive requires --structured")
@@ -114,6 +120,8 @@ def main():
                          providers={name: PROVIDERS[name] for name in args.provider},
                          policy=policy, open_discovery=True, structured_research=args.structured,
                          productive_research=args.productive, model_handoff=config)
+        if args.archive_fallback:
+            result = {**result, "archive_fallback": archive.recover(Ledger(args.journal), args.journal + ".archive")}
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

@@ -43,6 +43,35 @@ class Endpoint:
 
 
 @dataclass(frozen=True)
+class ArchiveCapture:
+    """One exact Wayback Machine capture. The host is fixed; the archived address is a plain path, never fetched itself."""
+    timestamp: str
+    original: str
+    host = "web.archive.org"
+
+    def __post_init__(self):
+        match = re.fullmatch(r"https?://([^/:]+)(?::(?:80|443))?(/.*)", self.original) if isinstance(self.original, str) else None
+        if not isinstance(self.timestamp, str) or not re.fullmatch(r"[0-9]{14}", self.timestamp) or match is None:
+            raise ValueError("Expected an exact capture of a static public address")
+        Endpoint(match[1].lower(), match[2])
+
+    @property
+    def path(self):
+        return f"/web/{self.timestamp}id_/{self.original}"
+
+    @property
+    def reference(self):
+        return "https://" + self.host + self.path
+
+    @classmethod
+    def parse(cls, reference):
+        match = re.fullmatch(r"https://web[.]archive[.]org/web/([0-9]{14})id_/(.+)", reference)
+        if match is None:
+            raise ValueError("Not an exact capture reference")
+        return cls(match[1], match[2])
+
+
+@dataclass(frozen=True)
 class Download:
     status: str
     body: bytes | None = None
@@ -181,6 +210,12 @@ def download_open_document(endpoint):
     if not isinstance(endpoint, Endpoint):
         return Download("blocked")
     return _worker(["--open-document", endpoint.host, endpoint.path], with_media=True)
+
+
+def download_archive_capture(capture, format):
+    if not isinstance(capture, ArchiveCapture) or format not in DOCUMENT_TYPES:
+        return Download("blocked")
+    return _worker(["--archive-capture", capture.timestamp, capture.original, format])
 
 
 def download_document(endpoint, format):
@@ -423,6 +458,9 @@ if __name__ == "__main__":
                                 accepted_types=OPEN_DOCUMENT_TYPES, with_media=True)
         elif len(sys.argv) == 5 and sys.argv[1] == "--document":
             result = (fetch_once(Endpoint(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
+                      if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
+        elif len(sys.argv) == 5 and sys.argv[1] == "--archive-capture":
+            result = (fetch_once(ArchiveCapture(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
                       if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
         elif len(sys.argv) == 3:
             result = fetch_once(Endpoint(sys.argv[1], sys.argv[2]))
