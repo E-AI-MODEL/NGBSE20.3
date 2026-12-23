@@ -6,7 +6,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from . import structured
+from . import absence, structured
 from .discovery_contract import text_ok
 
 RULES = {"structured_difference": 0, "structured_alignment": 1,
@@ -126,6 +126,23 @@ def lexical_query(state, gap, dids):
     return " ".join(dict.fromkeys([*words, *hosts, *fields, *purpose.split()]))[:1000].strip()
 
 
+def absence_seed(state, gid, gap):
+    """A weightless seed: it may word one search from what is absent, and nothing else."""
+    from .gaps import detect
+    found = absence.find(state, gap["topic_key"]) if absence.on(state) else None
+    if (found is None or gap.get("status") not in {"open", "unresolved"}
+            or not any(g.id == gid for g in detect({"state": state}))):
+        return None
+    query = found[1][6]
+    if not text_ok(query, 2000) or query == state["run"]["question"]:
+        return None
+    return {"origin": "rule", "producer": "weightless-" + gap["type"].replace("_", "-") + "-v1", "gap_id": gid,
+            "basis": sorted({gid, *gap["basis"]}), "question": gap["question"], "expected": gap["expected"],
+            "counter_observation": "The words or records are met after all: the absence was only in what had been read so far.",
+            "rationale": gap["rationale"], "source_id": None, "task": "gap_discovery",
+            "query": query, "record": None, "field": None}
+
+
 def derive(state, gid):
     """Reconstruct exact task from a current gap and admitted public captures."""
     from .gaps import detect
@@ -133,6 +150,8 @@ def derive(state, gid):
     if not o.get("productive_research"):
         return None
     gap = state["gaps"].get(gid)
+    if gap is not None and gap["type"] in absence.RULES:
+        return absence_seed(state, gid, gap)
     if (gap is None or gap["type"] not in RULES or gap.get("status") not in {"open", "unresolved"}):
         return None
     found = next((g for g in detect({"state": state}) if g.id == gid), None)
@@ -166,6 +185,8 @@ def derive(state, gid):
 
 
 def providers_for(state, seed):
+    if seed is not None and seed.get("producer") == "weightless-index-silent-v1":
+        return tuple(sorted({state["discovery_searches"][b]["provider"] for b in seed["basis"] if b in state["discovery_searches"]}))
     if seed is not None and seed.get("task") == "gap_discovery" and seed.get("producer") in {"productive-datacite-v1", "productive-datacite-urn-v1"}:
         return ("datacite-metadata",)
     return tuple(state["orchestration"]["providers"])
@@ -187,6 +208,8 @@ def eligible(state, cid):
             or seed["query"] in {row["query"] for row in rounds}
             or state["gaps"][seed["gap_id"]]["topic_key"] in used_topics(state)):
         return False
+    if absence.expired(state, state["gaps"][seed["gap_id"]]["topic_key"]) and seed["producer"].startswith("weightless-"):
+        return False
     return derive(state, seed["gap_id"]) == seed
 
 
@@ -194,11 +217,20 @@ def candidate_entries(state):
     rows = []
     used = used_topics(state)
     for gid, gap in state["gaps"].items():
-        if gap["type"] not in RULES or gap.get("topic_key") in used:
+        if gap.get("topic_key") in used:
+            continue
+        if gap["type"] in absence.RULES:
+            place = absence.find(state, gap["topic_key"])
+            if place is None or absence.expired(state, gap["topic_key"]):
+                continue
+            rank = (absence.RULES[gap["type"]], place[0])
+        elif gap["type"] in RULES:
+            rank = (RULES[gap["type"]], 0)
+        else:
             continue
         payload = derive(state, gid)
         if payload is not None:
-            rows.append((RULES[gap["type"]], gap["topic_key"], candidate_id(payload), payload))
+            rows.append((rank, gap["topic_key"], candidate_id(payload), payload))
     rows.sort(key=lambda row: row[:3])
     return [(cid, "seed_candidate_recorded", payload) for _, _, cid, payload in rows]
 
@@ -240,6 +272,7 @@ def report(state):
                        "new_capture_count": sum(c["new_bytes"] for c in captures),
                        "outcome": ("pending" if row["status"] == "running" else
                                    "new_capture" if any(c["new_bytes"] for c in captures) else "no_new_capture"),
+                       **({"seed_outcome": row["seed_outcome"]} if "seed_outcome" in row else {}),
                        "gap_status": state["gaps"][seed["gap_id"]]["status"],
                        "limitation": "New captured bytes and lexical passages do not establish relevance, independence or gap resolution."})
     return output

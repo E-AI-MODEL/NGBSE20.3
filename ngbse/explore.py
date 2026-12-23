@@ -63,6 +63,8 @@ def main():
     run.add_argument("--structured", action="store_true", help="Retain and inspect structured sources and follow declared public version references")
     run.add_argument("--productive", action="store_true",
                      help="Authorize automatic public gap-derived searches using public DOI/host/schema identifiers; no raw values")
+    run.add_argument("--weightless", action="store_true",
+                     help="With --productive: turn what the read texts leave open into seeds of weight zero that word the next search")
     run.add_argument("--ballm-model", help="Explicitly pause for a selected model; no automatic inference")
     run.add_argument("--ballm-runtime", choices=["webllm", "ollama", "external"], default="webllm")
     run.add_argument("--ballm-jobs", type=int, default=1)
@@ -106,6 +108,8 @@ def main():
         rounds = args.rounds if args.rounds is not None else (2 if args.productive else 1)
         if args.productive and not args.structured:
             parser.error("--productive requires --structured")
+        if args.weightless and (not args.productive or args.ballm_model):
+            parser.error("--weightless requires --productive and no --ballm-model")
         if args.productive and rounds < 2:
             parser.error("--productive requires at least two rounds")
         if not args.productive and rounds != 1:
@@ -119,7 +123,8 @@ def main():
         result = execute(Ledger.create(args.journal), args.question, scope=args.scope,
                          providers={name: PROVIDERS[name] for name in args.provider},
                          policy=policy, open_discovery=True, structured_research=args.structured,
-                         productive_research=args.productive, model_handoff=config)
+                         productive_research=args.productive, model_handoff=config,
+                         weightless_seeds=args.weightless)
         if args.archive_fallback:
             result = {**result, "archive_fallback": archive.recover(Ledger(args.journal), args.journal + ".archive")}
     print(json.dumps(result, indent=2, ensure_ascii=False))

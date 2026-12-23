@@ -496,3 +496,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m benchmarks.heldout practice heldout-journals
+  inquiry-comparison:
+    # Live requests to four public indexes; see docs/WEIGHTLESS.md for when each split may run.
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/weightless-seeds'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m benchmarks.inquiry practice inquiry-journals
