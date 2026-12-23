@@ -40,7 +40,12 @@ def run(directory):
                                        "captured_at": d["captured_at"], "sha256": d["raw_sha256"]}
                                       for d in r["documents"].values()],
                 "candidates": len(r["source_candidates"]),
+                "candidate_references": [c["url"] for c in r["source_candidates"].values()],
+                "retrieval_attempts": [{"url": r["sources"][a["source_id"]]["reference"],
+                                        "status": a["status"], "reason": a.get("reason")}
+                                       for a in r["attempts"].values()],
                 "head": r["head"], "gap_count": len(r["current_gaps"]),
+                "discovery_coverage": r["discovery_coverage"],
                 "replay_equal": report(Ledger(ledger.path)) == r,
             }
             results.append(result)

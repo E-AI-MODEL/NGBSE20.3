@@ -13,13 +13,14 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from ngbse.public_transport import api_request, Endpoint
 from ngbse.discovery import SearchResult
+from ngbse.collectors import unique_object
 from ngbse.discovery_contract import safe_url
 
 GHSA = re.compile(r"\bGHSA(?:-[23456789cfghjmpqrvwx]{4}){3}\b")
@@ -190,7 +191,8 @@ class Fetcher:
 
     # Minimum spacing between requests per rate bucket (seconds). NVD asks keyless clients to
     # wait about six seconds between requests; GitHub search allows 30/min authenticated, 10/min anonymous.
-    MIN_INTERVAL = {"services.nvd.nist.gov": 6.5, "api.github.com/search": 2.2}
+    MIN_INTERVAL = {"services.nvd.nist.gov": 6.5, "api.github.com/search": 2.2,
+                    "advisories.ncsc.nl": 2.0, "security.access.redhat.com": 2.0}
 
     def pace(self, bucket):
         gap = self.MIN_INTERVAL.get(bucket)
@@ -240,7 +242,7 @@ class Fetcher:
 class Representation:
     """One publisher representation of one identifier at one declared version time."""
     identifier: str
-    origin: str               # declared lineage group (used by the native gap engine)
+    origin: str | None        # declared lineage group; unknown stays unknown
     channel: str              # the concrete route, e.g. github-api, advisory-db-git, osv-api
     reference: str            # stable source reference for the ledger
     publisher: str
@@ -405,6 +407,138 @@ def cvelist_path(cve):
 
 
 # ---------------------------------------------------------------- routes
+
+NCSC_ID = re.compile(r"NCSC-(20[0-9]{2})-[0-9]{4,6}")
+
+
+def csaf_target(route, target):
+    """Explicit published identities only; never take a URL from response text."""
+    if route == "ncsc-csaf":
+        advisory, sep, cve = target.partition("@")
+        match = NCSC_ID.fullmatch(advisory)
+        if sep and match and CVE.fullmatch(cve):
+            return "advisories.ncsc.nl", f"/csaf/v2/{match[1]}/{advisory.lower()}.json", advisory, cve
+    elif route == "redhat-vex" and CVE.fullmatch(target):
+        return "security.access.redhat.com", f"/data/csaf/v2/vex/{target[4:8]}/{target.lower()}.json", target, target
+    return None
+
+
+def csaf_publication(cap, route, target):
+    """Only document tracking metadata for a declared public CVE reference.
+
+    Product applicability, technical content, risk and exploitability are not
+    interpreted; one different publication date is not a loss or a lineage edge.
+    """
+    parsed = csaf_target(route, target)
+    if parsed is None or cap.status != "observed":
+        return []
+    host, path, document_id, cve = parsed
+    try:
+        # CSAF identity, declared version and public publisher are checked
+        # without following any embedded link.
+        doc = json.loads(cap.body.decode("utf-8"), object_pairs_hook=unique_object)
+        metadata = doc["document"]
+        tracking = metadata["tracking"]
+        publisher = metadata["publisher"]
+        expected = "advisories.ncsc.nl" if route == "ncsc-csaf" else "redhat.com"
+        namespace = publisher["namespace"]
+        ns_host = urlsplit(namespace).hostname
+        if not ns_host or not (ns_host == expected or ns_host.endswith("." + expected)):
+            # NCSC may declare its primary ncsc.nl namespace.
+            if route != "ncsc-csaf" or not ns_host or not (ns_host == "ncsc.nl" or ns_host.endswith(".ncsc.nl")):
+                return []
+        if metadata["csaf_version"] != "2.0" or tracking["id"].upper() != document_id:
+            return []
+        if route == "redhat-vex" and metadata.get("category") != "csaf_vex":
+            return []
+        if route == "ncsc-csaf" and metadata.get("category") != "csaf_security_advisory":
+            return []
+        cve_matches = [i for i, v in enumerate(doc["vulnerabilities"]) if isinstance(v, dict) and v.get("cve") == cve]
+        if len(cve_matches) != 1:
+            return []
+        version_at = iso(tracking["current_release_date"])
+        initial = iso(tracking["initial_release_date"])
+        version = tracking["version"]
+        if not version_at or not initial or version_at < initial or not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:[.][0-9]+){0,3}", version):
+            return []
+        revision_rows = tracking.get("revision_history", [])
+        if not isinstance(revision_rows, list):
+            return []
+        revision_dates = [iso(row.get("date")) for row in revision_rows if isinstance(row, dict)]
+        if len(revision_dates) != len(revision_rows) or any(t is None for t in revision_dates):
+            return []
+        fields = {"csaf_document_id": document_id, "csaf_document_version": version,
+                  "csaf_initial_release_at": initial, "csaf_current_release_at": version_at,
+                  "csaf_revision_dates": revision_dates, "csaf_cve_reference": cve}
+        return [Representation(cve, None, route, f"https://{host}{path}",
+                               "NCSC-NL" if route == "ncsc-csaf" else "Red Hat Product Security",
+                               version_at, fields, cap.sha256, cap.url, published_at=initial,
+                               meta={"field_pointers": {
+                                   "csaf_document_id": "/document/tracking/id",
+                                   "csaf_document_version": "/document/tracking/version",
+                                   "csaf_initial_release_at": "/document/tracking/initial_release_date",
+                                   "csaf_current_release_at": "/document/tracking/current_release_date",
+                                   "csaf_revision_dates": "/document/tracking/revision_history",
+                                   "csaf_cve_reference": f"/vulnerabilities/{cve_matches[0]}/cve"}})]
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError):
+        return []
+
+
+def release_target(route, target):
+    """Exact published PyPI coordinate; no dependency, vulnerability or code search."""
+    package, sep, version = target.partition("@")
+    if (not sep or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", package)
+            or not re.fullmatch(r"[0-9]+(?:[.][0-9]+){1,5}", version)):
+        return None
+    if route == "pypi-release":
+        return "pypi.org", f"/pypi/{package}/{version}/json", package, version
+    if route == "deps-release":
+        return "api.deps.dev", f"/v3/systems/PYPI/packages/{package}/versions/{version}", package, version
+    return None
+
+
+def release_publication(cap, route, target):
+    spec = release_target(route, target)
+    if spec is None or cap.status != "observed":
+        return []
+    host, path, package, version = spec
+    try:
+        doc = json.loads(cap.body.decode("utf-8"), object_pairs_hook=unique_object)
+        if route == "pypi-release":
+            info = doc["info"]
+            if re.sub(r"[-_.]+", "-", info["name"]).lower() != package or info["version"] != version:
+                return []
+            rows = doc["urls"]
+            if not isinstance(rows, list) or not rows:
+                return []
+            times = [iso(row["upload_time_iso_8601"] if isinstance(row, dict) else None) for row in rows]
+            if any(t is None for t in times):
+                return []
+            event = min(times)
+            fields = {"release_package": package, "release_version": version,
+                      "release_first_upload_at": event, "release_file_count": len(rows),
+                      "release_last_upload_at": max(times)}
+            pointers = {"release_package": "/info/name", "release_version": "/info/version",
+                        "release_first_upload_at": "/urls", "release_last_upload_at": "/urls",
+                        "release_file_count": "/urls"}
+        else:
+            key = doc["versionKey"]
+            if key["system"] != "PYPI" or key["name"] != package or key["version"] != version:
+                return []
+            event = iso(doc["publishedAt"])
+            if event is None:
+                return []
+            fields = {"release_package": package, "release_version": version,
+                      "release_index_published_at": event}
+            pointers = {"release_package": "/versionKey/name", "release_version": "/versionKey/version",
+                        "release_index_published_at": "/publishedAt"}
+        return [Representation(f"pypi:{package}@{version}", None, route, f"https://{host}{path}",
+                               "PyPI" if route == "pypi-release" else "deps.dev",
+                               event, fields, cap.sha256, cap.url, published_at=event, event_at=event,
+                               meta={"field_pointers": pointers})]
+    except (ValueError, KeyError, TypeError, AttributeError, UnicodeError):
+        return []
+
 
 class Routes:
     """Reviewed public API routes. Each method performs at most a few bounded GETs."""
@@ -677,6 +811,28 @@ class Routes:
         return cap, reps
 
     # NVD ----------------------------------------------------------------
+    def release_metadata(self, route, target):
+        spec = release_target(route, target)
+        if spec is None:
+            return None, []
+        host, path, _, _ = spec
+        cap = self.f.get(host, path, accept=JSON_TYPES)
+        reps = release_publication(cap, route, target)
+        if cap.status == "observed" and not reps:
+            cap = replace(cap, status="error", detail="publication_metadata_invalid_or_mismatched")
+        return cap, reps
+
+    def csaf_metadata(self, route, target):
+        parsed = csaf_target(route, target)
+        if parsed is None:
+            return None, []
+        host, path, _, _ = parsed
+        cap = self.f.get(host, path, accept=JSON_TYPES)
+        reps = csaf_publication(cap, route, target)
+        if cap.status == "observed" and not reps:
+            cap = replace(cap, status="error", detail="publication_metadata_invalid_or_mismatched")
+        return cap, reps
+
     def nvd(self, cve):
         if not CVE.fullmatch(cve):
             return None, []

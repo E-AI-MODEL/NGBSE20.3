@@ -70,6 +70,32 @@ class OSINTDiscoveryTests(unittest.TestCase):
             for data in (b"{}", b'{"a":1,"a":2}', b'{"a":NaN}', b"not-json"):
                 self.assertEqual(adapter("topic", 2, transport=Mock(return_value=Download("observed", data))).status, "error")
 
+    def test_native_coverage_report_distinguishes_empty_from_failure_and_partial(self):
+        providers = {
+            "unavailable": lambda *_: SearchResult("unreachable", []),
+            "rate": lambda *_: SearchResult("rate_limited", []),
+            "empty": lambda *_: SearchResult("no_result", []),
+            "incomplete": lambda *_: SearchResult("partial", []),
+            "observed": lambda *_: SearchResult("observed", [
+                {"url": "https://example.org/dataset", "title": "urban heat"}]),
+            "unsearched": Mock(),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Ledger.create(Path(tmp) / "coverage.sqlite")
+            r = execute(journal, "urban heat", scope="Fixture", providers=providers,
+                        policy=Policy(max_actions=6, hits_per_search=1), open_discovery=True,
+                        open_transport=Mock(return_value=Download("observed", b"urban heat", "text/plain")))
+            coverage = r["discovery_coverage"]
+            self.assertFalse(coverage["coverage_exhaustive"])
+            self.assertEqual({x["status"] for x in coverage["incomplete_searches"]},
+                             {"unreachable", "rate_limited", "partial"})
+            rows = {x["provider"]: x for x in coverage["providers"]}
+            self.assertEqual(rows["empty"]["statuses"], {"no_result": 1})
+            self.assertEqual(rows["observed"]["statuses"], {"observed": 1})
+            self.assertEqual(coverage["unsearched_providers"], ["unsearched"])
+            providers["unsearched"].assert_not_called()
+            self.assertEqual(report(Ledger(journal.path)), r)
+
     def test_same_budget_fixture_before_after_and_replay(self):
         fixed = SearchResult("observed", [{"url": "https://example.org/dataset", "title": "urban heat"}])
         fallback = SearchResult("no_result", [])

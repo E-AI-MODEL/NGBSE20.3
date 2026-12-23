@@ -465,3 +465,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m ngbse.osint_smoke osint-metadata-journals
+      - run: python experiments/sil-reproduction/sil_csaf_smoke.py osint-sil-metadata-journals

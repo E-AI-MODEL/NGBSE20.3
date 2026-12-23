@@ -49,8 +49,8 @@ Research references span general/national/metasearch/privacy-focused search, clu
 | DataCite DOI/search | Already supported | Existing structured and source discovery; dataset/depositor source family. |
 | Wikipedia | Already supported | English secondary index; not independent of cited references. |
 | GitHub platform | Already supported (specialised SIL / account health) | GitHub does not become a general code-search capability; no new general repository discovery route. |
-| PubMed ESearch | New capability, implemented; live validation pending | PubMed IDs from biomedical/health and related scholarship. Adds candidate coverage outside DataCite and encyclopaedia. ESearch returns IDs, not evidence or complete metadata. |
-| Crossref Works | New capability, implemented; live validation pending | Independently identified complement, not listed in this catalogue. Publisher/depositor DOI metadata candidate discovery, different coverage from DataCite. Shared DOI/origin is not independent confirmation. |
+| PubMed ESearch | New capability; search observed, capture unconfirmed | PubMed IDs from biomedical/health and related scholarship. Adds candidate coverage outside DataCite and encyclopaedia. ESearch returns IDs, not evidence or complete metadata. |
+| Crossref Works | New capability; search and metadata capture observed | Independently identified complement, not listed in this catalogue. Publisher/depositor DOI metadata candidate discovery, different coverage from DataCite. Shared DOI/origin is not independent confirmation. |
 | Wayback CDX | Requires further validation | Capture-index timestamps and digest metadata aid history. A capture date is not change date. Unknown practical rate/availability and replay URLs need an explicit route, not relaxed transport. [First-party documentation](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md). |
 | UK data.gov.uk CKAN | Requires further validation | Official dataset catalogue with organisations and dataset licences. Package search and query-based record retrieval need a typed route; not an arbitrary URL. [Official API documentation](https://guidance.data.gov.uk/get_data/api_documentation/). |
 | World Bank Indicators | Requires further validation | Structured time series and source organisation; historical values are not archived versions. [API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api), [dataset-specific licences](https://datacatalog.worldbank.org/public-licenses). |
@@ -60,7 +60,7 @@ Research references span general/national/metasearch/privacy-focused search, clu
 | Search and historical research techniques | Research reference only | Inform gap hypotheses and controlled source selection, not automatic executable instructions. |
 | Automatic personal enrichment, private credential/breach lookup and infrastructure probing | Rejected from this expansion | Neither needed for the non-personal public-research experiment nor compatible with bounded, rights-respecting source selection. |
 
-Provider docs were independently reviewed on 2026-12-23. These are 2 implemented new adapters, **0 newly proven live integrations locally**. No assertion that all listed contributions are independently corroborating or automatically relevant.
+Provider docs were independently reviewed on 2026-12-23. These are 2 implemented new adapters, **0 newly proven live integrations locally**, with both native search routes observed on GitHub Actions and one resulting DOI metadata document captured. No assertion that all listed contributions are independently corroborating or automatically relevant.
 
 ## Implemented experiment and boundaries
 
@@ -76,7 +76,7 @@ Examples:
     python -m ngbse.explore run "urban tree canopy heat mortality" urban.sqlite --scope "Public scholarly metadata" --public --provider datacite-metadata --provider pubmed --actions 4 --hits 1
     python -m ngbse.explore run "software vulnerability advisory disclosure communication" advisory.sqlite --scope "Public scholarly metadata" --public --provider datacite-metadata --provider crossref --actions 4 --hits 1
 
-These are source-discovery queries for public scholarship, not vulnerability searches or analyses of an individual service. No new historical reconstruction, automatic source selection, automatic catalogue scanner, semantic independence classifier or comprehensive catalogue registry is claimed. They require a separate measured improvement to the gap pipeline. The existing engine can use alternative providers when one fails, but a failed or empty search is not proof of absence. Current gap detector does not count all failed index searches as formal gaps; the explicit attempts and coverage statuses must be inspected. This is an observed internal research blindspot, not corrected by merely adding sources.
+These are source-discovery queries for public scholarship, not vulnerability searches or analyses of an individual service. No new historical reconstruction, automatic source selection, automatic catalogue scanner, semantic independence classifier or comprehensive catalogue registry is claimed. They require a separate measured improvement to the gap pipeline. The existing engine can use alternative providers when one fails, but a failed or empty search is not proof of absence. The original formal gap detector did not count failed index searches: all four native runs had zero formal gaps even though both indexes were unavailable. The patch now adds a replay-derived `discovery_coverage` report alongside, not inside, formal gap classification. It records per-provider status counts, explicit unsearched providers and the IDs/statuses of incomplete searches. A second native run under identical conditions detected two incomplete searches in every arm (eight total); formal gap count stayed zero and all four replays matched. A successful empty page, partial page, inaccessible endpoint and unattempted provider stay distinct; exhaustive coverage is never asserted.
 
 ## Falsifiable comparison
 
@@ -95,8 +95,70 @@ Local direct native comparison on 2026-12-23:
 | Advisory communication | baseline | 0.135 | 2 | 0 | 0 | equal |
 | Advisory communication | expanded | 0.095 | 2 | 0 | 0 | equal |
 
-All eight searches returned `unreachable`, with stop reason `no_approved_followup`; direct transport diagnostics indicated local DNS failures. This establishes graceful failure, not provider outage or improvement in detection. It produced no new facts or relevant evidence, and no meaningful relevance/precision comparison can be claimed. Each replay equalled its original report. The optional GitHub PR comparison is scoped to this branch; it can provide independent network observations but does not make live errors count as a test success of capability. Existing SIL tests remain regressions, not a new live SIL case.
+All eight searches returned `unreachable`, with stop reason `no_approved_followup`; direct transport diagnostics indicated local DNS failures. This establishes graceful failure, not provider outage or improvement in detection. It produced no new facts or relevant evidence, and no meaningful relevance/precision comparison can be claimed. Each replay equalled its original report. The additional [GitHub PR native comparison](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51404586939/job/158832528730) ran at commit `78c6c89c701f649f6845a2fae270684fca06edb4`: seven of eight index searches were observed, with one DataCite search unreachable. The four arms replayed exactly.
 
-Tests include controlled replay, malformed/duplicate JSON, missing fields, status distinctions, static-safe URLs, no payload URL following, keyless bounded parameters, inventory without network, and the equal-budget fixture. The explicit local comparison demonstrates that no access to Awesome OSINT is required. The catalogue is never contacted by adapter code, even when individual providers fail. No new package, secret, fork, submodule or account dependency.
+| Question | Arm | Seconds | Actions | Candidates | Documents |
+|---|---|---:|---:|---:|---:|
+| Urban canopy | baseline | 6.719 | 4 | 2 | 2 |
+| Urban canopy | expanded | 1.928 | 4 | 2 | 1 |
+| Advisory communication | baseline | 3.049 | 4 | 2 | 2 |
+| Advisory communication | expanded | 14.167 | 3 | 1 | 1 |
 
-Remaining: individual catalogue source validation, independent semantic relevance review, real public-source historical/version comparison, genuine independent corroboration, precision/recall and longitudinal benchmark, production cross-process rate control, optional reviewed catalogue intake and a formal coverage-gap capability. No claim of completion of these items is made.
+PubMed supplied one search hit, but no PubMed document capture was observed; the expanded urban arm did worse on retrieved-document count. Crossref supplied one valid DOI reference during an observed DataCite outage, and retrieved [DOI metadata](https://api.crossref.org/works/10.2139/ssrn.669023) with raw SHA-256 `b1ffc1b6eb674658828775bfbf8d5584ae86c0d932730a34da3b459dfb8e500f`. This is a genuine alternate retrieval path, not proof of query relevance or independent evidence. The two arms use consecutive live requests, not frozen provider snapshots, so transient source failure cannot demonstrate comparative precision or speed superiority. The smoke output is restricted to public references, status, counts, timing and hashes; no raw source text is logged or uploaded. Existing SIL tests remain regressions, not a new live SIL case.
+
+Tests include a replay-derived search-coverage projection with observed, empty, partial, rate-limited, unreachable and unattempted providers, controlled replay, malformed/duplicate JSON, missing fields, status distinctions, static-safe URLs, no payload URL following, keyless bounded parameters, inventory without network, and the equal-budget fixture. The explicit local comparison demonstrates that no access to Awesome OSINT is required. The catalogue is never contacted by adapter code, even when individual providers fail. No new package, secret, fork, submodule or account dependency.
+
+Remaining: individual catalogue source validation, independent semantic relevance review, real public-source historical/version comparison, genuine independent corroboration, precision/recall and longitudinal benchmark, production cross-process rate control, optional reviewed catalogue intake and prospective coverage-gap decision support beyond the recorded search outcomes. No claim of completion of these items is made.
+
+## SIL: coverage by research-chain function
+
+The 17 functions below are verbatim from the [pinned 4.1 JSON chain](../experiments/sil-reproduction/Security_Information_Loss_v4.1_EN.json). These are functions, not a mandatory order; parties may combine them, work in parallel, and repeat them. Existing capabilities represent recorded public sources only. A candidate is not an implemented connector.
+
+| Function | Existing evidence/route | High-value complementary source or limit | This expansion |
+|---|---|---|---|
+| N01 Discovery | Bounded discovery, GitHub advisory revisions and public metadata | Public coordinated-disclosure reports, scholarly research; no probing | PubMed/Crossref optional index search, not vulnerability discovery |
+| N02 Reporting | CVE Program, advisory records, public GitHub mentions | Published vendor/CERT report provenance; private original reports out of scope | NCSC public CSAF tracking, explicitly declared public IDs only |
+| N03 Validation and scope | CVE/CNA records, advisory ranges | Vendor CSAF/VEX product semantics; separate documented applicability vs actual deployment | Red Hat VEX document tracking only; no applicability conclusion |
+| N04 Remediation development and testing | Published commit history and re-checks, public issue/PR references | Official release and test records; a public commit is not tested deployment | Candidate only; no source-code testing or exploitation |
+| N05 Registration and maintenance | CVE Services/cvelistV5, GHSA history, NVD history | CERT/vendor own version metadata, declared revisions | Typed CSAF tracking ID, date, revision history |
+| N06 Publication and representation | GHSA, CVE, NVD, OSV, KEV JSON/CSV/public documents | Public NCSC CSAF versus HTML/PDF, vendor VEX profile | NCSC CSAF and Red Hat VEX document identity and exact JSON locators |
+| N07 Enrichment and normalization | OSV and NVD metadata, source-family relations | Exact package coordinate and registry/index metadata; don't infer vulnerability equivalence | PyPI and deps.dev exact-version metadata, no advisory matching |
+| N08 Threat and severity assessment | FIRST EPSS, CVSS vectors, KEV entries and changes | Public publisher risk-context and explicit scope rules; different scales not loss | No new risk scoring |
+| N09 Distribution and ingestion | Public KEV mirror/feed comparisons, GitHub advisory data and downstream public issues | Public CSAF aggregator publication index/change feed, scanner data release metadata | NCSC public route; no automatic ingestion proof |
+| N10 Asset identification and matching | Published package-range and CPE representations; not local asset evidence | Package identifiers / ecosystem registry exact version, scanner DB build metadata | Exact public PyPI coordinate only; no local assets/scans |
+| N11 Local risk assessment | No private inventory or local risk decisions observed | Owner-authorized local evidence would be required | Outside public metadata experiment |
+| N12 Decision and prioritization | Published KEV deadlines, EPSS, public policy references | Distinct actor decisions and context need direct evidence | No new decision inference |
+| N13 Instruction and coordination | KEV required action and public coordination/alert text | National advisories, publisher scoped remediation instructions | CSAF document tracking only; no instruction equivalence inference |
+| N14 Release and patch delivery | Published advisory/commit metadata; delivery unproven | Primary package registry + separately operated package index and public release timestamps | PyPI exact release and deps.dev index publication fields, no actual delivery claim |
+| N15 Execution | No local execution observed | Actor-managed deployment records only within authorization | Not added; no installation/scanning |
+| N16 Verification | Published source replay and hash integrity, public follow-up record | Release attestation and public verification statement; actual deployment needs authorised evidence | Exact metadata replay; not deployment verification |
+| N17 Feedback and reassessment | Published revisions, withdrawn records, public downstream feedback | Continued public re-assessment records, version history capture | CSAF declared revision timestamps; only current metadata representation, not prior bytes |
+
+### New bounded publication metadata routes
+
+Two additional source families, four concrete routes, use the SIL pipeline's existing `Fetcher`, request cap, static HTTPS transport, capture manifest, native ledger, trace and configured source categories. They are **opt-in exact public record identities**: empty `public_csaf_cases` and `public_release_cases` mean no calls. The engine includes explicit cases in its existing initial task agenda and refuses any undeclared target before network access. No automatic broad search, credential, exploit discovery, product applicability enumeration, asset identification, code download, or external catalogue dependency was added.
+
+| Route | Identity | Observation fields | Source and limitations |
+|---|---|---|---|
+| ncsc-csaf | Declared NCSC advisory ID + exact already published CVE reference | CSAF tracking ID/version/initial and current release/revision dates/exact CVE linkage | [NCSC public service](https://advisories.ncsc.nl/service.html), [public raw CSAF repository](https://advisories.ncsc.nl/csaf). NCSC deliberately publishes limited technical CVE detail; different scope is not a loss. No restricted API. |
+| redhat-vex | Declared public CVE identity, exact Red Hat VEX path | Same document tracking fields; no package status extraction | [Red Hat CSAF/VEX guidelines](https://github.com/RedHatProductSecurity/security-data-guidelines/blob/main/docs/csaf-vex.md). VEX is per CVE, CSAF advisory per released fix. These scopes differ; no inferred equivalence. |
+| pypi-release | Declared exact PyPI project and version | Registry release file count, first and last declared upload timestamps | [Official PyPI JSON API](https://docs.pypi.org/api/json/); no artifact downloads. Registry metadata describes publication, not installation. |
+| deps-release | Same declared PyPI key | Index version identity and declared publication timestamp | [Official deps.dev v3 API](https://docs.deps.dev/api/v3/); index may derive data from the same registry. No dependency or advisory queries; not independent confirmation. |
+
+New sources are registered unverified with unknown origin. The typed parsers reject unexpected publisher namespace, profile, document ID, version, missing dates or mismatched references; only metadata fields are exported. Each observation carries a raw source capture hash and source JSON path. Date arrays and upload counts are derived from the indicated array; no version history bytes are fabricated. Current tracking metadata is not evidence that previous editions were served unchanged. A source access failure and mismatched or unparsed response stay distinct in the trace and capture manifest. No live result is automatically asserted independent, loss, causal propagation, delivered or acted on.
+
+Configure only specific previously published cases, for example:
+
+    "public_csaf_cases": [{"route":"ncsc-csaf","target":"NCSC-2025-0061@CVE-2024-6119"}],
+    "public_release_cases": [{"route":"pypi-release","target":"requests@2.32.5"},
+                             {"route":"deps-release","target":"requests@2.32.5"}]
+
+Both categories already exist in the default configuration, but the case arrays are empty, so normal runs incur no additional requests. All included case data is publicly documented. The NCSC case comes from the public [advisory and CSAF record](https://advisories.ncsc.nl/csaf/v2/2025/ncsc-2025-0061.json), the Red Hat case is the published documentation's VEX example, and the package case is an exact ordinary public release not selected for a vulnerability. The source capture directory remains local; CI logs only public metadata, timestamps, exact source locators, status and hashes, not raw records or package files.
+
+    python experiments/sil-reproduction/sil_csaf_smoke.py new-local-directory
+
+This command compares each of two already-published advisory records with its NVD publication metadata, and the one exact PyPI release with its deps.dev index metadata. Maximum six logical actions and twelve network requests, no model or new source discovery. Response bytes are captured locally by the existing journal pipeline. Differences between publication and upload/index dates are explicitly labelled distinct publisher-declared values, not verified delivery latency. This is a coverage and provenance experiment, not a claim that more sources improve security detection.
+
+Controlled fixtures validate the two CSAF routes, exact scope gating, mismatch handling, source provenance and unknown origins, exact public metadata release pair and no external links followed; the approved live CI comparison is a separate measurement. The SIL JSON output includes `source_metadata_observations` with exact source locators and `discovery_coverage`; readable Markdown displays recorded fields, not technical detail. Existing 4.1 dossier results are unchanged. This branch does not claim that Wayback acquisition, vendor CSAF historical bytes, scanner database checks, source dependence classification, incremental catalogue intake or private operational-chain evidence have been implemented.
+
+Local native SIL comparison: six declared logical lookups, twelve bounded network requests (one retry per unreachable source), all six unreachable in the local network context; no metadata observations, no comparable timestamps. The earlier hosted scholarly experiment did successfully reach additional public providers. The SIL-specific hosted probe is pending for this revision and must be read independently of fixture results. No public source outage or detection improvement is inferred from the local failure.

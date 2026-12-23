@@ -31,7 +31,8 @@ def source_inventory():
                    "rate_limit": "3 requests/s public; sequential process-local search spacing 0.35s",
                    "data": ["PMID"], "lineage": "NLM index and publisher-supplied bibliographic metadata",
                    "limitations": "Search returns IDs only. Indexing and publication dates are not archival versions.",
-                   "status": "implemented_live_validation_pending"},
+                   "status": "search_live_observed", "validation_run": "51404586939",
+                   "document_capture": "not_confirmed_in_validation_run"},
         "crossref": {"name": "Crossref", "category": "scholarly metadata",
                      "endpoint": "https://api.crossref.org/works",
                      "primary_url": "https://www.crossref.org/",
@@ -41,7 +42,7 @@ def source_inventory():
                      "rate_limit": "Public 1 list request/s, concurrency 1; sequential process-local search spacing 1.05s",
                      "data": ["DOI", "title"], "lineage": "Depositor/publisher metadata, not necessarily independent",
                      "limitations": "Only static-safe DOI paths; no title as proof or current index date as publication revision.",
-                     "status": "implemented_live_validation_pending"}
+                     "status": "search_and_capture_live_observed", "validation_run": "51404586939"}
     }
     return [{"id": name, "authentication": "none", "automatic_activation": False,
              "research_action": "discover_source_candidates", "evidence_status": "unverified",

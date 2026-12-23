@@ -17,3 +17,7 @@ The dossier follows security information from advisories into later records, too
 - [Evidence Ledger](../../docs/LEDGER.md)
 - [Agent instructions for the repository](../../AGENTS.md)
 - [Technical dossier 3.1](Security_Information_Loss_v3.1_EN.pdf) and [3.1 release notes](V3.1-RELEASE.md). The historical evidence register and source references remain in place.
+
+### Optional declared public metadata comparison
+
+The native pipeline can record public NCSC CSAF and Red Hat VEX document tracking metadata, and compare the publication metadata of exact PyPI release IDs with deps.dev. The new `public_csaf_cases` and `public_release_cases` configuration lists default to empty; no extra lookups occur in normal runs. Every explicit case uses the existing capture/ledger workflow; identity mismatches and source failures are not evidence of absence. Run the predeclared, bounded public example with `python experiments/sil-reproduction/sil_csaf_smoke.py new-local-directory`. See [OSINT capability experiment](../../docs/OSINT-CAPABILITIES.md#sil-coverage-by-research-chain-function) for the 17-function matrix and evidence boundaries.

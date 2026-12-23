@@ -115,3 +115,32 @@ def register_reviewed(ledger, candidate_id, *, source_id, publisher, origin=None
          {"candidate_id": candidate_id, "source_id": source_id, "review_id": reviews[-1]["id"]}),
     ], expected_head=snap["head"])
     return source_id
+
+
+def coverage(state):
+    """Report observable search coverage, not an absence or independence claim.
+
+    This is derived from the replayed scope and attempts. No new ledger events,
+    formal gap categories, or inferred findings are introduced.
+    """
+    scope = state["discovery_scope"]
+    if scope is None:
+        return None
+    providers = []
+    incomplete = []
+    for provider in scope["providers"]:
+        searches = [(sid, row) for sid, row in state["discovery_searches"].items()
+                    if row["provider"] == provider]
+        statuses = {}
+        for sid, row in searches:
+            status = row["status"]
+            statuses[status] = statuses.get(status, 0) + 1
+            if status not in {"observed", "no_result"}:
+                incomplete.append({"search_id": sid, "provider": provider, "status": status})
+        providers.append({"provider": provider, "attempts": len(searches),
+                          "statuses": statuses,
+                          "not_attempted": not searches})
+    return {"providers": providers, "incomplete_searches": incomplete,
+            "unsearched_providers": [p["provider"] for p in providers if p["not_attempted"]],
+            "coverage_exhaustive": False,
+            "scope": "Configured indexes and recorded searches only; empty results are not evidence of absence."}

@@ -42,8 +42,14 @@
     "firecrawl",
     "cisa-kev",
     "cve-history",
-    "nvd-cna"
+    "nvd-cna",
+    "ncsc-csaf",
+    "redhat-vex",
+    "pypi-release",
+    "deps-release"
   ],
+  "public_csaf_cases": [],
+  "public_release_cases": [],
   "model": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",

@@ -540,6 +540,7 @@ def report(ledger):
             "actions": len(s["attempts"]) + len(s["discovery_searches"]),
             "remaining_actions": remaining(s), "rounds": s["orchestration_rounds"],
             "searches": s["discovery_searches"], "attempts": s["attempts"],
+            **({"discovery_coverage": discovery.coverage(s)} if s["discovery_scope"] is not None else {}),
             "source_candidates": s["source_candidates"], "passages": s["passages"],
             **({"sources": s["sources"], "source_reviews": s["source_reviews"],
                 "discovery_links": s["discovery_links"],
