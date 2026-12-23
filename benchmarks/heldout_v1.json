@@ -1,0 +1,401 @@
+{
+ "salt": "ngbse-heldout-v1",
+ "sets": {
+  "medical": {
+   "source": "https://github.com/pubmedqa/pubmedqa",
+   "commit": "1cbae8e92f72f20c8d3747cbb3bf5bc53554d997",
+   "file": "data/ori_pqal.json",
+   "license": "MIT, copyright 2019 pubmedqa",
+   "file_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+   "population": 1000,
+   "practice": [
+    {
+     "id": "22266735",
+     "question": "Screening for gestational diabetes mellitus: are the criteria proposed by the international association of the Diabetes and Pregnancy Study Groups cost-effective?",
+     "pmid": "22266735"
+    },
+    {
+     "id": "27131771",
+     "question": "Does left atrial appendage (LAA) occlusion device alter the echocardiography and electrocardiogram parameters in patients with atrial fibrillation?",
+     "pmid": "27131771"
+    },
+    {
+     "id": "22668852",
+     "question": "Do African American women require fewer calories to maintain weight?",
+     "pmid": "22668852"
+    },
+    {
+     "id": "25251991",
+     "question": "Emergency double-balloon enteroscopy combined with real-time viewing of capsule endoscopy: a feasible combined approach in acute overt-obscure gastrointestinal bleeding?",
+     "pmid": "25251991"
+    },
+    {
+     "id": "11955750",
+     "question": "Does escalation of the apical dose change treatment outcome in beta-radiation of posterior choroidal melanomas with 106Ru plaques?",
+     "pmid": "11955750"
+    },
+    {
+     "id": "28027677",
+     "question": "Do prerecorded lecture VODcasts affect lecture attendance of first-yearpre-clinical Graduate Entry to Medicine students?",
+     "pmid": "28027677"
+    },
+    {
+     "id": "17076590",
+     "question": "Counter sampling combined with medical provider education: do they alter prescribing behavior?",
+     "pmid": "17076590"
+    },
+    {
+     "id": "21342862",
+     "question": "Is EQ-5D a valid quality of life instrument in patients with acute coronary syndrome?",
+     "pmid": "21342862"
+    },
+    {
+     "id": "25070942",
+     "question": "Can mass drug administration lead to the sustainable control of schistosomiasis?",
+     "pmid": "25070942"
+    },
+    {
+     "id": "25571931",
+     "question": "Do elderly patients call 911 when presented with clinical scenarios suggestive of acute stroke?",
+     "pmid": "25571931"
+    }
+   ],
+   "test": [
+    {
+     "id": "27858166",
+     "question": "Traumatic aortic injury: does the anatomy of the aortic arch influence aortic trauma severity?",
+     "pmid": "27858166"
+    },
+    {
+     "id": "23598835",
+     "question": "Is severe pain immediately after spinal augmentation a predictor of long-term outcomes?",
+     "pmid": "23598835"
+    },
+    {
+     "id": "18570208",
+     "question": "Is severe macrosomia manifested at 11-14 weeks of gestation?",
+     "pmid": "18570208"
+    },
+    {
+     "id": "9107172",
+     "question": "Bridge experience with long-term implantable left ventricular assist devices. Are they an alternative to transplantation?",
+     "pmid": "9107172"
+    },
+    {
+     "id": "16155169",
+     "question": "Percutaneous ethanol injection for benign cystic thyroid nodules: is aspiration of ethanol-mixed fluid advantageous?",
+     "pmid": "16155169"
+    },
+    {
+     "id": "9347843",
+     "question": "Laparoscopic-assisted ileocolic resections in patients with Crohn's disease: are abscesses, phlegmons, or recurrent disease contraindications?",
+     "pmid": "9347843"
+    },
+    {
+     "id": "23587089",
+     "question": "School food policy at Dutch primary schools: room for improvement?",
+     "pmid": "23587089"
+    },
+    {
+     "id": "9792366",
+     "question": "Is HIV/STD control in Jamaica making a difference?",
+     "pmid": "9792366"
+    },
+    {
+     "id": "15095519",
+     "question": "Are patients with diabetes receiving the same message from dietitians and nurses?",
+     "pmid": "15095519"
+    },
+    {
+     "id": "25103647",
+     "question": "Does government assistance improve utilization of eye care services by low-income individuals?",
+     "pmid": "25103647"
+    },
+    {
+     "id": "15369037",
+     "question": "Do people who were passive smokers during childhood have increased risk of long-term work disability?",
+     "pmid": "15369037"
+    },
+    {
+     "id": "22349635",
+     "question": "Do elderly patients benefit from surgery in addition to radiotherapy for treatment of metastatic spinal cord compression?",
+     "pmid": "22349635"
+    },
+    {
+     "id": "20842006",
+     "question": "Neck pain treatment with acupuncture: does the number of needles matter?",
+     "pmid": "20842006"
+    },
+    {
+     "id": "25735444",
+     "question": "Rectal cancer threatening or affecting the prostatic plane: is partial prostatectomy oncologically adequate?",
+     "pmid": "25735444"
+    },
+    {
+     "id": "22186742",
+     "question": "Does a colonoscopy after acute diverticulitis affect its management?",
+     "pmid": "22186742"
+    },
+    {
+     "id": "21900017",
+     "question": "Does lung ischemia and reperfusion have an impact on coronary flow?",
+     "pmid": "21900017"
+    },
+    {
+     "id": "20197761",
+     "question": "Is irritable bowel syndrome a diagnosis of exclusion?",
+     "pmid": "20197761"
+    },
+    {
+     "id": "21252642",
+     "question": "Does increased patient awareness improve accrual into cancer-related clinical trials?",
+     "pmid": "21252642"
+    },
+    {
+     "id": "17076091",
+     "question": "Does obstructive sleep apnea affect aerobic fitness?",
+     "pmid": "17076091"
+    },
+    {
+     "id": "23495128",
+     "question": "The colour of pain: can patients use colour to describe osteoarthritis pain?",
+     "pmid": "23495128"
+    }
+   ]
+  },
+  "general": {
+   "source": "https://github.com/google-research-datasets/natural-questions",
+   "commit": "fb26a3073b1fe636c97302890a27b491d6530130",
+   "file": "nq_open/NQ-open.efficientqa.dev.1.1.jsonl",
+   "license": "CC BY-SA 3.0, Google Research",
+   "file_sha256": "0ad45e2fa9fd32d10b3cf08c63e6d22f97ba1a0ce44ea98040f4c18bce7e268d",
+   "population": 1800,
+   "practice": [
+    {
+     "id": "who wrote the melody to twinkle twinkle little star",
+     "question": "who wrote the melody to twinkle twinkle little star",
+     "answers": [
+      "several composers including Mozart"
+     ]
+    },
+    {
+     "id": "what president had the most vetoes overridden by congress",
+     "question": "what president had the most vetoes overridden by congress",
+     "answers": [
+      "George Washington",
+      "Andrew Johnson"
+     ]
+    },
+    {
+     "id": "who is kevin with on this is us",
+     "question": "who is kevin with on this is us",
+     "answers": [
+      "Parker Bates",
+      "Logan Shroyer",
+      "Justin Hartley"
+     ]
+    },
+    {
+     "id": "who killed sara in the arrow season 3",
+     "question": "who killed sara in the arrow season 3",
+     "answers": [
+      "Thea Queen"
+     ]
+    },
+    {
+     "id": "where does the blood go after it leaves the right atrium",
+     "question": "where does the blood go after it leaves the right atrium",
+     "answers": [
+      "the lungs",
+      "tricuspid valve"
+     ]
+    },
+    {
+     "id": "when did the rams go back to la",
+     "question": "when did the rams go back to la",
+     "answers": [
+      "2016"
+     ]
+    },
+    {
+     "id": "who is the main character in the labyrinth",
+     "question": "who is the main character in the labyrinth",
+     "answers": [
+      "Sarah Williams",
+      "Sarah"
+     ]
+    },
+    {
+     "id": "when was the 10th amendment passed and ratified",
+     "question": "when was the 10th amendment passed and ratified",
+     "answers": [
+      "December 15, 1791"
+     ]
+    },
+    {
+     "id": "who carried the weight of the world on his shoulders",
+     "question": "who carried the weight of the world on his shoulders",
+     "answers": [
+      "Atlas"
+     ]
+    },
+    {
+     "id": "when was the first thanksgiving celebrated in the usa",
+     "question": "when was the first thanksgiving celebrated in the usa",
+     "answers": [
+      "1789",
+      "October 1621",
+      "1621"
+     ]
+    }
+   ],
+   "test": [
+    {
+     "id": "where is the 747 that carried the space shuttle",
+     "question": "where is the 747 that carried the space shuttle",
+     "answers": [
+      "Space Center Houston",
+      "Johnson Space Center"
+     ]
+    },
+    {
+     "id": "where did the saying nevertheless she persisted come from",
+     "question": "where did the saying nevertheless she persisted come from",
+     "answers": [
+      "Senate Majority Leader Mitch McConnell"
+     ]
+    },
+    {
+     "id": "what's the lowest temperature ever recorded in miami",
+     "question": "what's the lowest temperature ever recorded in miami",
+     "answers": [
+      "32",
+      "27 F"
+     ]
+    },
+    {
+     "id": "who was orange is the new black based on",
+     "question": "who was orange is the new black based on",
+     "answers": [
+      "Piper Eressea Kerman"
+     ]
+    },
+    {
+     "id": "what is the traditional belief about authorship of the pentateuch",
+     "question": "what is the traditional belief about authorship of the pentateuch",
+     "answers": [
+      "that Moses was the author",
+      "that Moses was this author",
+      "Moses"
+     ]
+    },
+    {
+     "id": "reading of an image in photoconductive camera is done with the help of",
+     "question": "reading of an image in photoconductive camera is done with the help of",
+     "answers": [
+      "photodetectors"
+     ]
+    },
+    {
+     "id": "who is the commissioner of the southeastern conference",
+     "question": "who is the commissioner of the southeastern conference",
+     "answers": [
+      "Greg Sankey"
+     ]
+    },
+    {
+     "id": "who played the most seasons in nfl history",
+     "question": "who played the most seasons in nfl history",
+     "answers": [
+      "Morten Andersen"
+     ]
+    },
+    {
+     "id": "who said to each according to his need",
+     "question": "who said to each according to his need",
+     "answers": [
+      "Karl Marx"
+     ]
+    },
+    {
+     "id": "when does the 5th season of the flash start",
+     "question": "when does the 5th season of the flash start",
+     "answers": [
+      "October 9, 2018"
+     ]
+    },
+    {
+     "id": "what park is pandora in at disney world",
+     "question": "what park is pandora in at disney world",
+     "answers": [
+      "Disney's Animal Kingdom"
+     ]
+    },
+    {
+     "id": "who played milton on hawaii five-o",
+     "question": "who played milton on hawaii five-o",
+     "answers": [
+      "Scott Caan"
+     ]
+    },
+    {
+     "id": "who played dumbledore in the philosopher's stone",
+     "question": "who played dumbledore in the philosopher's stone",
+     "answers": [
+      "Richard Harris"
+     ]
+    },
+    {
+     "id": "i only want to be with you tv theme song",
+     "question": "i only want to be with you tv theme song",
+     "answers": [
+      "Arliss"
+     ]
+    },
+    {
+     "id": "all india institute of medical science thoppur tamil nadu",
+     "question": "all india institute of medical science thoppur tamil nadu",
+     "answers": [
+      "AIIMS Madurai"
+     ]
+    },
+    {
+     "id": "when does episode 8 of goblin slayer come out",
+     "question": "when does episode 8 of goblin slayer come out",
+     "answers": [
+      "November 25, 2018"
+     ]
+    },
+    {
+     "id": "when did the first star is born movie come out",
+     "question": "when did the first star is born movie come out",
+     "answers": [
+      "1937"
+     ]
+    },
+    {
+     "id": "who played peter pan in the 2003 movie",
+     "question": "who played peter pan in the 2003 movie",
+     "answers": [
+      "Jeremy Sumpter"
+     ]
+    },
+    {
+     "id": "who do rg3 play for in the nfl",
+     "question": "who do rg3 play for in the nfl",
+     "answers": [
+      "the Baltimore Ravens",
+      "Baltimore Ravens"
+     ]
+    },
+    {
+     "id": "where is the american embassy in new zealand",
+     "question": "where is the american embassy in new zealand",
+     "answers": [
+      "Wellington"
+     ]
+    }
+   ]
+  }
+ }
+}
