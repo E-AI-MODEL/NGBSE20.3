@@ -1,6 +1,6 @@
 # Held-out comparison on questions nobody here picked
 
-Status: rules fixed before the first run; engine frozen after three practice runs.
+Status: complete. Rules were fixed before the first run, the engine after three practice runs, and the test ran once.
 
 ## Question
 
@@ -35,3 +35,25 @@ Read, out of 10 questions per set (old pair of indexes, then all four). Articles
 | [51437099475](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51437099475) | 0 → 8 (9) | 8 → 8 | at most half of a round goes to searches once there is a lead; four searches had left two actions for reading |
 
 DataCite was often `unreachable` in these runs: a probe showed long questions taking more than the eight-second limit. Both arms share this and it was not changed.
+
+## Test run
+
+[Run 51438237915](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51438237915), commit `267e6dccfb285a62c8bf9e5cce72ef99ad9ae1cc`, one run, no repeat.
+
+| | Old pair | All four | Gained | Lost |
+|---|---:|---:|---:|---:|
+| medical, article found | 0 of 20 | 17 of 20 | 17 | 0 |
+| medical, article read | 0 of 20 | 13 of 20 | 13 | 0 |
+| general, answer read | 16 of 20 | 16 of 20 | 0 | 0 |
+| **read, both sets** | **16 of 40** | **29 of 40** | **13** | **0** |
+
+By the rule above the expansion is **better**. Actions used: 201 by the old pair, 231 by all four, out of 240 allowed.
+
+What this does and does not show:
+
+- The gain is medical only, and comes from PubMed. The medical set contains only questions whose article is in PubMed, and the old pair does not index such articles, so a gain was to be expected. What had to be shown is that the engine finds, picks and reads them within the same budget.
+- Crossref was searched in 0 of 40 test questions: a lead was always there after three searches. Nothing here shows that Crossref helps.
+- On everyday questions there was no gain. There was no loss either, which the second practice run did show before the search limit was added.
+- In four medical questions the article was found but not read. Choosing between leads is still by rank alone.
+- Whether the engine then draws a right conclusion was not measured, nor were gaps, seeds, revisions, the archive route or the SIL pipeline.
+- These test questions are now seen. A later change needs a new draw.

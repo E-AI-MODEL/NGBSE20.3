@@ -483,7 +483,7 @@ jobs:
       - run: python -m benchmarks.archive_compare archive-journals
   heldout-comparison:
     # Live requests to four public indexes; see docs/HELDOUT.md for when each split may run.
-    if: github.event_name == 'pull_request' && github.head_ref == 'development/heldout-evaluation'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -495,4 +495,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m benchmarks.heldout test heldout-journals
+      - run: python -m benchmarks.heldout practice heldout-journals
