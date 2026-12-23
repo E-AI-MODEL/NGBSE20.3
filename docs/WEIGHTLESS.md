@@ -32,6 +32,25 @@ What this shows:
 
 This is a count over one chain, not the [longitudinal experiment](EXPERIMENT-LONGITUDINAL.md). There is no notes arm that carries anything between runs, and nobody judged whether a page mattered.
 
+## A travelling seed asks its own question
+
+Since then a seed carries `about`: the kind of gap, the records, the field and the claim. When it wakes it puts one question worded from that, the best one nobody has put yet:
+
+| What was absent | First question | Later ones |
+|---|---|---|
+| Why a value changed | the documented reason: pull requests on that advisory | dated NVD change records; public issues naming the record and the field |
+| Which of two versions holds | another version of the record beside the two | public issues naming the record and the field |
+| Support for a relation | that party's own commits naming the record | |
+| Support for a difference | the documented reason; dated change records | |
+
+It keeps what it has asked and never repeats it. A seed that is met again but has nothing left to ask sleeps, and after three such runs expires; its topic is not born again in that chain. A seed met too late in a run waits. The weight stays zero: an answer closes no gap. Seeds from older runs that did not keep what was absent, such as a claim known only by its number, have nothing to ask and will expire.
+
+### Comparison, rules fixed before the run
+
+One run plants the seeds. The same seeds then travel into two runs with the same reference time and budget: *before* (code of `dcec9146b87e949317e283eb96363ae72b92d9d9`) and *after*. Counted with `sil_seed_lives.py`.
+
+The change **helps** only if, after against before, a smaller share of the seeds' searches repeats an earlier run **and** the seeds reach more pages that nothing else listed. Citations in findings are reported beside it. The run takes place once and is reported whatever it shows. The runs follow each other within an hour, so this says nothing about later days or about expiry, and nobody judges relevance.
+
 ## Two attempts that did not work
 
 Both tried to find gaps in ordinary texts by comparing words, without a model. The code was removed; it stands in commit `275810cfd52442513f4e9c551885fd35fd3502de` with its full record. Each had rules fixed beforehand and one practice run on 20 questions. No test questions were used.

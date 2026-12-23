@@ -39,7 +39,7 @@ class SeedLivesTests(unittest.TestCase):
                          (165, 31, 11, 0))
         self.assertEqual([r["pages_of_other_searches_cited_in_findings"] for r in out["runs"]][1:], [0, 0, 11])
         for run in out["runs"][1:]:
-            self.assertEqual(run["reactivated"] + run["dormant"] + run["expired"], run["carried_in"])
+            self.assertEqual(run["reactivated"] + run["waiting"] + run["dormant"] + run["expired"], run["carried_in"])
         self.assertTrue(all(x["weight"] == 0 for x in out["lives"].values()))
 
     def test_a_citation_would_be_seen(self):

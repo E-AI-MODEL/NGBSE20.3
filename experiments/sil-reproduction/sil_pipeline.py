@@ -67,6 +67,17 @@ CHANGE_CLASS = {"cna_affected": "semantic", "state": "semantic", "assigner": "li
                 "summary": "content", "details_sha": "content"}
 TERM = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+/\"-]{1,98}[A-Za-z0-9\"]")
 CARRY_EXPIRY_RUNS = 3
+# What to call a field when a seed asks why it changed or why two versions of it disagree.
+FIELD_WORD = {"severity": "severity", "cwes": "CWE", "withdrawn_at": "withdrawn", "references_count": "references", "due_date": "due date",
+              "required_action": "required action", "ransomware_use": "ransomware", "details_sha": "description", "summary": "summary"}
+
+
+def field_word(field):
+    """One or two plain words for a recorded field, or None when the name says nothing to a reader."""
+    if field in FIELD_WORD:
+        return FIELD_WORD[field]
+    return next((w for part, w in (("cvss", "CVSS"), ("affected", "affected versions"), ("references", "references"), ("epss", "EPSS"))
+                 if part in field), None)
 
 
 def sha(text):
@@ -211,6 +222,7 @@ class Pipeline:
         self.model_log = []
         self.notes = []          # control-arm plain notes
         self.carry = {}          # key -> carried entry
+        self.expired_topics = set()   # topics whose seed expired earlier in the chain: they are not born again
         self.reported_before = {}  # finding key -> first report in an earlier run
         self.interrupted = []
         self.pending = []        # tasks produced by analysis (not by a gap) for the next round
@@ -248,6 +260,7 @@ class Pipeline:
         self.ids, self.alias, self.carry = st["ids"], st["alias"], st["carry"]
         self.reported_before = st.get("reported_before", {})
         self.kev_pairs = st.get("kev_pairs", [])
+        self.expired_topics = set(st.get("expired_topics", []))
         if st.get("carry_meta"):
             self.carry_meta = st["carry_meta"]
         self.trace, self.agenda = st["trace"], st["agenda"]
@@ -293,7 +306,7 @@ class Pipeline:
     def _save(self):
         st = {"reference": self.window.reference.isoformat(), "arm": self.arm, "round": self.round,
               "empty_rounds": self.empty_rounds, "done": sorted(list(x) for x in self.done),
-              "ids": self.ids, "alias": self.alias, "carry": self.carry, "trace": self.trace,
+              "ids": self.ids, "alias": self.alias, "carry": self.carry, "expired_topics": sorted(self.expired_topics), "trace": self.trace,
               "reported_before": self.reported_before, "carry_meta": getattr(self, "carry_meta", None),
               "kev_pairs": self.kev_pairs,
               "agenda": self.agenda, "parties": self.parties, "claims": self.claims,
@@ -941,6 +954,7 @@ class Pipeline:
         entries = []
         for item in prior["entries"]:
             if item.get("expired"):
+                self.expired_topics.add(item["key"])
                 continue
             gid = "carried:" + sha(item["key"])[:24]
             entries.append((gid, "gap_opened", {"type": "carried_seed", "question": item["question"][:2000],
@@ -949,6 +963,7 @@ class Pipeline:
         if entries:
             self.ledger.append_many(entries)
         self.carry_meta = {"previous_run": prior["run_id"], "verified_events": snap["head"]["count"]}
+        self.expired_topics |= set(prior.get("expired_topics", []))
         self.reported_before = dict(prior.get("reported", {}))
         result_file = previous / "result.json"
         if result_file.is_file():
@@ -973,48 +988,139 @@ class Pipeline:
             if item["state"] in {"reactivated", "dormant", "expired"} and not (final and item["state"] == "carried"):
                 continue
             hits = sorted(set(item.get("terms", [])) & seen)
-            if hits and item["state"] == "carried":
-                refs = [oid for oid, o in s["observations"].items() if o["record"] in hits][:5]
-                if refs:
+            refs = [oid for oid, o in s["observations"].items() if o["record"] in hits][:5] if hits else []
+            step = next(iter(self._unasked(item)), None) if refs else None
+            if step and item["state"] == "carried":
+                if final:       # met too late to ask: neither asked nor asleep
+                    self.ledger.append(item["gap_id"] + ":waiting", "gap_assessed", {
+                        "gap_id": item["gap_id"], "status": "unresolved", "observation_ids": refs,
+                        "reason": "Waiting: met again, but the run ended before its question could be put"})
+                    item["state"] = "waiting"
+                else:
                     self.ledger.append(item["gap_id"] + ":reactivated", "gap_assessed", {
                         "gap_id": item["gap_id"], "status": "open", "observation_ids": refs,
                         "reason": f"Reactivated by new observations of {', '.join(hits[:3])} in this run"})
                     item["state"] = "reactivated"
-                    for term in hits[:2]:
-                        tasks.append({"kind": "search", "provider": "github-issues", "query": term, "basis": [item["gap_id"]],
-                                      "gap_id": item["gap_id"], "reason": "carried seed reactivated by new observation", "priority": 4})
+                    tasks.append({**step, "basis": [item["gap_id"]], "gap_id": item["gap_id"], "priority": 4,
+                                  "reason": "carried seed asks: " + step["reason"]})
             elif final and item["state"] == "carried":
                 dormant = item.get("dormant_runs", 0) + 1
                 status = "dismissed" if dormant >= CARRY_EXPIRY_RUNS else "unresolved"
                 self.ledger.append(item["gap_id"] + f":dormant{dormant}", "gap_assessed", {
                     "gap_id": item["gap_id"], "status": status, "observation_ids": [],
                     "reason": (f"Expired after {dormant} runs without a new trigger (canon: a seed must earn its keep or expire)"
-                               if status == "dismissed" else f"Dormant: no new trigger in this run ({dormant} run(s)); not re-executed")})
+                               if status == "dismissed" else f"Dormant: {self._why_dormant(item, hits)} ({dormant} run(s)); not re-executed")})
                 item["state"] = "expired" if status == "dismissed" else "dormant"
                 item["dormant_runs"] = dormant
         return tasks
+
+    def _why_dormant(self, item, hits):
+        if not hits:
+            return "no new trigger in this run"
+        return "its record was met again, but " + ("what was absent was not kept by the earlier run" if not self._steps(item)
+                                                    else "every question it can ask has been asked")
+
+    @staticmethod
+    def _about(gap, s):
+        """What was absent, in a form that survives the journey: without it a seed only remembers a record number."""
+        obs = [s["observations"][r] for r in gap.basis if r in s["observations"]]
+        claim = next((s["claims"][r]["statement"] for r in gap.basis if r in s["claims"]), None)
+        exp = next((s["expectations"][r] for r in gap.basis if r in s["expectations"]), None)
+        fields = sorted({o["field"] for o in obs}) or ([exp["field"]] if exp else [])
+        return {"type": gap.type, "records": sorted({o["record"] for o in obs}) or ([exp["record"]] if exp else []),
+                "field": fields[0][:200] if fields else None, "claim": claim[:1000] if claim else None}
+
+    def _steps(self, item):
+        """The questions a carried seed can still put, worded from what was absent; best first, never the bare record number."""
+        about = item.get("about")
+        if about is None:       # an entry from before `about` existed: the question of a change or conflict names record and field
+            m = re.match(r"(?:What explains the recorded change in|Why do records for) (\S+) / (.+?) (?:between|disagree) ", item["question"])
+            kind = item["key"].split(":", 1)[0]
+            if not m or kind not in {"temporal_change", "version_conflict"}:
+                return []
+            about = {"type": kind, "records": [m[1]], "field": m[2], "claim": None}
+        text = about["claim"] or ""
+        records = about["records"] or S.identifiers(text)
+        ids = [x for r in records for x in (r, self.alias.get(r)) if x]
+        ghsa = next((x for x in ids if S.GHSA.fullmatch(x)), None)
+        cve = next((x for x in ids if S.CVE.fullmatch(x)), None)
+        word, out = field_word(about["field"] or ""), []
+
+        def search(provider, query, reason, **kw):
+            out.append({"kind": "search", "provider": provider, "query": query, "since": False, "reason": reason, **kw})
+
+        def lookup(route, target, reason):
+            out.append({"kind": "lookup", "route": route, "target": target, "reason": reason})
+        kind = about["type"]
+        if kind == "temporal_change":
+            if ghsa:
+                search("github-prs", f"repo:github/advisory-database {ghsa}", "the documented reason for the change", purpose="reason")
+            if cve:
+                lookup("nvd-history", cve, "dated change records around the change")
+        elif kind == "version_conflict":
+            for route, target in (("cve", cve), ("osv", ghsa), ("nvd", cve)):
+                if target:
+                    lookup(route, target, "another version beside the two that disagree")
+        elif kind == "claim_evidence" and text.startswith("[relation]"):
+            m = re.match(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) ", text)
+            if m and ids:
+                search("github-commits", f"repo:{m[1]} {ids[0]}", "whether the party's own history shows the record coming in")
+        elif kind == "claim_evidence" and text.startswith("[difference]"):
+            if ghsa:
+                search("github-prs", f"repo:github/advisory-database {ghsa}", "the documented reason for the difference", purpose="reason")
+            if cve:
+                lookup("nvd-history", cve, "dated change records that may explain the difference")
+        if kind in {"temporal_change", "version_conflict"} and word:
+            for x in dict.fromkeys(filter(None, (cve, ghsa))):
+                search("github-issues", f'"{x}" {word}', f"who noticed what happened to {word}")
+        return out
+
+    @staticmethod
+    def _step_key(step):
+        return [step["kind"], step.get("route") or step.get("provider"), step.get("target") or step.get("query")]
+
+    def _unasked(self, item):
+        """Steps nobody took: not this seed in an earlier run, nor any task in this one."""
+        return [t for t in self._steps(item) if self._step_key(t) not in item.get("asked", []) and tuple(self._step_key(t)) not in self.done]
+
+    def _asked(self, item):
+        now = [self._step_key(t) for t in self._steps(item) if tuple(self._step_key(t)) in self.done]
+        return item.get("asked", []) + [k for k in now if k not in item.get("asked", [])]
 
     def carry_out(self, current_gaps):
         """Open questions for the next run, anchored to this journal's head."""
         head = self.ledger.read()["head"]
         entries = []
+        state = self.ledger.read()["state"]
         executed_gaps = {t.get("gap") for t in self.trace if t.get("gap")}
         for g in current_gaps:
-            if g.type in {"source_access"}:
+            if g.type in {"source_access"} or g.topic_key in self.expired_topics:
                 continue
             terms = sorted({o["record"] for o in self._gap_obs(g)} | set(S.identifiers(g.question)))
             entries.append({"key": g.topic_key, "question": g.question, "expected": g.expected, "terms": terms,
                             "origin_gap": g.id, "origin_run": self.dir.name, "dormant_runs": 0,
-                            "executed_this_run": g.id in executed_gaps})
+                            "executed_this_run": g.id in executed_gaps, "about": self._about(g, state)})
+        for entry in entries:       # a gap met again is the same seed, not a new one: it keeps what it asked and how long it slept
+            old = self.carry.get(entry["key"])
+            if old:
+                entry.update({k: old[k] for k in ("asked", "dormant_runs", "origin_run", "origin_gap") if k in old})
+                if old["state"] == "expired":
+                    entry["expired"] = True
         for key, item in self.carry.items():
-            if item["state"] in {"dormant", "reactivated"}:
+            if item["state"] in {"dormant", "reactivated", "waiting"}:
                 entries.append({k: v for k, v in item.items() if k not in {"gap_id", "state"}})
             elif item["state"] == "expired":
                 entries.append({**{k: v for k, v in item.items() if k not in {"gap_id", "state"}}, "expired": True})
         uniq = {}
         for e in entries:
             uniq.setdefault(e["key"], e)
+        for e in uniq.values():
+            before = len(e.get("asked", []))
+            e["asked"] = self._asked(e)
+            if len(e["asked"]) > before:
+                e["dormant_runs"] = 0
         out = {"run_id": self.dir.name, "journal_head": head, "entries": list(uniq.values()),
+               "expired_topics": sorted(self.expired_topics),
                "note": "Weightless candidates: remembered, not believed. No authority to act."}
         (self.dir / "carry.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         return out

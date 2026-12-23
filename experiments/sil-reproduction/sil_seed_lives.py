@@ -55,6 +55,11 @@ def lives(directories):
             for ref in (set(row["basis"]) & carried.keys()) or {None}:
                 target.setdefault(ref, []).append((row, hits))
         elsewhere = {u for rows in own.values() for _, hits in rows for u in hits}
+        lookups = {}
+        for a in s["attempts"].values():
+            gid = s["seeds"].get(a.get("seed_id"), {}).get("gap_id")
+            if gid in carried:
+                lookups[gid] = lookups.get(gid, 0) + 1
         read = {s["sources"][a["source_id"]]["reference"] for a in s["attempts"].values() if a["status"] in {"observed", "partial"}}
         cited = set().union(*(urls(run["result"]["categories"].get(k, [])) for k in FINDINGS))
         repeats = urls(run["result"]["categories"].get("previously_reported", []))
@@ -62,18 +67,18 @@ def lives(directories):
         for gid, gap in carried.items():
             life = seeds.setdefault(gid, {"question": gap["question"], "weight": WEIGHT, "runs": []})
             last = gap["assessments"][-1] if gap["assessments"] else {}
-            state = ("reactivated" if last.get("status") == "open" else "dormant" if last.get("status") == "unresolved"
+            state = ("reactivated" if last.get("status") == "open" else "waiting" if last.get("reason", "").startswith("Waiting:") else "dormant" if last.get("status") == "unresolved"
                      else "expired" if last.get("status") == "dismissed" else "not_assessed")
             reached = {u for _, hits in by_seed.get(gid, []) for u in hits} - elsewhere - seen
             reached_all |= reached
             for row, _ in by_seed.get(gid, []):
                 queries.add((row["provider"], row["query"]))
-            life["runs"].append({"run": run["id"], "state": state, "searches": len(by_seed.get(gid, [])), "reached": len(reached),
+            life["runs"].append({"run": run["id"], "state": state, "searches": len(by_seed.get(gid, [])), "lookups": lookups.get(gid, 0), "reached": len(reached),
                                  "read": len(reached & read), "cited": len(reached & cited)})
         repeated = len(queries & asked)
         states = [life["runs"][-1]["state"] for life in seeds.values() if life["runs"][-1]["run"] == run["id"]]
-        table.append({"run": run["id"], "carried_in": len(carried), **{k: states.count(k) for k in ("reactivated", "dormant", "expired")},
-                      "searches": len(queries), "same_search_as_earlier_run": repeated, "pages_reached": len(reached_all),
+        table.append({"run": run["id"], "carried_in": len(carried), **{k: states.count(k) for k in ("reactivated", "waiting", "dormant", "expired")},
+                      "searches": len(queries), "lookups": sum(lookups.values()), "same_search_as_earlier_run": repeated, "pages_reached": len(reached_all),
                       "pages_read": len(reached_all & read), "pages_cited_in_findings": len(reached_all & cited),
                       "pages_cited_in_repeated_findings": len(reached_all & repeats),
                       "pages_of_other_searches_cited_in_findings": len(elsewhere & cited)})
@@ -84,7 +89,7 @@ def lives(directories):
             "ever_worded_a_search": sum(any(r["searches"] for r in x["runs"]) for x in seeds.values()),
             "ever_reached_a_page": sum(any(r["reached"] for r in x["runs"]) for x in seeds.values()),
             "ever_cited_in_a_finding": sum(any(r["cited"] for r in x["runs"]) for x in seeds.values()),
-            "woken_without_a_search": sum(r["state"] == "reactivated" and not r["searches"] for r in all_runs),
+            "woken_without_a_step": sum(r["state"] == "reactivated" and not r["searches"] and not r["lookups"] for r in all_runs),
             "lives": seeds}
 
 

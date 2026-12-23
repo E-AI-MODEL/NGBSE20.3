@@ -406,6 +406,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
+       github.head_ref != 'experiment/sil-pipeline-seed-questions' &&
        (github.head_ref == 'experiment/sil-ngbse-method' || startsWith(github.head_ref, 'experiment/sil-pipeline')))
     runs-on: ubuntu-latest
     timeout-minutes: 55
@@ -496,3 +497,40 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m benchmarks.heldout practice heldout-journals
+  seed-questions:
+    # Live, read-only comparison of travelling seeds before and after they ask their own question; see docs/WEIGHTLESS.md.
+    if: github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-pipeline-seed-questions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: dcec9146b87e949317e283eb96363ae72b92d9d9
+          path: before
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          E=experiments/sil-reproduction
+          python $E/sil_pipeline.py run --out planted --previous $E/pilot/$(cat $E/pilot/LATEST)
+          PLANTED=$(ls -d planted/*/)
+          REF=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
+          python before/$E/sil_pipeline.py run --out out-before --reference $REF --previous $PLANTED
+          python $E/sil_pipeline.py run --out out-after --reference $REF --previous $PLANTED
+          python $E/sil_verify.py planted/*/ out-before/*/ out-after/*/
+          for x in before after; do echo "SEED-LIVES $x"; python $E/sil_seed_lives.py $PLANTED out-$x/*/; done
+          tar -czf seeds.tgz planted out-before out-after; sha256sum seeds.tgz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed-questions
+          path: seeds.tgz
+          retention-days: 90

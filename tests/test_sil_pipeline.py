@@ -624,6 +624,49 @@ class FailureBudgetAndResumeTests(unittest.TestCase):
         states = set(r["carry"]["reassessed"].values())
         self.assertIn("expired", states)
 
+    def test_carried_seed_asks_about_what_was_absent(self):
+        p1, _, _ = run(self.tmp.name, "a", model=False)
+        carry = json.loads((p1.dir / "carry.json").read_text())
+        self.assertTrue(all(e["about"]["type"] == e["key"].split(":")[0] and "asked" in e for e in carry["entries"]))
+        ghsa, cve = "GHSA-2222-3333-4444", "CVE-2026-1234"
+        p1.alias.update({ghsa: cve, cve: ghsa})
+        about = {"records": [ghsa], "field": "severity", "claim": None}
+
+        def steps(kind, **kw):
+            return [tuple(p1._step_key(t)) for t in p1._steps({"key": kind + ":x", "question": "q", "about": {"type": kind, **about, **kw}})]
+        change, conflict = steps("temporal_change"), steps("version_conflict")
+        self.assertEqual(change[0], ("search", "github-prs", f"repo:github/advisory-database {ghsa}"))
+        self.assertEqual(conflict[0], ("lookup", "cve", cve))
+        self.assertIn(("search", "github-issues", f'"{cve}" severity'), change)
+        self.assertEqual(steps("claim_evidence", claim=f"[relation] some/repo consumes {cve}"), [("search", "github-commits", f"repo:some/repo {ghsa}")])
+        for query in (k[2] for k in change + conflict if k[0] == "search"):
+            self.assertNotIn(query, {ghsa, cve})                       # never the bare record number
+        self.assertEqual(steps("claim_evidence", claim="[model] something"), [])
+        old = {"key": "temporal_change:x", "question": f"What explains the recorded change in {ghsa} / severity between a and b?"}
+        self.assertEqual([tuple(p1._step_key(t)) for t in p1._steps(old)], change)
+        self.assertEqual(p1._steps({"key": "claim_evidence:x", "question": "What recorded evidence would support claim claim:1?"}), [])
+
+    def test_carried_seed_does_not_repeat_and_an_expired_topic_is_not_born_again(self):
+        prev, asked, expired, searches = None, {}, set(), []
+        for i in range(8):
+            p, _, _ = run(self.tmp.name, f"r{i}", model=False, previous=prev and str(prev))
+            s = Ledger(p.dir / "journal.sqlite").read()["state"]
+            carried = {g for g, x in s["gaps"].items() if x["type"] == "carried_seed"}
+            for row in s["discovery_searches"].values():
+                for gid in set(row["basis"]) & carried:
+                    searches.append((gid, row["provider"], row["query"]))
+            carry = json.loads((p.dir / "carry.json").read_text())
+            entries = {e["key"]: e for e in carry["entries"]}
+            for key, e in entries.items():
+                self.assertEqual(e["asked"][:len(asked.get(key, []))], asked.get(key, []))
+                asked[key] = e["asked"]
+            self.assertFalse(expired & entries.keys())
+            expired |= {k for k, e in entries.items() if e.get("expired")}
+            prev = p.dir
+        self.assertEqual(len(searches), len(set(searches)))            # no seed puts the same question twice
+        self.assertTrue(searches)
+        self.assertTrue(expired)                                       # met every run, yet nothing left to ask
+
     def test_notes_control_arm(self):
         pipe, result, _ = run(self.tmp.name, "notes", arm="notes", model=False)
         counts = result["ledger"]["event_counts"]
