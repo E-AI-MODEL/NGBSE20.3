@@ -480,4 +480,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m benchmarks.archive_compare archive-journals
+      - run: python -m benchmarks.archive_compare archive-journals-1
+      - run: python -m benchmarks.archive_compare archive-journals-2
