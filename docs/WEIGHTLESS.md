@@ -16,7 +16,7 @@ Limits: words are compared by a crude stem, so a synonym or another language cou
 
 ## Comparison
 
-Status: second version of the rules, fixed before its first run. The first version and its practice run are below.
+Status: stopped after the practice run, with a negative result. The rules were fixed before it and not changed after. The test questions are unused.
 
 **Question.** With the same twelve actions, does following what one source says open more than following what most sources say? This is a short test within one run, not the longitudinal experiment in [EXPERIMENT-LONGITUDINAL.md](EXPERIMENT-LONGITUDINAL.md).
 
@@ -29,6 +29,25 @@ Status: second version of the rules, fixed before its first run. The first versi
 **Rule.** Seeds **help** only if they open more new angles in total than *each* control and win on more questions than they lose against each. Otherwise they do not.
 
 **Known weakness.** A new angle is a word that two texts share near the question. Whether it matters was not judged by anyone.
+
+### Practice run of this version
+
+[Run 51448487865](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51448487865), 20 questions. Seeds and notes started from the same texts on all 20.
+
+| | Reading on | Notes | Seeds |
+|---|---:|---:|---:|
+| New angles | 2567 | 357 | 131 |
+| Questions where seeds opened more / fewer | 2 / 10 | 0 / 3 | |
+| Prose texts read | 60 | 49 | 46 |
+| Actions used | 239 | 218 | 218 |
+
+By the rule, following a lone voice did **not** help. Three reasons show in the results:
+
+- **It rarely started.** On 4 of 20 questions a theme worded a search. Elsewhere fewer than three prose texts had been read: more than half of the sources read were metadata records, which have no voice. Both follow-up arms then did the same thing.
+- **A rare word is not a theme.** The lone voices followed were `obstetrics`, `categories`, `research` and `tells`. Two of the four met a second voice. None names a perspective that the others leave out.
+- **The measure is weak as well.** It counts every word that two texts share near the question, up to 723 for one question, and so mostly rewards reading more long pages. The size of the gap between the arms therefore says little.
+
+Counting words does not find what sources leave out; that takes reading for meaning. In the canon this is the part of BALLM: a model may propose an absence, deterministic code checks its basis and keeps its weight at zero, and someone else judges it. The loop, the zero weight, the outcomes and the expiry built here can carry such proposals, but `--weightless` does not accept a model yet.
 
 ## First version
 
@@ -49,4 +68,4 @@ The loop ran: 19 seeds worded a search (6 absences lifted, 3 still absent, 10 no
 
 What it shows is that the gaps are the weak part, not the loop. A few captured texts together mention nearly every word of a question, so nothing seems absent. Of 40 seeds, 34 were about an index that stayed silent, which is a matter of plumbing, and only 6 about a missing relation. The medical questions are titles of existing articles, which makes this worse.
 
-An absence that matters is probably not a missing question word but something that one source raises and the others leave out. The notes arm follows what is said most; a weightless seed should follow what is hardly said. The second version does that.
+An absence that matters is probably not a missing question word but something that one source raises and the others leave out. The notes arm follows what is said most; a weightless seed should follow what is hardly said. The second version tried that with word counts.
