@@ -12,7 +12,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 
 from .ledger import Ledger, canonical, utc_time, expectation_records
-from . import absence, structured
+from . import structured
 
 
 def digest(value):
@@ -278,11 +278,6 @@ def detect(snapshot):
                     f"Can the declared version reference {link['target']} be obtained and compared?",
                     "A retained comparable structured payload and documented version relationship",
                     link["reason"], [did], [sid]))
-    # What the captured texts leave open about the question itself (explicit opt-in).
-    if absence.on(s):
-        for rule, topic, question, expected, rationale, basis, _ in absence.absences(s):
-            out.append(candidate(rule, topic, question, expected, rationale, basis,
-                                 {s["documents"][b]["source_id"] for b in basis if b in s["documents"]}))
     order = {"claim_conflict": 0, "version_conflict": 1, "source_access": 2,
              "temporal_change": 3, "provenance_unknown": 4, "shared_origin": 5,
              "claim_evidence": 6}

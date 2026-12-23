@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .discovery_contract import safe_url, source_candidate_id, PROVIDER_STATUSES, text_ok
 from .open_contract import endpoint_for, admitted_id, sightings, linked_sightings
-from . import absence, structured, productive, handoff
+from . import structured, productive, handoff
 from .public_transport import OPEN_DOCUMENT_TYPES
 from .model_contract import build_request, digest as request_digest, FINISH as MODEL_FINISH, usage_valid, validate_output
 from .document_contract import (FORMATS, EXTRACTORS, RELATIONS, DOC_FAILURES, MAX_RAW_BYTES,
@@ -186,11 +186,7 @@ def apply(state, eid, kind, p):
                (" open_discovery" if "open_discovery" in p else "") +
                (" structured_research" if "structured_research" in p else "") +
                (" productive_research" if "productive_research" in p else "") +
-               (" weightless_seeds" if "weightless_seeds" in p else "") +
                (" model_handoff" if "model_handoff" in p else ""))
-        if "weightless_seeds" in p and (p["weightless_seeds"] is not True or p.get("productive_research") is not True
-                                        or "model_handoff" in p):
-            raise ValueError("Weightless seeds require explicit productive research without a model checkpoint")
         if "model_handoff" in p:
             if p.get("productive_research") is not True:
                 raise ValueError("BALLM checkpoint requires productive public research")
@@ -292,16 +288,6 @@ def apply(state, eid, kind, p):
                 or any(cid not in state["seed_candidates"] for cid in p["rule_candidates"])):
             raise ValueError("Invalid BALLM checkpoint")
         state["orchestration_rounds"][rid]["checkpoint"] = dict(p)
-    elif kind == "seed_outcome_recorded":
-        fields(p, "round_id candidate_id outcome weight")
-        round_ = state["orchestration_rounds"].get(p["round_id"])
-        if (not absence.on(state) or round_ is None or round_["status"] != "running" or "seed_outcome" in round_
-                or type(p["weight"]) is not int
-                or not absence.is_seed(state, round_["candidate_id"])
-                or any(x["status"] == "pending" for x in (*state["attempts"].values(), *state["discovery_searches"].values()))
-                or p != absence.outcome(state, p["round_id"])):
-            raise ValueError("A seed outcome is derived from its own round and carries no weight")
-        round_["seed_outcome"] = dict(p)
     elif kind == "orchestration_round_finished":
         round_ = state["orchestration_rounds"].get(p["round_id"])
         checkpoint = round_.get("checkpoint") if round_ else None
@@ -501,7 +487,7 @@ def apply(state, eid, kind, p):
         nonempty(p["type"], p["question"], p["expected"])
         registry = {**state["sources"], **state["attempts"], **state["observations"],
                     **state["claims"], **state["expectations"], **state["documents"],
-                    **state["passages"], **state["document_assessments"], **state["discovery_searches"]}
+                    **state["passages"], **state["document_assessments"]}
         refs(p["basis"], registry, required=True)
         if kind == "gap_detected":
             nonempty(p["topic_key"], p["rationale"])
@@ -518,7 +504,7 @@ def apply(state, eid, kind, p):
         nonempty(p["producer"], p["question"], p["expected"], p["counter_observation"], p["rationale"])
         registry = {**state["sources"], **state["attempts"], **state["observations"],
                     **state["claims"], **state["expectations"], **state["gaps"], **state["documents"],
-                    **state["passages"], **state["document_assessments"], **state["discovery_searches"]}
+                    **state["passages"], **state["document_assessments"]}
         refs(p["basis"], registry, required=True)
         if p["gap_id"] is not None and p["gap_id"] not in state["gaps"]:
             raise ValueError("Unknown gap")

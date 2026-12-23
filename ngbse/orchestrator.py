@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from . import absence, ballm, discovery, documents, research
+from . import ballm, discovery, documents, research
 from .discovery_contract import text_ok
 from .gaps import harvest, detect
 from .ledger import Ledger, ConflictError
@@ -150,7 +150,7 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
             field_bindings=(), field_expectations=(), field_collector=None,
             proposer=None, approve_followup=None, transport=download_document,
             open_discovery=False, open_transport=download_open_document, structured_research=False,
-            productive_research=False, model_handoff=None, weightless_seeds=False):
+            productive_research=False, model_handoff=None):
     """Run synchronously on a fresh journal.
 
     Discovery providers, local paths and HTTPS endpoints are explicit caller
@@ -206,8 +206,6 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
                          "passages_per_document": policy.passages_per_document,
                          "provider_order": list(providers)}
         handoff.validate(model_handoff, list(providers))
-    if type(weightless_seeds) is not bool or (weightless_seeds and (not productive_research or model_handoff is not None)):
-        raise ValueError("Weightless seeds require productive research without a model checkpoint")
     start = ledger.read()
     if start["head"]["count"] != 0:
         raise ValueError("Orchestrator requires a fresh journal; inspect unfinished work before starting another run")
@@ -221,7 +219,6 @@ def execute(ledger, question, *, scope, providers=None, bindings=(), policy=Poli
           **({"open_discovery": True} if open_discovery else {}),
           **({"structured_research": True} if structured_research else {}),
           **({"productive_research": True} if productive_research else {}),
-          **({"weightless_seeds": True} if weightless_seeds else {}),
           **({"model_handoff": model_handoff} if model_handoff is not None else {}),
           **({"field_source_ids": sorted(field_ids), "field_expectation_ids": sorted(e.id for e in field_expectations)}
              if field_bindings else {})}),
@@ -386,9 +383,6 @@ def _advance(ledger, *, policy, providers, query, candidate_id=None, index_start
             for did in ledger.read()["state"]["documents"]:
                 documents.find_passages(ledger, did, lq, limit=policy.passages_per_document, persist=True)
         harvest(ledger, persist=True)
-        fresh = ledger.read()
-        if absence.on(fresh["state"]) and absence.is_seed(fresh["state"], candidate_id):
-            ledger.append(rid + ":seed", "seed_outcome_recorded", absence.outcome(fresh["state"], rid), expected_head=fresh["head"])
 
         accepted = []
         if productive_research:
@@ -562,7 +556,6 @@ def report(ledger):
             **({"structured": structured.report(s)} if o.get("structured_research") else {}),
             **({"productive_research": True, "productive_followups": productive.report(s)}
                if o.get("productive_research") else {}),
-            **({"weightless_seeds": absence.report(s)} if absence.on(s) else {}),
             "observations": s["observations"], "expectations": s["expectations"],
             "expectation_checks": s["expectation_checks"], "research_loops": s["research_loops"],
             "gaps": s["gaps"], "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],
