@@ -2,11 +2,50 @@
 import argparse
 import json
 
-from .discovery_adapters import datacite_sources, datacite_metadata, wikipedia
+from .discovery_adapters import datacite_sources, datacite_metadata, wikipedia, pubmed, crossref_metadata
 from .ledger import Ledger
 from .orchestrator import Policy, execute, report, resume
 
-PROVIDERS = {"datacite": datacite_sources, "datacite-metadata": datacite_metadata, "wikipedia": wikipedia}
+PROVIDERS = {"datacite": datacite_sources, "datacite-metadata": datacite_metadata, "wikipedia": wikipedia,
+             "pubmed": pubmed, "crossref": crossref_metadata}
+
+
+def source_inventory():
+    """Describe the existing CLI provider registry; no fetching or trust assignment."""
+    records = {
+        "datacite": {"name": "DataCite landing/content", "category": "scholarly metadata",
+                     "endpoint": "https://api.datacite.org/dois", "status": "existing",
+                     "documentation": "https://support.datacite.org/docs/api"},
+        "datacite-metadata": {"name": "DataCite DOI records", "category": "scholarly metadata",
+                              "endpoint": "https://api.datacite.org/dois", "status": "existing",
+                              "documentation": "https://support.datacite.org/docs/api"},
+        "wikipedia": {"name": "English Wikipedia", "category": "encyclopaedia",
+                      "endpoint": "https://en.wikipedia.org/w/rest.php/v1/search/page", "status": "existing",
+                      "documentation": "https://www.mediawiki.org/wiki/API:REST_API"},
+        "pubmed": {"name": "PubMed", "category": "scholarly index",
+                   "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                   "primary_url": "https://pubmed.ncbi.nlm.nih.gov/",
+                   "documentation": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
+                   "terms": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+                   "provenance": "Awesome OSINT a31c2c688f855732e59edd3e5ba6a7f89ee1898f, Academic and Grey Literature",
+                   "rate_limit": "3 requests/s public; sequential process-local search spacing 0.35s",
+                   "data": ["PMID"], "lineage": "NLM index and publisher-supplied bibliographic metadata",
+                   "limitations": "Search returns IDs only. Indexing and publication dates are not archival versions.",
+                   "status": "implemented_live_validation_pending"},
+        "crossref": {"name": "Crossref", "category": "scholarly metadata",
+                     "endpoint": "https://api.crossref.org/works",
+                     "primary_url": "https://www.crossref.org/",
+                     "documentation": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+                     "terms": "https://www.crossref.org/documentation/retrieve-metadata/",
+                     "provenance": "Independently identified complement to DataCite and PubMed; not listed in Awesome OSINT",
+                     "rate_limit": "Public 1 list request/s, concurrency 1; sequential process-local search spacing 1.05s",
+                     "data": ["DOI", "title"], "lineage": "Depositor/publisher metadata, not necessarily independent",
+                     "limitations": "Only static-safe DOI paths; no title as proof or current index date as publication revision.",
+                     "status": "implemented_live_validation_pending"}
+    }
+    return [{"id": name, "authentication": "none", "automatic_activation": False,
+             "research_action": "discover_source_candidates", "evidence_status": "unverified",
+             **records[name]} for name in sorted(PROVIDERS)]
 
 
 def main():
@@ -29,6 +68,7 @@ def main():
     run.add_argument("--rounds", type=int, default=None)
     run.add_argument("--actions", type=int, default=6)
     run.add_argument("--hits", type=int, default=5)
+    commands.add_parser("sources", help="List local provider metadata without network access")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("journal")
     request = commands.add_parser("request", help="Export the exact pending BALLM request")
@@ -39,7 +79,9 @@ def main():
     decision.add_argument("--select", help="Explicitly approve one recorded model candidate")
     decision.add_argument("--skip-model", action="store_true")
     args = parser.parse_args()
-    if args.command == "request":
+    if args.command == "sources":
+        result = source_inventory()
+    elif args.command == "request":
         status = report(Ledger(args.journal)).get("model_handoff", {})
         if status.get("status") != "awaiting_receipt":
             parser.error("No pending BALLM request")

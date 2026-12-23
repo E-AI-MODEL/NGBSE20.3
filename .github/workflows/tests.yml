@@ -451,3 +451,17 @@ jobs:
           name: sil-pilot
           path: sil-pilot
           retention-days: 90
+  osint-metadata-comparison:
+    if: github.event_name == 'pull_request' && github.head_ref == 'development/osint-capability-expansion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m ngbse.osint_smoke osint-metadata-journals
