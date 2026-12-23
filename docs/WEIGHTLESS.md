@@ -16,7 +16,7 @@ Limits: words are compared by a crude stem, so a synonym or another language cou
 
 ## Comparison
 
-Status: rules fixed before the first run.
+Status: stopped after one practice run, because this kind of gap hardly occurs. The test questions are unused.
 
 **Question.** With the same twelve actions, do weightless seeds leave less of a question open than reading on, or than ordinary notes? This is a short test of the mechanism within one run, not the longitudinal experiment in [EXPERIMENT-LONGITUDINAL.md](EXPERIMENT-LONGITUDINAL.md).
 
@@ -29,3 +29,20 @@ Status: rules fixed before the first run.
 **Rule.** Seeds **help** only if fewer pairs stay open in total than with *each* control, and no more words stay open than with either. Otherwise they do not.
 
 **Known weakness.** The measure counts what the seeds aim at. It cannot show that a lifted absence mattered, only whether aiming at an absence works better than not aiming.
+
+### Practice run
+
+[Run 51442848652](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51442848652), 20 questions, 240 actions allowed per arm.
+
+| | Reading on | Notes | Seeds |
+|---|---:|---:|---:|
+| Question words never met, of 113 | 0 | 0 | 0 |
+| Pairs of them never met, of 320 | 4 | 4 | 3 |
+| Actions used | 240 | 240 | 204 |
+| Sources read | 160 | 149 | 100 |
+
+The loop ran: 19 seeds worded a search (6 absences lifted, 3 still absent, 10 not examined because the index failed again), 20 were still remembered at the end and one was gone before its search. One pair on 320 is no difference to build on.
+
+What it shows is that the gaps are the weak part, not the loop. A few captured texts together mention nearly every word of a question, so nothing seems absent. Of 40 seeds, 34 were about an index that stayed silent, which is a matter of plumbing, and only 6 about a missing relation. The medical questions are titles of existing articles, which makes this worse.
+
+An absence that matters is probably not a missing question word but something that one source raises and the others leave out. The notes arm follows what is said most; a weightless seed should follow what is hardly said. That is not built or measured here.
