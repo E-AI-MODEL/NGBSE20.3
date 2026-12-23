@@ -540,6 +540,44 @@ def release_publication(cap, route, target):
         return []
 
 
+ARCHIVE_NAME = re.compile(r"csaf_advisories_([0-9]{4}-[0-9]{2}-[0-9]{2})[.]tar[.]zst")
+ARCHIVE_SHA = re.compile(r"([0-9a-f]{64}) [ *]([^\s]+)")
+
+
+def archive_target(route, target):
+    """Red Hat's advisory archive: the published pointer, or the checksum companion of one dated archive.
+
+    Both addresses are fixed templates. The archive itself has no route.
+    """
+    base = "/data/csaf/v2/advisories/"
+    if route == "redhat-archive-pointer" and target == "advisories":
+        return "security.access.redhat.com", base + "archive_latest.txt"
+    if route == "redhat-archive-checksum" and isinstance(target, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", target) and iso(target):
+        return "security.access.redhat.com", base + f"csaf_advisories_{target}.tar.zst.sha256"
+    return None
+
+
+def archive_publication(cap, route, target):
+    """The one line these files declare, or nothing. A declared checksum is not a verified one."""
+    if archive_target(route, target) is None or cap.status != "observed":
+        return {}
+    try:
+        lines = cap.body.decode("ascii").splitlines()
+    except (UnicodeError, AttributeError):
+        return {}
+    if len(lines) != 1:
+        return {}
+    if route == "redhat-archive-pointer":
+        name = ARCHIVE_NAME.fullmatch(lines[0].strip())
+        if name is None or iso(name[1]) is None:
+            return {}
+        return {"archive_file": name[0], "archive_date": name[1]}
+    row = ARCHIVE_SHA.fullmatch(lines[0].strip())
+    if row is None or row[2] != f"csaf_advisories_{target}.tar.zst":
+        return {}
+    return {"archive_checksum_file": row[2], "archive_declared_sha256": row[1]}
+
+
 class Routes:
     """Reviewed public API routes. Each method performs at most a few bounded GETs."""
 
@@ -821,6 +859,16 @@ class Routes:
         if cap.status == "observed" and not reps:
             cap = replace(cap, status="error", detail="publication_metadata_invalid_or_mismatched")
         return cap, reps
+
+    def archive_metadata(self, route, target):
+        spec = archive_target(route, target)
+        if spec is None:
+            return None, {}
+        cap = self.f.get(*spec, accept={"text/plain"})
+        fields = archive_publication(cap, route, target)
+        if cap.status == "observed" and not fields:
+            cap = replace(cap, status="error", detail="publication_metadata_invalid_or_mismatched")
+        return cap, fields
 
     def csaf_metadata(self, route, target):
         parsed = csaf_target(route, target)

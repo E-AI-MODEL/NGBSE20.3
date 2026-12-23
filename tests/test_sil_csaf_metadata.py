@@ -155,5 +155,81 @@ class CSAFMetadataTests(unittest.TestCase):
         self.assertEqual(reps[0].fields["csaf_cve_reference"], cve)
 
 
+
+class ArchiveMetadataTests(unittest.TestCase):
+    BASE = "/data/csaf/v2/advisories/"
+    NAME = "csaf_advisories_2026-12-20.tar.zst"
+
+    def pipe(self, tmp, replies, declared=True, calls=None):
+        cfg = P.load_config(DIR / "sil-config.json")
+        cfg["public_archive_cases"] = ["advisories"] if declared else []
+
+        def fetch(method, host, path, **kwargs):
+            if calls is not None:
+                calls.append((host, path))
+            body = replies.get(path)
+            return ApiReply("observed", body, "text/plain") if body else ApiReply("no_result")
+        return P.Pipeline(cfg, Path(tmp) / "run", transport=fetch)
+
+    def test_off_by_default_and_only_the_declared_case(self):
+        self.assertEqual(P.load_config(DIR / "sil-config.json")["public_archive_cases"], [])
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = self.pipe(tmp, {}, declared=False, calls=calls)
+            self.assertFalse(any(t["kind"] == "archive" for t in pipe.initial_tasks()))
+            self.assertIsNone(pipe.archive_metadata())
+        self.assertEqual(calls, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = json.loads((DIR / "sil-config.json").read_text())
+            bad["public_archive_cases"] = ["../vex"]
+            path = Path(tmp) / "c.json"
+            path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):
+                P.load_config(path)
+
+    def test_pointer_then_checksum_and_never_the_archive(self):
+        calls, digest = [], "a" * 64
+        replies = {self.BASE + "archive_latest.txt": (self.NAME + "\n").encode(),
+                   self.BASE + self.NAME + ".sha256": f"{digest}  {self.NAME}\n".encode()}
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = self.pipe(tmp, replies, calls=calls)
+            self.assertTrue(any(t["kind"] == "archive" for t in pipe.initial_tasks()))
+            rows = pipe.execute({"kind": "archive"})
+            self.assertEqual({r["field"]: r["value"] for r in rows},
+                             {"archive_file": self.NAME, "archive_date": "2026-12-20",
+                              "archive_checksum_file": self.NAME, "archive_declared_sha256": digest})
+            self.assertEqual([p for _, p in calls], list(replies))
+            self.assertTrue(all(r["version_at"] is None and r["origin"] is None for r in rows))
+            state = Ledger(pipe.ledger.path).read()["state"]
+            self.assertEqual(len(state["documents"]), 2)
+            self.assertEqual(state["observations"], {})
+            self.assertEqual(pipe.archive_metadata(), rows)      # a second call repeats no request
+            self.assertEqual(len(calls), 2)
+            for f in pipe.fetcher.dir.glob("*.bin"):
+                f.write_bytes(b"changed")
+            self.assertEqual(pipe.archive_metadata_evidence(), [])
+            self.assertTrue(any(n["kind"] == "archive_capture_hash_mismatch" for n in pipe.negatives))
+
+    def test_unexpected_pointer_or_checksum_is_an_error(self):
+        pointer, checksum = self.BASE + "archive_latest.txt", self.BASE + self.NAME + ".sha256"
+        for body in (b"https://evil.example/x.tar.zst", b"csaf_advisories_2026-13-40.tar.zst",
+                     b"../../" + self.NAME.encode(), self.NAME.encode() + b"\n" + self.NAME.encode()):
+            calls = []
+            with tempfile.TemporaryDirectory() as tmp:
+                pipe = self.pipe(tmp, {pointer: body}, calls=calls)
+                self.assertEqual(pipe.archive_metadata(), [])
+                self.assertEqual(pipe.trace[-1]["status"], "error")
+                self.assertEqual(len(calls), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = self.pipe(tmp, {pointer: self.NAME.encode(),
+                                   checksum: b"a" * 64 + b"  csaf_advisories_2026-12-13.tar.zst"})
+            self.assertEqual({r["field"] for r in pipe.archive_metadata()}, {"archive_file", "archive_date"})
+            self.assertEqual(pipe.trace[-1]["status"], "error")
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = self.pipe(tmp, {pointer: self.NAME.encode()})
+            self.assertEqual({r["field"] for r in pipe.archive_metadata()}, {"archive_file", "archive_date"})
+            self.assertEqual((pipe.trace[-1]["status"], pipe.trace[-1]["retrieval"]), ("error", "no_result"))
+
+
 if __name__ == "__main__":
     unittest.main()

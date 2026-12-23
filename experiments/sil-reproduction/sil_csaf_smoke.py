@@ -19,7 +19,7 @@ def compare(directory):
     cfg = P.load_config(Path(__file__).with_name("sil-config.json"))
     cfg["public_csaf_cases"] = list(CASES)
     cfg["public_release_cases"] = [{"route": r, "target": "requests@2.32.5"} for r in ("pypi-release", "deps-release")]
-    cfg["budgets"].update(max_actions=6, max_requests=12, max_runtime_seconds=180, max_model_calls=0)
+    cfg["budgets"].update(max_actions=8, max_requests=16, max_runtime_seconds=180, max_model_calls=0)
     cfg["question"] = "Compare declared publication and revision dates of two previously published advisory records."
     cfg["scope"] = "Two exact public CSAF IDs and one exact package version; compare only publication metadata, no new vulnerability search."
     pipe = P.Pipeline(cfg, directory)
@@ -41,11 +41,14 @@ def compare(directory):
                           "records": [{"identifier": r.identifier, "url": r.url,
                                        "published_at": r.published_at, "version_at": r.version_at, "capture_sha256": r.capture_sha256}
                                       for r in records]})
+    cfg["public_archive_cases"] = ["advisories"]
+    archive = pipe.archive_metadata("declared archive pointer and checksum; the archive is not requested")
     pipe.stop_reason = "explicit_cases_complete"
     final = pipe.finalize()
     replay = Ledger(pipe.ledger.path)
     state = replay.read()
     replay_rows, replay_failures = P.replay_release_metadata(replay, pipe.fetcher.dir, cfg["public_release_cases"])
+    archive_rows, archive_failures = P.replay_archive_metadata(replay, pipe.fetcher.dir)
     observations = state["state"]["observations"]
     comparisons = []
     for i, j in ((0, 1), (2, 3), (4, 5)):
@@ -65,6 +68,10 @@ def compare(directory):
             "ledger_head": state["head"],
             "ledger_head_equal": state["head"] == final["ledger"]["head_after_stop"],
             "release_projection_equal": not replay_failures and replay_rows == final["release_metadata_evidence"],
+            "archive_steps": [{k: t[k] for k in ("route", "target", "status", "retrieval", "http_status", "detail", "capture")}
+                              for t in pipe.trace if t["task"] == "archive"],
+            "archive_metadata_evidence": final["archive_metadata_evidence"],
+            "archive_projection_equal": not archive_failures and archive == archive_rows == final["archive_metadata_evidence"],
             "reported_new_metadata_observations": len(final["source_metadata_observations"]),
             "reported_release_fields": len(final["release_metadata_evidence"]),
             "coverage": [

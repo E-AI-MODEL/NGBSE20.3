@@ -498,7 +498,7 @@ def render(r, run_dir=None):
     not_done = [q for q in c["open_questions"] if q.get("category") == "reproduction_not_completed"]
     for q in not_done:
         lines.append(f"| {q['question'].split(':')[0].replace('Re-check ', '')} | {q['question'].split(': ', 1)[-1]} | not run: {q.get('detail')} | |")
-    metadata = r.get("source_metadata_observations", []) + r.get("release_metadata_evidence", [])
+    metadata = r.get("source_metadata_observations", []) + r.get("release_metadata_evidence", []) + r.get("archive_metadata_evidence", [])
     if metadata:
         lines += ["", "## Published advisory and release metadata", "",
                   "Source dates and references, not proof of propagation or information loss. Package release events do not establish registry-response version dates.", "",

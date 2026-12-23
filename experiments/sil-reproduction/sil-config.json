@@ -46,10 +46,12 @@
     "ncsc-csaf",
     "redhat-vex",
     "pypi-release",
-    "deps-release"
+    "deps-release",
+    "redhat-archive"
   ],
   "public_csaf_cases": [],
   "public_release_cases": [],
+  "public_archive_cases": [],
   "model": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",

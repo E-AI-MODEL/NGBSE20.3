@@ -84,7 +84,7 @@ def load_config(path):
         raise ValueError("Budgets outside the ledger's accepted range")
     unknown = set(cfg["allowed_categories"]) - (SEARCH_PROVIDERS | {"advisory-history", "osv", "nvd", "nvd-history",
                                                                    "cve-record", "epss", "web-document",
-                                                                   "cisa-kev", "cve-history", "nvd-cna", "ncsc-csaf", "redhat-vex", "pypi-release", "deps-release"})
+                                                                   "cisa-kev", "cve-history", "nvd-cna", "ncsc-csaf", "redhat-vex", "pypi-release", "deps-release", "redhat-archive"})
     if unknown:
         raise ValueError(f"Unknown source categories: {sorted(unknown)}")
     cases = cfg.get("public_csaf_cases", [])
@@ -101,6 +101,8 @@ def load_config(path):
             c["route"] not in cfg["allowed_categories"] or
             S.release_target(c["route"], c["target"]) is None for c in cases)):
         raise ValueError("Invalid explicit public release case")
+    if cfg.get("public_archive_cases", []) not in ([], ["advisories"]):
+        raise ValueError("Invalid explicit public archive case")
     return cfg
 
 
@@ -1281,7 +1283,44 @@ class Pipeline:
                            "attempt": result["attempt_id"], "reason": reason})
         return result
 
+    def archive_metadata(self, reason=""):
+        """The published archive pointer, then the checksum declared for that archive.
+
+        The date comes from the recorded pointer, checked against the fixed file name; the
+        address is a template and the archive itself is never requested.
+        """
+        if ("redhat-archive" not in self.cfg["allowed_categories"]
+                or "advisories" not in self.cfg.get("public_archive_cases", [])):
+            self.negatives.append({"kind": "undeclared_public_archive", "identifier": "advisories"})
+            return None
+        self.archive_step("redhat-archive-pointer", "advisories", reason)
+        dates = [r["value"] for r in self.archive_metadata_evidence() if r["field"] == "archive_date"]
+        if dates:
+            self.archive_step("redhat-archive-checksum", dates[-1], reason)
+        return self.archive_metadata_evidence()
+
+    def archive_step(self, route, target, reason):
+        host, path = S.archive_target(route, target)
+        ref = f"https://{host}{path}"
+        if ("document", ref) in self.done or not self.can_act():
+            return
+        if self.fetcher.bucket(host, path) in self.fetcher.disabled_hosts:
+            self.negatives.append({"kind": "skipped_rate_limited", "route": route, "identifier": target,
+                                   "detail": f"{host} rate limited earlier in this run; lookup not attempted"})
+            return
+        sid = self.source(ref, "Red Hat Product Security", None, kind="unverified")
+        aid = documents.reserve(self.ledger, sid, "text", "public", ["run"], (sid,))
+        cap, _ = self.routes.archive_metadata(route, target)
+        outcome = documents.finish(self.ledger, aid, Download(cap.status, cap.body), version_at=None)
+        self.done.add(("document", ref))
+        self.trace.append({"round": self.round, "task": "archive", "route": route, "target": target,
+                           "attempt": aid, "status": outcome["status"], "document": outcome["document_id"],
+                           "retrieval": cap.status, "http_status": cap.http_status,   # the journal has no status for a missing document
+                           "capture": cap.sha256, "detail": cap.detail, "reason": reason})
+
     def execute(self, task):
+        if task["kind"] == "archive":
+            return self.archive_metadata(task.get("reason", ""))
         if task["kind"] == "kev":
             return self.kev_history()
         if task["kind"] == "kev-copies":
@@ -1418,6 +1457,8 @@ class Pipeline:
         for case in self.cfg.get("public_release_cases", []):
             tasks.append({"kind": "lookup", "route": case["route"], "target": case["target"],
                           "priority": 2, "reason": "explicit published release metadata comparison"})
+        for name in self.cfg.get("public_archive_cases", []):
+            tasks.append({"kind": "archive", "target": name, "priority": 2, "reason": "declared archive pointer and checksum"})
         for case in self.cfg.get("public_csaf_cases", []):
             tasks.append({"kind": "lookup", "route": case["route"], "target": case["target"],
                           "priority": 2, "reason": "explicit published CSAF metadata comparison"})
@@ -1706,9 +1747,15 @@ class Pipeline:
         self.negatives.extend(negatives)
         return rows
 
+    def archive_metadata_evidence(self):
+        rows, negatives = replay_archive_metadata(self.ledger, self.fetcher.dir)
+        self.negatives.extend(n for n in negatives if n not in self.negatives)
+        return rows
+
     def result(self, current, carry):
         s = self.ledger.read()["state"]
         release_evidence = self.release_metadata_evidence()
+        archive_evidence = self.archive_metadata_evidence()
         cats = {k: [] for k in ("new_current_findings", "candidate_findings", "historical_material", "confirmed_prior_findings",
                                 "nuanced_or_refuted_prior_findings", "new_parties_and_relations", "model_change_candidates",
                                 "open_questions", "negative_results", "rejected_stale", "limitations", "previously_reported")}
@@ -1834,6 +1881,7 @@ class Pipeline:
                     for oid, o in s["observations"].items()
                     if o["field"].startswith(("csaf_", "release_"))],
                 "release_metadata_evidence": release_evidence,
+                "archive_metadata_evidence": archive_evidence,
                 "discovery_coverage": discovery.coverage(s),
                 "reproduction": self.reproduction,
                 "kev_pairs": [{k: (v if not isinstance(v, list) else v[:40]) for k, v in p.items()} for p in self.kev_pairs],
@@ -1881,6 +1929,39 @@ def replay_release_metadata(ledger, capture_dir, cases):
                                 "event_at": rep.event_at, "captured_at": doc["captured_at"],
                                 "locator": f"{url}#sha256={digest};pointer={rep.meta['field_pointers'][field_name]}",
                                 "source_reference": url, "origin": None})
+    return out, negatives
+
+
+def replay_archive_metadata(ledger, capture_dir):
+    """Recompute the archive pointer and declared checksum from hashed capture bytes, in journal order."""
+    state = ledger.read()["state"]
+    out, negatives, dates = [], [], []
+
+    def read(route, target):
+        url = "https://" + "".join(S.archive_target(route, target))
+        for did, doc in state["documents"].items():
+            if state["sources"][doc["source_id"]]["reference"] != url:
+                continue
+            digest = doc["raw_sha256"]
+            try:
+                raw = (Path(capture_dir) / (digest + ".bin")).read_bytes()
+            except OSError:
+                negatives.append({"kind": "archive_capture_missing", "source": url, "capture": digest})
+                continue
+            if S.sha(raw) != digest:
+                negatives.append({"kind": "archive_capture_hash_mismatch", "source": url, "capture": digest})
+                continue
+            cap = S.Capture("observed", url, doc["captured_at"], sha256=digest, body=raw)
+            for name, value in S.archive_publication(cap, route, target).items():
+                if name == "archive_date":
+                    dates.append(value)
+                out.append({"document": did, "record": "redhat-csaf-archive:advisories", "field": name, "value": value,
+                            "version_at": None, "captured_at": doc["captured_at"],
+                            "locator": f"{url}#sha256={digest};line=1", "source_reference": url, "origin": None})
+
+    read("redhat-archive-pointer", "advisories")
+    for date in dict.fromkeys(dates):
+        read("redhat-archive-checksum", date)
     return out, negatives
 
 
