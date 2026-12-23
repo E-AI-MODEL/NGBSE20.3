@@ -51,7 +51,8 @@ Research references span general/national/metasearch/privacy-focused search, clu
 | GitHub platform | Already supported (specialised SIL / account health) | GitHub does not become a general code-search capability; no new general repository discovery route. |
 | PubMed ESearch | New capability; search observed, capture unconfirmed | PubMed IDs from biomedical/health and related scholarship. Adds candidate coverage outside DataCite and encyclopaedia. ESearch returns IDs, not evidence or complete metadata. |
 | Crossref Works | New capability; search and metadata capture observed | Independently identified complement, not listed in this catalogue. Publisher/depositor DOI metadata candidate discovery, different coverage from DataCite. Shared DOI/origin is not independent confirmation. |
-| Wayback CDX | Requires further validation | Capture-index timestamps and digest metadata aid history. A capture date is not change date. Unknown practical rate/availability and replay URLs need an explicit route, not relaxed transport. [First-party documentation](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md). |
+| Wayback Machine index and copies | New capability, optional and off by default; live results unstable | Listing of distinct archived contents and exact copies of pages that were unreachable. See [Archived copies](#archived-copies-of-unreachable-pages). [First-party documentation](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md). |
+| Arquivo.pt | Rejected for now | Not in the catalogue. In [run 51424878730](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51424878730) its index answered 503 and one of two copy requests timed out. |
 | UK data.gov.uk CKAN | Requires further validation | Official dataset catalogue with organisations and dataset licences. Package search and query-based record retrieval need a typed route; not an arbitrary URL. [Official API documentation](https://guidance.data.gov.uk/get_data/api_documentation/). |
 | World Bank Indicators | Requires further validation | Structured time series and source organisation; historical values are not archived versions. [API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api), [dataset-specific licences](https://datacatalog.worldbank.org/public-licenses). |
 | Eurostat API | Requires further validation | Current-version dataset API; periodic local snapshots could provide revision evidence, not retrospective versions. [Official API scope](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction). |
@@ -159,7 +160,7 @@ Both categories already exist in the default configuration, but the case arrays 
 
 This command compares each of two already-published advisory records with its NVD publication metadata, and the one exact PyPI release with its deps.dev index metadata. Maximum six logical actions and twelve network requests, no model or new source discovery. Response bytes are captured locally by the existing journal pipeline. Differences between publication and upload/index dates are explicitly labelled distinct publisher-declared values, not verified delivery latency. This is a coverage and provenance experiment, not a claim that more sources improve security detection.
 
-Controlled fixtures validate the two CSAF routes, exact scope gating, mismatch handling, source provenance and unknown origins, exact public metadata release pair and no external links followed; the approved live CI comparison is a separate measurement. The SIL JSON output includes `source_metadata_observations` (CSAF), `release_metadata_evidence` (unversioned registry documents with event dates, exact locators and raw hashes), and `discovery_coverage`; readable Markdown displays recorded fields, not technical detail. Existing 4.1 dossier results are unchanged. This branch does not claim that Wayback acquisition, vendor CSAF historical bytes, scanner database checks, source dependence classification, incremental catalogue intake or private operational-chain evidence have been implemented.
+Controlled fixtures validate the two CSAF routes, exact scope gating, mismatch handling, source provenance and unknown origins, exact public metadata release pair and no external links followed; the approved live CI comparison is a separate measurement. The SIL JSON output includes `source_metadata_observations` (CSAF), `release_metadata_evidence` (unversioned registry documents with event dates, exact locators and raw hashes), and `discovery_coverage`; readable Markdown displays recorded fields, not technical detail. Existing 4.1 dossier results are unchanged. That change did not claim that Wayback acquisition, vendor CSAF historical bytes, scanner database checks, source dependence classification, incremental catalogue intake or private operational-chain evidence have been implemented.
 
 Local native SIL comparison: six declared logical lookups, twelve bounded network requests (one retry per unreachable source), all six unreachable in the local network context; no metadata observations, no comparable timestamps. The earlier hosted scholarly experiment did successfully reach additional public providers. The SIL-specific hosted runs are reported below and must be read independently of fixture results. No public source outage or detection improvement is inferred from the local failure.
 
@@ -186,3 +187,33 @@ Observed live in [run 51414594438](https://github.com/E-AI-MODEL/NGBSE20.3/actio
 What this does not show: the archive itself has no route and is never requested, so its contents, its signature and whether it matches the declared checksum remain unverified. The archive date is not a record revision date, and a published archive is not proof of downstream ingestion. A missing file is stored as `error` in the document journal, which has no separate status for it; `retrieval` in the trace keeps the actual outcome.
 
 Still open for this path: the [provider metadata](https://security.access.redhat.com/data/csaf/v2/provider-metadata.json), the [deletion and change information](https://access.redhat.com/kb/5554431), and acquiring and verifying the archive bytes.
+
+## Archived copies of unreachable pages
+
+The engine already recorded that a page could not be read (`source_access`), but no code then tried another route. `ngbse/archive.py` adds one. It serves provenance (canon invariant 6: failures stay on record) and its countable events are an archive search and a captured document. The ledger and its rules are unchanged.
+
+    python -m ngbse.explore run "question" run.sqlite --scope "..." --public --provider wikipedia --archive-fallback
+    python -m ngbse.archive versions https://www.example.org/page versions.sqlite --public
+    python -m ngbse.archive inspect run.sqlite.archive
+
+After a finished run, `--archive-fallback` spends only the actions that run left over: one index search per page and at most two copies, the newest content and the content the archive received most often. The copies go into a separate journal that names the head of the run it continues. `versions` lists distinct contents without reading a copy.
+
+Limits:
+
+- Only pages with the status `unreachable`. The transport records a refusal (401, 403) and a redirect both as `blocked`; the fallback leaves both alone, because it must not go around a refusal. Pages that vanished behind a redirect are therefore missed.
+- A copy carries the original address as its declared origin, stays `unverified` and has no version date. It is not independent confirmation.
+- A different digest means different bytes, possibly only a banner or a script. Ten contents at most from the newest 500 index rows; more is reported as `partial`.
+- The page address is sent to `web.archive.org`. One request per three seconds in one process, no retries.
+
+### Live comparison on frozen questions
+
+The ten questions in `benchmarks/archive_v1.py` (SHA-256 `d8afffe3bd7dd9d95c3fdb316ebcd8687fe4b3c478b98cd884a2b50523098ef0`) were committed before the route was written and did not change. Both arms share one run and a total of six actions; a question counts as answered when the expected phrase stands in a captured document. One control has no answer, so nine is the maximum.
+
+| Live comparison | Answered without | Answered with | Note |
+|---|---:|---:|---|
+| [51425767175](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51425767175) | 2 | 4 | Both SecurityFocus records recovered; two listings lost to a bug in this code |
+| [51426469115](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51426469115) | 2 | 4 | Bug fixed; one SecurityFocus record and the petitions site recovered; four index requests unreachable |
+| [51427556866](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51427556866), first | 2 | 2 | Time limit raised from 8 to 22 seconds; four index requests still unreachable |
+| the same run, second | 2 | 2 | Same settings; three index requests unreachable |
+
+The longer time limit was not kept, because it showed no benefit. The original sites also answered differently between runs (`unreachable` or `blocked`). What this supports: the route can recover the right page, and it never answered the control for a page that was never published. What it does not support: that it does so dependably, or how often it would help on other questions. The author chose the pages and knew the archive existed, so this is a development set. Every recorded fallback report replayed equal. Reproduce with `python -m benchmarks.archive_compare new-directory`.
