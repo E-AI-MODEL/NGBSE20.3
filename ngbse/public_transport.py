@@ -18,7 +18,6 @@ from pathlib import Path
 MAX_BYTES = 6 * 1024 * 1024
 SOCKET_TIMEOUT = 8
 WALL_TIMEOUT = 25
-SLOW_HOSTS = {"web.archive.org": 22}      # the archive index often answers after more than eight seconds
 HOST = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+")
 PATH = re.compile(r"/[A-Za-z0-9._~/-]{0,2047}")
 CONTENT_TYPES = {"application/json", "application/geo+json", "application/vnd.api+json", "text/plain", "application/octet-stream"}
@@ -107,7 +106,7 @@ class PinnedHTTPS(http.client.HTTPSConnection):
         family, kind, proto, addr = public_address(self.host)
         raw = socket.socket(family, kind, proto)
         try:
-            raw.settimeout(self.timeout)
+            raw.settimeout(SOCKET_TIMEOUT)
             raw.connect(addr)
             self.sock = self._context.wrap_socket(raw, server_hostname=self.host)
         except BaseException:
@@ -121,7 +120,7 @@ def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES, with_
     try:
         context = ssl.create_default_context()
         context.minimum_version = ssl.TLSVersion.TLSv1_2
-        connection = PinnedHTTPS(endpoint.host, port=443, timeout=SLOW_HOSTS.get(endpoint.host, SOCKET_TIMEOUT), context=context)
+        connection = PinnedHTTPS(endpoint.host, port=443, timeout=SOCKET_TIMEOUT, context=context)
         target = endpoint.path + ("?" + urlencode(query_params) if query_params else "")
         connection.request("GET", target, headers={
             "User-Agent": "NGBSE-research/1 (https://eaimodel.nl/ngbse/)",
@@ -280,7 +279,7 @@ def api_once(spec):
     try:
         context = ssl.create_default_context()
         context.minimum_version = ssl.TLSVersion.TLSv1_2
-        connection = PinnedHTTPS(spec["host"], port=443, timeout=SLOW_HOSTS.get(spec["host"], SOCKET_TIMEOUT), context=context)
+        connection = PinnedHTTPS(spec["host"], port=443, timeout=SOCKET_TIMEOUT, context=context)
         params = [tuple(p) for p in spec.get("params", [])]
         target = spec["path"] + ("?" + urlencode(params) if params else "")
         accepted = set(spec.get("accept") or API_TYPES) & (API_TYPES | {"application/json"})

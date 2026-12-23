@@ -121,15 +121,6 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual({c["read"]["status"] for c in result["pages"][0]["contents"]}, {"unreachable"})
         self.assertEqual(result["passages"], {})
 
-    def test_only_the_archive_gets_more_time(self):
-        from ngbse import public_transport as T
-        for host, seconds in (("web.archive.org", 22), ("api.osv.dev", T.SOCKET_TIMEOUT)):
-            with patch.object(T, "PinnedHTTPS", side_effect=OSError) as connection:
-                T.api_once({"method": "GET", "host": host, "path": "/x"})
-                T.fetch_once(T.Endpoint(host, "/x"))
-            self.assertEqual([c.kwargs["timeout"] for c in connection.call_args_list], [seconds, seconds])
-            self.assertLess(seconds, T.WALL_TIMEOUT)
-
     def test_requests_are_spaced(self):
         with patch.object(archive, "_LAST", [archive.time.monotonic()]), patch.object(archive.time, "sleep") as sleep:
             archive.spaced(lambda: None)
