@@ -11,7 +11,7 @@ import subprocess
 import sys
 import threading
 import time
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin, urlsplit
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +23,8 @@ PATH = re.compile(r"/[A-Za-z0-9._~/-]{0,2047}")
 CONTENT_TYPES = {"application/json", "application/geo+json", "application/vnd.api+json", "text/plain", "application/octet-stream"}
 EXIT_CODES = {0: "observed", 10: "blocked", 11: "rate_limited", 12: "unreachable", 13: "error"}
 STATUS_CODES = {status: code for code, status in EXIT_CODES.items()}
+REDIRECTED = 14      # still "blocked": no redirect is followed, but the reason is known
+SIGN_IN = re.compile(r"(?:^|[^a-z])(?:log-?in|log-?on|sign-?in|sign-?on|auth|oauth2?|sso|saml|account|accounts|captcha|challenge)(?:[^a-z]|$)")
 
 
 @dataclass(frozen=True)
@@ -43,10 +45,40 @@ class Endpoint:
 
 
 @dataclass(frozen=True)
+class ArchiveCapture:
+    """One exact Wayback Machine capture. The host is fixed; the archived address is a plain path, never fetched itself."""
+    timestamp: str
+    original: str
+    host = "web.archive.org"
+
+    def __post_init__(self):
+        match = re.fullmatch(r"https?://([^/:]+)(?::(?:80|443))?(/.*)", self.original) if isinstance(self.original, str) else None
+        if not isinstance(self.timestamp, str) or not re.fullmatch(r"[0-9]{14}", self.timestamp) or match is None:
+            raise ValueError("Expected an exact capture of a static public address")
+        Endpoint(match[1].lower(), match[2])
+
+    @property
+    def path(self):
+        return f"/web/{self.timestamp}id_/{self.original}"
+
+    @property
+    def reference(self):
+        return "https://" + self.host + self.path
+
+    @classmethod
+    def parse(cls, reference):
+        match = re.fullmatch(r"https://web[.]archive[.]org/web/([0-9]{14})id_/(.+)", reference)
+        if match is None:
+            raise ValueError("Not an exact capture reference")
+        return cls(match[1], match[2])
+
+
+@dataclass(frozen=True)
 class Download:
     status: str
     body: bytes | None = None
     media_type: str | None = None
+    detail: str | None = None
 
 
 class Blocked(ValueError):
@@ -85,6 +117,23 @@ class PinnedHTTPS(http.client.HTTPSConnection):
             raise
 
 
+def page_key(value):
+    """Address without scheme, default port, www prefix and closing slash."""
+    p = urlsplit(value)
+    return (p.hostname or "").removeprefix("www."), p.path.rstrip("/"), p.query
+
+
+def sent_elsewhere(reference, location):
+    """True when a page now points to a different page. A sign-in page is a refusal; the same page elsewhere still exists."""
+    try:
+        target = urljoin(reference, location) if isinstance(location, str) and location else ""
+        parts = urlsplit(target)
+        return (parts.scheme in {"http", "https"} and bool(parts.hostname) and page_key(target) != page_key(reference)
+                and not SIGN_IN.search((parts.hostname + parts.path + "?" + parts.query).lower()))
+    except ValueError:
+        return False
+
+
 def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES, with_media=False):
     """One direct HTTPS GET, with no redirects, proxy or credentials."""
     connection = None
@@ -101,6 +150,9 @@ def fetch_once(endpoint, *, query_params=(), accepted_types=CONTENT_TYPES, with_
         status = response.status
         if status == 429:
             return Download("rate_limited")
+        if status in {301, 302, 303, 307, 308} and sent_elsewhere(
+                "https://" + endpoint.host + endpoint.path, response.getheader("Location")):
+            return Download("blocked", detail="redirected")
         if status in {401, 403} or 300 <= status < 400:
             return Download("blocked")
         if status in {404, 408, 410} or 500 <= status < 600:
@@ -145,6 +197,8 @@ def _worker(args, *, with_media=False):
                                 stderr=subprocess.DEVNULL, timeout=WALL_TIMEOUT, check=False, env=env)
     except (subprocess.TimeoutExpired, OSError):
         return Download("unreachable")
+    if result.returncode == REDIRECTED:
+        return Download("blocked", detail="redirected")
     status = EXIT_CODES.get(result.returncode, "error")
     if status != "observed":
         return Download(status)
@@ -181,6 +235,12 @@ def download_open_document(endpoint):
     if not isinstance(endpoint, Endpoint):
         return Download("blocked")
     return _worker(["--open-document", endpoint.host, endpoint.path], with_media=True)
+
+
+def download_archive_capture(capture, format):
+    if not isinstance(capture, ArchiveCapture) or format not in DOCUMENT_TYPES:
+        return Download("blocked")
+    return _worker(["--archive-capture", capture.timestamp, capture.original, format])
 
 
 def download_document(endpoint, format):
@@ -424,6 +484,9 @@ if __name__ == "__main__":
         elif len(sys.argv) == 5 and sys.argv[1] == "--document":
             result = (fetch_once(Endpoint(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
                       if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
+        elif len(sys.argv) == 5 and sys.argv[1] == "--archive-capture":
+            result = (fetch_once(ArchiveCapture(sys.argv[2], sys.argv[3]), accepted_types=DOCUMENT_TYPES[sys.argv[4]])
+                      if sys.argv[4] in DOCUMENT_TYPES else Download("blocked"))
         elif len(sys.argv) == 3:
             result = fetch_once(Endpoint(sys.argv[1], sys.argv[2]))
         else:
@@ -434,4 +497,4 @@ if __name__ == "__main__":
         if result.media_type is not None:
             sys.stdout.buffer.write(result.media_type.encode("ascii") + b"\n")
         sys.stdout.buffer.write(result.body)
-    sys.exit(STATUS_CODES[result.status])
+    sys.exit(REDIRECTED if result.detail == "redirected" else STATUS_CODES[result.status])

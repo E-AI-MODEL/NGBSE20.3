@@ -114,7 +114,8 @@ def finish(ledger, aid, result, *, version_at=None):
             except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):
                 reason = "text_extraction_failed"
         elif result.status in DOC_FAILURES:
-            status, reason = result.status, "retrieval_" + result.status
+            status = result.status
+            reason = "retrieval_" + ("redirected" if status == "blocked" and result.detail == "redirected" else status)
     entries.append((aid + ":finish", "document_attempt_finished",
                     {"attempt_id": aid, "status": status, "reason": reason}))
     ledger.append_many(entries, expected_head=snap["head"])

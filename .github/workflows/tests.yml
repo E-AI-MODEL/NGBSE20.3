@@ -466,3 +466,18 @@ jobs:
           python-version: '3.12'
       - run: python -m ngbse.osint_smoke osint-metadata-journals
       - run: python experiments/sil-reproduction/sil_csaf_smoke.py osint-sil-metadata-journals
+  archive-comparison:
+    # Live requests to a public web archive that is often busy: only by hand.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m benchmarks.archive_compare archive-journals
