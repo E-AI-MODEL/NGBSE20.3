@@ -33,7 +33,7 @@ def source_inventory():
                    "data": ["PMID"], "lineage": "NLM index and publisher-supplied bibliographic metadata",
                    "limitations": "Search returns IDs only. Indexing and publication dates are not archival versions.",
                    "status": "search_live_observed", "validation_run": "51404586939",
-                   "document_capture": "not_confirmed_in_validation_run"},
+                   "document_capture": "citation and abstract through NCBI EFetch; the record page answers programs with a bot check"},
         "crossref": {"name": "Crossref", "category": "scholarly metadata",
                      "endpoint": "https://api.crossref.org/works",
                      "primary_url": "https://www.crossref.org/",

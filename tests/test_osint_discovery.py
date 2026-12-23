@@ -34,6 +34,20 @@ class OSINTDiscoveryTests(unittest.TestCase):
         self.assertTrue(all(not row["automatic_activation"] for row in inventory))
         self.assertTrue(all(row["evidence_status"] == "unverified" for row in inventory))
 
+    def test_pubmed_record_is_read_through_the_interface_for_programs(self):
+        from ngbse.public_transport import Endpoint, download_open_document
+        page = Endpoint("pubmed.ncbi.nlm.nih.gov", "/123/")
+        for body, status in ((b"1. J. 2011.\n\nTitle.\n\nPMID: 123 [Indexed]", "observed"), (b"PMID: 1234", "error"), (b"other", "error")):
+            with patch("ngbse.public_transport.api_request", return_value=ApiReply("observed", body, "text/plain")) as call:
+                self.assertEqual(download_open_document(page).status, status)
+            self.assertEqual(call.call_args.args[1:], ("eutils.ncbi.nlm.nih.gov", "/entrez/eutils/efetch.fcgi"))
+            self.assertIn(("id", "123"), call.call_args.kwargs["params"])
+        with patch("ngbse.public_transport.api_request", return_value=ApiReply("rate_limited")):
+            self.assertEqual(download_open_document(page).status, "rate_limited")
+        with patch("ngbse.public_transport._worker") as worker:
+            download_open_document(Endpoint("pubmed.ncbi.nlm.nih.gov", "/about/"))
+        worker.assert_called_once()
+
     def test_public_routes_are_bounded_and_keyless(self):
         with patch("ngbse.public_transport.api_request", return_value=ApiReply("rate_limited")) as call:
             self.assertEqual(download_pubmed("urban heat", 2).status, "rate_limited")

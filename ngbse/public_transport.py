@@ -234,6 +234,9 @@ def download_open_document(endpoint):
     """One bounded public GET, identifying the actual response MIME."""
     if not isinstance(endpoint, Endpoint):
         return Download("blocked")
+    record = re.fullmatch(r"/([1-9][0-9]{0,11})/", endpoint.path) if endpoint.host == "pubmed.ncbi.nlm.nih.gov" else None
+    if record is not None:
+        return download_pubmed_record(record[1])
     return _worker(["--open-document", endpoint.host, endpoint.path], with_media=True)
 
 
@@ -423,13 +426,13 @@ _DISCOVERY_LOCK = threading.Lock()
 _DISCOVERY_LAST = {}
 
 
-def _keyless_metadata(provider, interval, host, path, params):
+def _keyless_metadata(provider, interval, host, path, params, accept=frozenset({"application/json"})):
     with _DISCOVERY_LOCK:
         elapsed = time.monotonic() - _DISCOVERY_LAST.get(provider, -1e9)
         if elapsed < interval:
             time.sleep(interval - elapsed)
         _DISCOVERY_LAST[provider] = time.monotonic()
-        result = api_request("GET", host, path, params=params, accept={"application/json"})
+        result = api_request("GET", host, path, params=params, accept=accept)
     return Download(result.status, result.body, result.media_type)
 
 
@@ -440,6 +443,19 @@ def download_pubmed(query, limit):
     return _keyless_metadata("pubmed", 0.35, "eutils.ncbi.nlm.nih.gov", "/entrez/eutils/esearch.fcgi",
                             (("db", "pubmed"), ("term", query), ("retmode", "json"), ("retmax", limit),
                              ("retstart", 0), ("sort", "relevance")))
+
+
+def download_pubmed_record(pmid):
+    """The citation and abstract of one PubMed record, through NCBI's interface for programs.
+
+    The record page itself answers programs with a bot check, which is left alone. The reply must name the record.
+    """
+    reply = _keyless_metadata("pubmed", 0.35, "eutils.ncbi.nlm.nih.gov", "/entrez/eutils/efetch.fcgi",
+                              (("db", "pubmed"), ("id", pmid), ("rettype", "abstract"), ("retmode", "text")),
+                              accept={"text/plain"})
+    if reply.status == "observed" and not re.search(rb"(?m)^PMID: " + pmid.encode() + rb"\b", reply.body):
+        return Download("error")
+    return reply
 
 
 def download_crossref(query, limit):
