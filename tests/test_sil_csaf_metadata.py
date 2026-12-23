@@ -103,9 +103,45 @@ class CSAFMetadataTests(unittest.TestCase):
                 self.assertEqual(status, "observed")
                 self.assertEqual(reps[0].identifier, "pypi:requests@2.32.5")
                 self.assertIsNone(reps[0].origin)
-            self.assertEqual(len(pipe.ledger.read()["state"]["observations"]), 8)
+            self.assertEqual(len(pipe.ledger.read()["state"]["observations"]), 0)
+            docs = pipe.ledger.read()["state"]["documents"]
+            self.assertEqual(len(docs), 2)
+            self.assertTrue(all(d["version_at"] is None for d in docs.values()))
+            rows = pipe.release_metadata_evidence()
+            self.assertEqual(len(rows), 8)
+            self.assertTrue(all(r["version_at"] is None and r["document"] in docs for r in rows))
+            self.assertTrue(all(docs[r["document"]]["raw_sha256"] in r["locator"] for r in rows))
+            self.assertEqual(rows, pipe.release_metadata_evidence())
             self.assertEqual(pipe.fetcher.requests, 2)
         self.assertIsNone(S.release_target("pypi-release", "requests@../latest"))
+
+    def test_same_release_event_two_distinct_captures_not_version_dates(self):
+        target = "requests@2.32.5"
+        cfg = P.load_config(DIR / "sil-config.json")
+        cfg["public_release_cases"] = [{"route": "pypi-release", "target": target}]
+        with tempfile.TemporaryDirectory() as tmp:
+            results = []
+            for n in (1, 2):
+                payload = {"info": {"name": "requests", "version": "2.32.5"},
+                           "urls": [{"upload_time_iso_8601": "2025-08-18T00:00:00Z"}] * n}
+                raw = json.dumps(payload).encode()
+                pipe = P.Pipeline(cfg, Path(tmp) / str(n), transport=lambda *a, **k: ApiReply("observed", raw, "application/json"))
+                status, reps = pipe.lookup("pypi-release", target)
+                self.assertEqual(status, "observed")
+                self.assertIsNone(reps[0].version_at)
+                self.assertEqual(reps[0].event_at, "2025-08-18T00:00:00+00:00")
+                rows = pipe.release_metadata_evidence()
+                results.append(rows)
+                self.assertEqual(next(r["value"] for r in rows if r["field"] == "release_file_count"), str(n))
+                digest = S.sha(raw)
+                self.assertTrue(all(digest in r["locator"] and r["version_at"] is None for r in rows))
+                # Tampering with bytes breaks the derived projection, not the
+                # native journal's previously recorded document identity.
+                (pipe.fetcher.dir / (digest + ".bin")).write_bytes(b"{}")
+                self.assertEqual(pipe.release_metadata_evidence(), [])
+                self.assertTrue(any(x["kind"] == "release_capture_hash_mismatch" for x in pipe.negatives))
+            self.assertNotEqual(results[0][0]["locator"], results[1][0]["locator"])
+            self.assertEqual(results[0][0]["event_at"], results[1][0]["event_at"])
 
     def test_vex_metadata_distinct_publisher_scope(self):
         cve = "CVE-2023-20593"

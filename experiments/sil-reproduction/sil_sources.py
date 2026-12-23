@@ -534,7 +534,7 @@ def release_publication(cap, route, target):
                         "release_index_published_at": "/publishedAt"}
         return [Representation(f"pypi:{package}@{version}", None, route, f"https://{host}{path}",
                                "PyPI" if route == "pypi-release" else "deps.dev",
-                               event, fields, cap.sha256, cap.url, published_at=event, event_at=event,
+                               None, fields, cap.sha256, cap.url, published_at=event, event_at=event,
                                meta={"field_pointers": pointers})]
     except (ValueError, KeyError, TypeError, AttributeError, UnicodeError):
         return []

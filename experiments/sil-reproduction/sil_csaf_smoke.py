@@ -6,6 +6,7 @@ from pathlib import Path
 
 import sil_pipeline as P
 import sil_sources as S
+from ngbse.ledger import Ledger
 
 # Both are predeclared historical published documents, not discoveries.
 CASES = (
@@ -38,11 +39,13 @@ def compare(directory):
         status, records = result if result else ("not_attempted", [])
         completed.append({"route": case["route"], "reference": case["target"], "status": status,
                           "records": [{"identifier": r.identifier, "url": r.url,
-                                       "published_at": r.published_at, "capture_sha256": r.capture_sha256}
+                                       "published_at": r.published_at, "version_at": r.version_at, "capture_sha256": r.capture_sha256}
                                       for r in records]})
     pipe.stop_reason = "explicit_cases_complete"
     final = pipe.finalize()
-    state = pipe.ledger.read()
+    replay = Ledger(pipe.ledger.path)
+    state = replay.read()
+    replay_rows, replay_failures = P.replay_release_metadata(replay, pipe.fetcher.dir, cfg["public_release_cases"])
     observations = state["state"]["observations"]
     comparisons = []
     for i, j in ((0, 1), (2, 3), (4, 5)):
@@ -60,11 +63,14 @@ def compare(directory):
     # No vulnerability descriptions, affected products, exploit details or raw bodies.
     return {"runs": completed, "comparisons": comparisons, "requests": pipe.fetcher.requests,
             "ledger_head": state["head"],
-            "replay_equal": state["head"] == final["ledger"]["head_after_stop"],
+            "ledger_head_equal": state["head"] == final["ledger"]["head_after_stop"],
+            "release_projection_equal": not replay_failures and replay_rows == final["release_metadata_evidence"],
             "reported_new_metadata_observations": len(final["source_metadata_observations"]),
+            "reported_release_fields": len(final["release_metadata_evidence"]),
             "coverage": [
                 {"field": o["field"], "value": o["value"], "locator": o["locator"]}
                 for o in observations.values() if o["field"].startswith(("csaf_", "release_"))],
+            "release_metadata_evidence": final["release_metadata_evidence"],
             "scope": "Two declared advisory records and one exact published package version; publication dates are not delivery or propagation proof."}
 
 
