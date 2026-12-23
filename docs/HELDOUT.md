@@ -1,6 +1,6 @@
 # Held-out comparison on questions nobody here picked
 
-Status: rules fixed before the first run.
+Status: rules fixed before the first run; engine frozen after three practice runs.
 
 ## Question
 
@@ -23,3 +23,15 @@ Of each set, 10 questions are for practice and 20 for the test. The engine may b
 - An answer string can occur in a page by chance, above all a short one. This affects both arms.
 - The expansion is called **better** only if `read` rises over all 40 test questions together and neither set loses two or more on balance. Otherwise it is not.
 - Forty questions support no claim about other fields, and no significance test is made.
+
+## Practice runs
+
+Read, out of 10 questions per set (old pair of indexes, then all four). Articles found by the new arm in brackets.
+
+| Run | Medical | General | Change made before this run |
+|---|---:|---:|---|
+| [51434012986](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51434012986) | 0 → 4 (10) | 7 → 7 | none |
+| [51435877004](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51435877004) | 0 → 9 (10) | 7 → 5 | PubMed records read through NCBI's interface for programs; the record page answered every program with a bot check |
+| [51437099475](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51437099475) | 0 → 8 (9) | 8 → 8 | at most half of a round goes to searches once there is a lead; four searches had left two actions for reading |
+
+DataCite was often `unreachable` in these runs: a probe showed long questions taking more than the eight-second limit. Both arms share this and it was not changed.

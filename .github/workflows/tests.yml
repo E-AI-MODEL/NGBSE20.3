@@ -495,4 +495,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m benchmarks.heldout practice heldout-journals
+      - run: python -m benchmarks.heldout test heldout-journals
