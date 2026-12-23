@@ -467,8 +467,8 @@ jobs:
       - run: python -m ngbse.osint_smoke osint-metadata-journals
       - run: python experiments/sil-reproduction/sil_csaf_smoke.py osint-sil-metadata-journals
   archive-comparison:
-    # Live requests to two public web archives; only on a pull request from this branch.
-    if: github.event_name == 'pull_request' && github.head_ref == 'development/archive-fallback'
+    # Live requests to a public web archive that is often busy: only by hand.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
