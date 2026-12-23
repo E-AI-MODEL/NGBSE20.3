@@ -65,7 +65,7 @@ The change **helps** only if, after against before, a smaller share of the seeds
 | Of those, cited in a new finding | 0 | 0 |
 | Of those, cited in a finding reported before | 0 | 2 |
 
-- Before, 11 of the 14 searches were bare record numbers for version conflicts. After, 4 of the 8 asked why the affected versions of a record had changed and reached all but one of the 15 pages; the other 4 asked about a relation.
+- Before, 11 of the 14 searches were bare record numbers for version conflicts. After, 4 of the 8 asked why the affected versions of a record had changed and reached nearly all of the 15 pages; the other 4 asked for evidence on a claim, and one of those reached a page.
 - **Seeds about a version conflict went silent.** None of the 28 put a question. Their questions are lookups that the run had already made, and the field in conflict (`nvd_change` at one moment) has no word to search with. Several NVD changes at one moment may also not be a conflict at all. This is open.
 - No page led to a new finding in either run, but neither did the pages of any other search, so this says nothing about seeds.
 - One comparison, ten minutes after planting. Expiry over real days is still untested, and nobody judged relevance.
