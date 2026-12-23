@@ -98,6 +98,14 @@ class ArchiveTests(unittest.TestCase):
                 ArchiveCapture(stamp, url)
         self.assertEqual(download_archive_capture("https://web.archive.org/x", "html").status, "blocked")
 
+    def test_one_unusable_row_does_not_discard_the_listing(self):
+        site = "https://www.example.org/"
+        mixed = rows(("20190101000000", "http://www.example.org", "text/html", OLD),
+                     ("20200101000000", site, "text/html", NEW))
+        result = archive.index(site, 5, transport=lambda _: mixed)
+        self.assertEqual((result.status, len(result.hits)), ("observed", 1))
+        self.assertIn(NEW, result.hits[0]["title"])
+
     def test_more_contents_than_fit_is_partial(self):
         many = rows(*[(f"20{i:02d}0101000000", PAGE, "text/html", chr(65 + i) * 32) for i in range(12)])
         result = archive.index(PAGE, 10, transport=lambda _: many)

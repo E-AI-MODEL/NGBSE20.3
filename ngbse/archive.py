@@ -75,7 +75,10 @@ def index(url, limit, *, transport=download_index):
         found = {}
         for stamp, original, media, digest in rows[1:]:
             if media in TYPES and same_page(url, original):
-                capture = ArchiveCapture(stamp, original)
+                try:
+                    capture = ArchiveCapture(stamp, original)
+                except ValueError:
+                    continue         # one row without a plain address does not discard the listing
                 found.setdefault((digest, media), []).append((stamp, capture.reference))
         versions = [(sorted(copies), digest, media) for (digest, media), copies in found.items()]
         versions.sort(key=lambda v: v[0][-1], reverse=True)
