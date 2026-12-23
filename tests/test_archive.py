@@ -29,12 +29,12 @@ class ArchiveTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
 
-    def run_with(self, status, actions=5):
+    def run_with(self, status, actions=5, detail=None):
         ledger = Ledger.create(self.dir / "run.sqlite")
         execute(ledger, "annual water report", scope="test", policy=Policy(max_actions=actions, max_rounds=1), open_discovery=True,
                 providers={"fixed": lambda q, n: SearchResult("observed", [{"url": PAGE, "title": "Report"}])},
                 open_transport=lambda e: Download(status, b"live water text" if status == "observed" else None,
-                                                  "text/plain" if status == "observed" else None))
+                                                  "text/plain" if status == "observed" else None, detail))
         return ledger
 
     def recover(self, ledger, listed=LISTED, body=b"<p>annual water report</p>", **kw):
@@ -79,6 +79,37 @@ class ArchiveTests(unittest.TestCase):
         (self.dir / "run.sqlite").unlink()
         result = self.recover(self.run_with("unreachable", actions=4))
         self.assertEqual((result["actions"], len(self.read)), (2, 1))
+
+    def test_a_redirect_to_another_page_is_known_and_a_refusal_stays_a_refusal(self):
+        from ngbse import public_transport as T
+        cases = {"https://other.example/": True, "/": True, "http://example.org/new-report": True,
+                 "http://example.org/report/": False, "https://www.example.org:443/report": False,
+                 "https://example.org/login?next=/report": False, "https://accounts.example.org/x": False,
+                 "https://example.org/oauth2/authorize": False, "https://example.org/authors": True,
+                 "javascript:alert(1)": False, "https://[bad": False, "": False, None: False}
+        for location, elsewhere in cases.items():
+            for status in (301, 302, 303, 307, 308, 403, 304):
+                with self.subTest(location=location, status=status), patch.object(T, "PinnedHTTPS") as connection:
+                    response = connection.return_value.getresponse.return_value
+                    response.status, response.getheader = status, lambda name, _=location: _
+                    result = T.fetch_once(T.Endpoint("www.example.org", "/report"))
+                    known = elsewhere and status not in (403, 304)
+                    self.assertEqual((result.status, result.detail), ("blocked", "redirected" if known else None))
+
+    def test_the_worker_keeps_the_redirect_reason(self):
+        from ngbse import public_transport as T
+        for code, detail in ((T.REDIRECTED, "redirected"), (T.STATUS_CODES["blocked"], None)):
+            with patch.object(T.subprocess, "run") as run:
+                run.return_value.returncode = code
+                result = T.download_open_document(T.Endpoint("www.example.org", "/report"))
+            self.assertEqual((result.status, result.detail), ("blocked", detail))
+
+    def test_redirected_page_is_read_from_the_archive(self):
+        ledger = self.run_with("blocked", detail="redirected")
+        attempt, = ledger.read()["state"]["attempts"].values()
+        self.assertEqual((attempt["status"], attempt["reason"]), ("blocked", "retrieval_redirected"))
+        self.assertEqual(self.recover(ledger)["status"], "finished")
+        self.assertEqual(len(self.read), 2)
 
     def test_empty_failed_and_unexpected_listings_stay_distinct(self):
         cases = {"no_result": ApiReply("observed", b"[]", "application/json"), "rate_limited": ApiReply("rate_limited"),

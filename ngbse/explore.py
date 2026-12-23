@@ -68,7 +68,7 @@ def main():
     run.add_argument("--ballm-jobs", type=int, default=1)
     run.add_argument("--ballm-tokens", type=int, default=1024)
     run.add_argument("--archive-fallback", action="store_true",
-                     help="Afterwards, spend the remaining actions on archived copies of pages that were unreachable; "
+                     help="Afterwards, spend the remaining actions on archived copies of pages that were unreachable or redirect elsewhere; "
                           "sends those addresses to web.archive.org and writes JOURNAL.archive")
     run.add_argument("--rounds", type=int, default=None)
     run.add_argument("--actions", type=int, default=6)

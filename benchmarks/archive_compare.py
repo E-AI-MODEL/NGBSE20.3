@@ -33,7 +33,7 @@ def compare(directory):
                 providers={"fixed-address": lambda q, n, c=case: SearchResult("observed", [{"url": c["url"], "title": c["id"]}])},
                 policy=Policy(max_actions=ACTIONS, max_rounds=1))
         s = ledger.read()["state"]
-        row = {"id": case["id"], "kind": case["kind"], "live": [a["status"] for a in s["attempts"].values()],
+        row = {"id": case["id"], "kind": case["kind"], "live": [a.get("reason") for a in s["attempts"].values()],
                "without": holds(ledger, case["expect"]), "actions_without": len(s["attempts"]) + len(s["discovery_searches"])}
         begun, path = time.monotonic(), directory / (case["id"] + ".archive.sqlite")
         result = archive.recover(ledger, path)

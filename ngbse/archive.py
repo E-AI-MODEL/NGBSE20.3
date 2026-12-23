@@ -21,11 +21,12 @@ from .discovery import SearchResult
 from .gaps import harvest
 from .ledger import Ledger
 from .open_contract import endpoint_for
-from .public_transport import ArchiveCapture, api_request, download_archive_capture
+from .public_transport import ArchiveCapture, api_request, download_archive_capture, page_key
 
 PROVIDER = "wayback-index"
 ROWS = 500               # newest index rows read in one request
 VERSIONS = 10            # distinct contents kept from those rows
+GONE = {"retrieval_unreachable", "retrieval_redirected"}
 COPIES = 2               # copies read per page at most
 SPACING = 3.0            # seconds between requests to the archive in this process; no retries
 TYPES = {"text/html": "html", "application/xhtml+xml": "html", "text/plain": "text"}
@@ -46,11 +47,8 @@ def spaced(call, *args, **kwargs):
 
 def same_page(url, original):
     """The index may list http, a default port or the www variant of the address that was asked for."""
-    def key(value):
-        p = urlsplit(value)
-        return (p.hostname or "").removeprefix("www."), p.path.rstrip("/")
     try:
-        return not urlsplit(original).query and key(url) == key(original)
+        return page_key(url) == page_key(original)
     except ValueError:
         return False
 
@@ -92,13 +90,13 @@ def index(url, limit, *, transport=download_index):
 
 
 def unread(state):
-    """Pages whose only outcome was 'unreachable'. A refusal, a redirect or a rate limit is left alone."""
+    """Pages that were unreachable or now send readers to a different page. A refusal or a rate limit is left alone."""
     read = {d["source_id"] for d in state["documents"].values()}
     tried = {}
     for a in state["attempts"].values():
         if "document_format" in a and a["source_id"] not in read:
-            tried.setdefault(a["source_id"], set()).add(a["status"])
-    urls = [state["sources"][sid]["reference"] for sid, statuses in tried.items() if statuses == {"unreachable"}]
+            tried.setdefault(a["source_id"], set()).add(a["reason"])
+    urls = [state["sources"][sid]["reference"] for sid, reasons in tried.items() if reasons <= GONE]
     return [u for u in urls if endpoint_for(u) is not None and urlsplit(u).hostname != "web.archive.org"]
 
 
