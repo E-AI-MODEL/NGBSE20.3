@@ -4,7 +4,12 @@
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
   "run_number": 0,
-  "active_run": null,
+  "active_run": {
+    "lease_id": "run1-manual-20261224T094620Z",
+    "parent_commit": "14a75ef12897473b97ceb8c01cd08b877d27ca0a",
+    "started_at": "2026-12-24T09:46:47.160Z",
+    "number": 1
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
