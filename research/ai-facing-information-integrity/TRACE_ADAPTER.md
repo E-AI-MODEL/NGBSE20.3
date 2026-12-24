@@ -1,0 +1,9 @@
+# Controlled trace adapter
+
+The offline adapter ingests explicit authorized instrumentation events, not arbitrary developer logs, web text, or hidden reasoning. Use fixture mode for synthetic records. No model or network call is made.
+
+From the research checkout: `python -m unittest discover -s tests -p test_ai_integrity_trace.py`.
+
+Call `trace_adapter.ingest([(capture_bytes, expected_sha256), ...], journal_path, run_id=..., fields=["predeclared_fact", "predeclared_qualifier"], mode="fixture" or "authorized", expected_stages=[...])`. Each captured UTF-8 JSON object has run_id, event_id, parent_event_id, stage, event_at, captured_at, status, coverage and facts. Supply event records in parent-before-child order, with exactly one origin root, timezone-aware timestamps, and expected digest from the capture manifest. Facts must be a predeclared projection of safe short strings; explicit null requires a complete projection, whereas a missing key remains unmeasured. Use a new journal; raw captures stay with the caller in governed storage, not in this repository. A status of not_recorded requires a manifest declaration of complete relevant coverage; use not_observable or unknown otherwise. This adapter cannot independently establish whether the recorded coverage declaration is true.
+
+The NGBSE ledger records the observed capture metadata and hashes of the controlled projection values, never the truth of a model claim. In the report, a difference is a measured representation difference between two explicitly observed parent/child projections. It neither claims semantic loss nor establishes causal impact, authentication or completeness. Missing stages are explicitly listed, not converted into phantom events. The adapter does not provide production provider telemetry or prove hidden model decisions. Independently validate experimental instrumentation and retain the original authorized capture bytes before making research findings.

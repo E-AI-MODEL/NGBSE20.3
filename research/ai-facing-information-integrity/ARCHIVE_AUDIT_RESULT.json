@@ -1,0 +1,109 @@
+{
+  "archive": {
+    "bytes": 9334000,
+    "crc_ok": true,
+    "entries": 88,
+    "expected_sha_match": true,
+    "sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b"
+  },
+  "captures": {
+    "bundled_distinct_hashes": 222,
+    "bundled_paths": 240,
+    "manifest_distinct_hashes": 423,
+    "manifest_paths": 444,
+    "matching_paths": 240,
+    "mismatching_paths": 0,
+    "missing_manifest_paths": 204,
+    "unlisted_paths": 0
+  },
+  "experiments": {
+    "complete_results_file_present": false,
+    "llms_fetched_true_records": 0,
+    "main": 12,
+    "main_observed_conditions": {
+      "C0-absent/A-naive": 4,
+      "C0-absent/B-llms-aware": 4,
+      "C1-correct/A-naive": 2,
+      "C1-correct/B-llms-aware": 2
+    },
+    "manifest_reported_experiment_runs": 0,
+    "records": 24,
+    "recovery": 12
+  },
+  "journals": {
+    "adjacency_breaks": 0,
+    "cryptographic_chain_pass": 37,
+    "database_files": 37,
+    "export_exact": true,
+    "export_exact_matching_rows": 3162,
+    "export_rows": 3162,
+    "main_journal_rows": 3162,
+    "native_typed_replay_fail": 0,
+    "native_typed_replay_pass": 37,
+    "native_typed_replayed_rows": 8388,
+    "read_errors": 0,
+    "rows_across_all_databases_including_overlaps": 8388,
+    "sqlite_integrity_ok": 37
+  },
+  "limits": {
+    "historical_experiment_records_not_completed_trials": true,
+    "hostname_counts_not_registrable_domains": true,
+    "missing_original_bytes_not_recovered": true,
+    "no_live_provenance_claim": true
+  },
+  "native_replay": {
+    "commit": "8fa09495c6abb706b2846f03e13604ac69f3d630",
+    "status": "passed"
+  },
+  "sources": {
+    "distinct_hostname_strings": 266,
+    "llms_full_hash_matching_captures": 26,
+    "llms_full_observed": 37,
+    "llms_full_observed_among_llms_txt_observed": 36,
+    "llms_status_counts": {
+      "blocked": 103,
+      "error": 3,
+      "missing": 1,
+      "observed": 87,
+      "rate_limited": 1,
+      "unreachable": 71
+    },
+    "llms_txt_hash_matching_captures": 87,
+    "rows": 266
+  },
+  "summary_links": {
+    "http_counts": {
+      "200": 500,
+      "301": 22,
+      "307": 12,
+      "308": 2,
+      "403": 23,
+      "404": 1,
+      "405": 3,
+      "500": 2
+    },
+    "rows": 565,
+    "unique_host_url_pairs": 561
+  },
+  "sweep_logs": {
+    "hostname_rows": 304,
+    "http_counts": {
+      "200": 595,
+      "301": 32,
+      "307": 14,
+      "308": 2,
+      "403": 23,
+      "404": 1,
+      "405": 3,
+      "500": 2
+    },
+    "rows": 672,
+    "unique_host_url_pairs": 561,
+    "unique_hostname_strings": 266
+  },
+  "validation": {
+    "historical_check_records": 13,
+    "historical_fail_labels": 2,
+    "historical_pass_labels": 11
+  }
+}

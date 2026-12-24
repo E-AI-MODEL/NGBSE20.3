@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "original_archive": {
+    "name": "ngbse20.3-llmsweb-research-full.zip",
+    "sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+    "bytes": 9334000,
+    "format": "zip",
+    "location": "restricted owner Library; not public Git",
+    "crc_entries_checked": 88,
+    "historical_archive": true,
+    "capture_manifest_paths": 444,
+    "verified_present_files": 240,
+    "manifest_only": 204
+  },
+  "new_observation_datasets": []
+}

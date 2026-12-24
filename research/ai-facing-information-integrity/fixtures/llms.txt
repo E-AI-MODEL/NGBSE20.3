@@ -1,0 +1,2 @@
+# Fixture only
+A pass is valid on weekdays except holidays.

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "phase": "foundation_and_repair",
+  "protocol_version": "1.0.0",
+  "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
+  "run_number": 0,
+  "active_run": null,
+  "broad": {
+    "target_unique_domains": 100000,
+    "new_unique_domains_processed": 0,
+    "attempted": 0,
+    "observed": 0
+  },
+  "targeted": {
+    "new_domains_processed": 0,
+    "new_usable_representations": 0
+  },
+  "confirmed_findings": 0,
+  "research_candidates": 3,
+  "controlled_model_runs": 0,
+  "trace_experiments": 0,
+  "longitudinal": {
+    "status": "not_started",
+    "days_completed": 0
+  },
+  "gate": {
+    "broad_collection": false,
+    "reasons": [
+      "material historical audit flaws",
+      "frame/rights not verified",
+      "safe acquisition not verified",
+      "durable storage and replay not validated"
+    ]
+  },
+  "completed": [
+    "integrated_plan",
+    "archive_located",
+    "initial_archive_audit",
+    "sil_transfer",
+    "agent_tracing_transfer",
+    "initial_literature",
+    "offline_fixture_pipeline",
+    "offline_trace_adapter",
+    "fixture_cli_check",
+    "sampling_protocol_draft",
+    "native_archive_replay",
+    "branch_run_lease_unit_tests",
+    "combined_local_test_suite"
+  ],
+  "scheduled": {
+    "enabled": true,
+    "next_local": "2026-12-24T11:00:00+01:00",
+    "observed_wake": false
+  },
+  "last_updated_at": "2026-12-24T09:13:40.185198+00:00",
+  "fixture_only": {
+    "hostnames": 3,
+    "focused_tests_passed": 26,
+    "parquet_rows": 3,
+    "model_calls": 0,
+    "counts_as_field_domains": false,
+    "private_archive_audit_passed": 6
+  },
+  "validation": {
+    "combined_total": 410,
+    "combined_passed": 408,
+    "combined_skipped": 2,
+    "native_archive_journals_verified": 37,
+    "private_archive_test_passed": 6
+  }
+}

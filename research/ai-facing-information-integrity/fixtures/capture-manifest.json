@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "mode": "fixture",
+  "authorization_ref": "synthetic repository test fixture; no website acquired",
+  "terms_reviewed": true,
+  "audit_repaired": false,
+  "selection_ref": "explicit synthetic hostnames",
+  "entries": [
+    {
+      "domain": "alpha.example",
+      "sample": "broad",
+      "url": "https://alpha.example/llms.txt",
+      "retrieved_at": "2026-12-24T00:00:00Z",
+      "representation": "llms_txt",
+      "status": "observed",
+      "sha256": "2dec6ec4f3736b854821101e0e950396dba530f76214e1b6df6d59a06d86612a",
+      "path": "llms.txt",
+      "version_at": null
+    },
+    {
+      "domain": "ALPHA.EXAMPLE.",
+      "sample": "targeted",
+      "url": "https://alpha.example/llms.txt",
+      "retrieved_at": "2026-12-24T00:00:00Z",
+      "representation": "llms_txt",
+      "status": "observed",
+      "sha256": "2dec6ec4f3736b854821101e0e950396dba530f76214e1b6df6d59a06d86612a",
+      "path": "llms.txt",
+      "version_at": null
+    },
+    {
+      "domain": "beta.example",
+      "sample": "broad",
+      "url": "https://beta.example/llms.txt",
+      "retrieved_at": "2026-12-24T00:00:00Z",
+      "representation": "llms_txt",
+      "status": "no_result",
+      "sha256": null,
+      "path": null,
+      "version_at": null
+    },
+    {
+      "domain": "gamma.example",
+      "sample": "broad",
+      "url": "https://gamma.example/llms.txt",
+      "retrieved_at": "2026-12-24T00:00:00Z",
+      "representation": "llms_txt",
+      "status": "blocked",
+      "sha256": null,
+      "path": null,
+      "version_at": null
+    }
+  ]
+}

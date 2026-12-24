@@ -1,0 +1,57 @@
+"""Pure checked state transitions for a branch-scoped run lease.
+
+The caller must commit the returned state using a non-force, expected-head
+Git ref update. A local state transformation alone does not acquire a lease.
+Stale runs are not silently expired: reconcile the actual owner before release.
+"""
+from __future__ import annotations
+from copy import deepcopy
+from datetime import datetime
+import re
+
+SHA = re.compile(r"[a-f0-9]{40}\Z")
+
+def _utc(value):
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.utcoffset() is None or dt.utcoffset().total_seconds() != 0:
+        raise ValueError("UTC timestamp required")
+    return dt
+
+def acquire(state, *, lease_id, parent_commit, started_at):
+    if state.get("active_run") is not None:
+        raise RuntimeError("Run lease already held; reconcile, do not overlap")
+    if not SHA.fullmatch(parent_commit) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", lease_id):
+        raise ValueError("Invalid run lease identity")
+    _utc(started_at)
+    out = deepcopy(state)
+    out["active_run"] = {"lease_id":lease_id, "parent_commit":parent_commit,
+        "started_at":started_at, "number":state["run_number"]+1}
+    return out
+
+def finish(state, *, lease_id, ended_at, counters, validation):
+    active=state.get("active_run")
+    if not active or active["lease_id"] != lease_id:
+        raise RuntimeError("Unknown or wrong run lease")
+    if _utc(ended_at)<_utc(active["started_at"]):
+        raise ValueError("End before start")
+    required={"new_domains","new_representations","confirmed_findings","new_candidates"}
+    if set(counters)!=required or any(type(x) is not int or x<0 for x in counters.values()):
+        raise ValueError("Non-negative exact integer counters required")
+    new=counters["new_domains"]
+    if new>500 or (new and not state["gate"]["broad_collection"]):
+        raise ValueError("Domain acquisition gate/budget violation")
+    if new+state["broad"]["new_unique_domains_processed"]>state["broad"]["target_unique_domains"]:
+        raise ValueError("Broad target exceeded")
+    if counters["confirmed_findings"]:
+        raise ValueError("Finding counters need a separate independent evidence review before promotion")
+    if not isinstance(validation,str) or not validation:
+        raise ValueError("Validation status required")
+    out=deepcopy(state)
+    out["run_number"]=active["number"]
+    out["active_run"]=None
+    out["broad"]["new_unique_domains_processed"]+=new
+    out["targeted"]["new_usable_representations"]+=counters["new_representations"]
+    out["research_candidates"]+=counters["new_candidates"]
+    out["last_updated_at"]=ended_at
+    record={**active,"ended_at":ended_at,**counters,"validation":validation}
+    return out,record
