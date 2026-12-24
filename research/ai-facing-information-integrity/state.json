@@ -4,7 +4,12 @@
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
   "run_number": 11,
-  "active_run": null,
+  "active_run": {
+    "lease_id": "dot-run12-20261224T2200Z",
+    "parent_commit": "81a49fa50882f75fe9785904a21936c8a4d6fb57",
+    "started_at": "2026-12-24T22:03:39.964148+00:00",
+    "number": 12
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
