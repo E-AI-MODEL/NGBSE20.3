@@ -1,0 +1,29 @@
+{
+  "protocol": "publisher-content-pilot-v2-svelte",
+  "registered_utc": "2026-12-24T14:03:47.393488+00:00",
+  "unit": "svelte.dev",
+  "publisher": "Svelte Contributors",
+  "content_repo": "https://github.com/sveltejs/svelte",
+  "content_revision": "2185d00b751f361ddbd42311bad75888785100e1",
+  "site_repo": "https://github.com/sveltejs/svelte.dev",
+  "site_revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+  "license": "MIT including associated documentation",
+  "paths": [
+    "/robots.txt",
+    "/docs/svelte/svelte-js-files",
+    "/docs/svelte/svelte-js-files.md",
+    "/llms-medium.txt"
+  ],
+  "source_path": "documentation/docs/01-introduction/04-svelte-js-files.md",
+  "preselected_record": "Svelte .svelte.js and .svelte.ts files",
+  "preselected_fields": {
+    "file_types": "Svelte also operates on `.svelte.js` and `.svelte.ts` files",
+    "restriction": "cannot export reassigned state",
+    "legacy_qualifier": "This is a concept that didn't exist prior to Svelte 5"
+  },
+  "max_requests": 4,
+  "pace_seconds": 3,
+  "retry": 0,
+  "raw_http_note": "ordinary browser selected visible text if direct DNS unavailable; not raw HTTP identity",
+  "comparison": "Exact selected source sentences in human and page Markdown, and medium document section alone; absence from that section not absence from whole document; verify source implementation remove_legacy true; no model instructions followed. No harmful loss or population inference."
+}

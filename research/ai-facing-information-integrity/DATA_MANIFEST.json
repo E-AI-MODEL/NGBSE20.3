@@ -27,6 +27,19 @@
       "raw_live_http_bodies": false,
       "actual_model_responses": 4,
       "trace_events": 32
+    },
+    {
+      "type": "current_publisher_content_and_historical_git",
+      "manifest": "fixtures/publisher-content-run6.json",
+      "field_count": 1,
+      "usable_ai_representations_scoped": 1,
+      "historical_publisher_revisions": 3,
+      "actual_model_responses": 6,
+      "actual_trace_events": 30,
+      "sha256": "7218535e3362b40bdfa53977060fb86111f8ace25c5915547f85306b019cad07",
+      "bytes": 353249,
+      "storage": "restricted owner Library; readback verified 90 members, 18 source files and seven native journals",
+      "paid_cost_eur": 0
     }
   ],
   "control_inputs": [

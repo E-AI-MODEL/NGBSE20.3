@@ -16,3 +16,5 @@
 - Original archive length-unit repair: 87 verified llms.txt bodies, 26 verified full-text bodies; report full-text byte counts as bytes rather than characters.
 
 - Run 5: current publisher-content pilot, independently gated targeted counter, live public human/AI/JSON record comparison, private verified trace study directly grounded in publisher representations, initial longitudinal panel, commissioner's priority correction and Actions execution review.
+
+- Run 6: current Svelte qualification visibility check; recorded failed Markdown route, added frozen repeat plan; verified three-revision OpenAPI historical representation comparison and six real directly supplied excerpt trace trials. Source/trace replay and private evidence readback completed.

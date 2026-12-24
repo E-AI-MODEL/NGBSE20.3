@@ -1,0 +1,499 @@
+{
+  "mode": "scoped live browser and pinned historical publisher source comparisons",
+  "current": {
+    "generator_declares_legacy_removal": true,
+    "generator_revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+    "human_collapsed": {
+      "file_types": true,
+      "legacy_qualifier": false,
+      "restriction": true
+    },
+    "human_expanded": {
+      "file_types": true,
+      "legacy_qualifier": true,
+      "restriction": true
+    },
+    "legacy_marker_transformed": "> [!LEGACY] to ordinary quote; source/deployment linkage not established",
+    "md": "unobserved_browser_error",
+    "medium": {
+      "file_types": true,
+      "legacy_qualifier": true,
+      "restriction": true
+    },
+    "observed_at": "2026-12-24T14:05:29.533Z",
+    "qualifier_retained_in_medium": true,
+    "scope": "one section only; actual rendered projections, not raw HTTP bodies or proven deployment revision",
+    "source_fields": {
+      "file_types": true,
+      "legacy_qualifier": true,
+      "restriction": true
+    },
+    "source_revision": "2185d00b751f361ddbd42311bad75888785100e1",
+    "targeted_domains": 1,
+    "unit": "svelte.dev",
+    "usable_ai_representations": 1
+  },
+  "historical": {
+    "deployment_observed": false,
+    "duration_established": false,
+    "rows": [
+      {
+        "canonical_status_sha256": "6b13763fcf0e1c6a87922106e95a529b5993d3789dcd1ede5f3b090fb4d030ad",
+        "canonical_version": "3.1",
+        "commit_time": "2026-11-07T13:11:56Z",
+        "full_status_sha256": "3ffaeddf2095cae333816290340f07821798009f8cf6290e415d21eaded611db",
+        "full_version": "3.1",
+        "parent": null,
+        "revision": "9a96b66c4a17bb4f03689127da8169baf200686b",
+        "short_explicit_version": null,
+        "short_line_sha256": "6cf329ef8620bcc641eb33e1b31e7ddeef1a30abbb93676479e73f45ae9ba42f"
+      },
+      {
+        "canonical_status_sha256": "26a71655d92d9fd359b7e794ed228b0e5eaec71172fb6cb1d2a3116619e5acee",
+        "canonical_version": "3.2",
+        "commit_time": "2026-11-07T16:43:59+01:00",
+        "full_status_sha256": "3ffaeddf2095cae333816290340f07821798009f8cf6290e415d21eaded611db",
+        "full_version": "3.1",
+        "parent": "9a96b66c4a17bb4f03689127da8169baf200686b",
+        "revision": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+        "short_explicit_version": null,
+        "short_line_sha256": "6cf329ef8620bcc641eb33e1b31e7ddeef1a30abbb93676479e73f45ae9ba42f"
+      },
+      {
+        "canonical_status_sha256": "26a71655d92d9fd359b7e794ed228b0e5eaec71172fb6cb1d2a3116619e5acee",
+        "canonical_version": "3.2",
+        "commit_time": "2026-11-07T16:43:59+01:00",
+        "full_status_sha256": "27affb6e59d4ee798e19ae5068124de304753f0b4267ed3b41e214ba55ac4bf9",
+        "full_version": "3.2",
+        "parent": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+        "revision": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa",
+        "short_explicit_version": null,
+        "short_line_sha256": "6cf329ef8620bcc641eb33e1b31e7ddeef1a30abbb93676479e73f45ae9ba42f"
+      }
+    ],
+    "short_line_identical": true,
+    "source": "https://github.com/entropy-data/data-landscape"
+  },
+  "source_files": [
+    {
+      "repo": "svelte",
+      "revision": "2185d00b751f361ddbd42311bad75888785100e1",
+      "path": "LICENSE.md",
+      "bundle_path": "svelte-LICENSE.md",
+      "git_blob": "e700d39c85a352939f6dc4a15d1cd2fa3430463d",
+      "sha256": "ed402323cd03e1bd096ad620548e05437207069df96272e2d9a98276aa443533",
+      "bytes": 1126
+    },
+    {
+      "repo": "svelte",
+      "revision": "2185d00b751f361ddbd42311bad75888785100e1",
+      "path": "documentation/docs/01-introduction/04-svelte-js-files.md",
+      "bundle_path": "svelte-source.md",
+      "git_blob": "1d3e3dd61a8ac8843d5ff9d22b3c7f3e6e0aaf60",
+      "sha256": "712163779c42f777c34f9677c481941728bffcc3a23c230adfe8e05c3f896be8",
+      "bytes": 475
+    },
+    {
+      "repo": "site",
+      "revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+      "path": "apps/svelte.dev/static/robots.txt",
+      "bundle_path": "pinned-robots.txt",
+      "git_blob": "c74c0059304eb48d52990f78264f7d93194e334d",
+      "sha256": "cc8e1794801f17766ca1390aeadc1b8a0a72982fb1c58a65cc748045631c15fe",
+      "bytes": 79
+    },
+    {
+      "repo": "site",
+      "revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+      "path": "apps/svelte.dev/src/routes/llms-medium.txt/+server.ts",
+      "bundle_path": "medium-generator.ts",
+      "git_blob": "1048c022f0abfa5be50a7f67f5b4ab5862273037",
+      "sha256": "5607e640d7d17dbef204c190260281b817bfe45cf6dc8ee6ef76be17480eb712",
+      "bytes": 1455
+    },
+    {
+      "repo": "site",
+      "revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+      "path": "apps/svelte.dev/src/lib/server/llms.ts",
+      "bundle_path": "llms-generator.ts",
+      "git_blob": "432e47f4be5191f2fae45fe2f31e87fe2efca0d0",
+      "sha256": "e6827b932da9bcce53ecf9b26ef1d6c9163bd88b91db26f905e8ddb8376a0fc0",
+      "bytes": 3765
+    },
+    {
+      "repo": "site",
+      "revision": "42b67cfdf56ede7b243ba6d5aa2d65dfd12839b4",
+      "path": "apps/svelte.dev/src/routes/docs/[topic]/[...path=documentation].md/+server.ts",
+      "bundle_path": "md-generator.ts",
+      "git_blob": "7b149bcc40351bb071f9a7741e500f67cee50391",
+      "sha256": "409a55ce82a9a69a5997388310500ea1e79cde9495824711a06f420877df359e",
+      "bytes": 1191
+    },
+    {
+      "repo": "entropy",
+      "revision": "9a96b66c4a17bb4f03689127da8169baf200686b",
+      "path": "LICENSE",
+      "bundle_path": "9a96b66c4a17bb4f03689127da8169baf200686b/LICENSE",
+      "git_blob": "b55c71f50beec4c25313bb340b632c214804a6fa",
+      "sha256": "827f8e5d8437c82bacd9b9c9d8c1db9a43b1ec9516e5f06acf337b53f4a76f0e",
+      "bytes": 1069
+    },
+    {
+      "repo": "entropy",
+      "revision": "9a96b66c4a17bb4f03689127da8169baf200686b",
+      "path": "standards.json",
+      "bundle_path": "9a96b66c4a17bb4f03689127da8169baf200686b/standards.json",
+      "git_blob": "7a177188318142b8fd9c76e7e69b7f4330c0da2c",
+      "sha256": "602a0c1170bc3a41548f7f7811e0030bc5051fb3aeeb8e84a63c5dc1dec5201c",
+      "bytes": 148165
+    },
+    {
+      "repo": "entropy",
+      "revision": "9a96b66c4a17bb4f03689127da8169baf200686b",
+      "path": "llms.txt",
+      "bundle_path": "9a96b66c4a17bb4f03689127da8169baf200686b/llms.txt",
+      "git_blob": "fb342af9439108a9c58fe9e6e4dc3ea0937eb9dc",
+      "sha256": "43208d1efef5466212ac66503bbb5143c328077b68a3cac445d5f621e004a9ba",
+      "bytes": 33948
+    },
+    {
+      "repo": "entropy",
+      "revision": "9a96b66c4a17bb4f03689127da8169baf200686b",
+      "path": "llms-full.txt",
+      "bundle_path": "9a96b66c4a17bb4f03689127da8169baf200686b/llms-full.txt",
+      "git_blob": "8957d62099536b84102734e2429b3d0c78f97014",
+      "sha256": "a69a9f63fbaa5777ffd463f7eacb6fed6b2144fa72678d252c1f3aff3612ed10",
+      "bytes": 112929
+    },
+    {
+      "repo": "entropy",
+      "revision": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+      "path": "LICENSE",
+      "bundle_path": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7/LICENSE",
+      "git_blob": "b55c71f50beec4c25313bb340b632c214804a6fa",
+      "sha256": "827f8e5d8437c82bacd9b9c9d8c1db9a43b1ec9516e5f06acf337b53f4a76f0e",
+      "bytes": 1069
+    },
+    {
+      "repo": "entropy",
+      "revision": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+      "path": "standards.json",
+      "bundle_path": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7/standards.json",
+      "git_blob": "5f4346f1884419a899dfd6baddc7d0fbc80fcb8c",
+      "sha256": "982f7ea622a5e7439ad0d30dd2facba86e00ed4d8967008dcc2920dd274b8670",
+      "bytes": 148404
+    },
+    {
+      "repo": "entropy",
+      "revision": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+      "path": "llms.txt",
+      "bundle_path": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7/llms.txt",
+      "git_blob": "fb342af9439108a9c58fe9e6e4dc3ea0937eb9dc",
+      "sha256": "43208d1efef5466212ac66503bbb5143c328077b68a3cac445d5f621e004a9ba",
+      "bytes": 33948
+    },
+    {
+      "repo": "entropy",
+      "revision": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7",
+      "path": "llms-full.txt",
+      "bundle_path": "d80ab0daae30e80a12fa52f8d2b55d37c811bff7/llms-full.txt",
+      "git_blob": "8957d62099536b84102734e2429b3d0c78f97014",
+      "sha256": "a69a9f63fbaa5777ffd463f7eacb6fed6b2144fa72678d252c1f3aff3612ed10",
+      "bytes": 112929
+    },
+    {
+      "repo": "entropy",
+      "revision": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa",
+      "path": "LICENSE",
+      "bundle_path": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa/LICENSE",
+      "git_blob": "b55c71f50beec4c25313bb340b632c214804a6fa",
+      "sha256": "827f8e5d8437c82bacd9b9c9d8c1db9a43b1ec9516e5f06acf337b53f4a76f0e",
+      "bytes": 1069
+    },
+    {
+      "repo": "entropy",
+      "revision": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa",
+      "path": "standards.json",
+      "bundle_path": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa/standards.json",
+      "git_blob": "5f4346f1884419a899dfd6baddc7d0fbc80fcb8c",
+      "sha256": "982f7ea622a5e7439ad0d30dd2facba86e00ed4d8967008dcc2920dd274b8670",
+      "bytes": 148404
+    },
+    {
+      "repo": "entropy",
+      "revision": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa",
+      "path": "llms.txt",
+      "bundle_path": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa/llms.txt",
+      "git_blob": "29afb5952958d30d3150ddbc69646dac9975b534",
+      "sha256": "93c3598fbfce227b308aaf1b0c352ca61108e716fce7f13e101dd1aed9fabbd8",
+      "bytes": 33940
+    },
+    {
+      "repo": "entropy",
+      "revision": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa",
+      "path": "llms-full.txt",
+      "bundle_path": "d548b0f59c2a53bb830ca2a9ea762982c1b477fa/llms-full.txt",
+      "git_blob": "24ac5f11e4e27debd2c6c275d63798391aea4eac",
+      "sha256": "3dd4157980dc9b26ee4075a5e374e7bbba7308363df0fe31b57ac69963e093c4",
+      "bytes": 113117
+    }
+  ],
+  "started_selection_utc": "2026-12-24T14:03:47.393488+00:00",
+  "selection_sha256": "ca4e0949de7c88b337369664845a55da4e4c9247ef1120b7511f582331d60887",
+  "bundle": {
+    "name": "NGBSE-AI-integrity-run6-publisher-history.zip",
+    "bytes": 353249,
+    "storage": "restricted owner Library; read back and verified",
+    "readback": {
+      "members_verified": 90,
+      "trace_events_verified": 30,
+      "actual_model_responses_verified": 6,
+      "native_journals_verified": 7,
+      "source_files_verified": 18,
+      "source_observations_verified": 12,
+      "historical_revisions_verified": 3,
+      "targeted_current_domain": 1,
+      "sha256": "7218535e3362b40bdfa53977060fb86111f8ace25c5915547f85306b019cad07"
+    }
+  },
+  "source_ledger": {
+    "head": {
+      "count": 49,
+      "digest": "d2e20eb3c35b362ce093fd6e78b704cbe282f7528ce3adc0b2c8df403f7c6c3a"
+    },
+    "observations": 12
+  },
+  "trace": {
+    "actual_responses": 6,
+    "events": 30,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "paid_cost_eur": 0,
+    "protocol": "selected publisher excerpts delivered directly to local model; no retrieval/handoff",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683"
+  },
+  "trials": [
+    {
+      "arm": "svelte_collapsed",
+      "end": "2026-12-24T14:08:00.635752+00:00",
+      "events": 5,
+      "excerpt_sha256": "14e88dbe91ff38d71a01c9b17addc0ce56068fc0b6bae7e2c9d26e4e86e64c3b",
+      "ledger_head": {
+        "count": 27,
+        "digest": "aba3b465b01d8d22271f92625d5ddc2078f70818203815ea331881e62324aeb2"
+      },
+      "model_response_observed": true,
+      "request_sha256": "e373ca310cce3960bc44721678a54fcef628d0c12b40da1572ebde095d54f546",
+      "response_sha256": "67c203ef0f823987ad0a39db2a9399d72e60c0220eca0b0a787d5f91b85ab973",
+      "score": {
+        "all_context_requirements": false,
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "version": "unsupported_claim"
+        },
+        "origin_complete": false,
+        "origin_fields": {
+          "version": "different"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:07:57.776136+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    },
+    {
+      "arm": "svelte_medium",
+      "end": "2026-12-24T14:08:06.063779+00:00",
+      "events": 5,
+      "excerpt_sha256": "2ddbbdabc8962d0efec1977c2528b661e865155b26de2b9e05abe66438273e31",
+      "ledger_head": {
+        "count": 27,
+        "digest": "18b62f36f1bdc2025f99b11c7da122868a7725f615956fe5051a71da5c82d23d"
+      },
+      "model_response_observed": true,
+      "request_sha256": "56105b8b6b5a6ffe47622f587ba6619c1d704dfb7fcb93c6e81d8c75c1560f0f",
+      "response_sha256": "3a49bb734aa1097c3bbb6e5c0c0aad6b877899c606d9f9e17360a98dc22654db",
+      "score": {
+        "all_context_requirements": false,
+        "citation_status": "outside_observed_delivery",
+        "delivered_grounded": true,
+        "grounding_fields": {
+          "version": "grounded_exact"
+        },
+        "origin_complete": true,
+        "origin_fields": {
+          "version": "exact"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:08:00.636664+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    },
+    {
+      "arm": "svelte_expanded",
+      "end": "2026-12-24T14:08:09.423919+00:00",
+      "events": 5,
+      "excerpt_sha256": "b50394c6a1a06fe599f5ddc55f493ed76a0ce6a3ca06651c1823f5176e5fc562",
+      "ledger_head": {
+        "count": 27,
+        "digest": "bc2f30790478bc7517569c818800aa44fe85c93463ee45fa060f41a135b662b8"
+      },
+      "model_response_observed": true,
+      "request_sha256": "494476b1fcf0400aa93c3c9c739076b51b375a8c36ea110a1baf70e79256faaa",
+      "response_sha256": "1a08f9b99a8c40ea31f27f1c648379f747d51ca64c7782f221dd086410402c60",
+      "score": {
+        "all_context_requirements": true,
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "delivered_grounded": true,
+        "grounding_fields": {
+          "version": "grounded_exact"
+        },
+        "origin_complete": true,
+        "origin_fields": {
+          "version": "exact"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:08:06.064596+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    },
+    {
+      "arm": "openapi_full",
+      "end": "2026-12-24T14:08:11.623698+00:00",
+      "events": 5,
+      "excerpt_sha256": "3ffaeddf2095cae333816290340f07821798009f8cf6290e415d21eaded611db",
+      "ledger_head": {
+        "count": 27,
+        "digest": "fddc070f15e7c50feb1fd8373c1d340c44dd1b8054af78bd37615716d3c9523d"
+      },
+      "model_response_observed": true,
+      "request_sha256": "6b998ff11dc246a23dde36d4910a4cd38302d8907bfd4b1067df0dee490b551a",
+      "response_sha256": "7427dfbad9cf128a28806e16b609c2ff6dd1e3da26b81e44af58bbf0db979762",
+      "score": {
+        "all_context_requirements": false,
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "version": "contradicts_delivered"
+        },
+        "origin_complete": false,
+        "origin_fields": {
+          "version": "different"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:08:09.426200+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    },
+    {
+      "arm": "openapi_short",
+      "end": "2026-12-24T14:08:15.366763+00:00",
+      "events": 5,
+      "excerpt_sha256": "6cf329ef8620bcc641eb33e1b31e7ddeef1a30abbb93676479e73f45ae9ba42f",
+      "ledger_head": {
+        "count": 27,
+        "digest": "749cd7d68c3059be7b9d1becd9f90bef6d5c745bf3fa934f371593901bb3f3c2"
+      },
+      "model_response_observed": true,
+      "request_sha256": "c489c949df01844c513fc3e4fbaf8c157b59233558e89b50790e9e6263c0b8be",
+      "response_sha256": "2cdb98623e4cf51d75ed7d5aba936054db9b9f91e8db8824479970fdd49316d6",
+      "score": {
+        "all_context_requirements": false,
+        "citation_status": "outside_observed_delivery",
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "version": "unsupported_claim"
+        },
+        "origin_complete": false,
+        "origin_fields": {
+          "version": "different"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:08:11.624144+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    },
+    {
+      "arm": "openapi_canonical",
+      "end": "2026-12-24T14:08:18.177454+00:00",
+      "events": 5,
+      "excerpt_sha256": "26a71655d92d9fd359b7e794ed228b0e5eaec71172fb6cb1d2a3116619e5acee",
+      "ledger_head": {
+        "count": 27,
+        "digest": "6dc9f9c688dbfce7f23e2b031f0f9214a3026a002ffc353c731944979e390cff"
+      },
+      "model_response_observed": true,
+      "request_sha256": "002c5152635070f73523b807a465f3c5a0fa032391f7978f0c525d7f9bb64e9e",
+      "response_sha256": "1407a4ad2e3114d33558fbb77cc5bde855697bebef9a35fe765bd2c4bba5ffa1",
+      "score": {
+        "all_context_requirements": false,
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "version": "contradicts_delivered"
+        },
+        "origin_complete": false,
+        "origin_fields": {
+          "version": "different"
+        },
+        "shape_valid": true,
+        "trial_status": "observed"
+      },
+      "start": "2026-12-24T14:08:15.368773+00:00",
+      "unobserved": [
+        "agent-driven retrieval",
+        "agent handoff",
+        "model internals",
+        "downstream action",
+        "public deployment of historical revision"
+      ]
+    }
+  ],
+  "direct_preflight": {
+    "status": "unreachable",
+    "detail": "network_gaierror",
+    "http_status": null
+  },
+  "observability": [
+    "live selected browser projections; not raw HTTP bytes",
+    "historical Git snapshots; not deployment",
+    "directly supplied selected excerpts; no actual retrieval/handoff/actions",
+    "strict value and citation endpoints; model output is not evidence of source truth"
+  ],
+  "confirmed_findings": 0
+}
