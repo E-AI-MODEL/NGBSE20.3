@@ -150,6 +150,24 @@ class CarriedQuestionTests(unittest.TestCase):
         (p2.dir / "result.json").write_text(json.dumps(r))
         self.assertTrue(any("possible origin" in x for x in sil_verify.verify_run(p2.dir)["problems"]))
 
+    def test_an_answer_is_kept_when_the_advisory_does_not_return(self):
+        p1, _, _ = run(self.tmp.name, "a", world=cve_world(), model=False)
+        w = cve_world()
+        w.listing = []
+        w.commits = {}
+        p2, r2, _ = run(self.tmp.name, "b", world=w, model=False, previous=str(p1.dir), cfg=config(max_rounds=1))
+        self.assertFalse(any(v["identifier"] == A1 for v in p2.revisions.values()))
+        old, = r2["carried_explanations"]
+        self.assertEqual((old["identifier"], old["explanations"][0]["added"]), (A1, [REF_ADDED]))
+        s = Ledger(p2.dir / "journal.sqlite").read()["state"]
+        self.assertEqual({l["relation"] for l in s["links"] if l["claim_id"] == old["explanations"][0]["claim"]}, {"context"})
+        self.assertIn("not seen again in this run", (p2.dir / "report.md").read_text())
+        self.assertTrue(sil_verify.verify_run(p2.dir)["ok"])
+        self.assertEqual(L.lives([p1.dir, p2.dir])["runs"][1]["lookups_naming_an_origin_of_an_older_change"], 1)
+        r2["carried_explanations"][0]["explanations"][0]["added"] = ["https://example.org/a"]
+        (p2.dir / "result.json").write_text(json.dumps(r2))
+        self.assertTrue(any("possible origin" in x for x in sil_verify.verify_run(p2.dir)["problems"]))
+
     def test_no_explanation_without_the_same_value_in_the_interval(self):
         for world in (lambda: cve_world(gained="https://example.org/other"), lambda: cve_world(updated="2026-12-18T10:00:00Z")):
             with self.subTest(), tempfile.TemporaryDirectory() as tmp:
@@ -185,6 +203,39 @@ class CarriedQuestionTests(unittest.TestCase):
         self.assertTrue(late)
         taken = {a["step"] for e in json.loads((p2.dir / "carry.json").read_text())["entries"] for a in e["asked"] if a["run"] == "b"}
         self.assertTrue(any(i["step"] not in taken for i in p2.carry.values() if i.get("step")))
+
+    def test_when_no_old_record_returns_the_questions_are_still_put(self):
+        """What the live run of 24 December 2026 showed: new records only, idle steps, and seeds expiring unasked."""
+        p1, _, _ = run(self.tmp.name, "a", model=False)
+        path = p1.dir / "carry.json"
+        carry = json.loads(path.read_text())
+        for e in carry["entries"]:
+            e["dormant_runs"], e["asked"] = P.CARRY_EXPIRY_RUNS - 1, []
+        youngest = carry["entries"][0]
+        youngest["dormant_runs"] = 0
+        path.write_text(json.dumps(carry))
+        steps = {e["key"]: [s["step"] for s in P.follow_up_steps(e["inquiry"])] for e in carry["entries"]}
+        prev, put, first = p1.dir, set(), None
+        for n in range(8):
+            w = World()
+            w.listing = []
+            p, _, _ = run(self.tmp.name, f"n{n}", world=w, model=False, previous=str(prev), cfg=config(max_rounds=1, carry_steps=2))
+            prev, out = p.dir, json.loads((p.dir / "carry.json").read_text())["entries"]
+            mine = {i["gap_id"] for i in p.carry.values()}
+            self.assertLessEqual(sum(x.get("gap") in mine and x["task"] in {"lookup", "search"} for x in p.trace), 2)   # taken, not merely woken
+            put |= {a["step"] for e in out for a in e.get("asked", [])}
+            for e in out:
+                if e.get("expired") and steps.get(e["key"]):
+                    self.assertIn(steps[e["key"]][0], put)
+            chosen = [i for i in p.carry.values() if i["state"] == "first_asked"]
+            first = first or chosen
+            s = Ledger(p.dir / "journal.sqlite").read()["state"]
+            for i in chosen:
+                last = s["gaps"][i["gap_id"]]["assessments"][-1]
+                self.assertEqual((last["status"], last["observation_ids"]), ("open", []))
+        self.assertTrue(first and all(i.get("dormant_runs") == P.CARRY_EXPIRY_RUNS - 1 for i in first))  # longest asleep first
+        self.assertTrue(any(e.get("expired") and steps.get(e["key"]) for e in out))   # once put, a seed can expire
+        self.assertTrue(any(e.get("expired") and not steps.get(e["key"], [1]) for e in out))   # nothing to ask: expires as before
 
     def test_a_failed_request_leaves_the_step_open(self):
         p1, _, _ = run(self.tmp.name, "a", model=False)

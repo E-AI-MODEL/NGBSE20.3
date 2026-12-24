@@ -954,6 +954,9 @@ class Pipeline:
                 item = {**item, "inquiry": inquiry(item.get("origin_gap"), self._origin_state(previous, item.get("origin_run"), origins))}
                 if item["inquiry"] is None:
                     unreadable.append(item["key"])
+                else:
+                    gained_references(item["inquiry"], item["origin_gap"], origins[item["origin_run"]],
+                                      (previous if item["origin_run"] == prior["run_id"] else previous.parent / item["origin_run"]) / "captures")
             gid = "carried:" + sha(item["key"])[:24]
             entries.append((gid, "gap_opened", {"type": "carried_seed", "question": item["question"][:2000],
                                                 "expected": item["expected"][:2000], "basis": [src]}))
@@ -991,17 +994,25 @@ class Pipeline:
                     pass
         return cache[run_id]
 
-    def carry_reassess(self, final=False):
+    def carry_left(self):
+        """Steps that carried seeds may still take in this run."""
+        return max(0, self.cfg["budgets"].get("carry_steps", 19) - sum(bool(i.get("step")) for i in self.carry.values()))
+
+    def carry_reassess(self, final=False, fill=0):
         """A seed wakes when this run saw the subject of its own question again and a next step is left that nobody took.
 
         The step comes from what was absent (follow_up_steps), not from the record number. One step per seed per run,
         one seed per step. A seed without a step sleeps, and expires like any other: asking again is not progress.
+
+        What a run looks at changes daily, so an old subject may never return by itself. With `fill`, steps that would stay
+        unused go to questions that were never put, longest asleep first. No seed expires while its question was never put.
         """
         if not self.carry:
             return []
         s = self.ledger.read()["state"]
         asked = {a["step"] for item in self.carry.values() for a in item.get("asked", [])}
         asked |= {item["step"] for item in self.carry.values() if item.get("step")}
+        put = {a["step"] for item in self.carry.values() for a in self._asked(item.get("inquiry"), item.get("asked", ()))}
         tasks = []
         for key, item in self.carry.items():
             if item["state"] != "carried":
@@ -1022,12 +1033,30 @@ class Pipeline:
                 dormant = item.get("dormant_runs", 0) + 1
                 status = "dismissed" if dormant >= CARRY_EXPIRY_RUNS else "unresolved"
                 why = "its subject was not observed" if step else "no step is left that was not taken"
+                steps = follow_up_steps(q)
+                if status == "dismissed" and steps and steps[0]["step"] not in put:
+                    status, why = "unresolved", "its question was never put, so it does not expire"
                 self.ledger.append(item["gap_id"] + f":dormant{dormant}", "gap_assessed", {
                     "gap_id": item["gap_id"], "status": status, "observation_ids": [],
                     "reason": (f"Expired after {dormant} runs asleep; last: {why} (canon: a seed must earn its keep or expire)"
                                if status == "dismissed" else f"Dormant: {why} ({dormant} run(s)); not re-executed")})
                 item["state"] = "expired" if status == "dismissed" else "dormant"
                 item["dormant_runs"] = dormant
+        waiting = sorted((i for i in self.carry.values() if i["state"] == "carried"), key=lambda i: -i.get("dormant_runs", 0))
+        for item in waiting:
+            if len(tasks) >= fill:
+                break
+            steps = follow_up_steps(item.get("inquiry"))
+            if not steps or steps[0]["step"] in asked:  # its own first step: a related question may share the later ones
+                continue
+            step = steps[0]
+            asked.add(step["step"])
+            item["state"], item["step"] = "first_asked", step["step"]
+            self.ledger.append(item["gap_id"] + ":first_asked", "gap_assessed", {
+                "gap_id": item["gap_id"], "status": "open", "observation_ids": [],
+                "reason": f"No new trigger; put once within the unused steps of this run; next step: {step['reason']} ({step['step']})"})
+            tasks.append({**step["task"], "basis": [item["gap_id"]], "gap_id": item["gap_id"],
+                          "reason": "carried question: " + step["reason"], "priority": 4})
         return tasks
 
     def _asked(self, q, earlier=()):
@@ -1057,6 +1086,7 @@ class Pipeline:
                 continue  # the same question about the same versions: seeing it again does not revive it
             terms = sorted({o["record"] for o in self._gap_obs(g)} | set(S.identifiers(g.question)))
             q = inquiry(g.id, s)
+            gained_references(q, g.id, s, self.fetcher.dir)
             entries.append({"key": g.topic_key, "question": g.question, "expected": g.expected, "terms": terms,
                             "origin_gap": g.id, "origin_run": self.dir.name, "dormant_runs": old.get("dormant_runs", 0),
                             "executed_this_run": g.id in executed_gaps, "inquiry": q, "asked": self._asked(q, old.get("asked", ()))})
@@ -1079,8 +1109,15 @@ class Pipeline:
         A match is a dated change upstream that can explain the revision. It is recorded as a hypothesis with context links,
         never as support, and it closes no gap.
         """
-        for key, rev in self.revisions.items():
-            cve = self.alias.get(rev["identifier"])
+        revisions = dict(self.revisions)
+        for item in self.carry.values():  # the question of an advisory that this run did not see again
+            q = item.get("inquiry") or {}
+            if item.get("step") and q.get("added"):
+                ident = next((r for r in q["records"] if S.GHSA.fullmatch(r)), None)
+                revisions.setdefault(f"{ident}@{q['versions'][-1]}", {"identifier": ident, "cve": q["cve"], "added_references": q["added"], "observations": [],
+                                     "previous_version_at": q["versions"][0], "version_at": q["versions"][-1]})
+        for key, rev in revisions.items():
+            cve = rev.get("cve") or self.alias.get(rev["identifier"])
             if rev.get("channel", "advisory-db-git") != "advisory-db-git" or key in self.explanations or not rev.get("added_references") or not cve:
                 continue
             versions = sorted((v for v in self.obs.get((cve, "cvelist-git"), []) if v.get("version_at")), key=lambda v: v["version_at"])
@@ -1581,7 +1618,8 @@ class Pipeline:
                 tasks, current = self.notes_tasks(), []
             else:
                 plan, current, tasks, decisions = self.derive_tasks()
-                tasks += self.carry_reassess()
+                left = self.carry_left()
+                tasks += self.carry_reassess()[:left]
                 tasks += self.ballm(current)
                 tasks += self.pending
                 self.pending = []
@@ -1591,10 +1629,11 @@ class Pipeline:
             self.detect_revisions()
             self.compare()
             if self.round == 1 and self.arm == "ngbse":
-                tasks2 = self.carry_reassess()
-                if tasks2:
+                left = self.carry_left()
+                tasks2 = self.carry_reassess(fill=left)
+                if tasks2 and left:
                     # Old questions may not crowd out what this run found: what is cut off stays open for the next run.
-                    done, late = self.run_tasks(tasks2, self.cfg["budgets"].get("carry_steps", 19))
+                    done, late = self.run_tasks(tasks2, left)
                     executed, deferred = executed + done, deferred + late
             self.explain()
             after = len(self.ledger.read()["state"]["observations"])
@@ -1979,6 +2018,8 @@ class Pipeline:
                 "kev_pairs": [{k: (v if not isinstance(v, list) else v[:40]) for k, v in p.items()} for p in self.kev_pairs],
                 "tracked_identifiers": len(self.ids), "parties": len(self.parties), "claims": len(self.claims),
                 "trace": self.trace, "agenda": self.agenda, "model": self.model_log, "interrupted": self.interrupted,
+                "carried_explanations": [{"identifier": k.split("@")[0], "version_at": k.split("@")[1], "explanations": x}
+                                         for k, x in sorted(self.explanations.items()) if k not in self.revisions],
                 "carry": {"previous": getattr(self, "carry_meta", None), "out_entries": len(carry["entries"]) if carry else 0,
                           "reassessed": {k: v["state"] for k, v in self.carry.items()}},
                 "notes_arm_notes": self.notes if self.arm == "notes" else None,
@@ -2101,6 +2142,27 @@ def inquiry(gap_id, s):
         (o["value"] for o in s["observations"].values() if o["field"] == "cve_id" and o["record"] in q["records"]
          and S.CVE.fullmatch(o["value"])), None)
     return q
+
+
+def gained_references(q, gap_id, s, captures):
+    """Add to an advisory question the exact addresses that appeared between its two captured versions, read from the hashed bytes."""
+    if not q or q["type"] != "temporal_change" or q.get("origin") != "github-advisory-database":
+        return
+    docs = {}
+    for ref in s["gaps"][gap_id]["basis"]:
+        o = s["observations"].get(ref)
+        m = re.search(r"#sha256=([0-9a-f]{64})", o["locator"]) if o else None
+        blob = Path(captures) / f"{m.group(1)}.bin" if m else None
+        if blob and blob.is_file() and hashlib.sha256(data := blob.read_bytes()).hexdigest() == m.group(1):
+            try:
+                doc = json.loads(data)
+            except ValueError:
+                continue
+            if isinstance(doc, dict) and doc.get("id") == o["record"]:
+                docs[o["version_at"]] = {r["url"] for r in doc.get("references") or [] if isinstance(r, dict) and r.get("url")}
+    if len(docs) == 2:
+        old, new = (docs[k] for k in sorted(docs))
+        q["added"] = sorted(new - old)[:80]
 
 
 def concerns(q, o):

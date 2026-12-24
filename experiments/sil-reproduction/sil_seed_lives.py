@@ -71,12 +71,14 @@ def lives(directories):
                 looked.setdefault(gap_id, []).append(aid)
         in_findings = {s["observations"][o]["attempt_id"] for k in FINDINGS for f in run["result"]["categories"].get(k, []) for o in explained(f)}
         in_repeats = {s["observations"][o]["attempt_id"] for f in run["result"]["categories"].get("previously_reported", []) for o in explained(f)}
+        in_older = {s["observations"][o]["attempt_id"] for f in run["result"].get("carried_explanations") or [] for o in explained(f)}
         lookups = {aid for ids in looked.values() for aid in ids}
         reached_all, queries = set(), set()
         for gid, gap in carried.items():
             life = seeds.setdefault(gid, {"question": gap["question"], "weight": WEIGHT, "runs": []})
             last = gap["assessments"][-1] if gap["assessments"] else {}
-            state = ("reactivated" if last.get("status") == "open" else "dormant" if last.get("status") == "unresolved"
+            state = ("first_asked" if last.get("status") == "open" and not last["observation_ids"] else
+                     "reactivated" if last.get("status") == "open" else "dormant" if last.get("status") == "unresolved"
                      else "expired" if last.get("status") == "dismissed" else "not_assessed")
             reached = {u for _, hits in by_seed.get(gid, []) for u in hits} - elsewhere - seen
             reached_all |= reached
@@ -86,13 +88,14 @@ def lives(directories):
                                  "read": len(reached & read), "cited": len(reached & cited)})
         repeated = len(queries & asked)
         states = [life["runs"][-1]["state"] for life in seeds.values() if life["runs"][-1]["run"] == run["id"]]
-        table.append({"run": run["id"], "carried_in": len(carried), **{k: states.count(k) for k in ("reactivated", "dormant", "expired")},
+        table.append({"run": run["id"], "carried_in": len(carried), **{k: states.count(k) for k in ("reactivated", "first_asked", "dormant", "expired")},
                       "searches": len(queries), "same_search_as_earlier_run": repeated, "pages_reached": len(reached_all),
                       "pages_read": len(reached_all & read), "pages_cited_in_findings": len(reached_all & cited),
                       "pages_cited_in_repeated_findings": len(reached_all & repeats),
                       "pages_of_other_searches_cited_in_findings": len(elsewhere & cited),
                       "lookups": len(lookups), "lookups_observed": sum(s["attempts"][a]["status"] == "observed" for a in lookups),
-                      "lookups_cited_in_findings": len(lookups & in_findings), "lookups_cited_in_repeated_findings": len(lookups & in_repeats)})
+                      "lookups_cited_in_findings": len(lookups & in_findings), "lookups_cited_in_repeated_findings": len(lookups & in_repeats),
+                      "lookups_naming_an_origin_of_an_older_change": len(lookups & in_older)})
         asked |= {(r["provider"], r["query"]) for r in s["discovery_searches"].values()}
         seen |= elsewhere | {u for rows in by_seed.values() for _, hits in rows for u in hits}
     all_runs = [r for x in seeds.values() for r in x["runs"]]

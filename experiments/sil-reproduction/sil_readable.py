@@ -496,6 +496,12 @@ def render(r, run_dir=None):
         lines += ["  " + x for x in origins(f)]
     if rep:
         lines.append("")
+    if r.get("carried_explanations"):
+        lines += ["Earlier changes, not seen again in this run, for which a carried question found a possible origin:", ""]
+        for f in r["carried_explanations"]:
+            lines.append(f"- {f['identifier']}, version of {when(f['version_at'])}")
+            lines += ["  " + x for x in origins(f)]
+        lines.append("")
     lines += ["## Dossier findings re-checked", ""]
     rows = c["confirmed_prior_findings"] + c["nuanced_or_refuted_prior_findings"]
     lines += ["| Case | Statement | Result | Captured bytes |", "|---|---|---|---|"] if rows else ["None in this run."]

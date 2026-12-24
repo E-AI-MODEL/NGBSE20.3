@@ -33,6 +33,15 @@ from sil_sources import cve5_references  # noqa: E402
 RENDERERS = {1: sil_readable_v1, 2: sil_readable_v2, 3: sil_readable}
 
 
+def check_origins(f, name, caps, out):
+    """The CVE record gained the reference between two captured versions."""
+    for x in f.get("explanations") or []:
+        docs = [caps.load_sha(sha)[1] or {} for sha in x["captures"]]
+        before, after = (set(cve5_references(doc)) for doc in docs)
+        if not x["added"] or not set(x["added"]) <= after - before or any((doc.get("cveMetadata") or {}).get("cveId") != x["record"] for doc in docs):
+            out["problems"].append(f"{name}: possible origin in {x['record']} not found in the captured versions")
+
+
 def verify_run(run_dir):
     d = Path(run_dir)
     out = {"run": d.name, "problems": []}
@@ -72,12 +81,11 @@ def verify_run(run_dir):
                              "also_changed": v.get("also_changed", []), "problem": v.get("problem")})
             if v["status"] != "confirmed":
                 out["problems"].append(f"{f['id']}: {v['status']}" + (f" ({v.get('problem')})" if v.get("problem") else ""))
-            for x in f.get("explanations") or []:  # the CVE record gained the reference between two captured versions
-                docs = [caps.load_sha(sha)[1] or {} for sha in x["captures"]]
-                before, after = (set(cve5_references(doc)) for doc in docs)
-                if not x["added"] or not set(x["added"]) <= after - before or any((doc.get("cveMetadata") or {}).get("cveId") != x["record"] for doc in docs):
-                    out["problems"].append(f"{f['id']}: possible origin in {x['record']} not found in the captured versions")
+            check_origins(f, f["id"], caps, out)
     out["revision_findings"] = findings
+
+    for f in result.get("carried_explanations") or []:
+        check_origins(f, f["identifier"], caps, out)
 
     report = d / "report.md"
     renderer = RENDERERS.get(result.get("report_renderer", 1))

@@ -50,8 +50,8 @@ The table above was made by a rule that searched for the record number. That rul
 | Whether a party takes data from a publisher | That party's own commits, once per party | |
 | EPSS movement, two NVD events in one second, model claims | No step: no authorized source is known that could answer | |
 
-3. **A seed wakes on its own subject**, the same field of the same record, and only if a step is left. Steps taken travel along (`asked`). One step per seed per run, one seed per step. A failed request does not count as taken.
-4. **Seeds can now really expire.** A seed without a step sleeps, also when its record is seen again. An expired question stays expired; a later change to the record is a new question.
+3. **A seed wakes on its own subject**, the same field of the same record, and only if a step is left. Steps taken travel along (`asked`). One step per seed per run, one seed per step. A failed request does not count as taken. Steps that would stay unused go to questions that were never put, longest asleep first (added after the live run below).
+4. **Seeds can now really expire.** A seed without a step sleeps, also when its record is seen again. An expired question stays expired; a later change to the record is a new question. A question for which a step is known does not expire before it was put at least once (added after the live run below).
 5. **A match is a hypothesis.** If the CVE record gained exactly the same reference inside the interval, `explain` records an `[explanation]` claim with context links and the finding names it as a possible origin. It supports nothing and closes no gap. `sil_verify.py` recomputes it from the captured bytes.
 6. **BALLM** is shown up to five questions whose steps are used up. Its proposals enter through the unchanged intake and gatekeeper. They cannot wake a seed or keep it alive.
 
@@ -82,9 +82,17 @@ By the rule above the new follow-up is better on these questions. What limits th
 - **It costs more requests.** With 19 requests the new rule would have reached two of the eight. In the pipeline carried steps are therefore capped at the tested number (`carry_steps`); the rest stays open.
 - **No new finding.** The eight changes were already reported in run 3. A next run would name the origin under a repeated finding, as a hypothesis.
 
-**Deviation from the rules.** In the first attempt GitHub's shared limit for anonymous use was exhausted: all 12 CVE lookups of the new rule failed (0 to 0, `first-attempt-rate-limited.json`). In the second attempt only the lists of commits came from a local clone of `CVEProject/cvelistV5`; the files came from GitHub as usual, and rule, questions and measure were unchanged. The cap was added after the result and does not change which steps were compared. A full live run of the new pipeline has not been made.
+**Deviation from the rules.** In the first attempt GitHub's shared limit for anonymous use was exhausted: all 12 CVE lookups of the new rule failed (0 to 0, `first-attempt-rate-limited.json`). In the second attempt only the lists of commits came from a local clone of `CVEProject/cvelistV5`; the files came from GitHub as usual, and rule, questions and measure were unchanged. The cap was added after the result and does not change which steps were compared.
 
 Bytes and log: `experiments/sil-reproduction/followup/`. Recount: `python experiments/sil-reproduction/sil_followup_compare.py score experiments/sil-reproduction/followup`.
+
+### The first live run showed a fault
+
+[Run 51568762852](https://github.com/E-AI-MODEL/NGBSE20.3/actions/runs/51568762852) on `56a1387`, reference 24 December 10:47:18 UTC, tarball `abd24d461ff1be2b0f07e5c575b648f578ce4bf8d3f1a07d9f9dcb26d0b3d36a`. Of 181 seeds 3 woke, 156 slept and 22 expired. Three of 19 steps were taken; no origin was found.
+
+Three days after the last run nearly all records in view were new, so old subjects did not return. All 22 expired seeds still had a step that nobody had taken. The comparison above could not show this, because it reused the observations of a run made within the hour. The run is not used as a pilot, so nothing expired in the chain.
+
+Corrected: unused steps go to questions that were never put, and no question with a known step expires unasked. An answer about an advisory that did not return is kept as a hypothesis under `carried_explanations`. Such a seed is asked without a new trigger; that is a choice, bounded by `carry_steps`, and it gives the seed no weight. `sil_seed_lives.py` counts it apart as `first_asked`.
 
 ## Two attempts that did not work
 
