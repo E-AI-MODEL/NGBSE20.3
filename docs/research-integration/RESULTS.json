@@ -1,0 +1,1213 @@
+{
+  "protocol_frozen_utc": "2026-12-24T23:17:20.026754+00:00",
+  "protocol_sha256": "0adec1549f050eb0d5c5a9babc7d0859e0e642ecc509b601e4cb5b7b81b5298c",
+  "base_revision": "bfc7a2e143d97da1e0447cfd7c7be091e4584be5",
+  "core_tree": "aef4181bbe9ac509e2271a920e020356006a871c",
+  "development_carry": {
+    "ordinary": {
+      "protocol_sha256": "0adec1549f050eb0d5c5a9babc7d0859e0e642ecc509b601e4cb5b7b81b5298c",
+      "arm": "ordinary",
+      "rows": [
+        {
+          "case": "refused",
+          "arm": "ordinary",
+          "calls": [
+            {
+              "field": "b",
+              "status": "observed"
+            },
+            {
+              "field": "c",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.0036230350015102886,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "b",
+            "c"
+          ],
+          "unresolved_fields": [
+            "a"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 12,
+            "digest": "faae2251b8f55b02859f58e7ea5dbb04714db24875fbc202cfe36e0e65fb1e4a"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "completed_no_result",
+          "arm": "ordinary",
+          "calls": [
+            {
+              "field": "b",
+              "status": "observed"
+            },
+            {
+              "field": "c",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.005023323999921558,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "b",
+            "c"
+          ],
+          "unresolved_fields": [
+            "a"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 12,
+            "digest": "58f627341ae039cb23d6a63c6d5f3259f8b0cd163dfedd4d6aa6451a9b631d11"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "newly_available_counterexample",
+          "arm": "ordinary",
+          "calls": [
+            {
+              "field": "b",
+              "status": "observed"
+            },
+            {
+              "field": "c",
+              "status": "no_result"
+            }
+          ],
+          "seconds": 0.0026528510024945717,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 1,
+          "observed_fields": [
+            "b"
+          ],
+          "unresolved_fields": [
+            "a",
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 1,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 11,
+            "digest": "13112dc3eba05229729283812dc62351ddd820bd55a209c82db4e236a2852930"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "explicit_reopen",
+          "arm": "ordinary",
+          "calls": [
+            {
+              "field": "a",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.0036732699991262052,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "a",
+            "b"
+          ],
+          "unresolved_fields": [
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 12,
+            "digest": "0c173b5c6921e4e6327b8ea95b200067d8d7d6e7e0ca1cf171bc432a6a0b7ac0"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        }
+      ]
+    },
+    "baseline": {
+      "protocol_sha256": "0adec1549f050eb0d5c5a9babc7d0859e0e642ecc509b601e4cb5b7b81b5298c",
+      "arm": "baseline",
+      "rows": [
+        {
+          "case": "refused",
+          "arm": "baseline",
+          "calls": [
+            {
+              "field": "a",
+              "status": "blocked"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.02929443700122647,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 1,
+          "observed_fields": [
+            "b"
+          ],
+          "unresolved_fields": [
+            "a",
+            "c"
+          ],
+          "access_failures": 1,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 36,
+            "digest": "503a24e50b1c743996edf8bb74ce718aea5f8bcd9295ad84c120fbe68d616d50"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "completed_no_result",
+          "arm": "baseline",
+          "calls": [
+            {
+              "field": "a",
+              "status": "no_result"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.025481783002760494,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 1,
+          "observed_fields": [
+            "b"
+          ],
+          "unresolved_fields": [
+            "a",
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 1,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 34,
+            "digest": "511e894adb39611c44d54bbe0627892aaa65aa9c615948c210a6aa120f2c0327"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "newly_available_counterexample",
+          "arm": "baseline",
+          "calls": [
+            {
+              "field": "a",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.021161606997338822,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "a",
+            "b"
+          ],
+          "unresolved_fields": [
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 31,
+            "digest": "9af95cf5fa903a4b504522157c5e0e3dd4169aa938ad15c76fc1b69ea30c9bcd"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "explicit_reopen",
+          "arm": "baseline",
+          "calls": [
+            {
+              "field": "a",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.022040145999199012,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "a",
+            "b"
+          ],
+          "unresolved_fields": [
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 31,
+            "digest": "e5aeb5510eb7ad4e2c72c8f590abde516845484d13c1ce7971d30b3ffe38dbb6"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        }
+      ]
+    },
+    "improved": {
+      "protocol_sha256": "0adec1549f050eb0d5c5a9babc7d0859e0e642ecc509b601e4cb5b7b81b5298c",
+      "arm": "improved",
+      "rows": [
+        {
+          "case": "refused",
+          "arm": "improved",
+          "calls": [
+            {
+              "field": "c",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.04202733599959174,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "b",
+            "c"
+          ],
+          "unresolved_fields": [
+            "a"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 32,
+            "digest": "21e759591784b2a565efedf10c7ccbfbe98a235789887bc222063512b3b2e1fe"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "completed_no_result",
+          "arm": "improved",
+          "calls": [
+            {
+              "field": "c",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.03888237399951322,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "b",
+            "c"
+          ],
+          "unresolved_fields": [
+            "a"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 32,
+            "digest": "27215458da879fba75535a909a034a2715b0701e0a1d0f26bca94b57a69487c5"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "newly_available_counterexample",
+          "arm": "improved",
+          "calls": [
+            {
+              "field": "c",
+              "status": "no_result"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.04672596199816326,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 0,
+          "requested_fields_observed": 1,
+          "observed_fields": [
+            "b"
+          ],
+          "unresolved_fields": [
+            "a",
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 1,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 35,
+            "digest": "d3c0da331bde26d412179178e1e60604244a2a42c79ab2af67184376d1ae197b"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        },
+        {
+          "case": "explicit_reopen",
+          "arm": "improved",
+          "calls": [
+            {
+              "field": "a",
+              "status": "observed"
+            },
+            {
+              "field": "b",
+              "status": "observed"
+            }
+          ],
+          "seconds": 0.04267424299905542,
+          "current_calls": 2,
+          "prior_calls": 1,
+          "repeated_prior_action": 1,
+          "requested_fields_observed": 2,
+          "observed_fields": [
+            "a",
+            "b"
+          ],
+          "unresolved_fields": [
+            "c"
+          ],
+          "access_failures": 0,
+          "no_result": 0,
+          "journal_replay": true,
+          "ledger_head": {
+            "count": 32,
+            "digest": "b7f90a1dc63c25a586f37323072b6f5df6927561079db6a739d4781fd1f27a99"
+          },
+          "claims": 0,
+          "tokens": 0,
+          "external_requests": 0,
+          "paid_cost_eur": 0
+        }
+      ]
+    }
+  },
+  "existing_benchmark": {
+    "corpus_sha256": "cfe644d2e104304f733585cb528b77018e4652980a4e068dd148b53131b2e9cc",
+    "base_aggregate": {
+      "plain": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      },
+      "structured": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      },
+      "fixed": {
+        "actions": 42,
+        "relevant_captured": 7,
+        "relevant_total": 22,
+        "non_target_captured": 21,
+        "guide_expected": 5,
+        "guide_captured": 3,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 15,
+        "model_jobs": 0
+      },
+      "productive": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      }
+    },
+    "new_aggregate": {
+      "plain": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      },
+      "structured": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      },
+      "fixed": {
+        "actions": 42,
+        "relevant_captured": 7,
+        "relevant_total": 22,
+        "non_target_captured": 21,
+        "guide_expected": 5,
+        "guide_captured": 3,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 15,
+        "model_jobs": 0
+      },
+      "productive": {
+        "actions": 42,
+        "relevant_captured": 11,
+        "relevant_total": 22,
+        "non_target_captured": 24,
+        "guide_expected": 5,
+        "guide_captured": 0,
+        "record_changes_expected": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0,
+        "ambiguity_reported": 0,
+        "ambiguous_expected": 1,
+        "metadata_only_difference_signals": 0,
+        "retrieval_failures": 0,
+        "duplicate_payloads": 18,
+        "model_jobs": 0
+      }
+    },
+    "selected_per_case_equal": true,
+    "per_case": [
+      {
+        "case": "lake",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "lake",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "lake",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 0,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "lake",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "mobility",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "mobility",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "mobility",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "mobility",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "grants",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "grants",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "grants",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 0,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "grants",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "school",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "school",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "school",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "school",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "register",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "register",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "register",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 0,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "register",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "energy",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "energy",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "energy",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "energy",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 1,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "services",
+        "arm": "plain",
+        "actions": 6,
+        "relevant_captured": 5,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "services",
+        "arm": "structured",
+        "actions": 6,
+        "relevant_captured": 5,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "services",
+        "arm": "fixed",
+        "actions": 6,
+        "relevant_captured": 4,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      },
+      {
+        "case": "services",
+        "arm": "productive",
+        "actions": 6,
+        "relevant_captured": 5,
+        "record_changes_found": 0,
+        "unexpected_record_changes": 0
+      }
+    ],
+    "limits": "Developer-authored fictional cases, not held out; exact capture and candidate structural change counts, not answer quality."
+  },
+  "actual_public_capture": {
+    "scope": "Local instrument transfers and declared comparison; not publisher lineage or deployed source identity.",
+    "source_revision": "9c45d1366968be5095dedd09650e3ee7fc871787",
+    "raw": {
+      "full": {
+        "sha256": "6a6c5294bbfb62525570466b82b593c18595485c7809148dfd579ff9142b2988",
+        "bytes": 430489,
+        "at": "2026-12-24T23:19:50Z"
+      },
+      "small": {
+        "sha256": "364432ba7b6cf7afd888040087de525a12441dbd917f7c2eea7ae497fde6a06d",
+        "bytes": 241702,
+        "at": "2026-12-24T23:19:56Z"
+      }
+    },
+    "http_status": {
+      "robots": 404,
+      "full": 200,
+      "small": 200
+    },
+    "source_files": {
+      "source-testing.md": "f03c444b3ebe08b64d51c1076b0fd66a6c1f0361",
+      "source-migration.md": "b6b3eb6e24621e334ddeb2f24bf784544ffce773",
+      "source-generator.ts": "8a3642177e5754b49a41cea4c9031f5732a673ad",
+      "LICENSE": "bd174facca69a827a3a5410fa09361da5493e024"
+    },
+    "manifest": {
+      "archive": "NGBSE-consolidation-live-evidence.zip",
+      "sha256": "a24ac1808cac0b99a3d2e810eed66545041f20004ded85e3dfb7862cc6aa9e53",
+      "bytes": 211184,
+      "readback_verified_members": 19,
+      "storage": "restricted owner Library; no raw public Git copy"
+    },
+    "testing_full_only": true,
+    "migration_projection_equal": true,
+    "trace_events": 7,
+    "comparisons": [
+      {
+        "from": "full-capture",
+        "to": "full-retrieval",
+        "field": "minimum_node_version",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:f5c2c1e4a3a2c99a0dae690c25226bf4b97064eb77de551271edcc437dae3e7a",
+          "obs:f64fb604f4e2fd73a531950d4ce7badb19667070b030d965ffd04afab1ce3524",
+          "obs:92252e81f4c2f0fc44b72ca302769d29002d43262861ba470aa3b6c412903894",
+          "obs:f6f0e86347744faabe7ef3f87db27a3723d8987b1946420aabc15053b76b36d0"
+        ],
+        "sources": [
+          "source:full-capture",
+          "source:full-retrieval"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "full-capture",
+        "to": "full-retrieval",
+        "field": "testing_rule",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:f5c2c1e4a3a2c99a0dae690c25226bf4b97064eb77de551271edcc437dae3e7a",
+          "obs:f64fb604f4e2fd73a531950d4ce7badb19667070b030d965ffd04afab1ce3524",
+          "obs:5e5e822e3179b3f4b36329ca7fe9f441d8c4b7f03b2cecd98fa19acb0ed9a670",
+          "obs:fa3e595f9322f2362cf5825874dbee9e98bafedad8886841de022be90497bb65"
+        ],
+        "sources": [
+          "source:full-capture",
+          "source:full-retrieval"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "small-capture",
+        "to": "small-retrieval",
+        "field": "minimum_node_version",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:d28a14bbc758bf799a3930ab7533da7ba1376e474fdc888ce9ffa06af35cdab5",
+          "obs:160ffec3c45be5b05d41cf810b5cdf2edfbdaaa24e5e36150a13d11c427240ad",
+          "obs:7c8e02dafa7cbcca71813256c30ec8f469a7ecc9805e822797c9af6259037dd6",
+          "obs:2ec44a56981fa02db58b13af559b8e8600302252c207da26744e0eb4a5108ea4"
+        ],
+        "sources": [
+          "source:small-capture",
+          "source:small-retrieval"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "small-capture",
+        "to": "small-retrieval",
+        "field": "testing_rule",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:d28a14bbc758bf799a3930ab7533da7ba1376e474fdc888ce9ffa06af35cdab5",
+          "obs:160ffec3c45be5b05d41cf810b5cdf2edfbdaaa24e5e36150a13d11c427240ad",
+          "obs:cd9c67878f8a5bef9113cfd40484627b30015b7d006082a6f27852325af50d47",
+          "obs:f77a817388031c5a050f4f200351fbd6a8108bf142e57588fdabcbb1bd50e5d4"
+        ],
+        "sources": [
+          "source:small-capture",
+          "source:small-retrieval"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "full-retrieval",
+        "to": "full-selection",
+        "field": "minimum_node_version",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:f64fb604f4e2fd73a531950d4ce7badb19667070b030d965ffd04afab1ce3524",
+          "obs:51bba24ee466e7f612632da40cc097329c435b4dbb2cc60860365523be6b193f",
+          "obs:f6f0e86347744faabe7ef3f87db27a3723d8987b1946420aabc15053b76b36d0",
+          "obs:d1fc20b3cc39df86a1b02211883d0cd437433df2954378d765d0785a24ce783c"
+        ],
+        "sources": [
+          "source:full-retrieval",
+          "source:full-selection"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "full-retrieval",
+        "to": "full-selection",
+        "field": "testing_rule",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:f64fb604f4e2fd73a531950d4ce7badb19667070b030d965ffd04afab1ce3524",
+          "obs:51bba24ee466e7f612632da40cc097329c435b4dbb2cc60860365523be6b193f",
+          "obs:fa3e595f9322f2362cf5825874dbee9e98bafedad8886841de022be90497bb65",
+          "obs:3e33a52309cb2bc3188c2297eee2c226d5be528a842fd2ccf693bbbb2409a760"
+        ],
+        "sources": [
+          "source:full-retrieval",
+          "source:full-selection"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "small-retrieval",
+        "to": "small-selection",
+        "field": "minimum_node_version",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:160ffec3c45be5b05d41cf810b5cdf2edfbdaaa24e5e36150a13d11c427240ad",
+          "obs:fd819a32821473f023e8c792965ca86d5d1df93e3c9f3ba145b88ff79bea4f4f",
+          "obs:2ec44a56981fa02db58b13af559b8e8600302252c207da26744e0eb4a5108ea4",
+          "obs:48fcd8a86fa5d3fbe62d24ce200eea7f938508f928fa32e0a302d7789b234edc"
+        ],
+        "sources": [
+          "source:small-retrieval",
+          "source:small-selection"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "small-retrieval",
+        "to": "small-selection",
+        "field": "testing_rule",
+        "outcome": "same",
+        "reason": "exact_projection_digest",
+        "basis": [
+          "obs:160ffec3c45be5b05d41cf810b5cdf2edfbdaaa24e5e36150a13d11c427240ad",
+          "obs:fd819a32821473f023e8c792965ca86d5d1df93e3c9f3ba145b88ff79bea4f4f",
+          "obs:f77a817388031c5a050f4f200351fbd6a8108bf142e57588fdabcbb1bd50e5d4",
+          "obs:fe9c9e0e4cd1140ea39411d7c9f48c8b5f89ef1e8643c14b9da566a2a3869cb3"
+        ],
+        "sources": [
+          "source:small-retrieval",
+          "source:small-selection"
+        ],
+        "relation": "transfer",
+        "relation_status": "observed",
+        "multiple_parents": false
+      },
+      {
+        "from": "full-selection",
+        "to": "verify-comparison",
+        "field": "minimum_node_version",
+        "outcome": "not_comparable",
+        "reason": "no_observed_transfer",
+        "basis": [
+          "obs:51bba24ee466e7f612632da40cc097329c435b4dbb2cc60860365523be6b193f",
+          "obs:256dc5e2b4574d2c795d576a5a978fbed6aca231d2c573b6a0998260bc3c2cca",
+          "obs:d1fc20b3cc39df86a1b02211883d0cd437433df2954378d765d0785a24ce783c",
+          "obs:0c78ca9ae9eb2c000d24120e88314dabbd768d31ccda8d458d1f8e23f9a6edfb"
+        ],
+        "sources": [
+          "source:full-selection",
+          "source:verify-comparison"
+        ],
+        "relation": "related",
+        "relation_status": "declared",
+        "multiple_parents": true
+      },
+      {
+        "from": "full-selection",
+        "to": "verify-comparison",
+        "field": "testing_rule",
+        "outcome": "not_comparable",
+        "reason": "no_observed_transfer",
+        "basis": [
+          "obs:51bba24ee466e7f612632da40cc097329c435b4dbb2cc60860365523be6b193f",
+          "obs:256dc5e2b4574d2c795d576a5a978fbed6aca231d2c573b6a0998260bc3c2cca",
+          "obs:3e33a52309cb2bc3188c2297eee2c226d5be528a842fd2ccf693bbbb2409a760",
+          "obs:fb9862ee9fa43429348b56f671ce8140b2703310421de09d712b1516133bea8f"
+        ],
+        "sources": [
+          "source:full-selection",
+          "source:verify-comparison"
+        ],
+        "relation": "related",
+        "relation_status": "declared",
+        "multiple_parents": true
+      },
+      {
+        "from": "small-selection",
+        "to": "verify-comparison",
+        "field": "minimum_node_version",
+        "outcome": "not_comparable",
+        "reason": "no_observed_transfer",
+        "basis": [
+          "obs:fd819a32821473f023e8c792965ca86d5d1df93e3c9f3ba145b88ff79bea4f4f",
+          "obs:256dc5e2b4574d2c795d576a5a978fbed6aca231d2c573b6a0998260bc3c2cca",
+          "obs:48fcd8a86fa5d3fbe62d24ce200eea7f938508f928fa32e0a302d7789b234edc",
+          "obs:0c78ca9ae9eb2c000d24120e88314dabbd768d31ccda8d458d1f8e23f9a6edfb"
+        ],
+        "sources": [
+          "source:small-selection",
+          "source:verify-comparison"
+        ],
+        "relation": "related",
+        "relation_status": "declared",
+        "multiple_parents": true
+      },
+      {
+        "from": "small-selection",
+        "to": "verify-comparison",
+        "field": "testing_rule",
+        "outcome": "not_comparable",
+        "reason": "no_observed_transfer",
+        "basis": [
+          "obs:fd819a32821473f023e8c792965ca86d5d1df93e3c9f3ba145b88ff79bea4f4f",
+          "obs:256dc5e2b4574d2c795d576a5a978fbed6aca231d2c573b6a0998260bc3c2cca",
+          "obs:fe9c9e0e4cd1140ea39411d7c9f48c8b5f89ef1e8643c14b9da566a2a3869cb3",
+          "obs:fb9862ee9fa43429348b56f671ce8140b2703310421de09d712b1516133bea8f"
+        ],
+        "sources": [
+          "source:small-selection",
+          "source:verify-comparison"
+        ],
+        "relation": "related",
+        "relation_status": "declared",
+        "multiple_parents": true
+      }
+    ],
+    "gap_ids": [
+      "gap:1da7f765f55f435267423ca68dd910fcb41eb677c1f3f8b1544adf8660426024",
+      "gap:46a53ba339f77e65b5ad52fa7e8c1347aa0f7d44d8203c5f2da8576f81eb73a6",
+      "gap:e23755ac25486462c9f89cd493e39c85436be7a1e4736135546698051fff2ac0",
+      "gap:f3e05f04dc03962eb0ec1527a0445c0b992fd574536680ce7e1182e0f33d99a7"
+    ],
+    "seed_candidate_ids": [
+      "candidate:502bee6aa98a6c567aa167064902ff7e7ef46a18a405669bb8cac72f54ff2fa2",
+      "candidate:749a7b4587caacc8dec79584a3fc5dd7d4d68552c6009ab601ebc69e0ff27ebd",
+      "candidate:82c87049a48b76e168a5f33193b6b0491d5a2fcfc051b953b3be7a6344727af1",
+      "candidate:86221c71b04a0d418adda148d3aaa78ce1ec1d87355c82b03d4d10d43657b104",
+      "candidate:89c682861039aca2f3427568086b110c48edae6f487968105c59bc368af2f405",
+      "candidate:9fc7377d105bc3aa4d80a33783aa5127d573b6996bc5764e16e6323d87c98f4e",
+      "candidate:fb328e6facc376d2fbf320adf28a51b3e9f4f7d57f39fb133ce7264fb0b8b1f2",
+      "candidate:fdc8a22cc64a2fbe91f9e2a67df94feca4155552653d7a3853c8c89058511b97"
+    ],
+    "ledger_head": {
+      "count": 57,
+      "digest": "e6aa55c6e67e8fd1a6ce3d7e172cf9c3351f64438071ff3ae0657f64bdb9c627"
+    },
+    "claims": 0,
+    "model_calls": 0,
+    "raw_bodies_identical_to_run13": true,
+    "admission": false
+  },
+  "historical_run13_readback_under_proposed_core": {
+    "old_research_commit": "39d2718e84f5722adc3187bf3ba760a8ca0b2bd8",
+    "actual_model_responses_replayed": 4,
+    "trace_events_replayed": 24,
+    "native_trace_journals_replayed": 4,
+    "source_observations": 6,
+    "source_journal_head": {
+      "count": 26,
+      "digest": "fd8b146f80eae2270b6b4924997932e1ff1787c88abba8d92e6291313feb6b1b"
+    },
+    "new_model_executions": 0
+  },
+  "limits": "Development fixtures known before execution, prior benchmark unchanged, known live case repeated. No new held-out or longitudinal proof.",
+  "validation": {
+    "base": {
+      "executed": 403,
+      "passed": 402,
+      "skipped": 1
+    },
+    "proposed_core": {
+      "executed": 423,
+      "passed": 422,
+      "skipped": 1,
+      "commit": "4f8e696efcc39b68f81a6f3a421bcb5f0439078a"
+    },
+    "main_research_rehearsal": {
+      "tree": "7d2c752375faa97247293e8d16cd6d018695480d",
+      "executed": 499,
+      "passed": 493,
+      "skipped": 6
+    },
+    "proposed_research_rehearsal": {
+      "tree": "f9874cbe9c291f6cf767e00d612e98ddd052680a",
+      "executed": 519,
+      "passed": 513,
+      "skipped": 6
+    },
+    "research_subtree_unchanged": "1e70afdf33a9e2d0e371c6a8726a470dc7b0c5af",
+    "independent_focused_recheck": 20,
+    "core_ci": {
+      "run_id": 51686028225,
+      "head": "4f8e696efcc39b68f81a6f3a421bcb5f0439078a",
+      "applicable_jobs": {
+        "hosted-owner-test": "success",
+        "tests": "success"
+      },
+      "other_jobs_skipped": 14,
+      "suite": {
+        "executed": 423,
+        "passed": 421,
+        "skipped": 2,
+        "seconds": 122.836
+      }
+    },
+    "documentation_and_benchmark_final_suite": {
+      "executed": 423,
+      "passed": 422,
+      "skipped": 1,
+      "seconds": 200.491
+    }
+  },
+  "prospective": {
+    "protocol_sha256": "c82296ad0fabc0646cd347bf7babba5a30c226a670fcad2712d4246e7e62f724",
+    "baseline_actual": true,
+    "daily_schedule_configured": true,
+    "planned_opportunities": 30,
+    "first_repeat_not_before": "2026-12-25T23:19:56Z",
+    "completed_repeats": 0
+  }
+}

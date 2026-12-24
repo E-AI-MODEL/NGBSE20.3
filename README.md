@@ -29,6 +29,7 @@ This research workspace has a historical repository name, not a product version.
 - [BALLM research checkpoint](docs/BALLM-CHECKPOINT.md)
 - [Research Studio (local)](docs/STUDIO.md)
 - [Development evaluation](docs/EVALUATION.md)
+- [Research integration: trace projections and replay-bound questions](docs/research-integration/REPORT.md) (experimental, opt-in)
 - [Existing hosting capability check](docs/HOSTING.md)
 - [Private runtime: start and account test](README_RUNTIME.md)
 - First deterministic research experiment: ngbse/engine.py
