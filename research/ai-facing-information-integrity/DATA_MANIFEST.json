@@ -124,6 +124,20 @@
       "source_revision": "658bbe6cf14aeb0e4f68da883a3fa78f725c09aa",
       "license": "Apache-2.0 for pinned repository source; limited private browser projections",
       "new_paid_obligation": false
+    },
+    {
+      "type": "current_hono_raw_http_and_local_controlled_trace",
+      "manifest": "fixtures/publisher-hono-run13.json",
+      "sha256": "09b735e094bea9cd6d8e4ead0ac23a4e536bd62ac8537457011f2c48190257f9",
+      "bytes": 261082,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run13-hono.zip; 69 member readback verified",
+      "field_count": 0,
+      "unadmitted_current_domains": 1,
+      "unadmitted_observed_ai_representations": 2,
+      "actual_model_responses": 4,
+      "trace_events": 24,
+      "raw_http_bodies": 3,
+      "license": "MIT source, public captures retained privately; no redistribution of raw body"
     }
   ],
   "control_inputs": [

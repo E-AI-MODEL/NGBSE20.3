@@ -30,3 +30,5 @@
 - Run 11: repeated public AI-index selected fields; recorded source-to-publication handoff and unavailable destination, documentary authority and static framing distinction. Preserved unconfirmed alternate wording, private evidence readback and native gap.
 
 - Run 12: actual FastMCP current index/UI projections and exact source descriptors; independent readback with two deterministic source-selection controls, native source-access gap, no new model or sample count.
+
+Run 13: added actual Hono raw body comparison with replayable publisher_hono_inquiry.py and proof; native source ledger and four real local input-to-output trials; preserved negative result and intentional coverage distinction, verified private evidence and restored pinned local model/runtime.

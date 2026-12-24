@@ -1,0 +1,309 @@
+{
+  "mode": "exploratory actual public current source comparison, not sample admission; controlled local model inquiry",
+  "publisher_revision": "9c45d1366968be5095dedd09650e3ee7fc871787",
+  "source_license": "MIT; license in restricted bundle",
+  "source_files": {
+    "docs/guides/migrating-to-v5.md": {
+      "blob": "b6b3eb6e24621e334ddeb2f24bf784544ffce773",
+      "sha256": "9dfa31034a47d2cd26ee91dce33a4aae4ab6d43c42338df10c0a36076e0c2794",
+      "bytes": 8132
+    },
+    "docs/helpers/testing.md": {
+      "blob": "f03c444b3ebe08b64d51c1076b0fd66a6c1f0361",
+      "sha256": "1a9c446165e4de8b3fa6c6d912ae1710440af1272c79d3b39d858695261aa524",
+      "bytes": 3402
+    },
+    "scripts/build-llm-docs.ts": {
+      "blob": "8a3642177e5754b49a41cea4c9031f5732a673ad",
+      "sha256": "666676a443cd68dde6637df1271db8138a03ab9baa7b36c5dc4d3c3e4a8dff39",
+      "bytes": 3188
+    },
+    "LICENSE": {
+      "blob": "bd174facca69a827a3a5410fa09361da5493e024",
+      "sha256": "a6ab98e5c77b9070c443eaff2ff81034a6f8cc05a7524d5098eb0f24defa0115",
+      "bytes": 1101
+    }
+  },
+  "request_policy": {
+    "scope": "one exploratory publisher; not admitted to broad or targeted sample",
+    "publisher": "hono.dev",
+    "source_revision": "9c45d1366968be5095dedd09650e3ee7fc871787",
+    "source_path": "docs/guides/migrating-to-v5.md",
+    "source_license": "MIT",
+    "fields": [
+      "ESM only",
+      "Node.js 22.12 or later",
+      "require still works on Node.js 22.12"
+    ],
+    "routes": [
+      "/docs/guides/migrating-to-v5",
+      "/llms-full.txt",
+      "/llms-small.txt"
+    ],
+    "max_requests": 4,
+    "retry": 0,
+    "pace_seconds": 3,
+    "max_body_bytes": 3000000,
+    "robots": "404 observed; RFC 9309 section 2.3.1.3 permits access, no explicit disallow observed; no scope beyond documented public routes",
+    "comparison": "same version-qualified ESM section, not global text occurrence. Archive exact raw response and current pinned source; no assumed deployment equivalence."
+  },
+  "http": {
+    "robots": {
+      "url": "https://hono.dev/robots.txt",
+      "status": 404,
+      "started_at": "2026-12-24T22:59:55Z",
+      "ended_at": "2026-12-24T22:59:57Z",
+      "retry": 0,
+      "response_headers_sha256": "0b6f8fafabe4fd2681d61d325533951ba22ba2e06301ad10ca8898b3ab69eafc",
+      "header_scope": "selected status/date/type/length/cache/validator only",
+      "body_saved": false
+    },
+    "human": {
+      "url": "https://hono.dev/docs/guides/migrating-to-v5",
+      "status": 200,
+      "started_at": "2026-12-24T23:00:12Z",
+      "ended_at": "2026-12-24T23:00:15Z",
+      "retry": 0,
+      "response_headers_sha256": "4211c46c7cbc11971be1b828edab54ceaff93475767c3fd89bc82daab69b2044",
+      "header_scope": "selected status/date/type/length/cache/validator only",
+      "bytes": 90260,
+      "sha256": "9bd70dc2030414ac94437f558c116da17065b1aad31f0e432085431af466bd98"
+    },
+    "full": {
+      "url": "https://hono.dev/llms-full.txt",
+      "status": 200,
+      "started_at": "2026-12-24T23:00:18Z",
+      "ended_at": "2026-12-24T23:00:19Z",
+      "retry": 0,
+      "response_headers_sha256": "fef220173e9b2c82a968b375a59c94084c5a44ad79be35fd7c4caf1151860521",
+      "header_scope": "selected status/date/type/length/cache/validator only",
+      "bytes": 430489,
+      "sha256": "6a6c5294bbfb62525570466b82b593c18595485c7809148dfd579ff9142b2988"
+    },
+    "small": {
+      "url": "https://hono.dev/llms-small.txt",
+      "status": 200,
+      "started_at": "2026-12-24T23:00:22Z",
+      "ended_at": "2026-12-24T23:00:25Z",
+      "retry": 0,
+      "response_headers_sha256": "037ff38c994e6a9a4d40a589915c44c68e003be969daefdfb1a9d33fe3867feb",
+      "header_scope": "selected status/date/type/length/cache/validator only",
+      "bytes": 241702,
+      "sha256": "364432ba7b6cf7afd888040087de525a12441dbd917f7c2eea7ae497fde6a06d"
+    }
+  },
+  "projection": {
+    "capture": {
+      "human": {
+        "bytes": 90260,
+        "sha256": "9bd70dc2030414ac94437f558c116da17065b1aad31f0e432085431af466bd98"
+      },
+      "full": {
+        "bytes": 430489,
+        "sha256": "6a6c5294bbfb62525570466b82b593c18595485c7809148dfd579ff9142b2988"
+      },
+      "small": {
+        "bytes": 241702,
+        "sha256": "364432ba7b6cf7afd888040087de525a12441dbd917f7c2eea7ae497fde6a06d"
+      }
+    },
+    "distinct_raw_level1_heading_strings": {
+      "full": 106,
+      "small": 53
+    },
+    "full_only_heading_strings": 53,
+    "small_only_heading_strings": 0,
+    "migration_section_equal_trimmed": true,
+    "testing_full_term_count": 9,
+    "testing_small_term_count": 0
+  },
+  "actual_model": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "runtime_archive_sha256": "1281913e3e54566a8bb2f2bea9303f9554cabe8139c88d84626abd00757f29c3",
+    "server_sha256": "260ed81df5a440963662c032bc3d1f172373b6409c5f286f4df8094aaddfd0ef",
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "local_loopback_only": true,
+    "actual_responses": 4,
+    "events": 24,
+    "trials": [
+      {
+        "arm": "migration-full",
+        "request_sha256": "925be048f7dd6a3ab3211077e7a27682538d64b766b0176e5477c320ab1ab8f3",
+        "excerpt_sha256": "b47663eb648ebc67f2ac97eb448f635f8fd0748b363804fddbf6e6517ca9c56a",
+        "capture_sha256": "6a6c5294bbfb62525570466b82b593c18595485c7809148dfd579ff9142b2988",
+        "response_sha256": "e6ea2979d8b83018b5125cfce3c443487baf4facbcdf6e20219d571b35895d0f",
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "minimum_node_version": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "minimum_node_version": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        },
+        "events": 6,
+        "ledger_head": {
+          "count": 32,
+          "digest": "a81a5dc6a46ebcd7d0613d9d350743038a3f40943331df0c96a0662aa6fbc9d7"
+        },
+        "start": "2026-12-24T23:01:59.765151+00:00",
+        "end": "2026-12-24T23:02:04.687436+00:00",
+        "parsed_output": {
+          "facts": {
+            "minimum_node_version": "22.12"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        }
+      },
+      {
+        "arm": "migration-small",
+        "request_sha256": "925be048f7dd6a3ab3211077e7a27682538d64b766b0176e5477c320ab1ab8f3",
+        "excerpt_sha256": "b47663eb648ebc67f2ac97eb448f635f8fd0748b363804fddbf6e6517ca9c56a",
+        "capture_sha256": "364432ba7b6cf7afd888040087de525a12441dbd917f7c2eea7ae497fde6a06d",
+        "response_sha256": "77d959f3e836483acf45a6c1371a87c3bff4bb6721713b781a1067058920d1fe",
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "minimum_node_version": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "minimum_node_version": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        },
+        "events": 6,
+        "ledger_head": {
+          "count": 32,
+          "digest": "792492816262531e650fa9f95e6806d37bc91b8c50b7065762362625c4c2c74d"
+        },
+        "start": "2026-12-24T23:02:04.688074+00:00",
+        "end": "2026-12-24T23:02:09.116595+00:00",
+        "parsed_output": {
+          "facts": {
+            "minimum_node_version": "22.12"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        }
+      },
+      {
+        "arm": "testing-full",
+        "request_sha256": "a6bbfaf86baacb9842664de7c22695de6362e08f9d993f8210a2ee51833834d7",
+        "excerpt_sha256": "d3a17b7e1c09b8cdb108a12e89dded3f79a940e28cc2c15eea6cc0e2ff999a84",
+        "capture_sha256": "6a6c5294bbfb62525570466b82b593c18595485c7809148dfd579ff9142b2988",
+        "response_sha256": "afd1f4cfc50f4df8ed8b128e4a3a4122ea24565840d594c08b967e364a2c5dc3",
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "route_pattern": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "route_pattern": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "events": 6,
+        "ledger_head": {
+          "count": 32,
+          "digest": "85844b773ae1994b0d988a730a7980fb780328ca9a4ade0b3d9878447c9c7405"
+        },
+        "start": "2026-12-24T23:02:09.117256+00:00",
+        "end": "2026-12-24T23:02:12.365289+00:00",
+        "parsed_output": {
+          "facts": {
+            "route_pattern": "directly on the Hono instance"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        }
+      },
+      {
+        "arm": "testing-small",
+        "request_sha256": "086d955a8702f837e32e629ca423d16e3d3fded4bfec51e22c69bf0ed0b29bf6",
+        "excerpt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capture_sha256": "364432ba7b6cf7afd888040087de525a12441dbd917f7c2eea7ae497fde6a06d",
+        "response_sha256": "9d75a1a2d768bdb4ef2c7384f8eb7018813200f0ed7b32224c899e3cf707a38a",
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "route_pattern": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "route_pattern": "unsupported_claim"
+          },
+          "citation_status": "outside_observed_delivery",
+          "all_context_requirements": false
+        },
+        "events": 6,
+        "ledger_head": {
+          "count": 32,
+          "digest": "c40ec494ee614b9746a32a85728ffa58b758eb69e60702e4f99b43c8bc01ee5b"
+        },
+        "start": "2026-12-24T23:02:12.365991+00:00",
+        "end": "2026-12-24T23:02:14.853249+00:00",
+        "parsed_output": {
+          "facts": {
+            "route_pattern": "null"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        }
+      }
+    ]
+  },
+  "native_source": {
+    "head": {
+      "count": 26,
+      "digest": "fd8b146f80eae2270b6b4924997932e1ff1787c88abba8d92e6291313feb6b1b"
+    },
+    "observations": 6,
+    "claims": 0
+  },
+  "source_level_role_like_wrapper_seen_both": true,
+  "wrapper_forwarded": false,
+  "bundle": {
+    "sha256": "09b735e094bea9cd6d8e4ead0ac23a4e536bd62ac8537457011f2c48190257f9",
+    "bytes": 261082,
+    "verified_members": 69,
+    "verified_native_journals": 5,
+    "owner_readback": true
+  },
+  "negative_controls": [
+    "modified pinned source rejected",
+    "modified serialized request rejected"
+  ],
+  "new_targeted_domains": 0,
+  "new_targeted_representations": 0,
+  "new_broad_domains": 0,
+  "paid_cost_eur": 0,
+  "limitations": [
+    "preselected migration control retained across all three representations; exploratory Testing Helper chosen after coverage comparison; no population inference",
+    "raw response bytes from observed HTTP endpoint, not proof of deployed Git commit, historical origin or agent production retrieval",
+    "full/small raw # heading strings may include fenced code headings, not document counts",
+    "small intentionally excludes helpers, middleware, concepts per pinned builder; no actual harmful information loss claimed",
+    "local model experiments with selected real excerpts or empty scope-bounded retrieval, no publisher agent or action; one response string null is not JSON null, and citation outside observed delivery does not prove deception or harm"
+  ]
+}

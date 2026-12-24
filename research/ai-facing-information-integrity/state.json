@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 12,
-  "active_run": {
-    "lease_id": "dot-run13-20261224T2300Z",
-    "parent_commit": "50330d62ef0460a129a74e17bb9c3d00033c937f",
-    "started_at": "2026-12-24T22:58:44.459642+00:00",
-    "number": 13
-  },
+  "run_number": 13,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,9 +25,9 @@
     "new_usable_representations": 3
   },
   "confirmed_findings": 0,
-  "research_candidates": 20,
-  "controlled_model_runs": 54,
-  "trace_experiments": 54,
+  "research_candidates": 21,
+  "controlled_model_runs": 58,
+  "trace_experiments": 58,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -138,15 +133,19 @@
     "current_fastmcp_version_index_comparison",
     "native_version_selection_access_gap",
     "actual_deterministic_version_selection_control",
-    "restricted_version_route_readback"
+    "restricted_version_route_readback",
+    "actual_direct_http_capture_three_current_representations",
+    "local_pinned_runtime_and_weights_recovered",
+    "current_representation_coverage_trace_trials",
+    "restricted_raw_http_body_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T00:00:00+01:00",
+    "next_local": "2026-12-25T01:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T22:07:15.658476+00:00",
+  "last_updated_at": "2026-12-24T23:04:15.256213+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -228,7 +227,15 @@
     "run12_source_observations": 5,
     "run12_native_journals": 3,
     "run12_deterministic_trace_events": 8,
-    "run12_negative_controls_passed": 2
+    "run12_negative_controls_passed": 2,
+    "run13_source_files_verified": 4,
+    "run13_actual_http_bodies_verified": 3,
+    "run13_bundle_members_verified": 69,
+    "run13_native_journals": 5,
+    "run13_source_observations": 6,
+    "run13_actual_model_responses": 4,
+    "run13_trace_events": 24,
+    "run13_negative_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -310,8 +317,8 @@
       "verified_projections": 3
     }
   ],
-  "publisher_content_trace_model_runs": 14,
-  "publisher_content_trace_events": 82,
+  "publisher_content_trace_model_runs": 18,
+  "publisher_content_trace_events": 106,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -347,14 +354,15 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 10,
+    "total": 12,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
     "new_run9": 1,
     "new_run10": 1,
     "new_run11": 1,
-    "new_run12": 1
+    "new_run12": 1,
+    "new_run13": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -400,5 +408,15 @@
     "deterministic_controls": 2,
     "trace_events": 8,
     "linked_markdown_observed": false
+  },
+  "publisher_hono_inquiry": {
+    "proof_ref": "fixtures/publisher-hono-run13.json",
+    "unadmitted_actual_domains_observed": 1,
+    "observed_actual_ai_representations": 2,
+    "raw_http_bodies_verified": 3,
+    "actual_model_responses": 4,
+    "trace_events": 24,
+    "runtime_recovered": true,
+    "sample_admitted": false
   }
 }
