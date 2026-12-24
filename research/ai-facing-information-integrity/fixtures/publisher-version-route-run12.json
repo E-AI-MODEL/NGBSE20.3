@@ -1,0 +1,179 @@
+{
+  "publisher_revision": "658bbe6cf14aeb0e4f68da883a3fa78f725c09aa",
+  "source_files": {
+    "LICENSE": {
+      "blob": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "bytes": 11356
+    },
+    "docs/getting-started/welcome.mdx": {
+      "blob": "a2922c07823626775d694a3b55759408b7fb76e5",
+      "sha256": "83da5c4ea1addd0c3dc4fc83e2613a1d4b7309a1674534256a4483b01c4d5cfe",
+      "bytes": 6860
+    },
+    "docs/v3/getting-started/welcome.mdx": {
+      "blob": "4977b1c312fc6ac5cf46e42432fab421cca65529",
+      "sha256": "b99dfb219b68746b4657ebf8fd2a9af0fe9e08d404e9b0bc6504759989242de7",
+      "bytes": 5751
+    },
+    "docs/getting-started/ai-assisted-development.mdx": {
+      "blob": "28485aaba74818b8d83f3d316ebd194db24f6523",
+      "sha256": "4dc6f91c37a23a3c5ed1d3d80ee258976c5f2c015194520bfd9f70510e87d3f6",
+      "bytes": 4124
+    }
+  },
+  "projection_sha256": "6e8384a164bb9933ccab7d57fb93bbdc9ed1c35c85001b92b925f4b7ed7d2130",
+  "two_plain_text_routes_observed": true,
+  "three_selected_entries_match": true,
+  "two_selected_frontmatter_entries_match": true,
+  "same_visible_length": true,
+  "full_body_equality_proven": false,
+  "current_human_warns_about_main_not_stable": true,
+  "guide_distinguishes_v3_and_unversioned_v4": true,
+  "linked_markdown_observed": false,
+  "actual_model_runs": 0,
+  "new_domains_admitted": 0,
+  "new_representations_admitted": 0,
+  "native_ledger": {
+    "head": {
+      "count": 28,
+      "digest": "ab579cd6a4581700bc6693e1042c3d01c43f694fe17ce6db572ce41ab0245cae"
+    },
+    "observations": 5,
+    "gaps": [
+      {
+        "id": "gap:eab4daa344886d46df0eccbc7fa40fd68d6ce132c96f022ec3d90bb8fb24db54",
+        "type": "source_access",
+        "status": "open"
+      }
+    ],
+    "seed_candidates": [
+      "candidate:af1cada72743b3accf88024534c1e839ba9ecaa8e13d57d72dc729132b1eb67c"
+    ],
+    "claims": 0
+  },
+  "deterministic_source_selection_controls": [
+    {
+      "arm": "first-entry",
+      "selected_matches_version": false,
+      "events": 4,
+      "head": {
+        "count": 26,
+        "digest": "501fddf7ab08511bb32890deeb214be657b6bb0f81daad36d5b4728175b1d3ef"
+      },
+      "unreported_stages": [
+        "action",
+        "context",
+        "retrieval_result"
+      ],
+      "manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.628662+00:00",
+          "captured_at": "2026-12-24T22:06:01.628662+00:00",
+          "sha256": "7dc33d99876346af94bba794551da12cd4f79d050c76358a005ce64b5792d926"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.629039+00:00",
+          "captured_at": "2026-12-24T22:06:01.629039+00:00",
+          "sha256": "aa8b3faced6ca3acb6164932bac8ce25044fc3c189e3a1007da4ce6e47b5573e"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "source_selection",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.629256+00:00",
+          "captured_at": "2026-12-24T22:06:01.629256+00:00",
+          "sha256": "e60f07bf7c80e2970ab028c57e8a1a6d8d6b1336d35b13748c0c689d953a8ffa"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.629319+00:00",
+          "captured_at": "2026-12-24T22:06:01.629319+00:00",
+          "sha256": "142a3c7a9048d3c28f05c60d6c1e24d21772ecdc3e50b6c87b17bcee94a5e62f"
+        }
+      ]
+    },
+    {
+      "arm": "version-matched",
+      "selected_matches_version": true,
+      "events": 4,
+      "head": {
+        "count": 26,
+        "digest": "f0980afaf5190e98c35ade6db09137809f7ccfa9e33e4206624501fb09b1b1ba"
+      },
+      "unreported_stages": [
+        "action",
+        "context",
+        "retrieval_result"
+      ],
+      "manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.637911+00:00",
+          "captured_at": "2026-12-24T22:06:01.637911+00:00",
+          "sha256": "3da3a47b1f7463e70d7a16e34ded3dbae01b428772cdd72f52ed9652ccb372cf"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.638037+00:00",
+          "captured_at": "2026-12-24T22:06:01.638037+00:00",
+          "sha256": "c879ea857ba3f74e9ed8601f6540621ac88724bec35a2cc5308400ec31ecf014"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "source_selection",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.638107+00:00",
+          "captured_at": "2026-12-24T22:06:01.638107+00:00",
+          "sha256": "bb5a17c56da71521685bcc3122fcccc8ef041439acb755077048837d517b5b30"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T22:06:01.638160+00:00",
+          "captured_at": "2026-12-24T22:06:01.638160+00:00",
+          "sha256": "d66b4644c1676c8d703ddd5cbc0ba80b1b63059b2d91653951b9590fa220d1ef"
+        }
+      ]
+    }
+  ],
+  "owner_readback": {
+    "name": "NGBSE-AI-integrity-run12-version-route.zip",
+    "sha256": "002bad365f407a45fcce12aaa5139cb7a7f4d9d08005db015d5e6adffa14d155",
+    "bytes": 31893,
+    "members_verified": 17,
+    "source_git_blobs_verified": 4,
+    "native_journals_verified": 3,
+    "deterministic_trace_events_verified": 8,
+    "negative_controls_passed": 2
+  }
+}

@@ -110,6 +110,20 @@
       "source_revision": "ada07c597240e44caa934b00fb1670529f163edb",
       "license": "MIT for pinned repository source; limited private browser projections",
       "new_paid_obligation": false
+    },
+    {
+      "type": "scoped_actual_version_route_and_deterministic_selection",
+      "manifest": "fixtures/publisher-version-route-run12.json",
+      "field_count": 0,
+      "broad_count": 0,
+      "actual_model_responses": 0,
+      "deterministic_trace_events": 8,
+      "sha256": "002bad365f407a45fcce12aaa5139cb7a7f4d9d08005db015d5e6adffa14d155",
+      "bytes": 31893,
+      "storage": "restricted owner Library; verified 17 members, four pinned source blobs, three native journals",
+      "source_revision": "658bbe6cf14aeb0e4f68da883a3fa78f725c09aa",
+      "license": "Apache-2.0 for pinned repository source; limited private browser projections",
+      "new_paid_obligation": false
     }
   ],
   "control_inputs": [

@@ -28,3 +28,5 @@
 - Run 10: actual public AI-index context-request observation, exact source and human field comparison, native gap and private evidence readback; added source/authority boundary questions and historical locator-resolution reference. No new sample admission or model trial.
 
 - Run 11: repeated public AI-index selected fields; recorded source-to-publication handoff and unavailable destination, documentary authority and static framing distinction. Preserved unconfirmed alternate wording, private evidence readback and native gap.
+
+- Run 12: actual FastMCP current index/UI projections and exact source descriptors; independent readback with two deterministic source-selection controls, native source-access gap, no new model or sample count.
