@@ -250,6 +250,37 @@ class CarriedQuestionTests(unittest.TestCase):
         p3, _, _ = run(self.tmp.name, "c", model=False, previous=str(p2.dir))
         self.assertLessEqual(tried, {i.get("step") for i in p3.carry.values()})
 
+    def test_a_refused_file_is_not_a_negative_answer(self):
+        """Live run 51587533461: the list of commits arrived, the files were rate limited, and the journal said no_result."""
+        p1, _, _ = run(self.tmp.name, "a", world=cve_world(), model=False)
+        path = p1.dir / "carry.json"
+        carry = json.loads(path.read_text())
+        for e in carry["entries"]:
+            e["dormant_runs"], e["asked"] = P.CARRY_EXPIRY_RUNS - 1, []
+        path.write_text(json.dumps(carry))
+        step = f"cve-history:{C1}@{T2}"
+        for name, allowed in (("none", 0), ("one", 1)):   # no file, or one of the two versions that the question needs
+            with self.subTest(name):
+                w, seen = cve_world(), []
+                w.listing, w.commits = [], {}
+
+                def transport(method, host, path_, w=w, seen=seen, allowed=allowed, **kw):
+                    if host == "raw.githubusercontent.com" and path_.endswith(f"/{C1}.json"):
+                        seen.append(path_)
+                        if len(seen) > allowed:
+                            return ApiReply("rate_limited", http_status=429)
+                    return w(method, host, path_, **kw)
+                p2, _, _ = run(self.tmp.name, name, world=transport, model=False, previous=str(p1.dir), cfg=config(max_rounds=1))
+                s = Ledger(p2.dir / "journal.sqlite").read()["state"]
+                status = {a["status"] for a in s["attempts"].values() if a["query"] == f"lookup:cve-history:{C1}@{T2}"}
+                self.assertEqual(status, {"observed"} if allowed else {"rate_limited"})
+                entries = json.loads((p2.dir / "carry.json").read_text())["entries"]
+                self.assertNotIn(step, {a["step"] for e in entries for a in e.get("asked", [])})
+                mine = [e for e in entries if e.get("inquiry") and P.follow_up_steps(e["inquiry"])[:1] and P.follow_up_steps(e["inquiry"])[0]["step"] == step]
+                self.assertTrue(mine and not any(e.get("expired") for e in mine))
+                p3, r3, _ = run(self.tmp.name, name + "-later", world=cve_world(), model=False, previous=str(p2.dir))
+                self.assertIn(step, {i.get("step") for i in p3.carry.values()})   # asked again once the files are available
+
     def test_older_carry_files_are_read_back_from_their_journal_or_counted(self):
         p1, _, _ = run(self.tmp.name, "a", model=False)
         path = p1.dir / "carry.json"

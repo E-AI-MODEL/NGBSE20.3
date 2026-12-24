@@ -67,7 +67,8 @@ CHANGE_CLASS = {"cna_affected": "semantic", "state": "semantic", "assigner": "li
                 "summary": "content", "details_sha": "content"}
 TERM = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+/\"-]{1,98}[A-Za-z0-9\"]")
 CARRY_EXPIRY_RUNS = 3
-ANSWERED = {"observed", "no_result", "partial", "blocked"}  # outcomes after which the same step is not taken again
+FAILED = {"rate_limited", "unreachable", "blocked", "error", "budget_exhausted"}
+ANSWERED = {"observed", "no_result", "partial"}  # outcomes after which the same step is not taken again
 RELATION_PARTY = re.compile(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) ")
 
 
@@ -483,7 +484,10 @@ class Pipeline:
                 "nvd-history": "services.nvd.nist.gov", "cve": "cveawg.mitre.org", "epss": "api.first.org",
                 "epss-date": "api.first.org", "cve-history": "api.github.com",
                 "ncsc-csaf": "advisories.ncsc.nl", "redhat-vex": "security.access.redhat.com", "pypi-release": "pypi.org", "deps-release": "api.deps.dev"}[route]
-        if self.fetcher.bucket(host, "/x") in self.fetcher.disabled_hosts:
+        # A file history is a list from the API plus the files themselves from another host: without those there is no answer.
+        host = next((h for h in ([host, "raw.githubusercontent.com"] if route in {"history", "cve-history"} else [host])
+                     if self.fetcher.bucket(h, "/x") in self.fetcher.disabled_hosts), None)
+        if host:
             self.negatives.append({"kind": "skipped_rate_limited", "route": route, "identifier": ident,
                                    "detail": f"{host} rate limited earlier in this run; lookup not attempted"})
             return None
@@ -501,7 +505,7 @@ class Pipeline:
             return outcome["status"], reps if outcome["document_id"] else []
         seed = self.seed_for(gap_id, f"Retrieve the {route} representation of {ident}: {reason}", sid) if gap_id else None
         aid = self.reserve(sid, f"lookup:{route}:{ident}", seed)
-        cap, reps, extra = None, [], []
+        cap, reps, extra, before = None, [], [], len(self.fetcher.manifest)
         try:
             if route in {"ncsc-csaf", "redhat-vex"}:
                 cap, reps = self.routes.csaf_metadata(route, ident)
@@ -536,14 +540,16 @@ class Pipeline:
         except (ValueError, KeyError, TypeError, AttributeError):
             cap = cap or S.Capture("error", ref, self.clock().isoformat())
             reps, extra = [], []
-        status, ids = self.finish(aid, cap.status if cap else "error", reps, extra)
+        # One lookup can take several requests. If one of them failed, an empty result is that failure and not an absence.
+        failed = next((m["status"] for m in self.fetcher.manifest[before:] if m["status"] in FAILED), None)
+        status, ids = self.finish(aid, (failed or cap.status) if cap else "error", reps, extra)
         self.done.add(key)
         for rep in reps:
             if rep.fields.get("cve_id") and rep.identifier.startswith("GHSA"):
                 self.link_alias(rep.identifier, rep.fields["cve_id"])
                 self.track(rep.fields["cve_id"], f"alias of {rep.identifier}")
         self.trace.append({"round": self.round, "task": "lookup", "route": route, "target": ident, "gap": gap_id,
-                           "seed": seed, "attempt": aid, "status": status, "observations": len(ids),
+                           "seed": seed, "attempt": aid, "status": status, "observations": len(ids), **({"incomplete": failed} if failed else {}),
                            "capture": cap.sha256 if cap else None, "reason": reason})
         return status, reps
 
@@ -1067,7 +1073,7 @@ class Pipeline:
             for t in self.trace:
                 same = (t.get("route") == task["route"] and t.get("target") == task["target"] if task["kind"] == "lookup"
                         else t.get("provider") == task["provider"] and t.get("query") == task["query"])
-                if same and t["status"] in ANSWERED:
+                if same and t["status"] in ANSWERED and not t.get("incomplete"):
                     out.setdefault(step["step"], {"step": step["step"], "run": self.dir.name, "status": t["status"]})
         return list(out.values())
 
