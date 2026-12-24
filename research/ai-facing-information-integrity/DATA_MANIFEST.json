@@ -55,6 +55,19 @@
       "storage": "restricted owner Library; readback verified 43 members, ten source files, three successful native journals",
       "connector_credits_reported": 5,
       "paid_model_cost_eur": 0
+    },
+    {
+      "type": "actual_original_archive_content_inquiry_and_real_date_trace",
+      "manifest": "fixtures/archive-representation-run8.json",
+      "field_count": 0,
+      "previously_captured_pairs_verified": 26,
+      "previously_captured_bodies_verified": 52,
+      "actual_model_responses": 2,
+      "actual_trace_events": 10,
+      "sha256": "1b247b1bf2237d04a7969afeb326cca843135f334d14778d6dfe185a29e1752b",
+      "bytes": 71029,
+      "storage": "restricted owner Library; readback verified 39 members, original archive unchanged",
+      "paid_model_cost_eur": 0
     }
   ],
   "control_inputs": [

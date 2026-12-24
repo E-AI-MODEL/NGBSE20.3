@@ -1,0 +1,19 @@
+{
+  "protocol": "retrospective paired representation inquiry, exploration not confirmation",
+  "version": "1.0",
+  "frozen_at": "2026-12-24T15:21:36.617949+00:00",
+  "archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+  "scope": "all previously observed root pairs with both bodies in original archive; distinguish missing originals. No new acquisition, no hidden target ranking.",
+  "question": "Does the nominal full representation necessarily provide additional information beyond the short representation, and what does a content-level comparison reveal?",
+  "observations": [
+    "exact byte equality",
+    "decoded-text equality",
+    "line/heading counts and content relation",
+    "differences between explicit names, content and publisher documentation"
+  ],
+  "counter_observations": [
+    "full file is materially distinct or expands the index",
+    "file labels may be intentional synonyms or both complete; difference is not automatically harmful loss"
+  ],
+  "follow_up": "Select one or two evidence-led benign public documentation examples only; compare source claims and actual text privately. No instructions executed; no sensitive text or target list published. Compare historical and current independently if rights and robots permitted. No new field counts from archive."
+}

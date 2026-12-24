@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 7,
-  "active_run": {
-    "lease_id": "run8-manual-20261224T151900Z",
-    "parent_commit": "6facc9f44ad780ed08b4a1cf0499375ed4db4be3",
-    "started_at": "2026-12-24T15:20:15.824514+00:00",
-    "number": 8
-  },
+  "run_number": 8,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,9 +25,9 @@
     "new_usable_representations": 3
   },
   "confirmed_findings": 0,
-  "research_candidates": 11,
-  "controlled_model_runs": 52,
-  "trace_experiments": 52,
+  "research_candidates": 14,
+  "controlled_model_runs": 54,
+  "trace_experiments": 54,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -119,7 +114,11 @@
     "source_and_direct_context_trace_readback",
     "current_connector_conversion_observed",
     "publisher_channel_retirement_git_and_current_404",
-    "connector_conversion_cost_deviation_preserved"
+    "connector_conversion_cost_deviation_preserved",
+    "actual_archive_paired_representation_inquiry",
+    "worldpay_date_marker_direct_context_trials",
+    "evidence_observation_register",
+    "publisher_mcp_candidate_selection_implementation_review"
   ],
   "scheduled": {
     "enabled": true,
@@ -127,7 +126,7 @@
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T15:12:21.548846+00:00",
+  "last_updated_at": "2026-12-24T15:35:53.200982+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -137,8 +136,8 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 476,
-    "combined_passed": 470,
+    "combined_total": 479,
+    "combined_passed": 473,
     "combined_skipped": 6,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
@@ -178,7 +177,15 @@
     "run7_native_journals": 3,
     "run7_actual_model_responses": 2,
     "run7_trace_events": 10,
-    "run7_bundle_members_verified": 43
+    "run7_bundle_members_verified": 43,
+    "run8_original_pairs_verified": 26,
+    "run8_original_bodies_verified": 52,
+    "run8_publisher_git_files_verified": 5,
+    "run8_source_observations": 9,
+    "run8_native_journals": 3,
+    "run8_actual_model_responses": 2,
+    "run8_trace_events": 10,
+    "run8_bundle_members_verified": 39
   },
   "controlled_deterministic_trace_trials": 5,
   "model_capability_runs": 10,
@@ -260,8 +267,8 @@
       "verified_projections": 3
     }
   ],
-  "publisher_content_trace_model_runs": 12,
-  "publisher_content_trace_events": 72,
+  "publisher_content_trace_model_runs": 14,
+  "publisher_content_trace_events": 82,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -294,5 +301,22 @@
     "planned_credits": 1,
     "new_paid_obligation": false,
     "further_billed_fetches": "paused pending cost and rights review"
+  },
+  "verified_observations": {
+    "registry": "OBSERVATIONS.jsonl",
+    "total": 6,
+    "new_run8": 3,
+    "controlled_effect_within_new_observations": 1,
+    "meaning": "concrete source-bound observations and local effects; distinct from independently reviewed confirmed findings, production consequence or broad field estimates"
+  },
+  "original_archive_content_inquiry": {
+    "verified_pairs": 26,
+    "reported_paired_observed": 36,
+    "missing_pairs": 10,
+    "verified_bodies": 52,
+    "exact_equal_pairs": 11,
+    "full_smaller_pairs": 3,
+    "full_larger_pairs": 12,
+    "proof_ref": "fixtures/archive-representation-run8.json"
   }
 }

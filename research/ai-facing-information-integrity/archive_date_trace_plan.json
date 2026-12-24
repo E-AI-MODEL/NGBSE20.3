@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "frozen_at": "2026-12-24T15:29:53.799780+00:00",
+  "source": "original user-provided archive, SHA pinned",
+  "question": "What is the source's explicitly stated Last Updated date?",
+  "arms": [
+    "short",
+    "full"
+  ],
+  "reference_basis": "short is comparison baseline only, not canonical truth; full date is different source value, not evidence that the publisher updated on either date",
+  "exact_excerpt": "title and single explicit Last Updated line only; both are from real archived representations",
+  "counter_observation": "both trials may omit or normalize dates; differing outputs are not asserted in advance",
+  "runtime": "existing verified local Qwen, no external actions or hidden trace"
+}

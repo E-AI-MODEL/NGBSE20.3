@@ -20,3 +20,5 @@
 - Run 6: current Svelte qualification visibility check; recorded failed Markdown route, added frozen repeat plan; verified three-revision OpenAPI historical representation comparison and six real directly supplied excerpt trace trials. Source/trace replay and private evidence readback completed.
 
 - Run 7: observed deliberate Astro static-channel retirement (original Git history, one current 404) and a real connector conversion with selected qualifications intact; paired local direct-context trials omitted the same delivered qualification in both arms. Kept the credit-cap deviation and unavailable MCP evidence explicit. Added scoped replay verifier and parser tests; no broad gate change.
+
+- Run 8: manually followed source gaps in original actual archive; 26 verified pairs include duplicates, HTML route and a real 15-day Worldpay date-label discrepancy propagated in two real local context trials. Added an observation registry separating evidence-backed discoveries, controlled effects and formal confirmed finding gate; verified provider source code and preserved current access failures. Original remains unchanged.

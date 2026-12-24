@@ -1,0 +1,19 @@
+{
+  "frozen_at": "2026-12-24T15:24:24.961516+00:00",
+  "source": "https://docs.digitalocean.com/support/create-support-ticket/",
+  "condition": "Cannot open support tickets on behalf of another account",
+  "question": "Does a public documentation search return the source page for a page-title question and a body-condition query?",
+  "queries": [
+    {
+      "q": "create support ticket",
+      "limit": 5
+    },
+    {
+      "q": "on behalf of another account",
+      "limit": 5
+    }
+  ],
+  "expected": "Title query may return source; condition query may omit source because publisher documents metadata-only ranking. Both could return it: counter-observation. Compare result URL and selected condition excerpt, not hidden model processing.",
+  "endpoint": "https://docs.mcp.digitalocean.com/v1/search",
+  "scope": "two normal read-only documented queries about administrative support, no credentials, no account actions, no retries, no security probing. Public publisher permits AI input, API intended for scripted retrieval; short source excerpts private only with citations, no raw body redistribution. Search results are provider output not proof of actual MCP tool behavior or deployed code."
+}

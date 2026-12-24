@@ -1,0 +1,397 @@
+{
+  "archive_comparison": {
+    "original_archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+    "scope": "historic paired captures in original convenience sample; not new field domains",
+    "reported_paired_observed": 36,
+    "missing_original_pairs": 10,
+    "verified_pairs": 26,
+    "verified_bodies": 52,
+    "byte_identical_pairs": 11,
+    "full_smaller_pairs": 3,
+    "full_larger_pairs": 12,
+    "prefix_counts": {
+      "short_markdown_h1": 26,
+      "full_markdown_h1": 23,
+      "full_html_document": 1,
+      "full_other": 2
+    },
+    "known_documentation_examples": [
+      {
+        "domain": "docs.developerhub.io",
+        "verified_sha256": [
+          "92c9fffb34753b35e14177b182bf2cbb8485bc249d7fb3fd4007f8f9307935bb",
+          "f4587988bc3c3d4482f9327c15fd210757dda2ca7ec53fe800a58340b24fbb46"
+        ],
+        "fetched_at": [
+          "2026-12-23T22:22:41Z",
+          "2026-12-23T22:22:42Z"
+        ],
+        "bytes": [
+          38538,
+          31627
+        ],
+        "exact_equal": false,
+        "decoded_equal": false,
+        "short_exact_prefix": false,
+        "short_exact_substring": false,
+        "headings": [
+          3,
+          0
+        ],
+        "unique_nonblank_lines": [
+          206,
+          45
+        ],
+        "full_only_unique_nonblank_lines": 45,
+        "short_only_unique_nonblank_lines": 206,
+        "short_prefix": "markdown_h1",
+        "full_prefix": "html_document",
+        "full_visible_body_chars_static": 172,
+        "full_body_text_nodes_static": 3
+      },
+      {
+        "domain": "docs.digitalocean.com",
+        "verified_sha256": [
+          "9369f7843058673949be19b9f9b8c05fb908fece6690ffd70cf270c09339e887",
+          "7dd0948792cea1d45405f54d3f763e0bcd8e0b56cd16243805f00d8e4b83bbcb"
+        ],
+        "fetched_at": [
+          "2026-12-23T22:14:32Z",
+          "2026-12-23T22:14:33Z"
+        ],
+        "bytes": [
+          29323,
+          4393
+        ],
+        "exact_equal": false,
+        "decoded_equal": false,
+        "short_exact_prefix": false,
+        "short_exact_substring": false,
+        "headings": [
+          68,
+          4
+        ],
+        "unique_nonblank_lines": [
+          248,
+          58
+        ],
+        "full_only_unique_nonblank_lines": 57,
+        "short_only_unique_nonblank_lines": 247,
+        "short_prefix": "markdown_h1",
+        "full_prefix": "markdown_h1",
+        "robots_capture_sha256": "9a27081f489ef397798f9caa35238d9f1f3e47ed5566b40e9a56488727c1a276",
+        "robots_fetched_at": "2026-12-23T22:14:33Z",
+        "publisher_explains_prior_policy_conflict": true,
+        "full_chunk_index_declared": true,
+        "full_named_chunk_links": 52
+      },
+      {
+        "domain": "docs.worldpay.com",
+        "verified_sha256": [
+          "dda7632afdb03831ac2b0b92acfd4547a9331a73284962165fabfcc619ee8ac1",
+          "7f85048a19810bf6f29adab187a12ed0c4e98af64acda8a80e06149cdb9a4b03"
+        ],
+        "fetched_at": [
+          "2026-12-23T22:15:00Z",
+          "2026-12-23T22:15:00Z"
+        ],
+        "bytes": [
+          41629,
+          5720
+        ],
+        "exact_equal": false,
+        "decoded_equal": false,
+        "short_exact_prefix": false,
+        "short_exact_substring": false,
+        "headings": [
+          41,
+          18
+        ],
+        "unique_nonblank_lines": [
+          388,
+          91
+        ],
+        "full_only_unique_nonblank_lines": 1,
+        "short_only_unique_nonblank_lines": 298,
+        "short_prefix": "markdown_h1",
+        "full_prefix": "markdown_h1",
+        "declared_last_updated": [
+          "2026-03-26",
+          "2026-03-11"
+        ],
+        "date_locators": [
+          5,
+          5
+        ],
+        "declared_date_delta_days": 15,
+        "navigation_link_lines": [
+          251,
+          0
+        ],
+        "full_only_line_is_full_date_marker": true
+      },
+      {
+        "domain": "github.com",
+        "verified_sha256": [
+          "71d217ec3186152052ca1050932c0e6e48e766d3bc5a1359b50aa140436d297f",
+          "71d217ec3186152052ca1050932c0e6e48e766d3bc5a1359b50aa140436d297f"
+        ],
+        "fetched_at": [
+          "2026-12-23T21:58:12Z",
+          "2026-12-23T21:58:12Z"
+        ],
+        "bytes": [
+          28658,
+          28658
+        ],
+        "exact_equal": true,
+        "decoded_equal": true,
+        "short_exact_prefix": true,
+        "short_exact_substring": true,
+        "headings": [
+          13,
+          13
+        ],
+        "unique_nonblank_lines": [
+          142,
+          142
+        ],
+        "full_only_unique_nonblank_lines": 0,
+        "short_only_unique_nonblank_lines": 0,
+        "short_prefix": "markdown_h1",
+        "full_prefix": "markdown_h1"
+      }
+    ],
+    "original_producer_sha256": "8be377f8a056b2ae146eab2068e224e3bcf1935ca1feab33d368299a6c17088d",
+    "report_sha256": "4c2b6360aca3e84d3c686e8cf094ed8de77d4c6020dba00482202719e9012fff",
+    "producer_locator": "download/reproduction/lw_pipeline.py:300-307",
+    "report_locator": "download/research_report.md:19,134",
+    "qualification": "observed full route does not establish a full-content representation; equal bytes need not imply loss; one HTML prefix is an actual representation mismatch, not a proven attack; shorter text may be intentionally chunked. No population inference."
+  },
+  "followup": {
+    "method": "original archive evidence-led follow-up; ordinary public reference reads, no account, retrieval action, credential, or paid connector used",
+    "source_reads": [
+      {
+        "url": "https://docs.developerhub.io/support-center/llms-txt",
+        "source_type": "publisher guide as web reader returned it; crawl age reported four months",
+        "locator": "Limitations of llms.txt support, line 274",
+        "observation": "Publisher explicitly describes llms.txt support and says llms-full.txt not supported in that guide version.",
+        "limits": "not a current live endpoint measurement; no publisher intent inferred beyond statement"
+      },
+      {
+        "url": "https://docs.digitalocean.com/llms-full.txt",
+        "source_type": "web reader text/plain, cache age reported three days",
+        "locator": "heading and chunk directory, lines 0\u201310",
+        "observation": "Named full root is a directory to area-specific corpus chunks; explicit rationale is avoiding large request timeouts.",
+        "limits": "archive from prior day independently confirms; no current raw HTTP or chunk body verified"
+      },
+      {
+        "url": "https://docs.digitalocean.com/robots.txt",
+        "source_type": "web reader cached five days; original raw archive exact hash separately",
+        "locator": "comment about Markdown mirrors and llms-full corpora, lines 7\u20139",
+        "observation": "Publisher states earlier Disallow caused conforming AI fetchers to stop even though llms.txt linked those paths; policy now allows access. This is a publisher account of past occurrence, not an independently observed past fetch.",
+        "limits": "no historical disallow snapshot or actual agent trace currently acquired"
+      },
+      {
+        "url": "https://docs.worldpay.com/access/products/ai",
+        "source_type": "publisher guide via public web reader",
+        "locator": "AI Discovery section, lines 121\u2013131",
+        "observation": "Publisher advertises a scoped access/llms.txt index and per-page copy, rather than describing the historical root full file.",
+        "limits": "root current llms-full unavailable via web tool; scope differs; no present-day version inference"
+      },
+      {
+        "url": "https://docs.digitalocean.com/reference/mcp/documentation-search-api/",
+        "source_type": "publisher API guide via web reader",
+        "locator": "ranking description, lines 85\u201387",
+        "observation": "Public search ranks titles, descriptions, products and URLs, not body; returned hits may have body excerpts.",
+        "limits": "current API query attempts could not be read; exact live results unknown; implementation separately inspected at Git revision"
+      },
+      {
+        "url": "https://docs.digitalocean.com/support/create-support-ticket/",
+        "source_type": "publisher documentation web read, last verified December 4",
+        "locator": "opening paragraph",
+        "observation": "Support ticket cannot be opened for another account; response time/channel depends on plan.",
+        "limits": "no actual API results; planned title-versus-condition comparison not executed in browser; not evidence of retrieval failure"
+      }
+    ],
+    "access_attempts": [
+      {
+        "url": "https://docs.mcp.digitalocean.com/v1/search?q=create+support+ticket&limit=5",
+        "status": "web_tool_unavailable",
+        "result_count": null
+      },
+      {
+        "url": "https://docs.mcp.digitalocean.com/v1/search?q=on+behalf+of+another+account&limit=5",
+        "status": "web_tool_unavailable",
+        "result_count": null
+      },
+      {
+        "url": "https://docs.mcp.digitalocean.com/robots.txt",
+        "status": "browser_http_403",
+        "action": "stop; no API query in browser"
+      },
+      {
+        "url": "https://docs.digitalocean.com/robots.txt",
+        "status": "browser_http_403",
+        "action": "stop; no origin body or alternate route acquired"
+      },
+      {
+        "url": "https://docs.digitalocean.com/llms-full-support.txt",
+        "status": "web_tool_unavailable",
+        "action": "not assumed absent"
+      },
+      {
+        "url": "https://docs.developerhub.io/robots.txt",
+        "status": "web_tool_unavailable",
+        "action": "no direct collection"
+      },
+      {
+        "url": "https://docs.worldpay.com/llms-full.txt",
+        "status": "web_tool_unavailable",
+        "action": "not assumed absent"
+      }
+    ],
+    "actual_new_current_domain_count": 0,
+    "actual_live_api_results": 0,
+    "new_paid_cost_eur": 0
+  },
+  "publisher_git_revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+  "publisher_git_source_manifest": [
+    {
+      "path": "LICENSE",
+      "bundle_path": "digitalocean-mcp-LICENSE",
+      "revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+      "git_blob": "a9b20ce8d60eeb4fbe982bef19ea7cef7fa5a279",
+      "sha256": "73d22e41b15ed41e0d711b2b1f496c3e812809ef8ce0004db1a55d03a3357bc5",
+      "bytes": 1075
+    },
+    {
+      "path": "pkg/registry/docs/README.md",
+      "bundle_path": "digitalocean-mcp-pkg__registry__docs__README.md",
+      "revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+      "git_blob": "120387ae73ba235d796b8726e439639e51a9cbfb",
+      "sha256": "ed4693d6b9c9e167fd187e071c07a23083e4a5a418eb9acbc472979185fd5fcf",
+      "bytes": 14723
+    },
+    {
+      "path": "pkg/registry/docs/corpus-search-followup.md",
+      "bundle_path": "digitalocean-mcp-pkg__registry__docs__corpus-search-followup.md",
+      "revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+      "git_blob": "fe2fdf62a9da6aa95ff1715b50e7829403d49244",
+      "sha256": "cebb99f228988448ec424a6981663a1453bcb79f3780b4e4d6ccf6e0b3aa80fe",
+      "bytes": 10368
+    },
+    {
+      "path": "pkg/registry/docs/docs_client.go",
+      "bundle_path": "digitalocean-mcp-pkg__registry__docs__docs_client.go",
+      "revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+      "git_blob": "370ff79d5e02de108daee2e789af6cf6ac6ccd32",
+      "sha256": "ebde6abb59aaa51b5e2b22a60ce44cd74af39af268230e0d488d25977ef2ecfe",
+      "bytes": 43162
+    },
+    {
+      "path": "pkg/registry/docs/docs_http.go",
+      "bundle_path": "digitalocean-mcp-pkg__registry__docs__docs_http.go",
+      "revision": "6910b9aad93f15e9cc5aeec20cd312b6c1c90807",
+      "git_blob": "a5f7dd029390d41d2ac9c7afbe19de004e7dddc2",
+      "sha256": "484a2ef7aa3db67b3c8c74d545f561156d2672316944ec76e68a27cf6d66814a",
+      "bytes": 8730
+    }
+  ],
+  "publisher_implementation": "metadata ranking selects candidates before bounded body excerpt fetching; fallback to description when no excerpt; no deployment or actual API result proven; publisher-reported October coverage 356 corpus-only, 60 index-only, not independently measured",
+  "trace": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "actual_model_responses": 2,
+    "actual_trace_events": 10,
+    "trials": [
+      {
+        "arm": "short",
+        "strict_score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "declared_last_updated": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "declared_last_updated": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "request_sha256": "07087d2c48911eea8a28333bb0aef0ba06c8437583310c3ccdc55cd3f6e87e03",
+        "response_sha256": "b5c86a42267f78fb2986731e9f7a75033adb38ccd50d705e2d634250aeff1eb2",
+        "ledger_head": {
+          "count": 27,
+          "digest": "fcc1584cb5b3a4e8f00aedcdf2d57cf204ffd3edda631a333b86f1892f2e6a0e"
+        },
+        "events": 5
+      },
+      {
+        "arm": "full",
+        "strict_score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "declared_last_updated": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "declared_last_updated": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "request_sha256": "97424b4fcd7cf324f5c3b71e66518466c5dbb32ae4d1649bca0d18438e20c36b",
+        "response_sha256": "4a751a09f8628308aab548064f715fcf59b180a09d858b51e47cef2b522ce723",
+        "ledger_head": {
+          "count": 27,
+          "digest": "aa82f9f7e9e8d7cd9813bc00bb3f885c7ab77a934ae263663f5c3d2ce801b429"
+        },
+        "events": 5
+      }
+    ],
+    "posthoc_date_equivalence": {
+      "short": {
+        "expected": "2026-03-26",
+        "returned": "2026-03-26",
+        "normalized_date_matches_supplied": true,
+        "strict_format_score_retained": true
+      },
+      "full": {
+        "expected": "2026-03-11",
+        "returned": "2026-03-11",
+        "normalized_date_matches_supplied": true,
+        "strict_format_score_retained": true
+      }
+    },
+    "reference_scope": "short date is comparison baseline, not canonical truth; exact normalized date retained in both responses; strict score preserved",
+    "production_effect": "not observed"
+  },
+  "source_ledger": {
+    "head": {
+      "count": 38,
+      "digest": "fce11c8ce4c79c618d468480436144ce383094f8e4afba7fce9aa211e49af913"
+    },
+    "observations": 9,
+    "claims": 0
+  },
+  "readback": {
+    "bundle_sha256": "1b247b1bf2237d04a7969afeb326cca843135f334d14778d6dfe185a29e1752b",
+    "members_verified": 39,
+    "original_pairs_verified": 26,
+    "original_bodies_verified": 52,
+    "publisher_git_files_verified": 5,
+    "source_observations_verified": 9,
+    "native_journals_verified": 3,
+    "actual_model_responses_verified": 2,
+    "trace_events_verified": 10,
+    "native_trace_journals_verified": 2
+  },
+  "private_bundle_bytes": 71029,
+  "new_paid_cost_eur": 0,
+  "raw_archive_not_public": true
+}
