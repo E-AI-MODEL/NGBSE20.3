@@ -28,7 +28,7 @@ def acquire(state, *, lease_id, parent_commit, started_at):
         "started_at":started_at, "number":state["run_number"]+1}
     return out
 
-def finish(state, *, lease_id, ended_at, counters, validation):
+def finish(state, *, lease_id, ended_at, counters, validation, retrospective=None):
     active=state.get("active_run")
     if not active or active["lease_id"] != lease_id:
         raise RuntimeError("Unknown or wrong run lease")
@@ -56,6 +56,34 @@ def finish(state, *, lease_id, ended_at, counters, validation):
     if not isinstance(validation,str) or not validation:
         raise ValueError("Validation status required")
     out=deepcopy(state)
+    if retrospective is not None:
+        required_retro={"batch_number","units_assessed","matched_any","matched_both","native_observations",
+                         "selection_sha256","bundle_sha256","source_revision","verified_source_rows","proof_ref"}
+        if set(retrospective)!=required_retro:
+            raise ValueError("Incomplete retrospective metadata receipt")
+        if not state["gate"].get("retrospective_metadata",False):
+            raise ValueError("Retrospective metadata gate closed")
+        if new or targeted or counters["new_representations"]:
+            raise ValueError("Use a separate run lane; combined distinct-domain budget")
+        retro=out.setdefault("retrospective_metadata",{"units_assessed":0,"matched_any":0,"matched_both":0,"native_observations":0,"batches":[]})
+        for k in ("batch_number","units_assessed","matched_any","matched_both","native_observations","verified_source_rows"):
+            if type(retrospective[k]) is not int or retrospective[k]<0:
+                raise ValueError("Invalid retrospective counts")
+        n=retrospective["units_assessed"];any_=retrospective["matched_any"];both=retrospective["matched_both"]
+        if not 1<=n<=500 or not 0<=both<=any_<=n or retrospective["native_observations"]!=any_+both or retrospective["verified_source_rows"]!=retrospective["native_observations"]:
+            raise ValueError("Retrospective metadata bounds or readback mismatch")
+        if retrospective["batch_number"]!=len(retro["batches"])+1 or retro["units_assessed"]+n>100000:
+            raise ValueError("Retrospective batch overlap or target exceeded")
+        for k in ("selection_sha256","bundle_sha256"):
+            if not isinstance(retrospective[k],str) or not re.fullmatch(r"[a-f0-9]{64}",retrospective[k]):
+                raise ValueError("Missing retrospective digest")
+        if not SHA.fullmatch(retrospective["source_revision"]) or not isinstance(retrospective["proof_ref"],str) or not retrospective["proof_ref"]:
+            raise ValueError("Missing retrospective source/proof")
+        if any(x["selection_sha256"]==retrospective["selection_sha256"] for x in retro["batches"]):
+            raise ValueError("Repeated retrospective batch")
+        for k in ("units_assessed","matched_any","matched_both","native_observations"):
+            retro[k]+=retrospective[k]
+        retro["batches"].append(deepcopy(retrospective))
     out["run_number"]=active["number"]
     out["active_run"]=None
     out["broad"]["new_unique_domains_processed"]+=new
@@ -65,4 +93,6 @@ def finish(state, *, lease_id, ended_at, counters, validation):
     out["research_candidates"]+=counters["new_candidates"]
     out["last_updated_at"]=ended_at
     record={**active,"ended_at":ended_at,**counters,"validation":validation}
+    if retrospective is not None:
+        record["retrospective_metadata"]=deepcopy(retrospective)
     return out,record

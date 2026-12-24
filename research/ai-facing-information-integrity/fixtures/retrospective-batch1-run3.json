@@ -1,0 +1,186 @@
+{
+  "scope": "retrospective published metadata coverage only, not current field acquisition",
+  "source_repo": "https://gitlab.sauerburger.com/frank/llmstxt-adoption",
+  "source_revision": "4d9455607f9d0deedc387ad019406273f2aef7dc",
+  "source_files": {
+    "analysis_2025-09-02.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "df04344a5fc5fe92361ff40e14fbc480ef74866d7c887656c65ab5ac1097314e",
+      "bytes": 58882424
+    },
+    "analysis_2026-08-20.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "7fc060696701bbc0e613527db2f53e47999084878c83720a5d1bce9cd693796a",
+      "bytes": 58794264
+    },
+    "top1milliondomains.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "49bc8b276186a658f6d09341424bd3ce02a671c1e6a07129f5f692e251404867",
+      "bytes": 35203484
+    }
+  },
+  "broad_frame_selection_sha256": "1abfefc748e2b7829c0d5ef7f972b670fed3ccb2b8a905764421fddcd0206c8f",
+  "batch_selection_sha256": "181e568d0c86c8acf69bc6dcd60a81476b94232941c993a0a2467d2d0570d37e",
+  "units_assessed": 500,
+  "historical_units_matched_any": 78,
+  "historical_units_matched_both": 78,
+  "rank_coherent_with_source_input_both": 78,
+  "rank_mismatch_or_missing_source_frame": 0,
+  "date_status_counts": {
+    "analysis_2025-09-02.csv": {
+      "not_in_source": 422,
+      "reported_http404": 49,
+      "request_failure_unspecified": 7,
+      "reported_access_refusal": 10,
+      "reported_success_not_heuristic_positive": 11,
+      "publisher_heuristic_positive": 1
+    },
+    "analysis_2026-08-20.csv": {
+      "not_in_source": 422,
+      "reported_http404": 38,
+      "request_failure_unspecified": 8,
+      "publisher_heuristic_positive": 5,
+      "reported_access_refusal": 13,
+      "reported_success_not_heuristic_positive": 14
+    }
+  },
+  "paired_status_transitions": {
+    "reported_http404 -> reported_http404": 38,
+    "request_failure_unspecified -> request_failure_unspecified": 7,
+    "reported_http404 -> publisher_heuristic_positive": 4,
+    "reported_access_refusal -> reported_access_refusal": 8,
+    "reported_success_not_heuristic_positive -> reported_access_refusal": 1,
+    "publisher_heuristic_positive -> publisher_heuristic_positive": 1,
+    "reported_success_not_heuristic_positive -> reported_success_not_heuristic_positive": 10,
+    "reported_http404 -> reported_success_not_heuristic_positive": 2,
+    "reported_access_refusal -> reported_success_not_heuristic_positive": 2,
+    "reported_http404 -> reported_access_refusal": 4,
+    "reported_http404 -> request_failure_unspecified": 1
+  },
+  "strata": {
+    "1": {
+      "selected": 50,
+      "matched_2025": 20,
+      "matched_2026": 20,
+      "both": 20,
+      "positive_2025": 1,
+      "positive_2026": 3
+    },
+    "2": {
+      "selected": 50,
+      "matched_2025": 12,
+      "matched_2026": 12,
+      "both": 12,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "3": {
+      "selected": 50,
+      "matched_2025": 10,
+      "matched_2026": 10,
+      "both": 10,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "4": {
+      "selected": 50,
+      "matched_2025": 10,
+      "matched_2026": 10,
+      "both": 10,
+      "positive_2025": 0,
+      "positive_2026": 2
+    },
+    "5": {
+      "selected": 50,
+      "matched_2025": 9,
+      "matched_2026": 9,
+      "both": 9,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "6": {
+      "selected": 50,
+      "matched_2025": 1,
+      "matched_2026": 1,
+      "both": 1,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "7": {
+      "selected": 50,
+      "matched_2025": 4,
+      "matched_2026": 4,
+      "both": 4,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "8": {
+      "selected": 50,
+      "matched_2025": 4,
+      "matched_2026": 4,
+      "both": 4,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "9": {
+      "selected": 50,
+      "matched_2025": 6,
+      "matched_2026": 6,
+      "both": 6,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "10": {
+      "selected": 50,
+      "matched_2025": 2,
+      "matched_2026": 2,
+      "both": 2,
+      "positive_2025": 0,
+      "positive_2026": 0
+    }
+  },
+  "field_domains_current": 0,
+  "usable_representations": 0,
+  "confirmed_findings": 0,
+  "recorded_at": "2026-12-24T11:04:27.866000+00:00",
+  "native_ledger_head": {
+    "count": 2160,
+    "digest": "75ffdc7991eac9a169aaefc82dfee6c0ffeb00c8f7541f9d042944583a7c2737"
+  },
+  "native_observations": 156,
+  "native_claims": 0,
+  "private_jsonl_sha256": "f292262a58394e7d2c954b019a73191e35926f76a62175c9a74740d9ddf5f561",
+  "private_parquet_sha256": "2fec767b4eac04bfa3e362687e960d8d62441b6500853efe1174eb1c6585823f",
+  "private_journal_sha256": "f2ce6cdf620592ac930799956d9e9ba90bf3a0dedf1b33657131362af1a9e147",
+  "limitations": "Independent analysis of published rows, not independent origin verification. Date precision day; unknown outcomes never negative; publisher heuristic is not usable representation evidence. No origins queried.",
+  "selection_frozen_at": "2026-12-24T11:02:06Z",
+  "source_download_completed_at": "2026-12-24T11:02:44Z",
+  "source_document_digests": {
+    "fs-LICENSE": "ab52196fc0115ada12365c19287f9a5feb8d02269eba854ad5ea28a2be27d259",
+    "fs-README.md": "f4c34c43dbe417841488f404cd88fb744734b5a28009d217c17840d51abf3418",
+    "fs-src-main.rs": "10019b7b9991e3e77bc2c62bb4baacba4f1343b2048f3ab97159ab6752b14286",
+    "fs-analysis.ipynb": "b7b7e5ceb98d6abbd949949ff69719b66639d344fee3137b9086386cec5d62fc"
+  },
+  "restricted_evidence": {
+    "file_name": "NGBSE-AI-integrity-run3-retrospective-evidence.zip",
+    "byte_count": 322455,
+    "storage": "owner-only Library; not public Git",
+    "readback": {
+      "bundle_sha256": "6de3923b95a7931953397374ad1d6f9703300407c9e30e2b273deeeeb8186a53",
+      "verified_members": 5,
+      "units_verified": 500,
+      "source_rows_independently_rechecked": 156,
+      "observations_by_year": {
+        "2025": 78,
+        "2026": 78
+      },
+      "native_head_verified": true,
+      "field_scope": "retrospective metadata coverage only",
+      "actual_current_domains": 0,
+      "confirmed_loss": 0
+    }
+  }
+}

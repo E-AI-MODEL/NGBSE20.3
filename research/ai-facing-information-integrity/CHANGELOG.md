@@ -4,3 +4,8 @@
 - Run 1: pinned public suffix and IDNA domain identity; offline stratified selector; replay verifier; bounded publisher-documented Common Crawl control; trace instrumentation controls; prevent incorrect cross-sample domain/representation increments. No field collection or model experiment.
 
 - Run 2: actual one-million-rank frame preflight and 100,000 distinct private sample selections; fixed archive shard metadata projection and native ledger replay; archive boundary/structure checks, weighted missingness, frame admission into offline ingest, controlled factorial/scorer draft. New H-004 source-scope candidate; no confirmed field findings. Two actual local model capability responses, not factorial trials.
+
+## Run 3
+- Reproducible retrospective batch 1, exact source revision and pinned three-file metadata corpus, separately tracked historical coverage and durable private readback verification.
+- Second actual local model family; strict grounding/serialized context, eight calibration responses and 48 trace events. Frozen factorial plan and bounded runner.
+- Two new hypotheses; no new current field measurements, usable representations or confirmed loss claims.

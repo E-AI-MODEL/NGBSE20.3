@@ -44,3 +44,20 @@ class RunStateTests(unittest.TestCase):
         for changes in ({"new_domains":300,"new_targeted_domains":201},{"new_domains":1,"overlap_domains":2},{"new_representations":1}):
             with self.assertRaises(ValueError):
                 mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters={**self.counters,**changes},validation="pass")
+    def test_retrospective_separate_counter_and_budget(self):
+        r=dict(batch_number=1,units_assessed=500,matched_any=78,matched_both=78,native_observations=156,
+               selection_sha256="b"*64,bundle_sha256="c"*64,source_revision="d"*40,verified_source_rows=156,proof_ref="verified readback receipt")
+        self.active["gate"]["retrospective_metadata"]=True
+        self.active.pop("retrospective_metadata",None)
+        state,rc=mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=self.counters,validation="pass",retrospective=r)
+        self.assertEqual(state["retrospective_metadata"]["units_assessed"],500)
+        self.assertEqual(state["broad"]["new_unique_domains_processed"],self.state["broad"]["new_unique_domains_processed"])
+        for bad in (r|{"units_assessed":501},r|{"verified_source_rows":155},r|{"batch_number":2}):
+            with self.assertRaises(ValueError):
+                mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=self.counters,validation="pass",retrospective=bad)
+        self.active["gate"]["broad_collection"]=True
+        with self.assertRaises(ValueError):
+            mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=self.counters|{"new_domains":1},validation="pass",retrospective=r)
+        self.active["gate"]["retrospective_metadata"]=False
+        with self.assertRaises(ValueError):
+            mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=self.counters,validation="pass",retrospective=r)

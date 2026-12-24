@@ -62,6 +62,30 @@
       "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
       "runtime_release": "b13683",
       "paid_cost_eur": 0
+    },
+    {
+      "type": "retrospective_metadata_batch",
+      "manifest": "fixtures/retrospective-batch1-run3.json",
+      "field_count": 0,
+      "locked_sample_units": 500,
+      "paired_metadata_units": 78,
+      "native_observations": 156,
+      "sha256": "6de3923b95a7931953397374ad1d6f9703300407c9e30e2b273deeeeb8186a53",
+      "bytes": 322455,
+      "storage": "owner-only Library, NGBSE-AI-integrity-run3-retrospective-evidence.zip; readback verified",
+      "source_revision": "4d9455607f9d0deedc387ad019406273f2aef7dc"
+    },
+    {
+      "type": "model_calibration",
+      "manifest": "fixtures/model-calibration-run3.json",
+      "field_count": 0,
+      "actual_model_responses": 8,
+      "actual_trace_events": 48,
+      "factorial_trials": 0,
+      "sha256": "a78332cd233af12227d6e9d17605ed5d494ea1043c079883c848778c40c256a7",
+      "bytes": 78408,
+      "storage": "owner-only Library, NGBSE-AI-integrity-run3-model-calibration-evidence.zip; 73 member digests independently read back",
+      "paid_cost_eur": 0
     }
   ]
 }

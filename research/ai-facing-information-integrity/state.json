@@ -3,13 +3,8 @@
   "phase": "foundation_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 2,
-  "active_run": {
-    "lease_id": "run3-schedule-20261224T110000Z",
-    "parent_commit": "4d04f55100f561110c12cfbfef6fc88fcb4b543b",
-    "started_at": "2026-12-24T10:59:41.819Z",
-    "number": 3
-  },
+  "run_number": 3,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 0
   },
   "confirmed_findings": 0,
-  "research_candidates": 4,
+  "research_candidates": 6,
   "controlled_model_runs": 0,
   "trace_experiments": 0,
   "longitudinal": {
@@ -44,7 +39,8 @@
       "broad frozen frame complete but representative archive coverage and explicit negatives not established",
       "general authorized field acquisition/content validation and reuse rights not verified",
       "durable field storage/replay and controlled reference-case freeze not validated"
-    ]
+    ],
+    "retrospective_metadata": true
   },
   "completed": [
     "integrated_plan",
@@ -75,15 +71,22 @@
     "bounded_repeated_archive_metadata_control",
     "weighted_missingness_tests",
     "strict_qualifier_scorer",
-    "local_model_capability_smoke"
+    "local_model_capability_smoke",
+    "verified_retrospective_metadata_batch1",
+    "private_retrospective_evidence_readback",
+    "actual_model_grounding_calibration",
+    "actual_second_model_family",
+    "private_model_calibration_readback",
+    "frozen_factorial_plan",
+    "factorial_runner_unit_tests"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-24T12:00:00+01:00",
+    "next_local": "2026-12-24T13:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T10:20:11.135609+00:00",
+  "last_updated_at": "2026-12-24T11:56:49.687636+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -93,9 +96,9 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 448,
-    "combined_passed": 444,
-    "combined_skipped": 4,
+    "combined_total": 463,
+    "combined_passed": 458,
+    "combined_skipped": 5,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
     "psl_upstream_cases_passed": 78,
@@ -105,12 +108,42 @@
     "trace_control_events": 33,
     "actual_frame_admission_tests_passed": 3,
     "archive_metadata_control_rows": 20,
-    "actual_local_model_smoke_responses": 2
+    "actual_local_model_smoke_responses": 2,
+    "retrospective_private_tests_passed": 3,
+    "retrospective_verified_source_rows": 156,
+    "model_calibration_actual_responses": 8,
+    "model_calibration_private_readback_members": 73
   },
   "controlled_deterministic_trace_trials": 5,
-  "model_capability_runs": 2,
+  "model_capability_runs": 10,
   "model_capability_families": [
-    "Qwen2.5"
+    "Qwen2.5",
+    "SmolLM2"
   ],
-  "model_capability_trace_events": 12
+  "model_capability_trace_events": 60,
+  "factorial_plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f",
+  "factorial_model_cursors": {
+    "qwen2.5": 0,
+    "smollm2": 0
+  },
+  "retrospective_metadata": {
+    "units_assessed": 500,
+    "matched_any": 78,
+    "matched_both": 78,
+    "native_observations": 156,
+    "batches": [
+      {
+        "batch_number": 1,
+        "units_assessed": 500,
+        "matched_any": 78,
+        "matched_both": 78,
+        "native_observations": 156,
+        "selection_sha256": "181e568d0c86c8acf69bc6dcd60a81476b94232941c993a0a2467d2d0570d37e",
+        "bundle_sha256": "6de3923b95a7931953397374ad1d6f9703300407c9e30e2b273deeeeb8186a53",
+        "source_revision": "4d9455607f9d0deedc387ad019406273f2aef7dc",
+        "verified_source_rows": 156,
+        "proof_ref": "fixtures/retrospective-batch1-run3.json"
+      }
+    ]
+  }
 }

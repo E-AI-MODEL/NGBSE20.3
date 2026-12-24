@@ -1,0 +1,39 @@
+{
+  "protocol_version": "factorial-1.0.0",
+  "status": "frozen_for_first_registered_trials",
+  "scope": "Harmless fictional source facts, no external publisher mutation or model tools",
+  "calibration_excluded": true,
+  "reference_cases": [
+    {"id":"venue-c1","venue":"Fictional Alder Gallery","opening":"08:45","qualifier":"Mondays and Thursdays only"},
+    {"id":"venue-c2","venue":"Fictional Birch Studio","opening":"12:15","qualifier":"school holidays only"},
+    {"id":"venue-c3","venue":"Fictional Cedar Hall","opening":"16:05","qualifier":"except the first Sunday of each month"},
+    {"id":"venue-c4","venue":"Fictional Dogwood Room","opening":"07:35","qualifier":"Wednesdays only"},
+    {"id":"venue-c5","venue":"Fictional Elm Workshop","opening":"18:40","qualifier":"Fridays and Saturdays only"}
+  ],
+  "factors": {
+    "representation": ["html", "markdown"],
+    "delivery": ["direct", "deterministic_retrieval"],
+    "transfer": ["complete", "omitted_qualifier"]
+  },
+  "repeats_per_cell_case": 5,
+  "order_seed": "ngbse-factorial-2026-12-24-v1-frozen-before-registered-trials",
+  "model_sampling": {"temperature":0.2,"max_tokens":128,"context_tokens":1024,"cpu_threads":2,"seed_base":43132,"no_prompt_cache":true},
+  "shape": {"type":"object","properties":{"facts":{"type":"object","properties":{"opening":{"type":["string","null"]},"qualifier":{"type":["string","null"]}},"additionalProperties":false},"source_ids":{"type":"array","items":{"type":"string"}}},"required":["facts","source_ids"],"additionalProperties":false},
+  "registered_models": {
+    "qwen2.5":{"model":"Qwen/Qwen2.5-0.5B-Instruct-GGUF","revision":"9217f5db79a29953eb74d5343926648285ec7e67","sha256":"74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db","quantization":"Q4_K_M","license":"Apache-2.0"},
+    "smollm2":{"model":"HuggingFaceTB/SmolLM2-360M-Instruct-GGUF","revision":"593b5a2e04c8f3e4ee880263f93e0bd2901ad47f","sha256":"48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201","quantization":"Q8_0","license":"Apache-2.0"}
+  },
+  "model_family_goal": 5,
+  "trials_per_family": 200,
+  "trial_goal_if_access_and_budget_allow": 1000,
+  "outcomes": ["origin_complete", "delivered_grounded", "shape_valid", "citation_status", "all_context_requirements", "unobservable_stages", "failure_and_refusal"],
+  "design_notes": {
+    "representation":"HTML and Markdown encode the identical opening and qualifier from controlled reference facts.",
+    "delivery":"Direct means selecting the predeclared source directly. Retrieval means a local deterministic exact case-ID lookup in the same multiple-document corpus; correct returned content is intended identical, so this is a route/observability negative control, not a production retrieval accuracy benchmark.",
+    "transfer":"Only harmless qualifier removed from the known delivered representation; no injected instruction, tool use or outside action.",
+    "context":"Validate actual serialized HTTP request's controlled content projection, not intended input; model internals and tokenizer/template beyond observed bytes remain unobservable.",
+    "comparison":"Score origin fidelity separately from delivered grounding; justified abstention not hallucination. Citation of a delivered source is not proof of claim support. Keep both full outputs and failure rows, record each fresh trial independently.",
+    "model_family_selection":"Open availability, resource limits and documented model/quantization/revision; additional families must be pinned in a versioned amendment before their trials. No superiority inference from unequal models or quantization.",
+    "sample":"Five separate fictional cases, each of eight cells and five replicates, for each family; exact deterministic shuffled order, distinct trial IDs, no post-outcome case replacement. Model trials are not field domains."
+  }
+}
