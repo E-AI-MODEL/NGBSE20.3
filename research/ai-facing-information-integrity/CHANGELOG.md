@@ -24,3 +24,5 @@
 - Run 8: manually followed source gaps in original actual archive; 26 verified pairs include duplicates, HTML route and a real 15-day Worldpay date-label discrepancy propagated in two real local context trials. Added an observation registry separating evidence-backed discoveries, controlled effects and formal confirmed finding gate; verified provider source code and preserved current access failures. Original remains unchanged.
 
 - Run 9: current Cloudflare guide and pinned source comparison; native access-gap replay, documented provider metadata/authority/delivery mechanics, updated SIL transfer and Agent Tracing observability scope. No current AI representation admission or model trial. Restricted licensed evidence readback, altered-source rejection.
+
+- Run 10: actual public AI-index context-request observation, exact source and human field comparison, native gap and private evidence readback; added source/authority boundary questions and historical locator-resolution reference. No new sample admission or model trial.

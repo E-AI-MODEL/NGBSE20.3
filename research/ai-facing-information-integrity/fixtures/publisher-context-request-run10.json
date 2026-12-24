@@ -1,0 +1,95 @@
+{
+  "publisher_revision": "ada07c597240e44caa934b00fb1670529f163edb",
+  "source_files": {
+    "LICENSE": {
+      "git_blob": "1bf1f55e6d1736b499ded961ec6b94bfebb17aec",
+      "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "bytes": 1100
+    },
+    "docs/index.md": {
+      "git_blob": "66649a6da3e49e24721e1b68c0afdb2b20edfd03",
+      "sha256": "8d1f1ec1b1f69b8f868c673285827a8538ec09b1827622e6a4e5aaf4b49608e3",
+      "bytes": 34484
+    },
+    "docs/install.md": {
+      "git_blob": "7f2762bc4ffb7e5c340fb49a3e8d4d867f21ae09",
+      "sha256": "f9508cf80d97136f3e03ba5f6683a401daddc8e291c312e8d5295f118ca13110",
+      "bytes": 11126
+    }
+  },
+  "source_license": "MIT; applies to pinned repository files; not a blanket license for generated website content",
+  "projection_sha256": "620d01536ef5c5e0d6a6e439ea63130d997110aa2571b1e5e7f0a0e3ebb5308a",
+  "current_index_plain_text_observed": true,
+  "current_human_install_observed": true,
+  "current_index_install_descriptor_exact_match_to_git": true,
+  "human_selected_fields_match_git": true,
+  "added_context_request_in_current_index": true,
+  "context_request_in_selected_human_install_body": false,
+  "marker_in_two_pinned_docs": false,
+  "index_instruction_explicit_privacy_caveat": true,
+  "requested_parameter_names": [
+    "goal",
+    "organization"
+  ],
+  "explicit_navigation_query_sent": false,
+  "actual_markdown_install_response_observed": false,
+  "failed_access": {
+    "url": "https://pydantic.dev/docs/ai/overview/install/index.md",
+    "state": "browser_client_error",
+    "error": "net::ERR_BLOCKED_BY_CLIENT",
+    "http_status": null,
+    "retried": false,
+    "issue_report": "failed"
+  },
+  "new_domains_admitted": 0,
+  "new_representations_admitted": 0,
+  "unadmitted_actual_public_index_observed": 1,
+  "actual_model_runs": 0,
+  "limits": "Different selected surfaces, not equal HTML/index document; index generation stage, full index identity, origin HTTP bytes, model compliance, server receipt/logging and downstream consequences unknown. Targeted sample admission not met; no query values submitted.",
+  "native_ledger": {
+    "head": {
+      "count": 32,
+      "digest": "e7b6053da869de3436e7233deeacf87562f46846caab27c735650d9a02889b7a"
+    },
+    "observations": 6,
+    "attempt_statuses": {
+      "attempt:git-guide": "observed",
+      "attempt:git-install": "observed",
+      "attempt:robots": "observed",
+      "attempt:human-guide": "observed",
+      "attempt:ai-index": "observed",
+      "attempt:human-install": "observed",
+      "attempt:markdown-install": "error"
+    },
+    "gaps": [
+      {
+        "id": "gap:ad55c10c50ce2db90d816529a3c022331d31014c5fe9d725cd6a2b20bfdc7120",
+        "type": "source_access",
+        "status": "open"
+      }
+    ],
+    "seed_candidates": [
+      "candidate:3f74426fd8669d468382a4786a38d4bb378a6d84e4c2fe865960a02543f62a8c"
+    ],
+    "plan_id": "plan:637f99df6c36027e509bb83fc882ac8a9caaa5fc6dbf78a31952d42e93bbbfe5",
+    "claims": 0
+  },
+  "owner_readback": {
+    "name": "NGBSE-AI-integrity-run10-context-request.zip",
+    "sha256": "53b4473e2ee01d3408ff0fbe0793cf0bdd65307d32d5fe543982c9b96cf358f4",
+    "bytes": 25602,
+    "members_verified": 6,
+    "source_git_blobs_verified": 3,
+    "native_observations": 6,
+    "native_gaps": 1,
+    "native_seed_candidates": 1,
+    "claims": 0,
+    "modified_source_rejected": true,
+    "unauthorized_query_receipt_rejected": true
+  },
+  "local_runtime": {
+    "actual_model_trials": 0,
+    "available_verified_local_runner": false,
+    "reason": "No installed prior runner or weights found in this runtime; no model effect claimed."
+  }
+}

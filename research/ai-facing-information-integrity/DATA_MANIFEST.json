@@ -82,6 +82,21 @@
       "license": "CC BY 4.0 Cloudflare and contributors",
       "raw_live_http_bodies": false,
       "actual_model_responses": 0
+    },
+    {
+      "type": "scoped_actual_ai_index_context_request_not_admitted",
+      "manifest": "fixtures/publisher-context-request-run10.json",
+      "field_count": 0,
+      "broad_count": 0,
+      "unadmitted_actual_domains_observed": 1,
+      "unadmitted_actual_ai_representations_observed": 1,
+      "actual_model_responses": 0,
+      "sha256": "53b4473e2ee01d3408ff0fbe0793cf0bdd65307d32d5fe543982c9b96cf358f4",
+      "bytes": 25602,
+      "storage": "restricted owner Library; verified six members, three source blobs, native replay",
+      "source_revision": "ada07c597240e44caa934b00fb1670529f163edb",
+      "license": "MIT for pinned repository source; limited private browser projections only",
+      "new_paid_obligation": false
     }
   ],
   "control_inputs": [
