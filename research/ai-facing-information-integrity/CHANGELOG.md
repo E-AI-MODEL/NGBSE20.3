@@ -18,3 +18,5 @@
 - Run 5: current publisher-content pilot, independently gated targeted counter, live public human/AI/JSON record comparison, private verified trace study directly grounded in publisher representations, initial longitudinal panel, commissioner's priority correction and Actions execution review.
 
 - Run 6: current Svelte qualification visibility check; recorded failed Markdown route, added frozen repeat plan; verified three-revision OpenAPI historical representation comparison and six real directly supplied excerpt trace trials. Source/trace replay and private evidence readback completed.
+
+- Run 7: observed deliberate Astro static-channel retirement (original Git history, one current 404) and a real connector conversion with selected qualifications intact; paired local direct-context trials omitted the same delivered qualification in both arms. Kept the credit-cap deviation and unavailable MCP evidence explicit. Added scoped replay verifier and parser tests; no broad gate change.

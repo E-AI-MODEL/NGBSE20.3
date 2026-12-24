@@ -40,6 +40,21 @@
       "bytes": 353249,
       "storage": "restricted owner Library; readback verified 90 members, 18 source files and seven native journals",
       "paid_cost_eur": 0
+    },
+    {
+      "type": "scoped_current_connector_route_comparison_not_admitted",
+      "manifest": "fixtures/publisher-content-run7.json",
+      "field_count": 0,
+      "unadmitted_current_domains_observed": 1,
+      "unadmitted_connector_representations_observed": 1,
+      "historical_publisher_revisions": 2,
+      "actual_model_responses": 2,
+      "actual_trace_events": 10,
+      "sha256": "8e93e30cf19cf0bcac122eead3758b50e4211ab9fab0a7463a223fbeda221b21",
+      "bytes": 75579,
+      "storage": "restricted owner Library; readback verified 43 members, ten source files, three successful native journals",
+      "connector_credits_reported": 5,
+      "paid_model_cost_eur": 0
     }
   ],
   "control_inputs": [

@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 6,
-  "active_run": {
-    "lease_id": "run7-schedule-20261224T150000Z",
-    "parent_commit": "3dcd531ec5fe6206c92dab87ab5bf925f52ce853",
-    "started_at": "2026-12-24T14:59:13.682130+00:00",
-    "number": 7
-  },
+  "run_number": 7,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,9 +25,9 @@
     "new_usable_representations": 3
   },
   "confirmed_findings": 0,
-  "research_candidates": 10,
-  "controlled_model_runs": 50,
-  "trace_experiments": 50,
+  "research_candidates": 11,
+  "controlled_model_runs": 52,
+  "trace_experiments": 52,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -55,7 +50,8 @@
       "material archive acquisition/experimental provenance gaps still open",
       "broad frozen frame complete but representative archive coverage and explicit negatives not established",
       "general authorized field acquisition/content validation and reuse rights not verified",
-      "durable actual field content storage/replay and evidence qualification not validated"
+      "durable actual field content storage/replay and evidence qualification not validated",
+      "one actual Firecrawl conversion succeeded but receipt exceeded one-credit plan; connector rights/cost and broad sampling admission remain unresolved"
     ],
     "retrospective_metadata": true,
     "targeted_content_admitted_units": [
@@ -115,15 +111,18 @@
     "github_actions_execution_review",
     "second_current_publisher_pilot",
     "separate_historical_publisher_git_comparison",
-    "source_and_direct_context_trace_readback"
+    "source_and_direct_context_trace_readback",
+    "current_connector_conversion_observed",
+    "publisher_channel_retirement_git_and_current_404",
+    "connector_conversion_cost_deviation_preserved"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-24T15:00:00+01:00",
+    "next_local": "2026-12-24T17:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T14:12:15.374216+00:00",
+  "last_updated_at": "2026-12-24T15:12:21.548846+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -133,8 +132,8 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 473,
-    "combined_passed": 467,
+    "combined_total": 476,
+    "combined_passed": 470,
     "combined_skipped": 6,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
@@ -168,7 +167,13 @@
     "run6_native_journals": 7,
     "run6_actual_model_responses": 6,
     "run6_trace_events": 30,
-    "run6_bundle_members_verified": 90
+    "run6_bundle_members_verified": 90,
+    "run7_source_files_verified": 10,
+    "run7_source_observations": 6,
+    "run7_native_journals": 3,
+    "run7_actual_model_responses": 2,
+    "run7_trace_events": 10,
+    "run7_bundle_members_verified": 43
   },
   "controlled_deterministic_trace_trials": 5,
   "model_capability_runs": 10,
@@ -250,8 +255,8 @@
       "verified_projections": 3
     }
   ],
-  "publisher_content_trace_model_runs": 10,
-  "publisher_content_trace_events": 62,
+  "publisher_content_trace_model_runs": 12,
+  "publisher_content_trace_events": 72,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -273,5 +278,16 @@
       "baseline_proof_ref": "fixtures/publisher-content-run6.json",
       "method": "same section: human initial, expanded, medium; Markdown failed and not counted; recheck rights and robots, no new domain counters for repeats"
     }
-  ]
+  ],
+  "connector_route_observations": {
+    "new_current_domains_observed": 1,
+    "new_connector_representations_observed": 1,
+    "targeted_count_admitted": false,
+    "reason": "credit receipt exceeded frozen expectation; connector-derived representation separate from publisher-origin target",
+    "proof_ref": "fixtures/publisher-content-run7.json",
+    "reported_credits": 5,
+    "planned_credits": 1,
+    "new_paid_obligation": false,
+    "further_billed_fetches": "paused pending cost and rights review"
+  }
 }

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "unit": "astro.build",
+  "publisher": "withastro",
+  "publisher_revision": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+  "frozen_at": "2026-12-24T15:03:52.266961+00:00",
+  "question": "Does a connector-generated Markdown representation retain the separate live collection config file and adapter requirement from current publisher docs?",
+  "human_url": "https://docs.astro.build/en/guides/content-collections/",
+  "scope": "Live content collections section up to Define your live collections, not a population survey. Connector-generated Markdown not publisher llms.txt or live MCP. No request to query an external AI agent.",
+  "fields": [
+    "src/live.config.ts",
+    "src/content.config.ts",
+    "adapter configured for on-demand rendering"
+  ],
+  "policy_url": "https://docs.astro.build/robots.txt",
+  "policy_observer": "ordinary cloud browser at run7; User-agent: * Allow: /; no status code observed",
+  "max_connector_calls": 1,
+  "max_existing_credits": 1,
+  "rights": "MIT license pinned with source; preserve only relevant documentation text privately; no third-party content or identities in public artifacts",
+  "outcomes": [
+    "all selected markers retained",
+    "one or more selected markers absent",
+    "unobservable or provider response failure"
+  ],
+  "source_locators": [
+    "src/content/docs/en/guides/content-collections.mdx lines 679-694",
+    "src/content/docs/en/guides/build-with-ai.mdx lines 20-36"
+  ],
+  "counterevidence": "Connector Markdown can retain all markers; this does not establish exact raw HTML transmission, publisher MCP results or model correctness."
+}

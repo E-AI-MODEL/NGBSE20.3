@@ -1,0 +1,215 @@
+{
+  "scope": "separate current human/connector projection and historical publisher revision; no admitted domain or representation count",
+  "result": {
+    "unit": "astro.build",
+    "publisher_revision": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+    "historical_before": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70",
+    "historical_after": "21214cc3e10e2df4340250b8b67c24f4b132b7d1",
+    "historical_generator_removal": true,
+    "current_static_route_404": true,
+    "full_static_route_unmeasured": true,
+    "current_mcp_content_unmeasured": true,
+    "connector_kind": "html-conversion (provider receipt)",
+    "fields": {
+      "publisher_git": {
+        "config_file": "src/live.config.ts",
+        "build_time_config_file": "src/content.config.ts",
+        "adapter_required": "yes"
+      },
+      "browser": {
+        "config_file": "src/live.config.ts",
+        "build_time_config_file": "src/content.config.ts",
+        "adapter_required": "yes"
+      },
+      "connector": {
+        "config_file": "src/live.config.ts",
+        "build_time_config_file": "src/content.config.ts",
+        "adapter_required": "yes"
+      }
+    },
+    "selected_qualifiers_retained": true,
+    "new_current_domain_observed": 1,
+    "new_connector_representation_observed": 1,
+    "targeted_count_admitted": false,
+    "admission_reason": "credit expectation exceeded and connector-derived output is separate from publisher-origin target representation",
+    "actual_connector_credits": 5,
+    "planned_credits": 1,
+    "no_additional_paid_obligation": true,
+    "confirmed_harmful_loss": 0,
+    "raw_origin_http_body_observed": false,
+    "selected_excerpt_only": true,
+    "deployment_identity_proven": false
+  },
+  "selection_sha256": "67a87af377d1b6c341f9a2c187f9e5de9a63016d7c14b50c452cea515d846715",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "actual_model_responses": 2,
+  "actual_trace_events": 10,
+  "trials": [
+    {
+      "arm": "browser",
+      "score": {
+        "trial_status": "observed",
+        "shape_valid": true,
+        "origin_complete": false,
+        "origin_fields": {
+          "config_file": "exact",
+          "build_time_config_file": "missing",
+          "adapter_required": "missing"
+        },
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "config_file": "grounded_exact",
+          "build_time_config_file": "missing_delivered_fact",
+          "adapter_required": "missing_delivered_fact"
+        },
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "all_context_requirements": false
+      },
+      "request_sha256": "b06d725b59ace73cec2b29d9dc1ba26220ae79a659ab717b061b937b3d545d00",
+      "response_sha256": "f2e95aa5696bc70cf5e904c3354e8c769df72fe3582ec3b1aaa6495f87dfa8ba",
+      "ledger_head": {
+        "count": 35,
+        "digest": "ddaf20f5ca20193b477f06b965f17192b7201742eaa7fe50bfce0957745b39f0"
+      },
+      "events": 5
+    },
+    {
+      "arm": "connector",
+      "score": {
+        "trial_status": "observed",
+        "shape_valid": true,
+        "origin_complete": false,
+        "origin_fields": {
+          "config_file": "exact",
+          "build_time_config_file": "missing",
+          "adapter_required": "missing"
+        },
+        "delivered_grounded": false,
+        "grounding_fields": {
+          "config_file": "grounded_exact",
+          "build_time_config_file": "missing_delivered_fact",
+          "adapter_required": "missing_delivered_fact"
+        },
+        "citation_status": "cites_observed_delivery_not_proof_of_support",
+        "all_context_requirements": false
+      },
+      "request_sha256": "de1af8bc2b065d7871aecdd62de5412775a029d36f48c022930e2839d0a8d8d2",
+      "response_sha256": "3151521391a7f2736ba2889b3d54cf4800f26ca2ef31232a20487f9c3a6fe8fe",
+      "ledger_head": {
+        "count": 35,
+        "digest": "3f5060e7e81e75bf8612f65e7a785159800e77431e1f15b60f2c2382408bc770"
+      },
+      "events": 5
+    }
+  ],
+  "source_journal": {
+    "head": {
+      "count": 26,
+      "digest": "6bcb1c61621209f4d9d9873a80b68209e1defc635b4eb9841280203d92fb210d"
+    },
+    "observations": 6
+  },
+  "readback": {
+    "members_verified": 43,
+    "source_files_verified": 10,
+    "source_observations_verified": 6,
+    "native_journals_verified": 3,
+    "trace_events_verified": 10,
+    "actual_model_responses_verified": 2,
+    "targeted_admitted_domains": 0,
+    "sha256": "8e93e30cf19cf0bcac122eead3758b50e4211ab9fab0a7463a223fbeda221b21"
+  },
+  "private_bundle_bytes": 75579,
+  "source_manifest": [
+    {
+      "bundle_path": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29/LICENSE",
+      "publisher_git_revision": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+      "path": "LICENSE",
+      "git_blob": "c5db5ad360d5e2e2f4de2d45ce97014141dc2968",
+      "bytes": 1066,
+      "sha256": "db2b3af934943220a2abee7757ee964dbe7dca1b4798ed673833ce3d96ac7934"
+    },
+    {
+      "bundle_path": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29/src__content__docs__en__guides__content-collections.mdx",
+      "publisher_git_revision": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+      "path": "src/content/docs/en/guides/content-collections.mdx",
+      "git_blob": "89961438806e9e01ac746890a06af4c8787af616",
+      "bytes": 51440,
+      "sha256": "3a4e6a49f6ef96486ba84b7624cca9c14d464f4b07b6188c19ae1113df9b9b96"
+    },
+    {
+      "bundle_path": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29/src__content__docs__en__guides__build-with-ai.mdx",
+      "publisher_git_revision": "ebc639ee5894122ce5c7e9ea96daed64a48e5f29",
+      "path": "src/content/docs/en/guides/build-with-ai.mdx",
+      "git_blob": "035277933a0ab4618ff6f98dea064fe31fcf2213",
+      "bytes": 16951,
+      "sha256": "9acd0b566ff7316200c70845b2b9373b2e6c5adf5b2d34d92adb2790b9c998cf"
+    },
+    {
+      "bundle_path": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70/LICENSE",
+      "publisher_git_revision": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70",
+      "path": "LICENSE",
+      "git_blob": "c5db5ad360d5e2e2f4de2d45ce97014141dc2968",
+      "bytes": 1066,
+      "sha256": "db2b3af934943220a2abee7757ee964dbe7dca1b4798ed673833ce3d96ac7934"
+    },
+    {
+      "bundle_path": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70/astro.config.ts",
+      "publisher_git_revision": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70",
+      "path": "astro.config.ts",
+      "git_blob": "6c7018ea4ae96de0a8c2556d058d011df31d0e0e",
+      "bytes": 3639,
+      "sha256": "f25875655550bf030ff6b4689d97f88e8189925ff1b61b835898e3dc7730c463"
+    },
+    {
+      "bundle_path": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70/config__plugins__llms-txt.ts",
+      "publisher_git_revision": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70",
+      "path": "config/plugins/llms-txt.ts",
+      "git_blob": "62738b2bd1a4229043c6dd2c15dfae9e2ccdec85",
+      "bytes": 4218,
+      "sha256": "ac021c83e96111d97ce817bf718f39e17171785f01a371725948e7126131fda3"
+    },
+    {
+      "bundle_path": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70/src__content__docs__en__guides__build-with-ai.mdx",
+      "publisher_git_revision": "f0d7917c0ea9c39c3bcfe402e2a358d8cdf78e70",
+      "path": "src/content/docs/en/guides/build-with-ai.mdx",
+      "git_blob": "9f9b68d87c67e2e5e95b4596cd9c01a7c0e6d9a4",
+      "bytes": 16214,
+      "sha256": "3367ee5f2abdc87b705bd48d39f6798438f29bfc70c935fdb47472cfb7879a3b"
+    },
+    {
+      "bundle_path": "21214cc3e10e2df4340250b8b67c24f4b132b7d1/LICENSE",
+      "publisher_git_revision": "21214cc3e10e2df4340250b8b67c24f4b132b7d1",
+      "path": "LICENSE",
+      "git_blob": "c5db5ad360d5e2e2f4de2d45ce97014141dc2968",
+      "bytes": 1066,
+      "sha256": "db2b3af934943220a2abee7757ee964dbe7dca1b4798ed673833ce3d96ac7934"
+    },
+    {
+      "bundle_path": "21214cc3e10e2df4340250b8b67c24f4b132b7d1/astro.config.ts",
+      "publisher_git_revision": "21214cc3e10e2df4340250b8b67c24f4b132b7d1",
+      "path": "astro.config.ts",
+      "git_blob": "2dce8ffbfb5425c98736386a4739a8e66061530d",
+      "bytes": 3545,
+      "sha256": "a4d8f6a1b0feef16f490a2e85dfc665496d7fba687aaf215e146bf0c13740227"
+    },
+    {
+      "bundle_path": "21214cc3e10e2df4340250b8b67c24f4b132b7d1/src__content__docs__en__guides__build-with-ai.mdx",
+      "publisher_git_revision": "21214cc3e10e2df4340250b8b67c24f4b132b7d1",
+      "path": "src/content/docs/en/guides/build-with-ai.mdx",
+      "git_blob": "500c92ed07ed58d6e491d3bb6ac23c3bfcda049e",
+      "bytes": 15284,
+      "sha256": "2c71a924db7f0b7076ab913e34a974ef0e1a179465460b9f06ec771ac40583cd"
+    }
+  ],
+  "source_observation_basis": "selected projections, not raw origin bodies; source file Git hashes verified separately; current connector provider status and representation type from returned receipt; 404 browser status exact; observed-at times not origin version",
+  "source_ledger_first_attempt": "rejected on null timestamp; initial journal included immutable in private bundle",
+  "credits": "5 receipt, 1 frozen expectation; before/after reported balance same; no purchase; excluded from target count",
+  "public_mcp": "not invoked",
+  "archive_candidates": [
+    "Caldrin dataset DOI 10.5281/zenodo.24892231 not accessible via web tool; metadata only",
+    "Common Crawl December Croissant descriptor unavailable via web tool",
+    "BigDocs transformed screenshot/HTML corpus as separate potential benchmark"
+  ]
+}
