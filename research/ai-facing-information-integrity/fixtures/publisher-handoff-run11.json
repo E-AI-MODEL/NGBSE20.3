@@ -1,0 +1,81 @@
+{
+  "publisher_revision": "ada07c597240e44caa934b00fb1670529f163edb",
+  "source_files": {
+    ".github/workflows/manually-deploy-docs.yml": {
+      "git_blob": "d629242e6460e0e90cf32dcd1eb719f2e4a4af47",
+      "sha256": "3304367b73e8c63ab18315116f03cc5d2044f8144bdda81ec3bc4a1418a8f710",
+      "bytes": 1125
+    },
+    "docs/authority.md": {
+      "git_blob": "a234acacdbb16bfd7feb83883612e87de3c31cd4",
+      "sha256": "ce162d9b258b425a75b8c41e5c64dbeeb4e613bfb79922554716bf6409da1893",
+      "bytes": 27670
+    },
+    "pydantic_ai_slim/pydantic_ai/framing.py": {
+      "git_blob": "7f383686c0bb465719c1c1468d3b5e7359e9966e",
+      "sha256": "ced44b3c1a2b257aa03c6ff932810dab3299465a039042445adb2dda0447f87d",
+      "bytes": 5617
+    },
+    "pydantic_ai_slim/pydantic_ai/_framing.py": {
+      "git_blob": "1403722de95feecc673d85fe2c1ddc38ba669b69",
+      "sha256": "2255fe52ad0d61815a973a0abdebc0dad8b6bfa43fe2f2844eef9dc64482cdde",
+      "bytes": 74399
+    }
+  },
+  "prior_projection_sha256": "620d01536ef5c5e0d6a6e439ea63130d997110aa2571b1e5e7f0a0e3ebb5308a",
+  "repeat_projection_sha256": "2d9e13338cde2b34305ccf8a3f4c82ab6841ef32774442feb157c82f89f5a2fb",
+  "same_route_selected_header_exact": true,
+  "same_route_selected_installation_line_exact": true,
+  "same_visible_length": true,
+  "full_body_identity_proven": false,
+  "separate_web_reader_parameters": [
+    "goal",
+    "organization"
+  ],
+  "validation_product_reader_parameters": [
+    "goal",
+    "organization"
+  ],
+  "alternate_wording_status": "reported_not_reproduced",
+  "publisher_manual_workflow_declares_cross_repo_handoff": true,
+  "handoff_destination_access_status": 404,
+  "deployed_revision_proven": false,
+  "authority_docs_explicitly_best_effort": true,
+  "core_frame_preserves_body_public_wrap_neutralizes_tags_static_review": true,
+  "actual_model_runs": 0,
+  "explicit_query_sent": false,
+  "new_domains_admitted": 0,
+  "new_representations_admitted": 0,
+  "limits": "Selected current reread and pinned workflow source do not demonstrate deployment, cache provenance, alternate wording, production runtime or effect.",
+  "native_ledger": {
+    "head": {
+      "count": 32,
+      "digest": "55e2c4f5b919552e9322731fdc94674eafa252538ab3ee874fc38db1f874afc5"
+    },
+    "observations": 6,
+    "gaps": [
+      {
+        "id": "gap:da76adef056f63b7cf68d7da128a62fe39c5b9595d01da2fda68696d147db48f",
+        "type": "source_access",
+        "status": "open"
+      }
+    ],
+    "seed_candidates": [
+      "candidate:e9e344ac135e474387f7ace49af35af899083a14b024cb827311148f99705015"
+    ],
+    "plan_id": "plan:10d73b8bfc704c739a52f31429cf149d915f4fbb3f4af4587ae1237c6f997fbd",
+    "claims": 0
+  },
+  "owner_readback": {
+    "name": "NGBSE-AI-integrity-run11-handoff.zip",
+    "sha256": "103761de1f1288443058349a5e4e2bb563b1c0eeddb40cde57de8a2ff94708f0",
+    "bytes": 45316,
+    "members_verified": 8,
+    "source_git_blobs_verified": 4,
+    "native_observations": 6,
+    "native_gaps": 1,
+    "native_seed_candidates": 1,
+    "claims": 0,
+    "two_negative_controls_passed": true
+  }
+}

@@ -26,3 +26,5 @@
 - Run 9: current Cloudflare guide and pinned source comparison; native access-gap replay, documented provider metadata/authority/delivery mechanics, updated SIL transfer and Agent Tracing observability scope. No current AI representation admission or model trial. Restricted licensed evidence readback, altered-source rejection.
 
 - Run 10: actual public AI-index context-request observation, exact source and human field comparison, native gap and private evidence readback; added source/authority boundary questions and historical locator-resolution reference. No new sample admission or model trial.
+
+- Run 11: repeated public AI-index selected fields; recorded source-to-publication handoff and unavailable destination, documentary authority and static framing distinction. Preserved unconfirmed alternate wording, private evidence readback and native gap.

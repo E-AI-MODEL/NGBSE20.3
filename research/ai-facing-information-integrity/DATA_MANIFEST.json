@@ -97,6 +97,19 @@
       "source_revision": "ada07c597240e44caa934b00fb1670529f163edb",
       "license": "MIT for pinned repository source; limited private browser projections only",
       "new_paid_obligation": false
+    },
+    {
+      "type": "scoped_actual_repeat_and_declared_publisher_handoff",
+      "manifest": "fixtures/publisher-handoff-run11.json",
+      "field_count": 0,
+      "broad_count": 0,
+      "actual_model_responses": 0,
+      "sha256": "103761de1f1288443058349a5e4e2bb563b1c0eeddb40cde57de8a2ff94708f0",
+      "bytes": 45316,
+      "storage": "restricted owner Library; verified eight members, four pinned source blobs, native replay",
+      "source_revision": "ada07c597240e44caa934b00fb1670529f163edb",
+      "license": "MIT for pinned repository source; limited private browser projections",
+      "new_paid_obligation": false
     }
   ],
   "control_inputs": [
