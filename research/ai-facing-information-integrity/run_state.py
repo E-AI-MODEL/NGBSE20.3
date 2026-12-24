@@ -28,7 +28,7 @@ def acquire(state, *, lease_id, parent_commit, started_at):
         "started_at":started_at, "number":state["run_number"]+1}
     return out
 
-def finish(state, *, lease_id, ended_at, counters, validation, retrospective=None):
+def finish(state, *, lease_id, ended_at, counters, validation, retrospective=None, targeted_content=None):
     active=state.get("active_run")
     if not active or active["lease_id"] != lease_id:
         raise RuntimeError("Unknown or wrong run lease")
@@ -44,9 +44,10 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
     overlap=counters["overlap_domains"]
     if overlap>min(new,targeted) or new+targeted-overlap>500:
         raise ValueError("Combined distinct domain budget exceeded")
-    if (new or targeted or counters["new_representations"] or counters["new_broad_representations"]
-            or counters["new_targeted_representations"]) and not state["gate"]["broad_collection"]:
-        raise ValueError("Field acquisition gate closed")
+    if (new or counters["new_broad_representations"] or overlap) and not state["gate"]["broad_collection"]:
+        raise ValueError("Broad field acquisition gate closed")
+    if (targeted or counters["new_targeted_representations"]) and not state["gate"]["broad_collection"] and targeted_content is None:
+        raise ValueError("Targeted field acquisition requires a separately admitted content receipt")
     if counters["new_representations"] != counters["new_broad_representations"] + counters["new_targeted_representations"]:
         raise ValueError("Representation counts must have exclusive sample attribution")
     if new+state["broad"]["new_unique_domains_processed"]>state["broad"]["target_unique_domains"]:
@@ -56,6 +57,22 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
     if not isinstance(validation,str) or not validation:
         raise ValueError("Validation status required")
     out=deepcopy(state)
+    if targeted_content is not None:
+        expected={"unit","representations","selection_sha256","bundle_sha256","publisher_revision","proof_ref","verified_projections"}
+        if set(targeted_content)!=expected or new or overlap or retrospective is not None:
+            raise ValueError("Targeted publisher content pilot is an exclusive lane")
+        admitted=state["gate"].get("targeted_content_admitted_units",[])
+        unit=targeted_content["unit"]
+        if unit not in admitted or targeted!=1 or type(targeted_content["representations"]) is not int or not 1<=targeted_content["representations"]<=2 or targeted_content["representations"]!=counters["new_targeted_representations"]:
+            raise ValueError("Targeted unit or representation count not admitted")
+        if type(targeted_content["verified_projections"]) is not int or targeted_content["verified_projections"]<targeted_content["representations"]:
+            raise ValueError("Targeted proof projections missing")
+        if any(not isinstance(targeted_content[k],str) or not re.fullmatch(r"[a-f0-9]{64}",targeted_content[k]) for k in ("selection_sha256","bundle_sha256")) or not isinstance(targeted_content["publisher_revision"],str) or not SHA.fullmatch(targeted_content["publisher_revision"]) or not isinstance(targeted_content["proof_ref"],str) or not targeted_content["proof_ref"]:
+            raise ValueError("Targeted provenance missing")
+        receipts=out.setdefault("targeted_content_receipts",[])
+        if any(r["unit"]==unit or r["selection_sha256"]==targeted_content["selection_sha256"] for r in receipts):
+            raise ValueError("Previously counted targeted unit; repeats are longitudinal only")
+        receipts.append(deepcopy(targeted_content))
     if retrospective is not None:
         required_retro={"batch_number","units_assessed","matched_any","matched_both","native_observations",
                          "selection_sha256","bundle_sha256","source_revision","verified_source_rows","proof_ref"}
@@ -95,4 +112,6 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
     record={**active,"ended_at":ended_at,**counters,"validation":validation}
     if retrospective is not None:
         record["retrospective_metadata"]=deepcopy(retrospective)
+    if targeted_content is not None:
+        record["targeted_content"]=deepcopy(targeted_content)
     return out,record

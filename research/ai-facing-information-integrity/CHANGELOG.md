@@ -14,3 +14,5 @@
 - Second disjoint 500-unit retrospective batch with 158 exact source-row readbacks; verified nonmatches, aggregates and JSONL/Parquet parity.
 - First 40 real preregistered factorial trials, 332 trace events, 40 native journals and two verified restricted evidence ZIPs. Three additional publisher weights verified and registered in an amendment for future trials.
 - Original archive length-unit repair: 87 verified llms.txt bodies, 26 verified full-text bodies; report full-text byte counts as bytes rather than characters.
+
+- Run 5: current publisher-content pilot, independently gated targeted counter, live public human/AI/JSON record comparison, private verified trace study directly grounded in publisher representations, initial longitudinal panel, commissioner's priority correction and Actions execution review.

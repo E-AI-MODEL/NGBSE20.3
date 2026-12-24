@@ -61,3 +61,21 @@ class RunStateTests(unittest.TestCase):
         self.active["gate"]["retrospective_metadata"]=False
         with self.assertRaises(ValueError):
             mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=self.counters,validation="pass",retrospective=r)
+
+    def test_targeted_pilot_is_independent_but_requires_verified_receipt(self):
+        self.active["gate"]["broad_collection"]=False
+        self.active["gate"]["targeted_content_admitted_units"]=["pilot.example"]
+        self.active.pop("targeted_content_receipts",None)
+        receipt=dict(unit="pilot.example",representations=2,selection_sha256="a"*64,bundle_sha256="b"*64,publisher_revision="c"*40,proof_ref="verified",verified_projections=8)
+        count=self.counters|{"new_targeted_domains":1,"new_targeted_representations":2,"new_representations":2}
+        with self.assertRaises(ValueError):
+            mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=count,validation="pass")
+        state,rc=mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=count,validation="pass",targeted_content=receipt)
+        self.assertEqual(state["broad"]["new_unique_domains_processed"],self.state["broad"]["new_unique_domains_processed"])
+        self.assertEqual(rc["targeted_content"],receipt)
+        for bad in (receipt|{"unit":"other.example"},receipt|{"representations":3},receipt|{"bundle_sha256":"x"}):
+            with self.assertRaises(ValueError):
+                mod.finish(self.active,lease_id="test",ended_at="2026-01-01T10:01:00Z",counters=count,validation="pass",targeted_content=bad)
+        second=mod.acquire(state,lease_id="repeat",parent_commit="d"*40,started_at="2026-01-01T11:00:00Z")
+        with self.assertRaises(ValueError):
+            mod.finish(second,lease_id="repeat",ended_at="2026-01-01T11:01:00Z",counters=count,validation="pass",targeted_content=receipt)

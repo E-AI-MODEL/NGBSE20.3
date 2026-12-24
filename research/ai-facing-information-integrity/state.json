@@ -1,15 +1,10 @@
 {
   "schema_version": "1.0",
-  "phase": "foundation_and_repair",
+  "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 4,
-  "active_run": {
-    "lease_id": "run5-schedule-20261224T130000Z",
-    "parent_commit": "1576a874e07f2965dbcf58c68aeb210c32177026",
-    "started_at": "2026-12-24T13:11:42.164970+00:00",
-    "number": 5
-  },
+  "run_number": 5,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,16 +21,28 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 0,
-    "new_usable_representations": 0
+    "new_domains_processed": 1,
+    "new_usable_representations": 2
   },
   "confirmed_findings": 0,
-  "research_candidates": 7,
-  "controlled_model_runs": 40,
-  "trace_experiments": 40,
+  "research_candidates": 8,
+  "controlled_model_runs": 44,
+  "trace_experiments": 44,
   "longitudinal": {
-    "status": "not_started",
-    "days_completed": 0
+    "status": "baseline_recorded",
+    "days_completed": 0,
+    "baseline_utc": "2026-12-24T13:15:47.674Z",
+    "next_repeat_not_before_utc": "2026-12-25T13:15:47.674Z",
+    "target_end_not_before_utc": "2027-01-23T13:15:47.674Z",
+    "unit": "data-landscape.com",
+    "record_ids": [
+      "mcp",
+      "a2a"
+    ],
+    "plan_ref": "publisher_pilot_plan.json",
+    "baseline_proof_ref": "fixtures/publisher-content-run5.json",
+    "observations": 1,
+    "method": "Same selected field projections, licensed publisher comparison daily; no new domain/representation counters for repeats."
   },
   "gate": {
     "broad_collection": false,
@@ -45,7 +52,10 @@
       "general authorized field acquisition/content validation and reuse rights not verified",
       "durable actual field content storage/replay and evidence qualification not validated"
     ],
-    "retrospective_metadata": true
+    "retrospective_metadata": true,
+    "targeted_content_admitted_units": [
+      "data-landscape.com"
+    ]
   },
   "completed": [
     "integrated_plan",
@@ -90,15 +100,21 @@
     "exact_factorial_readback",
     "original_archive_length_unit_repair",
     "three_additional_model_weights_verified",
-    "model_registration_amendment1"
+    "model_registration_amendment1",
+    "commissioner_priority_adjustment",
+    "targeted_publisher_current_content_pilot",
+    "targeted_private_content_readback",
+    "actual_publisher_excerpt_trace_pairs",
+    "longitudinal_baseline",
+    "github_actions_execution_review"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-24T14:00:00+01:00",
+    "next_local": "2026-12-24T15:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T12:14:57.462780+00:00",
+  "last_updated_at": "2026-12-24T13:25:13.909983+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -108,8 +124,8 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 469,
-    "combined_passed": 463,
+    "combined_total": 473,
+    "combined_passed": 467,
     "combined_skipped": 6,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
@@ -131,7 +147,13 @@
     "factorial_registered_trials": 40,
     "factorial_readback_events": 332,
     "factorial_readback_members": 602,
-    "factorial_readback_journals": 40
+    "factorial_readback_journals": 40,
+    "publisher_source_files_verified": 7,
+    "publisher_field_projections_verified": 8,
+    "publisher_contents_trace_responses": 4,
+    "publisher_contents_trace_events": 32,
+    "publisher_native_journals_verified": 5,
+    "publisher_bundle_members_verified": 58
   },
   "controlled_deterministic_trace_trials": 5,
   "model_capability_runs": 10,
@@ -192,5 +214,18 @@
   "actual_registered_response_families": [
     "Qwen2.5",
     "SmolLM2"
-  ]
+  ],
+  "targeted_content_receipts": [
+    {
+      "unit": "data-landscape.com",
+      "representations": 2,
+      "selection_sha256": "cbbaa9b3d84788808edef2434082c24b47697ee9c22373de4b5a83a4e0d64e24",
+      "bundle_sha256": "d4e931780856bca7cc8ebb3996c9223355082606598c139684da0c637d6380e7",
+      "publisher_revision": "7aaed8acbd853eab1bfe21659a1802a78611a97a",
+      "proof_ref": "fixtures/publisher-content-run5.json",
+      "verified_projections": 8
+    }
+  ],
+  "publisher_content_trace_model_runs": 4,
+  "publisher_content_trace_events": 32
 }

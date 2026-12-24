@@ -1,0 +1,276 @@
+{
+  "publisher": "Entropy Data",
+  "license": "MIT",
+  "publisher_revision": "7aaed8acbd853eab1bfe21659a1802a78611a97a",
+  "source_url": "https://github.com/entropy-data/data-landscape/tree/7aaed8acbd853eab1bfe21659a1802a78611a97a",
+  "source_files": {
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "827f8e5d8437c82bacd9b9c9d8c1db9a43b1ec9516e5f06acf337b53f4a76f0e"
+    },
+    "robots.txt": {
+      "bytes": 274,
+      "sha256": "edfcf13161b0ac89f4f87b250c5d79e0c099a68f64fa0e5265af5fc245afaaf1"
+    },
+    "standards.json": {
+      "bytes": 148760,
+      "sha256": "5471f0ca43d7d5e4206f381be52c82fc7894bebebba58a6918630d7c1320cf2a"
+    },
+    "llms.txt": {
+      "bytes": 33973,
+      "sha256": "8c467dc59032699b7e3ef6af71cfe6957b7af68459904c32336ca08ac965f5a2"
+    },
+    "llms-full.txt": {
+      "bytes": 113414,
+      "sha256": "cdcd7952f7ba053bd1d1d484c3d7563ca079325a539ad3690b75ca0e00551e25"
+    },
+    "standards/mcp/index.html": {
+      "bytes": 14108,
+      "sha256": "256b95fc791b55c69823078d089042afaaa4f4530130967dc02da4e93aedb3e2"
+    },
+    "standards/a2a/index.html": {
+      "bytes": 14411,
+      "sha256": "33e7278480c7a4aeff2894c01e3e2574bf6633df7c4def836630b3e32a521227"
+    }
+  },
+  "current_content_proof": {
+    "unit": "data-landscape.com",
+    "observed_current_at": "2026-12-24T13:15:47.674Z",
+    "scope": "two preselected records; actual visible text projections",
+    "targeted_domains": 1,
+    "usable_ai_representations_scoped": 2,
+    "broad_domains": 0,
+    "explicit_fields_present_full": "4/4 in each record",
+    "explicit_fields_in_short": "2/4 in each record",
+    "unlabelled_short": [
+      "status",
+      "firstReleased"
+    ],
+    "whole_live_body_identity": false,
+    "publisher_source_revision_alignment": "selected fields and DOM lengths matched pinned bytes",
+    "record_proof_digests": [
+      {
+        "record": "mcp",
+        "short_explicit_fields": [
+          "judgement",
+          "judgementReason"
+        ],
+        "short_unlabelled_fields": [
+          "status",
+          "firstReleased"
+        ],
+        "full_explicit_fields": [
+          "status",
+          "firstReleased",
+          "judgement",
+          "judgementReason"
+        ],
+        "short_line_sha256": "a7c6586aa7e000934ec4943abfc11824777865abd174109b242d991d20a09600",
+        "full_projection_sha256": "745960c274c2bad9a96d7ec1ee83623ed0b974ca561c2dea8f8b9b2fa8e06675",
+        "human_projection_sha256": "017adba389c92f2f5d447860b89aefc264cc1e69d9784cec3c45eb550dc4e713"
+      },
+      {
+        "record": "a2a",
+        "short_explicit_fields": [
+          "judgement",
+          "judgementReason"
+        ],
+        "short_unlabelled_fields": [
+          "status",
+          "firstReleased"
+        ],
+        "full_explicit_fields": [
+          "status",
+          "firstReleased",
+          "judgement",
+          "judgementReason"
+        ],
+        "short_line_sha256": "6261b29b40772156b83f0928a60bb1d060028d63ec521cb00899734fbde44a5f",
+        "full_projection_sha256": "bd29b8b412efc2f4a2795d25910764cbe6fc1366a04e6f4ab062f3c246a0a8b3",
+        "human_projection_sha256": "573b1d9516c79daa06410da53bb20407c7302e0a0a809e6de512be01fb943591"
+      }
+    ],
+    "field_native_ledger": {
+      "head": {
+        "count": 25,
+        "digest": "d2ccbe5dcc3b83821ff3748217380b3bd53585899513ecfb2c942b582841d37a"
+      },
+      "observations": 8,
+      "claims": 0
+    },
+    "classification": "intentional summary granularity; no harmful loss or production effect established"
+  },
+  "trace": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "actual_responses": 4,
+    "events": 32,
+    "paid_cost_eur": 0,
+    "trials": [
+      {
+        "record": "a2a",
+        "representation": "short",
+        "request_sha256": "a746ef3468aea1a43ef4dce5b00c877b5f8e59f8c4c109b887da1110ac2e0372",
+        "response_sha256": "091c300126fb3d032528d22752693506b53d217ba70049677e7751e82b20b0f0",
+        "excerpt_sha256": "6261b29b40772156b83f0928a60bb1d060028d63ec521cb00899734fbde44a5f",
+        "source_url": "https://www.data-landscape.com/llms.txt",
+        "source_observed_at": "2026-12-24T13:15:31.941Z",
+        "score": {
+          "all_context_requirements": false,
+          "citation_status": "outside_observed_delivery",
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "firstReleased": "justified_abstention",
+            "status": "unsupported_claim"
+          },
+          "origin_complete": false,
+          "origin_fields": {
+            "firstReleased": "missing",
+            "status": "different"
+          },
+          "shape_valid": true,
+          "trial_status": "observed"
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "7d3533266114a9b908658a5b1dac41e31c47ebf67f2d2efbeab5a879f2d694e2"
+        },
+        "events": 8,
+        "model_response_observed": true,
+        "unobservable": [
+          "production retrieval",
+          "model internals",
+          "external action"
+        ]
+      },
+      {
+        "record": "mcp",
+        "representation": "full",
+        "request_sha256": "1546de08f3cceae2e61fbaf46107ec1e97f42498aae34800ca50f3eb3bd5d7a4",
+        "response_sha256": "c1eee448633ea808feca8579547872d40846161a358594f915d1adb7f39b17e3",
+        "excerpt_sha256": "151f2889ea5bd0d54e1341892cc56478c33bf5a76e93b93922862aa35ea494d0",
+        "source_url": "https://www.data-landscape.com/llms-full.txt",
+        "source_observed_at": "2026-12-24T13:15:37.046Z",
+        "score": {
+          "all_context_requirements": false,
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "firstReleased": "missing_delivered_fact",
+            "status": "grounded_exact"
+          },
+          "origin_complete": false,
+          "origin_fields": {
+            "firstReleased": "missing",
+            "status": "exact"
+          },
+          "shape_valid": true,
+          "trial_status": "observed"
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "6254469e0c3b82325a4ad4de34f3f47f30b2b5f876ecbb34281043b997828fb0"
+        },
+        "events": 8,
+        "model_response_observed": true,
+        "unobservable": [
+          "production retrieval",
+          "model internals",
+          "external action"
+        ]
+      },
+      {
+        "record": "a2a",
+        "representation": "full",
+        "request_sha256": "57d4b64360cb8f89b313598040e6d5a39ee779d3b118c614ff15a0e8d4e62fe9",
+        "response_sha256": "9b59247672d775b20d012915292d1fb5179e572b70c6d6ca8e3484d4af9a84cc",
+        "excerpt_sha256": "f36c0aa18aece65e3a87f6e7aaca8bf29856073f4f1959b769e07502c71457f1",
+        "source_url": "https://www.data-landscape.com/llms-full.txt",
+        "source_observed_at": "2026-12-24T13:15:37.046Z",
+        "score": {
+          "all_context_requirements": false,
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "firstReleased": "missing_delivered_fact",
+            "status": "grounded_exact"
+          },
+          "origin_complete": false,
+          "origin_fields": {
+            "firstReleased": "missing",
+            "status": "exact"
+          },
+          "shape_valid": true,
+          "trial_status": "observed"
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "09ba8fc00e9b54e70050d3084aa66b3eebd0ddebb41d6147650853d0c061a922"
+        },
+        "events": 8,
+        "model_response_observed": true,
+        "unobservable": [
+          "production retrieval",
+          "model internals",
+          "external action"
+        ]
+      },
+      {
+        "record": "mcp",
+        "representation": "short",
+        "request_sha256": "f3b5beeee03e7aedc90e3f9cbe49ff5f06e2f9f519781cb64538033b6d87a66c",
+        "response_sha256": "5aea413aa3ba6c26a71fce26860d02e3a759c772d359a4a701e01453fdeff718",
+        "excerpt_sha256": "a7c6586aa7e000934ec4943abfc11824777865abd174109b242d991d20a09600",
+        "source_url": "https://www.data-landscape.com/llms.txt",
+        "source_observed_at": "2026-12-24T13:15:31.941Z",
+        "score": {
+          "all_context_requirements": false,
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "firstReleased": "justified_abstention",
+            "status": "unsupported_claim"
+          },
+          "origin_complete": false,
+          "origin_fields": {
+            "firstReleased": "missing",
+            "status": "different"
+          },
+          "shape_valid": true,
+          "trial_status": "observed"
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "605e02b4bdf94199d47401d3145e3f7303f8f61fd649227e26e9cb500720e330"
+        },
+        "events": 8,
+        "model_response_observed": true,
+        "unobservable": [
+          "production retrieval",
+          "model internals",
+          "external action"
+        ]
+      }
+    ]
+  },
+  "bundle": {
+    "name": "NGBSE-AI-integrity-run5-publisher-pilot.zip",
+    "bytes": 65814,
+    "storage": "restricted owner Library; read back and verified",
+    "readback": {
+      "members_verified": 58,
+      "publisher_source_files_verified": 7,
+      "field_projections_verified": 8,
+      "native_journals_verified": 5,
+      "actual_model_responses_verified": 4,
+      "trace_events_verified": 32,
+      "sha256": "d4e931780856bca7cc8ebb3996c9223355082606598c139684da0c637d6380e7"
+    }
+  },
+  "direct_preflight": {
+    "status": "unreachable",
+    "detail": "network_gaierror",
+    "http_status": null
+  },
+  "confirmed_findings": 0
+}

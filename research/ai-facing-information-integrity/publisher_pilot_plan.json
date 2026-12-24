@@ -1,0 +1,29 @@
+{
+  "protocol": "publisher-content-pilot-v1",
+  "registered_utc": "2026-12-24T13:14:32.179806+00:00",
+  "unit": "data-landscape.com",
+  "publisher": "Entropy Data",
+  "source_repository": "https://github.com/entropy-data/data-landscape",
+  "pinned_commit": "7aaed8acbd853eab1bfe21659a1802a78611a97a",
+  "license": "MIT",
+  "license_git_blob": "b55c71f50beec4c25313bb340b632c214804a6fa",
+  "scope_evidence": "https://www.data-landscape.com/ declares the page, generated artifacts and standards.json MIT-licensed",
+  "origin_host": "www.data-landscape.com",
+  "paths": [
+    "/robots.txt",
+    "/standards.json",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/standards/mcp/",
+    "/standards/a2a/"
+  ],
+  "preselected_records": [
+    "mcp",
+    "a2a"
+  ],
+  "max_requests": 6,
+  "pace_seconds": 3,
+  "redirects": false,
+  "retry": 0,
+  "criteria": "Use only disclosed publisher paths and robots-permitted normal anonymous HTTPS GET; cease on access restriction or 429; no link follows, scripts or external model; compare current bodies to pinned repo counterparts if exact bytes match; title/status and description comparison by exact normalized literal, no semantic loss by absence alone. Preserve raw capture and license privately; hashes, byte lengths, timestamps and non-sensitive facts only in public receipts. Separate targeted denominator, baseline repeat on frozen same paths for at least 30 days; no broad inference, no claim of causal effects."
+}

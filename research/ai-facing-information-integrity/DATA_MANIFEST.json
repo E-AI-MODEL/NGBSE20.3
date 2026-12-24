@@ -12,7 +12,23 @@
     "verified_present_files": 240,
     "manifest_only": 204
   },
-  "new_observation_datasets": [],
+  "new_observation_datasets": [
+    {
+      "type": "current_publisher_content_targeted",
+      "manifest": "fixtures/publisher-content-run5.json",
+      "source_revision": "7aaed8acbd853eab1bfe21659a1802a78611a97a",
+      "field_count": 1,
+      "broad_count": 0,
+      "usable_ai_representations_scoped": 2,
+      "sha256": "d4e931780856bca7cc8ebb3996c9223355082606598c139684da0c637d6380e7",
+      "bytes": 65814,
+      "storage": "restricted owner Library; verified readback of live projection evidence and trial journals",
+      "license": "MIT, original license in evidence bundle",
+      "raw_live_http_bodies": false,
+      "actual_model_responses": 4,
+      "trace_events": 32
+    }
+  ],
   "control_inputs": [
     {
       "type": "publisher_documented_archive_control",
