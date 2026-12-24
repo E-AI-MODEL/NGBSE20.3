@@ -1,0 +1,119 @@
+{
+  "publisher_revision": "235e04234bf5c497c7baa0f88ccdb83b129ccdb0",
+  "source_files": {
+    "README.md": {
+      "git_blob": "17dcf9197b01847c24cb7990ac33a17e2e6e1605",
+      "sha256": "72af7df8c677e936f1dbde38d3e8609d37e25696988f2079a8812cc0498f8f06",
+      "bytes": 1808
+    },
+    "LICENSE": {
+      "git_blob": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "bytes": 18656
+    },
+    "src/content/docs/docs-for-agents/index.mdx": {
+      "git_blob": "6df4ac39159870b288c22a78c3fe8c7d16c2cfa0",
+      "sha256": "f89ac1dd65c02b5605e8a908520dac91dfd3a2f71c8b4de0770577f0df28cdd2",
+      "bytes": 9131
+    },
+    "src/content/docs/style-guide/how-we-docs/ai-consumability.mdx": {
+      "git_blob": "1b071afadba52b087f6596290df6c7ba0f07afbf",
+      "sha256": "058b585354ad8b395d9db343f8f000db0fa8e0de4b72b16d2eef79c4033014ff",
+      "bytes": 4326
+    },
+    "src/content/docs/fundamentals/reference/markdown-for-agents.mdx": {
+      "git_blob": "6c22dc43cb5570147f6ae6590c32ded44534f348",
+      "sha256": "dff76a5d234920bd8ff2845c2401db85854ac119aaac4f739d54f1b7c90b32fb",
+      "bytes": 18305
+    }
+  },
+  "license": "CC BY 4.0 (Cloudflare and contributors, source documentation); no source code reused",
+  "browser_projection_sha256": "745d403190dcae75a3a697e0aed5c668475d675e2aa70733e51e40d7ca0a8974",
+  "matched_selected_fields": {
+    "git_doc": {
+      "markdown_path": true,
+      "negotiation_header": true,
+      "both_token_headers": true,
+      "root_and_product_scopes": true
+    },
+    "human_browser": {
+      "markdown_path": true,
+      "negotiation_header": true,
+      "both_token_headers": true,
+      "root_and_product_scopes": true
+    }
+  },
+  "documented_mechanisms": {
+    "origin_policy_preserved_if_present": true,
+    "default_positive_policy_if_missing": true,
+    "origin_validators_removed": true,
+    "full_not_lossless": true,
+    "completed_not_delivered": true,
+    "trace_bytes_not_delivery": true,
+    "trace_omission_flags": true,
+    "noindex_adherence_uncertain": true,
+    "interactive_tab_projection": true
+  },
+  "current_human_observed": true,
+  "markdown_response_observed": false,
+  "access_error": {
+    "url": "https://developers.cloudflare.com/docs-for-agents/index.md",
+    "state": "browser_client_error",
+    "error": "net::ERR_BLOCKED_BY_CLIENT",
+    "http_status": null,
+    "retried": false
+  },
+  "robots_selected_projection": {
+    "url": "https://developers.cloudflare.com/robots.txt",
+    "projection": "User-agent: *\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\nAllow: /\nDisallow: /client-ip-geolocation\nDisallow: /constellation\nDisallow: /cdn-cgi/\nDisallow: /email-security/"
+  },
+  "origin_raw_http_observed": false,
+  "unadmitted_current_domains": 1,
+  "new_ai_representations": 0,
+  "actual_model_runs": 0,
+  "confirmation": "Publisher-declared mechanism only. No actual origin/converted headers, returned body, production trace, client delivery or harm established. Browser failure is not a publisher refusal.",
+  "native_ledger": {
+    "head": {
+      "count": 28,
+      "digest": "f2cb67a0810d356b4b0923574c0be250f8b2eeb1d4ebf02b59c0ce535df05ed4"
+    },
+    "observations": 5,
+    "attempt_statuses": {
+      "selected public source projection attempt:git-guide": "observed",
+      "selected public source projection attempt:git-conversion": "observed",
+      "selected public source projection attempt:git-style": "observed",
+      "selected public source projection attempt:human-browser": "observed",
+      "selected public source projection attempt:robots": "observed",
+      "selected public source projection attempt:markdown": "error"
+    },
+    "gaps": [
+      {
+        "id": "gap:95fb55bebb2d02f5fff2eed83d6cbc200c1238aaa4ec19e64aecee66f66ec976",
+        "type": "source_access",
+        "status": "open"
+      }
+    ],
+    "seed_candidates": [
+      "candidate:7eb48c27862b7c4961ceceb449d9e5fd3e729a645dd7155f57f192447c1294a3"
+    ],
+    "plan_id": "plan:1ad7300559b409a55709a7529dcceb4338b59fe752e8ed85f8585df321bf8966",
+    "claims": 0,
+    "actual_followup": "Declared Markdown link attempted once; error preserved, native follow-up advisory only."
+  },
+  "owner_readback": {
+    "sha256": "ab2cd5e3bbf8c0c7766e20acee43940f09df1775bb1e9aec5ff90d84b1b00207",
+    "bytes": 28143,
+    "members_verified": 8,
+    "source_git_blobs_verified": 5,
+    "native_observations": 5,
+    "native_gaps": 1,
+    "native_seed_candidates": 1,
+    "claims": 0,
+    "modified_source_rejected": true
+  },
+  "local_runtime": {
+    "previous_ephemeral_model_files_unavailable": true,
+    "actual_model_trials": 0,
+    "reason": "No verified local runner/weights retained this environment; direct conversion failed, no model input substituted."
+  }
+}

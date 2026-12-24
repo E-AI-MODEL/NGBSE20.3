@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 8,
-  "active_run": {
-    "lease_id": "run9-hourly-20261224T190000Z",
-    "parent_commit": "ce18fd7c1796e994fbaff2c80e7186707627fbc2",
-    "started_at": "2026-12-24T19:01:15.283Z",
-    "number": 9
-  },
+  "run_number": 9,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 3
   },
   "confirmed_findings": 0,
-  "research_candidates": 14,
+  "research_candidates": 16,
   "controlled_model_runs": 54,
   "trace_experiments": 54,
   "longitudinal": {
@@ -123,15 +118,19 @@
     "actual_archive_paired_representation_inquiry",
     "worldpay_date_marker_direct_context_trials",
     "evidence_observation_register",
-    "publisher_mcp_candidate_selection_implementation_review"
+    "publisher_mcp_candidate_selection_implementation_review",
+    "current_cloudflare_selected_guide_markers",
+    "provider_conversion_semantics_review",
+    "native_access_gap_replay_run9",
+    "refreshed_sil_transfer_run9"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-24T17:00:00+01:00",
+    "next_local": "2026-12-24T21:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T15:35:53.200982+00:00",
+  "last_updated_at": "2026-12-24T19:05:57.344808+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -190,7 +189,12 @@
     "run8_native_journals": 3,
     "run8_actual_model_responses": 2,
     "run8_trace_events": 10,
-    "run8_bundle_members_verified": 39
+    "run8_bundle_members_verified": 39,
+    "run9_source_files_verified": 5,
+    "run9_source_observations": 5,
+    "run9_bundle_members_verified": 8,
+    "run9_open_access_gaps": 1,
+    "run9_advisory_seed_candidates": 1
   },
   "controlled_deterministic_trace_trials": 5,
   "model_capability_runs": 10,
@@ -309,10 +313,11 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 6,
+    "total": 7,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
-    "meaning": "concrete source-bound observations and local effects; distinct from independently reviewed confirmed findings, production consequence or broad field estimates"
+    "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
+    "new_run9": 1
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -323,5 +328,13 @@
     "full_smaller_pairs": 3,
     "full_larger_pairs": 12,
     "proof_ref": "fixtures/archive-representation-run8.json"
+  },
+  "provider_conversion_inquiry": {
+    "proof_ref": "fixtures/provider-conversion-run9.json",
+    "unadmitted_current_human_domains": 1,
+    "actual_markdown_response_observed": false,
+    "field_count": 0,
+    "native_open_access_gaps": 1,
+    "native_advisory_seed_candidates": 1
   }
 }

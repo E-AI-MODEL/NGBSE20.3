@@ -68,6 +68,20 @@
       "bytes": 71029,
       "storage": "restricted owner Library; readback verified 39 members, original archive unchanged",
       "paid_model_cost_eur": 0
+    },
+    {
+      "type": "publisher_documented_conversion_and_current_selected_human_projection",
+      "manifest": "fixtures/provider-conversion-run9.json",
+      "source_revision": "235e04234bf5c497c7baa0f88ccdb83b129ccdb0",
+      "field_count": 0,
+      "unadmitted_current_human_domains": 1,
+      "usable_ai_representations_scoped": 0,
+      "sha256": "ab2cd5e3bbf8c0c7766e20acee43940f09df1775bb1e9aec5ff90d84b1b00207",
+      "bytes": 28143,
+      "storage": "restricted owner Library; readback verified",
+      "license": "CC BY 4.0 Cloudflare and contributors",
+      "raw_live_http_bodies": false,
+      "actual_model_responses": 0
     }
   ],
   "control_inputs": [
