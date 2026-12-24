@@ -13,12 +13,25 @@ from pathlib import Path
 import re
 
 PLAN=Path(__file__).with_name("factorial_plan.json")
-
+AMENDMENT=Path(__file__).with_name("factorial_model_amendment1.json")
+PLAN_SHA="2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f"
+AMENDMENT_SHA="ddab99fc590b66075a2e2fd32fbfcfd73a32ce850b96a62f0a19337552000f6a"
 
 def load_plan(expected_sha256):
     raw=PLAN.read_bytes()
-    if sha256(raw).hexdigest()!=expected_sha256:raise ValueError("factorial plan digest mismatch")
-    p=json.loads(raw);return p
+    if sha256(raw).hexdigest()!=PLAN_SHA:raise ValueError("factorial base plan digest mismatch")
+    p=json.loads(raw)
+    if expected_sha256==PLAN_SHA:return p
+    if expected_sha256!=AMENDMENT_SHA:raise ValueError("unknown registered plan digest")
+    raw=AMENDMENT.read_bytes()
+    if sha256(raw).hexdigest()!=AMENDMENT_SHA:raise ValueError("model registration amendment digest mismatch")
+    m=json.loads(raw)
+    if m["frozen_base_plan_sha256"]!=PLAN_SHA or set(m["registered_models"])&set(p["registered_models"]):
+        raise ValueError("model registration would modify frozen models")
+    # Keep the original plan for its two families. The amendment is an
+    # additive registration of new families only, with unchanged protocol.
+    p["registered_models"]=m["registered_models"]
+    return p
 
 
 def trials(plan,model_key):

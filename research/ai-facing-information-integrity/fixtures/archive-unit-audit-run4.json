@@ -1,0 +1,48 @@
+{
+  "original_archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+  "scope": "previously acquired archive repair, no additional field domains",
+  "sources_json_sha256": "87434b8f8ad766f4646dfa80656aed8ff9d1d76bf2023426cb8f0067100238a8",
+  "producer_sha256": "8be377f8a056b2ae146eab2068e224e3bcf1935ca1feab33d368299a6c17088d",
+  "exporter_sha256": "d2b61f826811f0b7ca2e67921b221630a89a8504b51d9bf4d45e22da38cb68b9",
+  "producer_locator": "download/reproduction/lw_pipeline.py:306",
+  "exporter_locator": "download/reproduction/lw_analyze.py:95",
+  "counts": {
+    "llms_txt": {
+      "reported_observed": 87,
+      "body_verified": 87,
+      "utf8": 87,
+      "reported_equals_octets": 17,
+      "reported_equals_codepoints": 87,
+      "bom": 2,
+      "octets_total": 7240323,
+      "codepoints_total": 7181815,
+      "reported_total": 7181815,
+      "verified_median_codepoints": 26753,
+      "verified_max_codepoints": 1227414
+    },
+    "llms_full_txt": {
+      "reported_observed": 37,
+      "body_verified": 26,
+      "utf8": 26,
+      "reported_equals_octets": 26,
+      "reported_equals_codepoints": 3,
+      "bom": 0,
+      "octets_total": 8069373,
+      "codepoints_total": 8024661,
+      "reported_total": 8069373,
+      "crossed_300000_threshold": 0,
+      "body_not_bundled": 11,
+      "verified_median_codepoints": 132316.0,
+      "verified_max_codepoints": 1227414
+    }
+  },
+  "co_observed_pairs": {
+    "verified/verified": 26,
+    "verified/missing": 10
+  },
+  "reported_llms_median_codepoints": 26753,
+  "reported_llms_max_codepoints": 1227414,
+  "paired_full_reported_median_octets": 431129.5,
+  "paired_full_reported_max_octets": 5880665,
+  "correction": "llms_full_txt.chars is an octet count as implemented, not characters; missing archive bodies cannot establish corrected character counts. Reissue those sizes as reported octets only. No causal security claim."
+}

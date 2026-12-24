@@ -9,3 +9,8 @@
 - Reproducible retrospective batch 1, exact source revision and pinned three-file metadata corpus, separately tracked historical coverage and durable private readback verification.
 - Second actual local model family; strict grounding/serialized context, eight calibration responses and 48 trace events. Frozen factorial plan and bounded runner.
 - Two new hypotheses; no new current field measurements, usable representations or confirmed loss claims.
+
+## Run 4
+- Second disjoint 500-unit retrospective batch with 158 exact source-row readbacks; verified nonmatches, aggregates and JSONL/Parquet parity.
+- First 40 real preregistered factorial trials, 332 trace events, 40 native journals and two verified restricted evidence ZIPs. Three additional publisher weights verified and registered in an amendment for future trials.
+- Original archive length-unit repair: 87 verified llms.txt bodies, 26 verified full-text bodies; report full-text byte counts as bytes rather than characters.

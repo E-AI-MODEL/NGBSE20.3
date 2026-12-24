@@ -86,6 +86,35 @@
       "bytes": 78408,
       "storage": "owner-only Library, NGBSE-AI-integrity-run3-model-calibration-evidence.zip; 73 member digests independently read back",
       "paid_cost_eur": 0
+    },
+    {
+      "type": "retrospective_metadata_batch",
+      "manifest": "fixtures/retrospective-batch2-run4.json",
+      "field_count": 0,
+      "locked_sample_units": 500,
+      "paired_metadata_units": 79,
+      "native_observations": 158,
+      "sha256": "a9228c8c8cabc1e8c5a65065c70d908b1d46395103bb6fbdced2c9ffe6a80b06",
+      "bytes": 318745,
+      "storage": "owner-only Library, NGBSE-AI-integrity-run4-retrospective-evidence.zip; readback verified",
+      "source_revision": "4d9455607f9d0deedc387ad019406273f2aef7dc"
+    },
+    {
+      "type": "registered_factorial_trials",
+      "manifest": "fixtures/factorial-first-batches-run4.json",
+      "field_count": 0,
+      "actual_model_responses": 40,
+      "actual_trace_events": 332,
+      "factorial_trials": 40,
+      "storage": "owner-only Library; separate Qwen and SmolLM2 ZIPs with readback proofs in manifest",
+      "paid_cost_eur": 0
+    },
+    {
+      "type": "original_archive_length_unit_repair",
+      "manifest": "fixtures/archive-unit-audit-run4.json",
+      "field_count": 0,
+      "verified_original_body_hashes": 113,
+      "storage": "original archive unchanged, restricted owner Library; aggregate unit audit only"
     }
   ]
 }

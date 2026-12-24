@@ -33,3 +33,14 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(x["source_rows_independently_rechecked"],156)
         self.assertTrue(x["native_head_verified"])
         self.assertEqual(x["actual_current_domains"],0)
+    def test_self_signed_aggregate_tampering_is_rejected(self):
+        rows=[{"stratum":s,"historical_source_frame":None,"observations":{y:{"row":None,"status":"not_in_source"} for y in ("2025","2026")}} for s in range(1,11) for _ in range(50)]
+        stats={"selected":50,"matched_2025":0,"matched_2026":0,"both":0,"positive_2025":0,"positive_2026":0}
+        receipt={"units_assessed":500,"historical_units_matched_any":0,"historical_units_matched_both":0,"native_observations":0,
+                 "rank_coherent_with_source_input_both":0,"rank_mismatch_or_missing_source_frame":0,
+                 "date_status_counts":{d:{"not_in_source":500} for d in ("analysis_2025-09-02.csv","analysis_2026-08-20.csv")},
+                 "paired_status_transitions":{},"strata":{str(s):dict(stats) for s in range(1,11)},
+                 "confirmed_findings":0,"field_domains_current":0,"usable_representations":0,"native_claims":0}
+        self.assertEqual(v.check_aggregates(rows,receipt),receipt)
+        receipt["date_status_counts"]["analysis_2025-09-02.csv"]["not_in_source"]=499
+        with self.assertRaisesRegex(ValueError,"aggregate"):v.check_aggregates(rows,receipt)

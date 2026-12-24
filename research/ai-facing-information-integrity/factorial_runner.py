@@ -8,12 +8,10 @@ import argparse,json,os,socket,subprocess,time
 from pathlib import Path
 from urllib.request import Request
 from model_smoke import HTTP,SERVER_SHA,RUNTIME_RELEASE,RUNTIME_ARCHIVE_SHA,sha_file,now,receive
-from factorial_protocol import load_plan,trials,make_context,serialize_request,verify_request
+from factorial_protocol import load_plan,trials,make_context,serialize_request,verify_request,PLAN_SHA,AMENDMENT_SHA
 from grounding import evaluate
 from trace_adapter import ingest,digest
 from ngbse.ledger import canonical,Ledger
-
-PLAN_SHA="2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f"
 
 
 def save(path,data):
@@ -22,7 +20,7 @@ def save(path,data):
     with os.fdopen(fd,"wb") as stream:stream.write(data);stream.flush();os.fsync(stream.fileno())
 
 
-def one_trial(plan,trial,folder,endpoint,transport=None):
+def one_trial(plan,trial,folder,endpoint,transport=None,*,plan_sha=PLAN_SHA):
     """Transport injection for deterministic fixture tests only; CLI uses local HTTP."""
     folder.mkdir(mode=0o700,parents=True,exist_ok=False)
     ctx=make_context(plan,trial)
@@ -42,7 +40,7 @@ def one_trial(plan,trial,folder,endpoint,transport=None):
     verified=verify_request(payload,ctx)
     save(folder/"request.json",payload);emit("context",verified)
     start=now();begin=time.monotonic()
-    receipt={"plan_sha256":PLAN_SHA,"trial":trial,"request_sha256":digest(payload),"serialized_context_verified":True,
+    receipt={"plan_sha256":plan_sha,"trial":trial,"request_sha256":digest(payload),"serialized_context_verified":True,
              "selected_source_sha256":digest(ctx["selected"].encode()),"delivered_source_sha256":digest(ctx["delivered"].encode()),
              "retrieval":ctx["retrieval"],"start":start,"fixture_transport":transport is not None}
     try:
@@ -82,7 +80,7 @@ def one_trial(plan,trial,folder,endpoint,transport=None):
 
 
 def run(runtime,model,root,model_key,start_index,limit,plan_sha):
-    if plan_sha!=PLAN_SHA:raise ValueError("registered plan hash mismatch")
+    if plan_sha not in {PLAN_SHA,AMENDMENT_SHA}:raise ValueError("registered plan hash mismatch")
     if type(start_index) is not int or type(limit) is not int or not 0<=start_index<200 or not 1<=limit<=20:
         raise ValueError("bounded 0-based plan position and batch size 1..20 required")
     plan=load_plan(plan_sha)
@@ -110,12 +108,12 @@ def run(runtime,model,root,model_key,start_index,limit,plan_sha):
                     if json.loads(receive(endpoint+"/health")).get("status")=="ok":break
                 except Exception:time.sleep(1)
             else:raise RuntimeError("model not ready within timeout")
-            receipts=[one_trial(plan,t,root/t["trial_id"],endpoint) for t in selected]
+            receipts=[one_trial(plan,t,root/t["trial_id"],endpoint,plan_sha=plan_sha) for t in selected]
         finally:
             proc.terminate()
             try:proc.wait(timeout=10)
             except subprocess.TimeoutExpired:proc.kill();proc.wait()
-    summary={"mode":"registered fictional factorial trial batch","plan_sha256":PLAN_SHA,"model":spec,"runtime_release":RUNTIME_RELEASE,
+    summary={"mode":"registered fictional factorial trial batch","plan_sha256":plan_sha,"model":spec,"runtime_release":RUNTIME_RELEASE,
              "runtime_archive_sha256":RUNTIME_ARCHIVE_SHA,"server_sha256":SERVER_SHA,"start_index":start_index,
              "next_index":start_index+len(receipts),"actual_model_responses":sum(r["model_response_observed"] for r in receipts),
              "attempted_trials":len(receipts),"paid_cost_eur":0,"field_domains":0,"trials":receipts}

@@ -9,3 +9,7 @@ Scheduling basis: official GitHub [schedule docs](https://docs.github.com/en/act
 
 - Run 3: admit retrospective metadata as a separate limited lane after immutable restricted bundle and source-row readback. Do not equate 500 coverage checks with current field observations; unknowns stay unknown. Keep broad gate closed. Source code MIT, raw source redistribution rights not established; no public raw data.
 - Run 3: freeze the factorial design before testing new fictional cases. Separate delivered grounding (including justified abstention) from origin fidelity and citation correctness. Actual calibrations remain separate; no hidden process inference.
+
+- Run 4: use the frozen matrix, not a further informal calibration. Real registered trials are counted only with durable request/response/native-journal readback. The first 40 are interim prefixes, not balanced arms or evidence of provider behavior. Registration amendment for three additional families requires actual pinned runtime execution in later runs. No change to prior trial IDs or base hash.
+- Run 4: original size field conflated bytes with codepoints. Correct reported units without rewriting the original or projecting characteristics for unavailable bodies. Track the methodological correction separately from security findings.
+- Run 4: maintain the retrospective coverage lane; new verifier checks absence and recomputes headline aggregates. This does not open the current field acquisition gate.

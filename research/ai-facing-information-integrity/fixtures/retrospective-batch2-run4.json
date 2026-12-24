@@ -1,0 +1,187 @@
+{
+  "scope": "retrospective published metadata coverage only, not current field acquisition",
+  "source_repo": "https://gitlab.sauerburger.com/frank/llmstxt-adoption",
+  "source_revision": "4d9455607f9d0deedc387ad019406273f2aef7dc",
+  "source_files": {
+    "analysis_2025-09-02.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "df04344a5fc5fe92361ff40e14fbc480ef74866d7c887656c65ab5ac1097314e"
+    },
+    "analysis_2026-08-20.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "7fc060696701bbc0e613527db2f53e47999084878c83720a5d1bce9cd693796a"
+    },
+    "top1milliondomains.csv": {
+      "source_rows": 1000000,
+      "selected_duplicate_units": 0,
+      "file_sha256": "49bc8b276186a658f6d09341424bd3ce02a671c1e6a07129f5f692e251404867"
+    }
+  },
+  "broad_frame_selection_sha256": "1abfefc748e2b7829c0d5ef7f972b670fed3ccb2b8a905764421fddcd0206c8f",
+  "batch_selection_sha256": "1c8002fa812293845e229006f0792ea4effc405bc74eec51bb25ffb29c5b4513",
+  "units_assessed": 500,
+  "historical_units_matched_any": 79,
+  "historical_units_matched_both": 79,
+  "rank_coherent_with_source_input_both": 79,
+  "rank_mismatch_or_missing_source_frame": 0,
+  "date_status_counts": {
+    "analysis_2025-09-02.csv": {
+      "not_in_source": 421,
+      "reported_http404": 50,
+      "request_failure_unspecified": 9,
+      "reported_access_refusal": 8,
+      "publisher_heuristic_positive": 4,
+      "reported_success_not_heuristic_positive": 6,
+      "reported_rate_limit": 2
+    },
+    "analysis_2026-08-20.csv": {
+      "not_in_source": 421,
+      "reported_http404": 44,
+      "reported_access_refusal": 10,
+      "request_failure_unspecified": 6,
+      "publisher_heuristic_positive": 8,
+      "reported_success_not_heuristic_positive": 8,
+      "reported_rate_limit": 3
+    }
+  },
+  "paired_status_transitions": {
+    "reported_http404 -> reported_http404": 37,
+    "request_failure_unspecified -> reported_http404": 4,
+    "reported_access_refusal -> reported_access_refusal": 5,
+    "reported_http404 -> request_failure_unspecified": 1,
+    "reported_http404 -> publisher_heuristic_positive": 4,
+    "request_failure_unspecified -> request_failure_unspecified": 5,
+    "reported_http404 -> reported_success_not_heuristic_positive": 4,
+    "reported_http404 -> reported_rate_limit": 1,
+    "publisher_heuristic_positive -> publisher_heuristic_positive": 3,
+    "reported_success_not_heuristic_positive -> reported_access_refusal": 1,
+    "reported_success_not_heuristic_positive -> reported_http404": 1,
+    "reported_success_not_heuristic_positive -> reported_success_not_heuristic_positive": 4,
+    "reported_http404 -> reported_access_refusal": 3,
+    "reported_access_refusal -> publisher_heuristic_positive": 1,
+    "reported_rate_limit -> reported_rate_limit": 2,
+    "reported_access_refusal -> reported_http404": 2,
+    "publisher_heuristic_positive -> reported_access_refusal": 1
+  },
+  "strata": {
+    "1": {
+      "selected": 50,
+      "matched_2025": 25,
+      "matched_2026": 25,
+      "both": 25,
+      "positive_2025": 2,
+      "positive_2026": 4
+    },
+    "2": {
+      "selected": 50,
+      "matched_2025": 11,
+      "matched_2026": 11,
+      "both": 11,
+      "positive_2025": 0,
+      "positive_2026": 1
+    },
+    "3": {
+      "selected": 50,
+      "matched_2025": 10,
+      "matched_2026": 10,
+      "both": 10,
+      "positive_2025": 0,
+      "positive_2026": 1
+    },
+    "4": {
+      "selected": 50,
+      "matched_2025": 7,
+      "matched_2026": 7,
+      "both": 7,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "5": {
+      "selected": 50,
+      "matched_2025": 8,
+      "matched_2026": 8,
+      "both": 8,
+      "positive_2025": 0,
+      "positive_2026": 1
+    },
+    "6": {
+      "selected": 50,
+      "matched_2025": 4,
+      "matched_2026": 4,
+      "both": 4,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "7": {
+      "selected": 50,
+      "matched_2025": 4,
+      "matched_2026": 4,
+      "both": 4,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "8": {
+      "selected": 50,
+      "matched_2025": 3,
+      "matched_2026": 3,
+      "both": 3,
+      "positive_2025": 0,
+      "positive_2026": 0
+    },
+    "9": {
+      "selected": 50,
+      "matched_2025": 4,
+      "matched_2026": 4,
+      "both": 4,
+      "positive_2025": 2,
+      "positive_2026": 1
+    },
+    "10": {
+      "selected": 50,
+      "matched_2025": 3,
+      "matched_2026": 3,
+      "both": 3,
+      "positive_2025": 0,
+      "positive_2026": 0
+    }
+  },
+  "field_domains_current": 0,
+  "usable_representations": 0,
+  "confirmed_findings": 0,
+  "recorded_at": "2026-12-24T12:03:49.843105+00:00",
+  "native_ledger_head": {
+    "count": 2162,
+    "digest": "e3bd1f8d68fc302bf02cba9b1616013f07c6506d7eaabbd56d442e5463eaa392"
+  },
+  "native_observations": 158,
+  "native_claims": 0,
+  "private_jsonl_sha256": "3717733d3e96d69f1ca8aa4608c33f2638b7aca39708ca1c0d0df8d7a783760f",
+  "private_parquet_sha256": "b76e3bc6266306476d442de5516167ae08ea7900500b19510883aeca702477d1",
+  "private_journal_sha256": "1944cc9549c689bc372fe65ede0ccb15b326b1273d49dd8f84dfb75cd56a09d5",
+  "limitations": "Independent analysis of published rows, not independent origin verification. Date precision day; unknown outcomes never negative; publisher heuristic is not usable representation evidence. No origins queried.",
+  "selection_rule": "Next 50 units per decile from unchanged frozen frame; disjoint from batch1. No source download or new origin requests.",
+  "restricted_evidence": {
+    "file_name": "NGBSE-AI-integrity-run4-retrospective-evidence.zip",
+    "byte_count": 318745,
+    "storage": "owner-only Library; not public Git",
+    "readback": {
+      "bundle_sha256": "a9228c8c8cabc1e8c5a65065c70d908b1d46395103bb6fbdced2c9ffe6a80b06",
+      "verified_members": 5,
+      "units_verified": 500,
+      "source_rows_independently_rechecked": 158,
+      "observations_by_year": {
+        "2025": 79,
+        "2026": 79
+      },
+      "native_head_verified": true,
+      "aggregate_counts_verified": true,
+      "absent_units_rechecked": true,
+      "parquet_parity_verified": true,
+      "field_scope": "retrospective metadata coverage only",
+      "actual_current_domains": 0,
+      "confirmed_loss": 0
+    }
+  }
+}

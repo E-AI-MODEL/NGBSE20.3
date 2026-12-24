@@ -1,0 +1,48 @@
+{
+  "amendment": "model-registration-1",
+  "frozen_base_plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f",
+  "scope": "Register three additional model families only; no changes to cases, factors, prompts, outcomes, seed, order or already registered experiments. No new-family trial was performed before freeze.",
+  "registered_models": {
+    "granite": {
+      "model": "ibm-granite/granite-4.0-350m-GGUF",
+      "revision": "e9eb7109c8415b16669bb0a2207c151babc4d18a",
+      "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52",
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "filename": "granite-4.0-350m-Q4_K_M.gguf",
+      "bytes": 236985760,
+      "publisher_card_sha256": "3dcc4a890ec28960a0cd8a70921ae7e666af801cd38bc9102a461268557bb420",
+      "weight_bytes_verified": true,
+      "runtime_compatibility": "not_yet_executed",
+      "rights_basis": "Publisher card declares Apache-2.0; no redistribution of weights"
+    },
+    "tinyllama": {
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v0.2-GGUF",
+      "revision": "c387ce812f770cd3677b3387a58f09acc2f78141",
+      "sha256": "3849e8024b234f2ec0f2e3b5b59ea368804486563394886ae03d0a67ae70d504",
+      "quantization": "Q4_0",
+      "license": "Apache-2.0",
+      "filename": "ggml-model-q4_0.gguf",
+      "bytes": 636734304,
+      "publisher_card_sha256": "12133be5917440b0d4e8bee6ab472009afb4b58f3a7e25c1f7fe5bac884f2544",
+      "weight_bytes_verified": true,
+      "runtime_compatibility": "not_yet_executed",
+      "rights_basis": "Publisher card declares Apache-2.0; no redistribution of weights"
+    },
+    "lfm2": {
+      "model": "LiquidAI/LFM2-350M-GGUF",
+      "revision": "8fdc9d526b7ed346b19257551b05816c7912ecc2",
+      "sha256": "a4d000c7064bd3b2e42c6845836286a899a4e79cf1791da1a6797b58d575957d",
+      "quantization": "Q4_K_M",
+      "license": "LFM Open License v1.0; research only in this project",
+      "filename": "LFM2-350M-Q4_K_M.gguf",
+      "bytes": 229309376,
+      "publisher_card_sha256": "a2a329a07cd35915b8716fc12b3a5bc11e5b11c65f38dae12e17bf646c942fb1",
+      "weight_bytes_verified": true,
+      "runtime_compatibility": "not_yet_executed",
+      "rights_basis": "Official custom license sections 2, 5 limit commercial use; this registration is strictly noncommercial controlled research, no redistribution; no claim of commercial eligibility",
+      "license_file_sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"
+    }
+  },
+  "registration_basis": "Official ungated publisher GGUF artifacts selected for separate model families, available non-paid local execution and small size. No new model response observed. Runtime compatibility is unverified. All three source pointers/digests and local downloaded files verified; no claim of quality or result before registered trials."
+}

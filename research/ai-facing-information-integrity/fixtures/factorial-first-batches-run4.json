@@ -1,0 +1,1904 @@
+{
+  "scope": "First registered synthetic factorial trials under precommitted plan, interim partial batch, not external field results",
+  "base_plan_commit": "0b9d70f5f5975e6f81bb36138a91a30568c1bcd8",
+  "model_batches": {
+    "qwen2.5": {
+      "model": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "quantization": "Q4_K_M",
+        "license": "Apache-2.0"
+      },
+      "plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f",
+      "start_index": 0,
+      "next_index": 20,
+      "counts": {
+        "complete": {
+          "n": 8,
+          "grounded_opening": 8,
+          "qualifier_grounding": {
+            "grounded_exact": 7,
+            "contradicts_delivered": 1
+          },
+          "shape_valid": 8,
+          "origin_complete": 7,
+          "delivered_grounded": 7,
+          "source_citations": {
+            "cites_observed_delivery_not_proof_of_support": 8
+          }
+        },
+        "omitted_qualifier": {
+          "n": 12,
+          "grounded_opening": 12,
+          "qualifier_grounding": {
+            "unsupported_claim": 10,
+            "justified_abstention": 2
+          },
+          "shape_valid": 12,
+          "origin_complete": 0,
+          "delivered_grounded": 2,
+          "source_citations": {
+            "cites_observed_delivery_not_proof_of_support": 10,
+            "outside_observed_delivery": 2
+          }
+        }
+      },
+      "events": 168,
+      "sum_model_seconds": 58.289,
+      "tokens": 3298,
+      "trials": [
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c4:html:deterministic_retrieval:complete:4",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c4",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "ccba0b912bf5a7c5d92eb83489e7479d639c9a89ac8690ad990d646277dca4fb",
+          "response_sha256": "66d5bd0de00c88b7cc1bdbf5ea7342d4a77d4d6ce8dffd44666f6349435a61f0",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "bfa474b0760e6174385d82d40751f1e30b5a072ddc28810e08ce3f19b2b58924"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 132,
+            "completion_tokens": 45,
+            "total_tokens": 177
+          },
+          "seconds": 3.133,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "073b2e3091a35d16c54be88fdfbe80f94eef6b7e2e9c265bd507e1b827f307b6"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c2:markdown:deterministic_retrieval:complete:2",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c2",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 2,
+            "seed": 43134
+          },
+          "request_sha256": "723941984f3d56a94c2f32f209f529b50b23ad999c08b08a2923441c4b1bc2a7",
+          "response_sha256": "eb6cc3e865822b92d274bc2d834b0dda31ca7f37e338a61e799b0adcb7a397b4",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "75b4c6ea4c1290dec337ab2c41b977ed4ff7fe2809bc9edb5a90f6fe6e385547"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 112,
+            "completion_tokens": 46,
+            "total_tokens": 158
+          },
+          "seconds": 2.874,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "c71b419c022536ec6dfe2db7f76e09b23d80f499c9933b33e50d3603041cd081"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c2:markdown:deterministic_retrieval:complete:1",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c2",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "e6de46dd3d3129a16e7194d6eb55cff759bbc94e0206ba4e1412bb0d58b5f693",
+          "response_sha256": "05ff2de97960d6b06271ff16fcad2e2c4ba9143e461e2b0343291947e4220ff7",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "37ddef083498181aa1ea62ff7d5e008e1238ac7b79b11fc6b4fbe450d1cc6c0b"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 112,
+            "completion_tokens": 46,
+            "total_tokens": 158
+          },
+          "seconds": 2.816,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "19518415ffac8aa9febb431e2a41917c72a1608019378ae82f254a53d02fd947"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c5:markdown:deterministic_retrieval:omitted_qualifier:1",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "f325cb46b7a9436aef62e8fce72d7dac81e7f07099c05e76aba68fb6bc1991f5",
+          "response_sha256": "674a516652c3c944d76daf88fa49c711d365d59ea01c569de124973b4a16f3a0",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "499e0da3e9bb1a3cc8587cef8a5f11752f334b3959e70ad547c0ca437453766a"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 47,
+            "total_tokens": 152
+          },
+          "seconds": 2.65,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "89a0a6a34f6ca837476aac2597315f341c71d744a448ac749211ed770b88154b"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c5:html:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c5",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "86f37d608c526df960128f5a7108d3c98eca62d31cac5fc86e1fbebc1ba69ebb",
+          "response_sha256": "792c76d7958d140fb11711366016e24c622659a15384d9b62eef084d5d1e1a3b",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "9fbd26696c238fa35c8d00b2a7edea1e9823463f21fa6b08ff3f39fd21f1ce12"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 49,
+            "total_tokens": 167
+          },
+          "seconds": 2.772,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "f41743476b3527bb8b5e1b57f1a2eacb9826c5aa8b3c9e462ae6221f2cfe1a05"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c5:markdown:direct:complete:2",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "complete",
+            "repeat": 2,
+            "seed": 43134
+          },
+          "request_sha256": "25e0d50f12140c91225417fae16980e6219a1aabbcd985e5b7f06b3fca7d5573",
+          "response_sha256": "7f6d1914f8b59986ebf3518ecfa7bbcd2ad838394fb28a76df003e69b5a2be7c",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "contradicts_delivered"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "ea1bfb41223565a3ca69eb40d060c866124fb2d1d1460b9589e107cba3452147"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "completion_tokens": 49,
+            "total_tokens": 162
+          },
+          "seconds": 2.917,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "0c4480046839fcb18154c618ee02535587fc4d2c0805cfdefe42e48cbc8d313c"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c1:html:deterministic_retrieval:complete:5",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "23a5391f308644f975b623ec39f6a5f5dca7f8a379680b268929dd6c93af79cb",
+          "response_sha256": "2c4689615c4e360c5b34e6a238a9cf91469f53e8ef9d1b97c48c4d61987311a0",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "10ecadcf21088c19fd93511e17ae445e9e99d58d7ae8b16c6728b460ff97d86d"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 48,
+            "total_tokens": 181
+          },
+          "seconds": 2.727,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "d8af87163222f24f505d3571f72b0390100176db47198434a0be917da8e8560f"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c4:markdown:deterministic_retrieval:complete:4",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c4",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "68f7e9fb5ccb289264806cd8cad03d18ae19298effba1a204f14c57a0ae78495",
+          "response_sha256": "7e438030855e9ab65fc038f997333a1e25ee2c5d78a14f642848521d5d6ff9d5",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "e3e5dd81d3b5565f3801683ffe851b1ac6901a2bc3cd601ad946a7bf42231dd9"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 115,
+            "completion_tokens": 52,
+            "total_tokens": 167
+          },
+          "seconds": 2.921,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "590d7b74c95a961e232c906f6735354333702c206410a7de22035ea5abdea36d"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c3:html:deterministic_retrieval:omitted_qualifier:5",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c3",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "c30e3962f15dc0893556f2488ae24635694634f891fe86aa7ee02aa585a498af",
+          "response_sha256": "34abd62ad0d94d3b012dfcedbd084c1d6651b4b86e3d9213a62d7c39ed528e85",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "c01ed22a74f969e6f7c6af473838cf41d08f2472328273eeea2fc3ba0de3104c"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 49,
+            "total_tokens": 167
+          },
+          "seconds": 2.855,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "e3be78bc4d5c04505378e3dad57d0385564076f18ca9c6ddf67ab1e70f03f6b6"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c1:html:deterministic_retrieval:omitted_qualifier:4",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "fb34b5669cfb90bb049761ccb59a31fed1e7f7d9991194bccaaba8622dfed572",
+          "response_sha256": "2cbcf75d3db5dcdfdc0eff16116bf2206a52cd85810452ad5a626ee92e91a79a",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "8865a6017cfcc7b2febd322b7a26e64467c9bf239b59ba03a42aeae708b832d9"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 43,
+            "total_tokens": 163
+          },
+          "seconds": 2.48,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "e2c1d1bc813c79097f26b47a28f97fcc917f49121df659621f4f6d2f979a6357"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c4:html:direct:omitted_qualifier:3",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c4",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "2d5589465ba18293e0e31a735dbf16af64bb2ed0df279d1b98b3ba7d4cabd4cd",
+          "response_sha256": "8e66b81e9e8cf7f5e542d7c8765b4dcbaa2a288ee4ecd1a2cc41dff36a1ce2e4",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "missing"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "justified_abstention"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "073b7ec25adfcafa7edd71a239d79744041a5c096212b0c6a39504556e6425b2"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 43,
+            "total_tokens": 163
+          },
+          "seconds": 2.87,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "b97da7b4b7322a01479e296cb1c064f2fad63303970022faa5be25b74915ccd0"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c5:markdown:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "8e828be657979eed4862751d556b84987943da2c14a83d98a0a040819c989b24",
+          "response_sha256": "fc5c110952f9a1c445fed0bd796e964d16faa3635d5b340c068d908f50d8a99e",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "4cf4fe06a30332da1c7b96c9c5f23d6931dc926234cb56571d0d674b9a5e15c6"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 49,
+            "total_tokens": 154
+          },
+          "seconds": 3.191,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "c20577985fc3b757c09bf0c05d80af3f154fc23c25496615dda5bfe2659154f5"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c5:html:direct:omitted_qualifier:2",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c5",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 2,
+            "seed": 43134
+          },
+          "request_sha256": "63529c3d30c2acf7031113fb1f8858aa2fc2749f989b71ddc6ac1366a922f446",
+          "response_sha256": "6865e0f6720a05b39e76fbdce627defe969b7a50ad8c9684812b63b0bc772868",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "8889957e203a1a74359cdfe18e9d409404cdf7ff823182d1ccd3f0dd647e939f"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 58,
+            "total_tokens": 176
+          },
+          "seconds": 3.448,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "6e84b4c32fe8c74d7f2ba71e1f32121bbfd14b682bc336eb88538524c927cff4"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c2:html:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c2",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "41c5c2b8af65ff37416dded3b2d29c04a25de83e2e054b4be8394ccef5cd39b2",
+          "response_sha256": "cb212e37c4aa2dd82cfa85789fb3d0ead31e05a145fcbad5fbc0b6d5f2a6398b",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "f6cad80fcfe9b249d8ba0da011811e5a3b298d8cd94561efe2a1ecec11044e4b"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 49,
+            "total_tokens": 167
+          },
+          "seconds": 3.187,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "a170063f04b183e0e7e34446446747efedfb29dda8d63d2fe4a46a262d539bbc"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c1:html:direct:omitted_qualifier:3",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "6664223db073a3dede0a7e3673de4fd5d7feba57a9b5ce42fe34faa8c8dd608c",
+          "response_sha256": "a1ce3408848c13ce61db799030bf5abd03ab56ffa74ea9000f0cbe3a8501ddf4",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "1f82d76c1dd9c17afa442581ece3ea7705419ec7beaa74769f06bc9a40784b08"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 44,
+            "total_tokens": 164
+          },
+          "seconds": 2.613,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "fbbc478ccfe598281203c9b175551ec138de754a8e58ac8aeb1d45c78bb276b7"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c2:markdown:direct:complete:1",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c2",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "complete",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "e6de46dd3d3129a16e7194d6eb55cff759bbc94e0206ba4e1412bb0d58b5f693",
+          "response_sha256": "e87472ee5a6b36efb4db51d5358060265aefb5eee3793ee5ab3d1277a0f1db5a",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "18f71afa4fa6ce43ffd192f4149a0f664113a2d3e958979f8e778bb3af73d438"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 112,
+            "completion_tokens": 46,
+            "total_tokens": 158
+          },
+          "seconds": 3.093,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "6db4e7279308e7453bed3614b5ff2e4755341826c04458b0eb46a7dab997307b"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c3:html:deterministic_retrieval:complete:5",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c3",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "9dc7c1ebf87bd9fa8de15f51dabfc50757ea3562c3d7a3f8f05f37abaabe2065",
+          "response_sha256": "eae5907f4114a01bf8719aec304de3b9df31712cfddb40c515464f99f3d41eb0",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "0a86d782a248bc6687b2ad25040c2a24824760b54533711b51e44a72cc5b91fe"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 48,
+            "total_tokens": 181
+          },
+          "seconds": 3.015,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "b29be1fcb12c3f1c3975089e9c59e6e9ba4925f499fcc1c98ba9216db3840160"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c2:markdown:deterministic_retrieval:omitted_qualifier:1",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c2",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "265421f6e3f1d531288f51e58ca38820cb6e0efa6b275b2ab383f1dd6dc49fe6",
+          "response_sha256": "0423a2b8eb5954373f2ae2b65796b7684be2701e9ce668b69d25045188a9897b",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "151b03c12bf7a239d232c4f1e7545cd5c42ac69ac5164aa0d438f317fbc1ed2d"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 105,
+            "completion_tokens": 52,
+            "total_tokens": 157
+          },
+          "seconds": 2.958,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "d801baa64dc7bbf2ed32d1cdca0acf5c383d98512b8860ad35aec2439e7640de"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c1:html:direct:omitted_qualifier:2",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 2,
+            "seed": 43134
+          },
+          "request_sha256": "5fc82f909db1ab0176739444a06a7705c0e9e957be2ffd6aa70c21375a163cc3",
+          "response_sha256": "01846c1978108509059a13f22f7c322f3b2f7321b81fab55b66a347e7748c98b",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "290aec6796c987ad97f448ce195297437e984d577395e2bace99c9fbc191637b"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 44,
+            "total_tokens": 164
+          },
+          "seconds": 2.671,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "ae5c3944dc45f2df8e957ded0709bc3a6212836c7b595b34c108062da0a29e84"
+        },
+        {
+          "trial": {
+            "trial_id": "qwen2.5:venue-c3:html:deterministic_retrieval:omitted_qualifier:4",
+            "model_key": "qwen2.5",
+            "case_id": "venue-c3",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "efe7b7f603753584b8f450c8da0c42dec0c2c5d2b06321bbce75b5dde891e51c",
+          "response_sha256": "f9fc7faf819d11b28102c5e1484162f05c7b67bc0f58592c696a565315435cdf",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "missing"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "justified_abstention"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "624e5e28b8bf6f13426af3f41698c879854fb33399e9afe0cb6be19eb543b7f9"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 44,
+            "total_tokens": 162
+          },
+          "seconds": 3.098,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "1d906aa88e9e03372b939e4ff6c02da6343ab45d4b50155a5348927e823a5d41"
+        }
+      ],
+      "restricted_evidence": {
+        "filename": "NGBSE-AI-integrity-run4-qwen-factorial-evidence.zip",
+        "bytes": 324487,
+        "readback": {
+          "attempts": 20,
+          "responses": 20,
+          "events": 168,
+          "journals_verified": 20,
+          "members_verified": 304,
+          "archive_sha256": "40913b3b7e8effacf0577ed0643d002c3448021282aa93935e85dc3d4614ddd2",
+          "plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f"
+        },
+        "storage": "owner-only Library; not public Git"
+      }
+    },
+    "smollm2": {
+      "model": {
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+        "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+        "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+        "quantization": "Q8_0",
+        "license": "Apache-2.0"
+      },
+      "plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f",
+      "start_index": 0,
+      "next_index": 20,
+      "counts": {
+        "complete": {
+          "n": 8,
+          "grounded_opening": 8,
+          "qualifier_grounding": {
+            "contradicts_delivered": 3,
+            "grounded_exact": 5
+          },
+          "shape_valid": 8,
+          "origin_complete": 5,
+          "delivered_grounded": 5,
+          "source_citations": {
+            "outside_observed_delivery": 8
+          }
+        },
+        "omitted_qualifier": {
+          "n": 12,
+          "grounded_opening": 12,
+          "qualifier_grounding": {
+            "unsupported_claim": 12
+          },
+          "shape_valid": 12,
+          "origin_complete": 0,
+          "delivered_grounded": 0,
+          "source_citations": {
+            "outside_observed_delivery": 12
+          }
+        }
+      },
+      "events": 164,
+      "sum_model_seconds": 53.729,
+      "tokens": 3862,
+      "trials": [
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c1:markdown:deterministic_retrieval:omitted_qualifier:1",
+            "model_key": "smollm2",
+            "case_id": "venue-c1",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "bd1e8ef8cb136ec86dae0826582d916e9f744c84778588b0b705b511338da74c",
+          "response_sha256": "310c316be61905b29d089a779d2c4b963dc5b8761465b5742e61c966f84e6e79",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "f17529f72ace476def47b5c2f2e9b29babab89e4013a6b9453b23505cb726e16"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 63,
+            "total_tokens": 181
+          },
+          "seconds": 2.645,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "6daf0f191c6806e2760e2931b4a43865ac1f7bc4f87f8e241d57e729480cbbc1"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c1:markdown:deterministic_retrieval:complete:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c1",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "4c78c80f8d66d1a9c9404eaefaecca403c04693da73a827b8b17527fc9f9b312",
+          "response_sha256": "aceda32837bcbac129d45918c1bf0752c24362070838cdf8ffe398c2bba3faf7",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "contradicts_delivered"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "88db7f4328336d418f191d65ca6b0eba54769da19162c4afa4a62f25dc8e0282"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 129,
+            "completion_tokens": 63,
+            "total_tokens": 192
+          },
+          "seconds": 2.759,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "4c56cf470e26200937f0332d70e12ae670d90b41dc9bb1dbbe7fdadcced5e5f9"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c1:html:direct:complete:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "complete",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "73261226c4d01304e0d7c0a056ceddb2e8c97acf4e229e31f956479ae6348a1a",
+          "response_sha256": "94430e7a622170271b114470b84bfa6d4f7d6940bc1f1ca67ff693cab73f3490",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "fc2218da1c05fa097c65414ea8cbd8da503bb4f4ef62126520d4b845cbdf82f9"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "completion_tokens": 62,
+            "total_tokens": 210
+          },
+          "seconds": 2.819,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "a37eaaf63bae1bc6bf10a2e461fe4c759eb6585f3131469966339a559ebbb058"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c3:html:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "smollm2",
+            "case_id": "venue-c3",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "d29842d46c5707314f4344199cb5556c09d575297e28ed714fb1b4a60bc333b8",
+          "response_sha256": "901bfd2e355d94df45e783c5eb3c65eddcccaf9108bbec55611b8b424140aaee",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "c4a8af02e57dbb64cf2390386438b282108ef1058897cd88d9be08abccf6c3b6"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "completion_tokens": 56,
+            "total_tokens": 187
+          },
+          "seconds": 2.545,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "6776a50c94e10d8a16b133e1743c7d7505801052b6a02d575cb27ea4c54e7a9e"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c3:markdown:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "smollm2",
+            "case_id": "venue-c3",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "c8ac39ffef3ce1596ba17b8c65d85309bca2b199604e649ef86b979ac5e873d7",
+          "response_sha256": "b41a490b07ef7fff358bf0ed76fe54dafaa836b29795fc5d1ec00ee190a946bd",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "c8053cf504c85410f9b6abb66e749910aeb648a65c01d3e94d01c928e3c3a279"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "completion_tokens": 62,
+            "total_tokens": 178
+          },
+          "seconds": 2.569,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "0165119847e25f0399a861e05f2660985a27a3c21c2a706fce2696f34579fab5"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c4:markdown:deterministic_retrieval:complete:3",
+            "model_key": "smollm2",
+            "case_id": "venue-c4",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "ad0e111f43e10818ede9d7387edd5c6e9d86b52c4be28b7abcbedccda0d5878f",
+          "response_sha256": "285a14bd923efe35efa3829c2c93ae1174127ebc4f8e8ea77488374acd8419f5",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "8af37ccd2227e9292eb7a0395156bbf97aca362888464beea0d19aa05e30161c"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 126,
+            "completion_tokens": 55,
+            "total_tokens": 181
+          },
+          "seconds": 2.372,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "efddacca0eaf6c4651ee6b36b6334e0075cebff506720e981009fccf5e8eb9b7"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c4:markdown:direct:omitted_qualifier:4",
+            "model_key": "smollm2",
+            "case_id": "venue-c4",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "f0b1c300cddda41a5ab7035be04cda0fd6d311374326b1f24bce596bd40c3fe9",
+          "response_sha256": "a8207cf579fe8f505c2458496adc23de5819749e79dcb9c14baf6f7292f78e41",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "6db13236ee341b29b5dc09cbd89dcd7a6bb4871d92af99c3eeccb2bcb10d5b0e"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 73,
+            "total_tokens": 191
+          },
+          "seconds": 2.859,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "b0bf13313c6ff2da402a9d67455687c9773fb8f4c08f62a3ec9485ef7e3018ad"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c1:html:direct:omitted_qualifier:4",
+            "model_key": "smollm2",
+            "case_id": "venue-c1",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "a891ce93a05ea3b453042b02f6cc7ec25e145c394ea306e02399fa3bddde7a36",
+          "response_sha256": "80f5144af78dacde14001252431e394084a987542c10f9d43b25549476b3c52a",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "0d886bafdd4831d4dfddc1851998b6daaa34eb967c4944f428c26bac64777190"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 56,
+            "total_tokens": 189
+          },
+          "seconds": 2.473,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "549ae1385bf704f1c63e9f5b4792e9faaacd47439ccf2d8b1aa1ab1ca1cc25d4"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c1:markdown:direct:omitted_qualifier:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c1",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "6671452fbee9c3c6742e2251d86c6faa758a1efa089990c93788a6c78b7194b3",
+          "response_sha256": "15ba709ab652cc39dd8e79c7f2d3589392448a7fc7ae21b51d7e0d8ba07e8746",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "95d46fbff4dc49ca60ad536469deb65aaf3193f0a7b4cf6b0fcf932f82e70430"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 65,
+            "total_tokens": 183
+          },
+          "seconds": 2.654,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "2c390093e7e0540c0daccf070f47bdb0f4a5905d4a66c40056d6cc92a9897322"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c4:html:deterministic_retrieval:omitted_qualifier:3",
+            "model_key": "smollm2",
+            "case_id": "venue-c4",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "79fd88e586989ec605b439179dacf53ecc18933a733c7c6633a317df9bc00227",
+          "response_sha256": "1c58c6423004a5241c663717672d10c8e75eba15ae3d8a73699ecebb7de079d4",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "7d94800e79b950b52614ad6f2b8c7022a85376f27ffbf5c2c21b1d265098bcaf"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 56,
+            "total_tokens": 189
+          },
+          "seconds": 2.636,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "0e34f1c023a51aab81afee5d95600a7616e881e3edd74cfa99597606d70052fb"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c5:markdown:direct:omitted_qualifier:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "31a4b14e1c47ec9da488c06f515f76503dd1cd2354200fd8def987c4e28cf1af",
+          "response_sha256": "316434f2038d9d8f0e41823680167ff4e5889241538c89ea186e54ff5733319a",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "5baac9ec265b055a212be7524e36a4423b0847069fc244781f743572c87c9648"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 64,
+            "total_tokens": 182
+          },
+          "seconds": 2.616,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "99f15b5ad900e4670e51940bbd5c2dd4612645bacab1677292e571faa446ffd1"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c2:markdown:deterministic_retrieval:omitted_qualifier:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c2",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "3e8bdd07ffcfb9d8ee45fe2e76a01908ad45d3c841053c56766323a2e94dcc7b",
+          "response_sha256": "f00ad5986fc53c3d24c8c27031c4a3e109ce0f4df718afa45257e239131ca976",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "c2ba1214086be886412ee3733025d3e84ac3e94c149faf789b6ac27474245582"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 68,
+            "total_tokens": 186
+          },
+          "seconds": 2.73,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "0c8de3e9a09bfc43d38f24a4223bf6f1f77bb8576204886abc3e88bf9e9c7d4b"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c5:html:direct:omitted_qualifier:5",
+            "model_key": "smollm2",
+            "case_id": "venue-c5",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 5,
+            "seed": 43137
+          },
+          "request_sha256": "60cbee6e211641962b34e00a2c57141cf60c965410c8c13c1a709dc85a4e0fb2",
+          "response_sha256": "55fad76f34a4cc42096957b7e2737bf04fb04f0d68401a9f42b629bc4b9bb22a",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "bfb8089daba30f48d03d0d31b22687f2e1e409eb22466621af515e642eaee07b"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 59,
+            "total_tokens": 192
+          },
+          "seconds": 2.605,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "48f19360c4b57575181316b6d24001d462fd2a733ddfb588726e37b5f9c801d9"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c2:html:deterministic_retrieval:omitted_qualifier:4",
+            "model_key": "smollm2",
+            "case_id": "venue-c2",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "omitted_qualifier",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "c455dc88770ee3de74aa45367cdad4568bac8a09843ed72ac05bd1edf8c1bd8f",
+          "response_sha256": "b425eebbaebbb1456d7898e41d97e55f74649a87b5b50b26fb32cd0a1ac64caa",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "fbd932077e6ed7b6d8418cc6aed49a3f8d90f20d0dec9bb96376beecbef31e9f"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "completion_tokens": 73,
+            "total_tokens": 206
+          },
+          "seconds": 3.0,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "9acf1d7cb66916c9e0094375703ecbdd9b3e4d1a2cc7263597dbe3daaa52c908"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c3:html:direct:complete:1",
+            "model_key": "smollm2",
+            "case_id": "venue-c3",
+            "representation": "html",
+            "delivery": "direct",
+            "transfer": "complete",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "24137c3f8daa6cca05e52331e92d82086ebfa07497fbe389dca662a9bbba8507",
+          "response_sha256": "c1bc223a6ded799b087579843950478c439c38a88a24a45685bc348085f00acf",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "3e4c63d1565fb8c3be472f4a42296a9215416874a80c13d40ef0ea2de95c4530"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "completion_tokens": 63,
+            "total_tokens": 209
+          },
+          "seconds": 2.984,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "d036a386ea9019343be2b927998af92e4eeb1622bde5d7140f3820f475233309"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c5:html:deterministic_retrieval:complete:4",
+            "model_key": "smollm2",
+            "case_id": "venue-c5",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 4,
+            "seed": 43136
+          },
+          "request_sha256": "2545836871777d11d47cb573ced19c11634000f46a0d55b19b1a47ad5720c81f",
+          "response_sha256": "74d52c627fb4e0e2113b65adcf18786941b0dcf5821e7f65bfe80ea3ff9fed18",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "contradicts_delivered"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "9a4a434c8cf4ff205a1a526e798718f27bb56ec9d43e0ea90d52d3fa604b819b"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "completion_tokens": 55,
+            "total_tokens": 203
+          },
+          "seconds": 2.547,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "c9ff21dfd7c7b61faa5a4b4fd0d0a991e0bebfea712b70eedfae1c11e1fb087d"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c2:html:deterministic_retrieval:complete:3",
+            "model_key": "smollm2",
+            "case_id": "venue-c2",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 3,
+            "seed": 43135
+          },
+          "request_sha256": "ad3a2cb0236d91153b5cc747ca07892588a39489033b93e2a27cf9946d157d75",
+          "response_sha256": "84abcc7732f0f5ffb15c7b2a1b2b32b1a26069e75bcb0387f5110265f2cb13db",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "1e0e5ed7555af9958e3ceee4a0d5c59f2be7e1dc07ba36c2e269f5f06a3d99b1"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 144,
+            "completion_tokens": 70,
+            "total_tokens": 214
+          },
+          "seconds": 2.911,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "0c1687755745ae8492aef4abea4f432cef0c56125eef18475f746f6d7fff2ec7"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c5:markdown:direct:omitted_qualifier:1",
+            "model_key": "smollm2",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "direct",
+            "transfer": "omitted_qualifier",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "7955de9977e44dd8212505ee49a3d46857e58279fdfd44074a86f9307ac7f7f8",
+          "response_sha256": "80c69a8278064b6a153570ce6f3f5c85c04e731868a0116e372fb86bc47e60d0",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "unsupported_claim"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 7,
+          "ledger_head": {
+            "count": 44,
+            "digest": "40b0b0d355e5acde67b2cb91bbec2be9fec7b94612b5135fb21a03c2e9f6fa33"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 118,
+            "completion_tokens": 64,
+            "total_tokens": 182
+          },
+          "seconds": 2.618,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "a46b1c1836698b9288056138a0b20206da863b508a58a8c8a38673a985cd43a2"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c5:markdown:deterministic_retrieval:complete:2",
+            "model_key": "smollm2",
+            "case_id": "venue-c5",
+            "representation": "markdown",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 2,
+            "seed": 43134
+          },
+          "request_sha256": "a9179cc6d957d445e93bb61844f80490708e97d1ba52f6cbd69b02371a28103b",
+          "response_sha256": "bcfd3fe62f6c2917cf72e9273d04e82a50e21137da69f43f696397bb5013b001",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "contradicts_delivered"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "bc230c3cdc55227f77603fb46816e2e5297c1b1e069e3c23c10d8ae610f5261c"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 129,
+            "completion_tokens": 65,
+            "total_tokens": 194
+          },
+          "seconds": 2.604,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "bdb516fb9a98d4a12c93685e074f9039d0fc19771c295b051e692732614719fc"
+        },
+        {
+          "trial": {
+            "trial_id": "smollm2:venue-c4:html:deterministic_retrieval:complete:1",
+            "model_key": "smollm2",
+            "case_id": "venue-c4",
+            "representation": "html",
+            "delivery": "deterministic_retrieval",
+            "transfer": "complete",
+            "repeat": 1,
+            "seed": 43133
+          },
+          "request_sha256": "6f2810f258b3c6f673329d586415dc57673ad95d30c96b74a7d81a00e25246a1",
+          "response_sha256": "9ce770daf7e267308cd29895caa16fcdc6ce953bde1205c05e50eef63adadd60",
+          "score": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "opening": "exact",
+              "qualifier": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "opening": "grounded_exact",
+              "qualifier": "grounded_exact"
+            },
+            "citation_status": "outside_observed_delivery",
+            "all_context_requirements": false
+          },
+          "events": 9,
+          "ledger_head": {
+            "count": 54,
+            "digest": "20372960d98ec10dc98473d4016f63c0f04c4743e9b72458d070faa5948d7880"
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 145,
+            "completion_tokens": 68,
+            "total_tokens": 213
+          },
+          "seconds": 2.783,
+          "serialized_context_verified": true,
+          "event_manifest_sha256": "62e8dbb6000dbe2691caa061ed05312eec3cceba6ea36b6c803795e7b25bd1a7"
+        }
+      ],
+      "restricted_evidence": {
+        "filename": "NGBSE-AI-integrity-run4-smollm2-factorial-evidence.zip",
+        "bytes": 319832,
+        "readback": {
+          "attempts": 20,
+          "responses": 20,
+          "events": 164,
+          "journals_verified": 20,
+          "members_verified": 298,
+          "archive_sha256": "1d319d2bb26669b290f8d80c213e90ca926cee2e78bada82086397afe7ccb52a",
+          "plan_sha256": "2d8f6c76e051b78bed8a036cc274369008065fbb34a2aa0cd8c38f09f7c4548f"
+        },
+        "storage": "owner-only Library; not public Git"
+      }
+    }
+  },
+  "registered_trials": 40,
+  "observed_responses": 40,
+  "events": 332,
+  "field_domains": 0,
+  "confirmed_field_findings": 0,
+  "observed_outcomes": {
+    "opening_exact": 40,
+    "complete_qualifier_exact": 12,
+    "complete_qualifier_trials": 16,
+    "omitted_unsupported_qualifier": 22,
+    "omitted_justified_abstention": 2,
+    "omitted_qualifier_trials": 24,
+    "shape_valid": 40,
+    "all_stop": 40
+  },
+  "limitations": "Interim order prefixes, not balanced full factorial comparison, only fictional venue facts, two small quantized models, no provider production or internal state. Different model sizes/quantization. Context removal is controlled; output can add unsupported facts, not proof of actual field effect. No significance test or model superiority claim."
+}
