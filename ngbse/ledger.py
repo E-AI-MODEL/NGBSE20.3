@@ -614,7 +614,9 @@ def apply(state, eid, kind, p):
         refs(p["allowed_sources"], state["sources"])
         if "carry_receipt" in p:
             cr = p["carry_receipt"]
-            fields(cr, "schema origin_head envelope_sha256 engine_revision_asserted retry_question_ids current_head deferred_candidates preferred_gaps")
+            fields(cr, "schema origin_head envelope_sha256 engine_revision_asserted retry_question_ids current_head deferred_candidates preferred_gaps" + (" recheck_before" if "recheck_before" in cr else ""))
+            if "recheck_before" in cr and utc_time(cr["recheck_before"]) != cr["recheck_before"]:
+                raise ValueError("Invalid carry recheck time")
             if cr["schema"] != "ngbse-weightless-carry/v1" or not valid_digest(cr["envelope_sha256"]) or not isinstance(cr["engine_revision_asserted"], str) or not re.fullmatch(r"[0-9a-f]{40}", cr["engine_revision_asserted"]):
                 raise ValueError("Invalid carry receipt")
             for head in (cr["origin_head"], cr["current_head"]):

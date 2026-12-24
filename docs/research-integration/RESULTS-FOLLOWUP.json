@@ -1,0 +1,156 @@
+{
+  "note": "Final run after the carry follow-up of 25 December; RESULTS.json belongs to core 4f8e696 and is unchanged.",
+  "reference_core": "4f8e696efcc39b68f81a6f3a421bcb5f0439078a",
+  "protocol_sha256": "0adec1549f050eb0d5c5a9babc7d0859e0e642ecc509b601e4cb5b7b81b5298c",
+  "arm": "improved",
+  "rows": [
+    {
+      "case": "refused",
+      "arm": "improved",
+      "calls": [
+        {
+          "field": "b",
+          "status": "observed"
+        },
+        {
+          "field": "c",
+          "status": "observed"
+        }
+      ],
+      "seconds": 0.03117714999999066,
+      "current_calls": 2,
+      "prior_calls": 1,
+      "repeated_prior_action": 0,
+      "requested_fields_observed": 2,
+      "observed_fields": [
+        "b",
+        "c"
+      ],
+      "unresolved_fields": [
+        "a"
+      ],
+      "access_failures": 0,
+      "no_result": 0,
+      "journal_replay": true,
+      "ledger_head": {
+        "count": 32,
+        "digest": "c5dac9a7d1f3b317eaa41e34c64d737eec4e94c4b74c474896d83d202b05a4c5"
+      },
+      "claims": 0,
+      "tokens": 0,
+      "external_requests": 0,
+      "paid_cost_eur": 0
+    },
+    {
+      "case": "completed_no_result",
+      "arm": "improved",
+      "calls": [
+        {
+          "field": "b",
+          "status": "observed"
+        },
+        {
+          "field": "c",
+          "status": "observed"
+        }
+      ],
+      "seconds": 0.03407564799999818,
+      "current_calls": 2,
+      "prior_calls": 1,
+      "repeated_prior_action": 0,
+      "requested_fields_observed": 2,
+      "observed_fields": [
+        "b",
+        "c"
+      ],
+      "unresolved_fields": [
+        "a"
+      ],
+      "access_failures": 0,
+      "no_result": 0,
+      "journal_replay": true,
+      "ledger_head": {
+        "count": 32,
+        "digest": "ee26bbd6974ec0a2e3f511b236091f015149a8771d39fd31c614d71e842150ee"
+      },
+      "claims": 0,
+      "tokens": 0,
+      "external_requests": 0,
+      "paid_cost_eur": 0
+    },
+    {
+      "case": "newly_available_counterexample",
+      "arm": "improved",
+      "calls": [
+        {
+          "field": "b",
+          "status": "observed"
+        },
+        {
+          "field": "c",
+          "status": "no_result"
+        }
+      ],
+      "seconds": 0.03730167500000903,
+      "current_calls": 2,
+      "prior_calls": 1,
+      "repeated_prior_action": 0,
+      "requested_fields_observed": 1,
+      "observed_fields": [
+        "b"
+      ],
+      "unresolved_fields": [
+        "a",
+        "c"
+      ],
+      "access_failures": 0,
+      "no_result": 1,
+      "journal_replay": true,
+      "ledger_head": {
+        "count": 33,
+        "digest": "ce99d5106dfa48a6c46212252f36bf802bc957b02a139f92acf0334609b4b06a"
+      },
+      "claims": 0,
+      "tokens": 0,
+      "external_requests": 0,
+      "paid_cost_eur": 0
+    },
+    {
+      "case": "explicit_reopen",
+      "arm": "improved",
+      "calls": [
+        {
+          "field": "a",
+          "status": "observed"
+        },
+        {
+          "field": "b",
+          "status": "observed"
+        }
+      ],
+      "seconds": 0.03508394799999337,
+      "current_calls": 2,
+      "prior_calls": 1,
+      "repeated_prior_action": 1,
+      "requested_fields_observed": 2,
+      "observed_fields": [
+        "a",
+        "b"
+      ],
+      "unresolved_fields": [
+        "c"
+      ],
+      "access_failures": 0,
+      "no_result": 0,
+      "journal_replay": true,
+      "ledger_head": {
+        "count": 32,
+        "digest": "3fd25baad9fbd8c3e07156ba1fe1650a8d1fcdb8048f36191da59056943df92b"
+      },
+      "claims": 0,
+      "tokens": 0,
+      "external_requests": 0,
+      "paid_cost_eur": 0
+    }
+  ]
+}

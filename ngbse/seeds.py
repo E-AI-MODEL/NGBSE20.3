@@ -94,12 +94,21 @@ def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=(), defe
     limit = min(max_new_calls, remaining)
     # The first explicit caller preference wins. Otherwise order by rule,
     # topic and source ID. This is a deterministic tie-breaker, not quality.
+    # A new observation gives the same question a new gap ID. The preference
+    # follows the topic then, as deferral above follows the source and query.
     preference = {gid: i for i, gid in enumerate(preferred)}
+    topic_preference = {}
+    for gid, i in preference.items():
+        gap = active[gid].payload() if gid in active else s["gaps"][gid]
+        topic_preference.setdefault(gap["topic_key"], i)
 
     def rank(item):
         cid, seed = item
         gap = active.get(seed["gap_id"])
-        return (preference.get(seed["gap_id"], len(preferred)),
+        place = preference.get(seed["gap_id"])
+        if place is None:
+            place = topic_preference.get(gap.topic_key, len(preferred)) if gap else len(preferred)
+        return (place,
                 RULE_ORDER.get(gap.type, 99) if gap else 99,
                 gap.topic_key if gap else "", seed["source_id"] or "", cid)
 

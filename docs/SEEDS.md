@@ -36,7 +36,9 @@ native journal, preserves failed attempts and original event references, and
 compares prior exact actions with rederived current field lookups. A carry
 receipt binds the original checkpoint and current prepared head. It can only
 prioritize or defer current candidates, never authorize new sources or close a
-gap. Explicit retry of a current question requires the native current scope
-and budget. See [the versioned contract](research-integration/CONTRACT.md) and
+gap. A request that only failed may be asked again, after the questions never
+put; an answer only with an explicit retry or a caller-set `recheck_before`.
+All of this requires the native current scope and budget. A caller preference
+in `seeds.plan` follows the topic when a new observation renews the gap ID. See [the versioned contract](research-integration/CONTRACT.md) and
 [development comparison](research-integration/REPORT.md). Existing calls to
 `seeds.plan` and `research.run` do not use carry unless requested.

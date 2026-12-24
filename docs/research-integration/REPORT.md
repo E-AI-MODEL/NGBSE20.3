@@ -29,6 +29,14 @@ These changes deliberately leave arbitrary multi-step web search query generatio
 
 The consolidated path avoids three repetitions compared with existing NGBSE; two were redundant failures, one would have succeeded because the previously unavailable source became available. Both notes and carry missed that opportunity until a new explicit reason to reopen. Both correctly performed an explicitly requested reopening. **The controlled result is a tie with ordinary notes.** The extra native benefit is replay-bound question provenance and current execution checks, not a proven research advantage over a careful human. In these fixtures the measured output is coverage, not established or harmful loss. [Per-case executions and times](RESULTS.json) retain the counterexample, failures, no-results and exact ledger heads. Neither a no-result nor a deferred field was interpreted as absent.
 
+### Follow-up after review, 25 December
+
+The table above and `RESULTS.json` belong to core `4f8e696` and are unchanged. Review found that its carry never repeated an earlier action by itself, not even after an outage. That conflicted with `docs/WEIGHTLESS.md` and the SIL pipeline. Now a failed request may be asked again after the questions never put, and an answer after a time the caller sets. The [contract](CONTRACT.md) has the rule.
+
+Two faults in the order came up on the way. After the first call every open gap got a new ID, so the preferred order was lost. And carry ordered equal questions by ID instead of by the planner's rule order. Both are repaired and tested.
+
+The same frozen protocol was run again after each step ([rows of the final run](RESULTS-FOLLOWUP.json)): 6 fields after the first change, 6 after the second, 7 after the third, always 8 calls and 1 repeat. The final result equals the earlier one and is **still a tie with ordinary notes**. The third repair was made with this outcome in view, so the 7 is no independent confirmation. The protocol cannot show the gain of asking again: with two calls and two questions never put, no call is left for the failed one. Only the unit tests cover that.
+
 The original seven-case `benchmarks.evaluate.development()` was executed against both exact base and proposed core. All 28 case/arm selected metrics and aggregates were identical (6 actions/case, 42 per arm). Plain, structured and productive each found 11/22 relevant sources; fixed found 7/22. All four expected record-change counts remained zero found; no unexpected record-change claim. This is a negative developmental result, not a held-out test. Do not claim improved structural detection from this change. The earlier held-out result (16 to 29 of 40; unequal actual totals 201/231) belongs to source capability expansion, not this integration.
 
 ## Actual public-source compatibility exercise
