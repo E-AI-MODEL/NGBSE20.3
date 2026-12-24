@@ -55,16 +55,19 @@ def report(ledger, loop_id):
             "current_gaps": [{"id": g.id, **g.payload()} for g in detect(snap)],
             "remaining_run_calls": s["run"]["max_calls"] - len(s["attempts"]),
             "head": snap["head"],
+            **({"carry_receipt": loop["carry_receipt"]} if "carry_receipt" in loop else {}),
             "scope": "Recorded field observations, not validated truth or completeness."}
 
 
-def run(ledger, collector, *, allowed_sources=(), max_new_calls=0, preferred_gaps=()):
+def run(ledger, collector, *, allowed_sources=(), max_new_calls=0, preferred_gaps=(), deferred_candidates=(), expected_head=None, carry_receipt=None):
     """One local synchronous invocation. Each iteration reserves one attempt.
 
     collector is a trusted caller-supplied read-only capability, not a model
     or a sandbox. No automatic retries, external writes, or network client.
     """
     snap = ledger.read()
+    if expected_head is not None and snap["head"] != expected_head:
+        raise ConflictError("Journal changed since carry preparation")
     s = require_active(snap)
     allowed, preferred = tuple(allowed_sources), tuple(preferred_gaps)
     if (len(set(allowed)) != len(allowed) or set(allowed) - s["sources"].keys()
@@ -75,13 +78,22 @@ def run(ledger, collector, *, allowed_sources=(), max_new_calls=0, preferred_gap
         raise ValueError("Nonnegative call budget required")
     if not callable(collector):
         raise ValueError("Collector must be callable")
+    deferred = tuple(deferred_candidates)
+    if len(set(deferred)) != len(deferred) or any(cid not in s["seed_candidates"] or s["seed_candidates"][cid]["origin"] != "rule" or s["seed_candidates"][cid]["task"] != "field_lookup" for cid in deferred):
+        raise ValueError("Invalid advisory carry deferral")
     limit = min(max_new_calls, s["run"]["max_calls"] - len(s["attempts"]))
     loop_id = "loop:" + uuid.uuid4().hex
-    ledger.append(loop_id, "research_loop_started",
-                  {"allowed_sources": sorted(allowed), "call_limit": limit}, expected_head=snap["head"])
+    opening = {"allowed_sources": sorted(allowed), "call_limit": limit}
+    if carry_receipt is not None:
+        if (expected_head is None or carry_receipt.get("current_head") != expected_head
+                or carry_receipt.get("deferred_candidates") != list(deferred)
+                or carry_receipt.get("preferred_gaps") != list(preferred)):
+            raise ValueError("Carry receipt does not match prepared planning options")
+        opening["carry_receipt"] = carry_receipt
+    ledger.append(loop_id, "research_loop_started", opening, expected_head=snap["head"])
     reason = "invocation_budget"
     for index in range(limit):
-        advisory = plan(ledger, allowed_sources=allowed, max_new_calls=1, preferred_gaps=preferred)
+        advisory = plan(ledger, allowed_sources=allowed, max_new_calls=1, preferred_gaps=preferred, deferred_candidates=deferred)
         selected = [row["candidate_id"] for row in advisory["decisions"] if row["status"] == "selected"]
         if not selected:
             reason = "no_eligible_candidates"
@@ -113,7 +125,7 @@ def run(ledger, collector, *, allowed_sources=(), max_new_calls=0, preferred_gap
         ledger.append_many(events)
         record_check(ledger, aid)
     # Refresh the candidate inventory even when no calls remain.
-    plan(ledger, allowed_sources=allowed, max_new_calls=0, preferred_gaps=preferred)
+    plan(ledger, allowed_sources=allowed, max_new_calls=0, preferred_gaps=preferred, deferred_candidates=deferred)
     final = ledger.read()
     if len(final["state"]["attempts"]) >= final["state"]["run"]["max_calls"]:
         reason = "run_budget"

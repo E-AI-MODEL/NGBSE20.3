@@ -278,6 +278,11 @@ def detect(snapshot):
                     f"Can the declared version reference {link['target']} be obtained and compared?",
                     "A retained comparable structured payload and documented version relationship",
                     link["reason"], [did], [sid]))
+    # Opt-in trace v2 uses the same candidate and seed lifecycle. No historical
+    # journal gains new rules unless it deliberately uses this scope contract.
+    if s["run"]["scope"].startswith("ngbse-trace/v2:"):
+        from .trace import gap_candidates
+        out.extend(gap_candidates(snapshot))
     order = {"claim_conflict": 0, "version_conflict": 1, "source_access": 2,
              "temporal_change": 3, "provenance_unknown": 4, "shared_origin": 5,
              "claim_evidence": 6}

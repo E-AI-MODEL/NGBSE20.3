@@ -59,7 +59,7 @@ RULE_ORDER = {"expected_evidence": 0, "expected_method": 1,
               "expected_coverage": 4}
 
 
-def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=()):
+def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=(), deferred_candidates=()):
     snapshot = ledger.read()
     s = require_active(snapshot)
     allowed, preferred = tuple(allowed_sources), tuple(preferred_gaps)
@@ -82,6 +82,14 @@ def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=()):
                 entries.append((cid, "seed_candidate_recorded", payload))
                 all_candidates[cid] = payload
 
+    deferred = tuple(deferred_candidates)
+    if len(set(deferred)) != len(deferred) or any(cid not in all_candidates or all_candidates[cid]["task"] != "field_lookup" or all_candidates[cid]["origin"] != "rule" for cid in deferred):
+        raise ValueError("Invalid advisory carry deferral")
+    # Deferral follows the exact current source/query even if a changed basis
+    # creates another candidate ID during this invocation. It does not mark
+    # any question answered; the caller can explicitly revisit next time.
+    deferred_keys = {(all_candidates[cid]["source_id"], all_candidates[cid]["query"]) for cid in deferred}
+    deferred_set = {cid for cid, seed in all_candidates.items() if seed["origin"] == "rule" and seed["task"] == "field_lookup" and (seed["source_id"], seed["query"]) in deferred_keys}
     remaining = s["run"]["max_calls"] - len(s["attempts"])
     limit = min(max_new_calls, remaining)
     # The first explicit caller preference wins. Otherwise order by rule,
@@ -100,7 +108,9 @@ def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=()):
     for cid, seed in sorted(all_candidates.items(), key=rank):
         gid, sid = seed["gap_id"], seed["source_id"]
         old_gap = s["gaps"].get(gid, {})
-        if seed["origin"] == "ballm":
+        if cid in deferred_set:
+            status = "carry_review_deferred"
+        elif seed["origin"] == "ballm":
             status = "needs_review"
         elif gid not in active:
             status = "historical"
@@ -131,6 +141,8 @@ def plan(ledger, *, allowed_sources=(), max_new_calls=0, preferred_gaps=()):
 
     body = {"allowed_sources": sorted(allowed), "preferred_gaps": list(preferred),
             "call_limit": limit, "decisions": decisions}
+    if deferred:
+        body["deferred_candidates"] = sorted(deferred_set)
     pid = "plan:" + digest(body)
     if pid not in s["seed_plans"]:
         entries.append((pid, "seed_plan_recorded", body))
