@@ -57,11 +57,11 @@ def host(value):
     return value
 
 
-def source_url(value, domain):
+def source_url(value, domain, host_parser=host):
     if not isinstance(value, str) or len(value) > 2048 or any(ord(x) <= 32 for x in value):
         raise ValueError("Invalid capture URL")
     url = urlsplit(value)
-    if (url.scheme not in {'http','https'} or not url.hostname or host(url.hostname) != domain
+    if (url.scheme not in {'http','https'} or not url.hostname or host_parser(url.hostname) != domain
             or url.username or url.password or url.query or url.fragment or url.port not in {None,80,443}):
         raise ValueError("URL must be the same reviewed hostname, without credentials/query/fragment")
     return url.geturl()
@@ -106,7 +106,7 @@ def frozen(path, obj):
         save(path, obj)
 
 
-def check_manifest(manifest):
+def check_manifest(manifest, *, admission=None):
     keys = {'schema', 'mode', 'authorization_ref', 'terms_reviewed', 'audit_repaired', 'selection_ref', 'entries'}
     if not isinstance(manifest, dict) or set(manifest) != keys or manifest['schema'] != 1:
         raise ValueError("Invalid manifest schema")
@@ -115,6 +115,8 @@ def check_manifest(manifest):
         raise ValueError("Expected offline fixture or archive mode")
     if not manifest['terms_reviewed'] or (mode == 'archive' and not manifest['audit_repaired']):
         raise ValueError("Archive gate closed: repair audit and review archive terms first")
+    if mode == "archive" and admission is None:
+        raise ValueError("Archive mode requires the pinned domain admission and private frame")
     for key in ('authorization_ref','selection_ref'):
         if not isinstance(manifest[key], str) or not manifest[key].strip() or len(manifest[key]) > 2000:
             raise ValueError(f"Explicit {key} required")
@@ -125,12 +127,13 @@ def check_manifest(manifest):
         keys = {'domain','sample','url','retrieved_at','representation','status','sha256','path','version_at'}
         if not isinstance(raw,dict) or set(raw)!=keys:
             raise ValueError("Invalid capture entry schema")
-        d = host(raw['domain'])
+        d = host(raw['domain']) if admission is None or mode == 'fixture' else admission.canonical(raw['domain'])
+        unit = None if mode == 'fixture' else admission.domain_unit(d,raw['sample'])
         if raw['sample'] not in {'broad','targeted','longitudinal'} or raw['representation'] not in REPRESENTATIONS or raw['status'] not in STATUS:
             raise ValueError("Unknown sample, representation or status")
         at = utc_time(raw['retrieved_at'])
         version = None if raw['version_at'] is None else utc_time(raw['version_at'])
-        url = source_url(raw['url'],d)
+        url = source_url(raw['url'],d,host if mode == 'fixture' else admission.canonical)
         if raw['status'] == 'observed':
             if not isinstance(raw['sha256'],str) or not SHA.fullmatch(raw['sha256']) or not isinstance(raw['path'],str) or not raw['path']:
                 raise ValueError("Observed capture requires predeclared SHA256 and relative path")
@@ -141,6 +144,8 @@ def check_manifest(manifest):
             raise ValueError("Unavailable captures must not pretend to contain raw bytes")
         key = identifier('capture',[d,url,at,raw['representation']])
         row = {**raw,'domain':d,'url':url,'retrieved_at':at,'version_at':version}
+        if mode == 'archive':
+            row['domain_unit']=unit
         membership=row.pop('sample')
         if key in rows:
             previous = rows[key]
@@ -149,7 +154,10 @@ def check_manifest(manifest):
             previous['samples'] = sorted(set(previous['samples'])|{membership})
         else:
             rows[key] = {**row,'samples':[membership]}
-    return {**{k:v for k,v in manifest.items() if k != 'entries'},'entries':[{'id':k,**v} for k,v in sorted(rows.items())]}
+    result={**{k:v for k,v in manifest.items() if k != 'entries'},'entries':[{'id':k,**v} for k,v in sorted(rows.items())]}
+    if mode == 'archive':
+        result['domain_admission']=admission.provenance
+    return result
 
 
 def read_capture(root, row):
@@ -193,7 +201,7 @@ def record(row, batch, root, storage, entries, sources):
     return {k:v for k,v in row.items() if k!='path'} | {'size_bytes':length,'observation_id':identifier('observation',row['id']) if row['status']=='observed' else None}
 
 
-def batch_run(manifest_path, capture_root, storage, limit=500, parquet=False, *, _after_ledger=None):
+def batch_run(manifest_path, capture_root, storage, limit=500, parquet=False, *, psl_path=None, frame_path=None, _after_ledger=None):
     if type(limit) is not int or not 1<=limit<=MAX_DOMAINS:
         raise ValueError('Batch limit must be 1..500')
     if parquet:
@@ -214,7 +222,14 @@ def batch_run(manifest_path, capture_root, storage, limit=500, parquet=False, *,
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError('Another batch is running') from exc
-        manifest=check_manifest(get(Path(manifest_path)))
+        declared=get(Path(manifest_path))
+        admission=None
+        if declared.get('mode')=='archive' and declared.get('audit_repaired') is True and declared.get('terms_reviewed') is True:
+            if not psl_path or not frame_path:
+                raise ValueError('Archive mode requires the pinned domain admission and private frame')
+            from frame_admission import Admission
+            admission=Admission(psl_path,frame_path)
+        manifest=check_manifest(declared,admission=admission)
         frozen(storage/'manifest.json',manifest)
         mf=digest(canonical(manifest).encode())
         checkpoint=storage/'state.json'
@@ -223,7 +238,7 @@ def batch_run(manifest_path, capture_root, storage, limit=500, parquet=False, *,
             raise ValueError('Checkpoint does not match manifest')
         grouped=defaultdict(list)
         for row in manifest['entries']:
-            grouped[row['domain']].append(row)
+            grouped[row.get('domain_unit',row['domain'])].append(row)
         completed=set(state['completed_domains'])
         if len(completed)!=len(state['completed_domains']) or not completed<=set(grouped):
             raise ValueError('Invalid checkpoint domain state')
@@ -267,8 +282,10 @@ def main():
     p.add_argument('--storage',required=True)
     p.add_argument('--limit',type=int,default=500)
     p.add_argument('--parquet',action='store_true')
+    p.add_argument('--psl',help='Pinned PSL data for approved archive mode')
+    p.add_argument('--private-frame',help='Pinned private selection for approved archive mode')
     a=p.parse_args()
-    print(canonical(batch_run(a.manifest,a.capture_root,a.storage,a.limit,a.parquet)))
+    print(canonical(batch_run(a.manifest,a.capture_root,a.storage,a.limit,a.parquet,psl_path=a.psl,frame_path=a.private_frame)))
 
 
 if __name__=='__main__':

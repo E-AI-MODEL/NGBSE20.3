@@ -1,0 +1,12 @@
+{
+  "source": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-51/croissant.json",
+  "sha256": "af5019a9c9f76a556f8a5bdbbfecd47456af485f2a771bc297eb6e91da454fa8",
+  "bytes": 25198,
+  "dataset": "CC-MAIN-2026-51",
+  "version": "1.0.0",
+  "license_field": "https://commoncrawl.org/terms-of-use",
+  "temporal_coverage": "2026-12-01T07:48:56Z/2026-12-14T08:38:56Z",
+  "date_published_field": "2026-12-14T08:38:56Z",
+  "distribution_records": 17,
+  "underlying_content_reuse_granted": false
+}

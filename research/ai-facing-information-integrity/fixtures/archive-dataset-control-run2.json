@@ -1,0 +1,66 @@
+{
+  "dataset": "commoncrawl/llms.txt",
+  "revision": "6dc389646905899d4e6cf43c487563ab39741e88",
+  "shard": "CC-MAIN-2026-30/train-00000-of-00008.parquet",
+  "publisher_shard_etag": "0a83b704e73c9c618644a5705d90cea7e0a4c625b55ab5324dfcdcd9e337eb6c",
+  "shard_bytes": 1437942343,
+  "shard_declared_rows": 99165,
+  "first_row_group_rows": 2708,
+  "inspected_rows": 20,
+  "counts": {
+    "root_llms_txt": 19,
+    "root_llms_full_txt": 0,
+    "other_scope": 1,
+    "provider_digest_format": 20
+  },
+  "projection_sha256": "37bd69745949e849efa7f61d82312d22d2bba7fcaa3d2ff257320f2d80978be7",
+  "range_requests": 6,
+  "range_bytes": 377463,
+  "range_receipts": [
+    {
+      "start": 1437876807,
+      "end": 1437942342,
+      "sha256": "5e886a27d65635b89bb5f903d1ce6e067a7a023f038512da4e6e8085b3e5132e"
+    },
+    {
+      "start": 1437796740,
+      "end": 1437942334,
+      "sha256": "62ec19007b17fa9945e8e647be5299e8986bf74185a5d325e99bc6f6e3f4cee5"
+    },
+    {
+      "start": 38630012,
+      "end": 38683682,
+      "sha256": "c59757091dd18ccc9c1cfdcac8b80a214fe9a9479e9b608a570b157bd9f53402"
+    },
+    {
+      "start": 38391700,
+      "end": 38409831,
+      "sha256": "3bf210ad0631e45bc353da9f171990e329426c3489ed63fab40ffd1003860cd9"
+    },
+    {
+      "start": 38685259,
+      "end": 38779436,
+      "sha256": "4fefbf4dc420f33ea4c29798524bd020838263ffce4c6bed43d682a357a5c488"
+    },
+    {
+      "start": 38875851,
+      "end": 38876201,
+      "sha256": "4d76731c4b5be0eb57e56fa8c5ecd052707d6419f62c3d8d5444dfda058c7fa9"
+    }
+  ],
+  "distinct_root_domain_units": 19,
+  "broad_selection_overlap_units": 0,
+  "field_domains": 0,
+  "field_representations": 0,
+  "model_calls": 0,
+  "limitations": "Provider-supplied metadata only, not verified payloads or source completeness; positive-only targeted corpus; no field count or adoption inference.",
+  "projection_repeated_identical": true,
+  "source_release_metadata": "https://data.commoncrawl.org/projects/llms-txt-analysis/index.html",
+  "source_dataset_publisher_reported_records": 598298,
+  "native_ledger_head": {
+    "count": 17,
+    "digest": "430946fc61b057b7befb46fbb916ae122d9a10046dc97a53cf035fe15e7443d3"
+  },
+  "native_observations": 12,
+  "native_claims": 0
+}

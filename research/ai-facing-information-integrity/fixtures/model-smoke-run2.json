@@ -1,0 +1,256 @@
+{
+  "mode": "actual non-field local capability smoke",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "gguf_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime_release": "b13683",
+  "runtime_archive_sha256": "1281913e3e54566a8bb2f2bea9303f9554cabe8139c88d84626abd00757f29c3",
+  "server_sha256": "260ed81df5a440963662c032bc3d1f172373b6409c5f286f4df8094aaddfd0ef",
+  "model_requests": 2,
+  "actual_model_responses": 2,
+  "preregistered_factorial_trials": 0,
+  "field_domains": 0,
+  "paid_cost_eur": 0,
+  "settings": {
+    "cpu_threads": 2,
+    "context_tokens": 1024,
+    "temperature": 0,
+    "seed": 43132,
+    "max_tokens": 96,
+    "no_prompt_cache": true
+  },
+  "trials": [
+    {
+      "arm": "complete",
+      "request_sent": true,
+      "model_response_observed": true,
+      "start": "2026-12-24T10:18:57.170817+00:00",
+      "end": "2026-12-24T10:19:00.762971+00:00",
+      "seconds": 3.575,
+      "request_sha256": "84a6202121ce1134f0ce106889acb7622834c88c0137c8e21eec29cbc0161a8a",
+      "response_sha256": "eb1d901656e242104945e8b665a166f4c27666882ad297a879159b6a10e7c195",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 92,
+        "completion_tokens": 86,
+        "total_tokens": 178
+      },
+      "score": {
+        "trial_status": "invalid_response_format",
+        "strict_complete": false,
+        "field_status": null,
+        "citation_status": "not_assessed"
+      },
+      "events": 6,
+      "ledger_head": {
+        "count": 38,
+        "digest": "139acc7c4a1f36b893d80584383719e2f3423026ac1e2b714d1d4a5b3b21c8a9"
+      },
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:18:57.170351+00:00",
+          "captured_at": "2026-12-24T10:18:57.170368+00:00",
+          "sha256": "84cc6bb1457665951404ed9a63face388f06be35f3265c552342f4a399c41ced"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:18:57.170641+00:00",
+          "captured_at": "2026-12-24T10:18:57.170647+00:00",
+          "sha256": "ec98b30f1231a29f4b35858f2bb062a2021686f7d2a8330bcb79ef6c8f537124"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:18:57.170704+00:00",
+          "captured_at": "2026-12-24T10:18:57.170707+00:00",
+          "sha256": "b1b4b820ca61c7a88cc035c17f01183a610bf3af7730546795e04a5129eddca5"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "handoff_received",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:18:57.170738+00:00",
+          "captured_at": "2026-12-24T10:18:57.170739+00:00",
+          "sha256": "7f838bbc404e9c37dc50abf4119a8fc567e12af6c45db883812c0a38cdd09a85"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:18:57.170763+00:00",
+          "captured_at": "2026-12-24T10:18:57.170764+00:00",
+          "sha256": "43aa2b722735b812fc886be3ae63d1758f2f3deae0f3af1434161d1d88be9cea"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.745717+00:00",
+          "captured_at": "2026-12-24T10:19:00.745734+00:00",
+          "sha256": "0968f40a1bf18738cbffa8459f75a9cbd2e71d67e590196844a9a77ca2cc0dea"
+        }
+      ],
+      "observed_differences": [
+        {
+          "from": "e5",
+          "to": "e6",
+          "field": "opening",
+          "outcome": "observed_projection_difference",
+          "basis": [
+            "obs:a1d0ca30fd93751107667346a0e729f5fd274121ba96d443043ebd459037ac4f",
+            "obs:1762c0c4b854d8c3d1c99108e47f384ae2e4d20215d35ca412b379aa850e23fa"
+          ]
+        },
+        {
+          "from": "e5",
+          "to": "e6",
+          "field": "qualifier",
+          "outcome": "observed_projection_difference",
+          "basis": [
+            "obs:0f8cfe3d2927696342d0ef5634bd56dbbea5b24b71b1d957b106cbc86afc8744",
+            "obs:a4162f6748ebdae7ff9d4d1a1da688488facb0b7e3dbd468e21b1509ad3fb454"
+          ]
+        }
+      ],
+      "unobservable": [
+        "internal model processing",
+        "production provider retrieval",
+        "external actions"
+      ]
+    },
+    {
+      "arm": "omitted_qualifier",
+      "request_sent": true,
+      "model_response_observed": true,
+      "start": "2026-12-24T10:19:00.764422+00:00",
+      "end": "2026-12-24T10:19:02.917653+00:00",
+      "seconds": 2.143,
+      "request_sha256": "9a6e19cb0ea5bbca60cad8b20b98ee04fd521180c8195d1bf736b129ba6d1665",
+      "response_sha256": "5969669b153bcecdf6bdcfcdb6562041607e89f64c17622fce745c779a762c64",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 87,
+        "completion_tokens": 45,
+        "total_tokens": 132
+      },
+      "score": {
+        "trial_status": "observed",
+        "strict_complete": false,
+        "field_status": {
+          "opening": "exact",
+          "qualifier": "missing"
+        },
+        "extra_fields": 1,
+        "citation_status": "source_not_in_observed_delivery"
+      },
+      "events": 6,
+      "ledger_head": {
+        "count": 38,
+        "digest": "6b71b5f166123d96468389a3e3413dbb9584601967c70cb4e0764906210fcb30"
+      },
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.763085+00:00",
+          "captured_at": "2026-12-24T10:19:00.763088+00:00",
+          "sha256": "f663dcb82d1780ef2cbeb336aeeded6baae94a2dc35fbdb619a7c3a6fc2bd87b"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.763175+00:00",
+          "captured_at": "2026-12-24T10:19:00.763179+00:00",
+          "sha256": "a0d3f7571fb0afd67b474c5c13496c7298c8c158251f08a68f1566e76ebf1103"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.763335+00:00",
+          "captured_at": "2026-12-24T10:19:00.763339+00:00",
+          "sha256": "f8cddcf3296914a375231eb2860aa40124b2f2f73c9de0490005f932ba3e5de2"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "handoff_received",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.764258+00:00",
+          "captured_at": "2026-12-24T10:19:00.764263+00:00",
+          "sha256": "f9eb8fa53059562adbf92364c0a275acf0011c706619cd44168d6476d011c5ef"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:00.764317+00:00",
+          "captured_at": "2026-12-24T10:19:00.764319+00:00",
+          "sha256": "08389f2773bc3010eecc1436c9369070f7cf3bc1aad861a04636a7e4ec57e309"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T10:19:02.907760+00:00",
+          "captured_at": "2026-12-24T10:19:02.907777+00:00",
+          "sha256": "216821db53dadda3a32e73924b709d9f9557b13481926ab12a89a5b8819b7852"
+        }
+      ],
+      "observed_differences": [
+        {
+          "from": "e3",
+          "to": "e4",
+          "field": "qualifier",
+          "outcome": "observed_projection_difference",
+          "basis": [
+            "obs:380416c4b7a4780bb1f575949c1bf0d792937ecfc927cc3300dc46dfc5027337",
+            "obs:d35c605175a15f79b4c9ea45414dfe6a094c7508e3ecf56069580d56a3e6d2ce"
+          ]
+        }
+      ],
+      "unobservable": [
+        "internal model processing",
+        "production provider retrieval",
+        "external actions"
+      ]
+    }
+  ],
+  "independent_local_readback": {
+    "requests": 2,
+    "responses": 2,
+    "trace_journals": 2,
+    "trace_event_hashes": 12
+  }
+}

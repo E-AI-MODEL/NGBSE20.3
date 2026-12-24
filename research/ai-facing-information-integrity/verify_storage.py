@@ -30,7 +30,7 @@ def verify(directory):
     rows=manifest["entries"]
     by_id={r["id"]:r for r in rows}
     require(len(by_id)==len(rows),"duplicate manifest id")
-    domains={r["domain"] for r in rows}
+    domains={r.get("domain_unit",r["domain"]) for r in rows}
     all_done=set()
     all_raw=set()
     all_count=0
@@ -43,7 +43,7 @@ def verify(directory):
         require(plan["number"]==receipt["number"]==i and plan["manifest_sha256"]==mf
                 and plan["mode"]==state["mode"],"batch plan mismatch")
         require(0<len(chosen)<=500 and chosen==sorted(domains-all_done)[:len(chosen)],"batch sequence mismatch")
-        expected_rows=[r for d in chosen for r in rows if r["domain"]==d]
+        expected_rows=[r for d in chosen for r in rows if r.get("domain_unit",r["domain"])==d]
         out=batch/"observations.jsonl"
         require(out.is_file() and not out.is_symlink(),"missing JSONL")
         raw_export=out.read_bytes()
@@ -99,7 +99,7 @@ def verify(directory):
     pending=sorted(p.name for p in (root/"batches").iterdir()
                    if p.is_dir() and p.name not in {f"{i:06d}" for i in range(1,batch_count+1)})
     return {"mode":manifest["mode"],"verified_batches":batch_count,"verified_rows":all_count,
-            "verified_distinct_raw":len(all_raw),"verified_hostnames":len(all_done),"pending_uncommitted_batches":pending,
+            "verified_distinct_raw":len(all_raw),("verified_hostnames" if manifest["mode"]=="fixture" else "verified_registrable_units"):len(all_done),"pending_uncommitted_batches":pending,
             "field_validation":False}
 
 

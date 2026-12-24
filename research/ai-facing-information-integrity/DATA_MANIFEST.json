@@ -27,6 +27,41 @@
       "manifest": "fixtures/psl-conformance.json",
       "field_count": 0,
       "license": "MPL 2.0 for PSL data; CC0 test cases; source not vendored"
+    },
+    {
+      "type": "pinned_tranco_frame",
+      "manifest": "fixtures/frame-preflight-run2.json",
+      "sha256": "3ce28f44dc1561fec71d03f20ac2acafa94128da542a32e37761a1b8db3152f4",
+      "bytes": 9693389,
+      "selected_units": 100000,
+      "field_count": 0,
+      "storage": "restricted local source and selection; reproducible pinned URL, durable retention unverified"
+    },
+    {
+      "type": "pinned_common_crawl_release_descriptor",
+      "manifest": "fixtures/crawl-release-metadata-run2.json",
+      "sha256": "af5019a9c9f76a556f8a5bdbbfecd47456af485f2a771bc297eb6e91da454fa8",
+      "field_count": 0
+    },
+    {
+      "type": "publisher_archive_metadata_control",
+      "manifest": "fixtures/archive-dataset-control-run2.json",
+      "field_count": 0,
+      "metadata_rows": 20,
+      "projection_sha256": "37bd69745949e849efa7f61d82312d22d2bba7fcaa3d2ff257320f2d80978be7",
+      "storage": "restricted local native aggregate journal; deterministic pinned range receipts in Git; no raw content or header values"
+    },
+    {
+      "type": "local_model_capability_control",
+      "manifest": "fixtures/model-smoke-run2.json",
+      "field_count": 0,
+      "actual_model_responses": 2,
+      "factorial_trials": 0,
+      "storage": "restricted local synthetic request/response and native journals; safe hash receipts in Git",
+      "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "runtime_release": "b13683",
+      "paid_cost_eur": 0
     }
   ]
 }

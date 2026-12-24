@@ -1,0 +1,17 @@
+{
+  "capture_sha256": "e6f7643f82d6bdacb83c8f3645260171dbf50b96b6383d69118bec050c7a496a",
+  "capture_time": "2025-10-16T19:21:09Z",
+  "payload_sha256": "6af5f011696188a9c2397991cea4e90591645c7db6b27800cf35981bef5312dd",
+  "payload_bytes": 65342,
+  "warc_block_digest_verified": true,
+  "warc_payload_digest_verified": true,
+  "archived_http_status": 200,
+  "mime_type": "text/html",
+  "archive_release": "CC-MAIN-2025-43",
+  "archive_capture_limit": 5242880,
+  "archive_boundary_status": "unknown_origin_completeness",
+  "warc_truncation_marker_present": false,
+  "index_truncated": null,
+  "absence_attribution_allowed": false,
+  "field_completeness_established": false
+}

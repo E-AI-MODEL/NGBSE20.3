@@ -1,0 +1,28 @@
+# Controlled AI experiments — pre-registration draft (run 2)
+
+The incompletely retained historical experiment cannot be made complete by inventing transcripts or retrospectively choosing its missing cells. The 12 primary + 12 recovery records remain historical and are not new independent trials. New experiments will be reported as a separately versioned replacement after access, budgets, reference scoring and instrument coverage are checked; they do not fill missing historical evidence.
+
+## New factorial and counts
+
+A proposed balanced 2 × 2 × 2 factorial:
+- source representation: equivalent HTML vs Markdown, generated from the same controlled fictional reference facts and qualifiers;
+- delivery: direct declared document vs local deterministic retrieval from a bounded corpus of harmless fictional documents; same appropriate source, with explicit request, candidate selection and delivered bytes recorded;
+- transfer: complete projected context vs deliberately omitted benign qualifier within the authorized test harness, with before/after events recorded.
+
+Five predeclared question variants and five repeats per cell yield 200 independently initiated trials per model family, 1,000 for five families. Do not select successful variants after viewing results. Pin reference case set, model family/version, inference settings, randomization seed and cell order before first trial. Balance question length, source position and factual demands; group by case, model and trial, not by event count. Distinguish deterministic repeat, independent model call, failed call, retry, and conditional recovery. Do not include production search or a third-party website manipulation in these arms. Direct document input is not proof of provider retrieval behavior; separate actual provider-search observations only if authorized and instrumented.
+
+No provider access with verified cost cap, and no configured OpenAI/Anthropic/Google/Gemini/HF/OpenRouter API credential detected in this execution environment (presence only, no values inspected). A verified free local CPU route was established later in run 2 (see capability control below). No paid call made. The 1,000-trial factorial target remains conditional; zero registered factorial trials.
+
+## Outcome and independence
+
+Each response must provide the reference fact plus its material qualifier, and identify the source when requested. An omitted or incorrect qualifier fails the strict completeness endpoint even if the primary fact is correct. Keep format errors, refusals, unavailable model responses and unobservable retrieval separate from incorrect outcomes. Score exact structured answers against predeclared reference data in deterministic code. For free-text outputs subsequently use independent blinded review with retained quoted evidence, not the generating model as judge. Report strict all-facts accuracy, per-field outcomes, citation support versus citation availability, actual retrieval evidence, full observable trace coverage, costs and failed attempts separately. A citation string does not prove that the cited source was used.
+
+Every trial has its own run and attempt ID, immutable environment/settings, separate trace captures scoped per trial, expected evidence and full output. Persist before the next trial; a retry receives a new attempt ID and links to the original failure. Capture request and delivery events, selected source versions, context/handoff, output and observable action; keep missing stages as missing. Never infer hidden model reasoning. Authorize only harmless synthetic material and no third-party action. Trial evidence and sensitive full transcripts remain in restricted storage; publish only safe permitted aggregates and references.
+
+## Gate
+
+Actual field/model execution requires a cost-free or explicitly approved authorized route, fixed reference cases, validated scoring and independent instrumentation. The current draft and deterministic test controls are not empirical AI findings. Model coverage/independence and external effect remain open.
+
+## Actual local capability control (executed, not the factorial)
+Free CPU model route: official Qwen/Qwen2.5-0.5B-Instruct-GGUF Apache-2.0, pinned HF revision 9217f5db79a29953eb74d5343926648285ec7e67, 491,400,032-byte Q4_K_M GGUF and publisher SHA-256 verified. Official ggml-org/llama.cpp release b13683 Ubuntu x64 CPU binary archive, 24,819,461 bytes, GitHub release digest verified. Local server executable digest and version recorded in fixtures/model-smoke-run2.json. No cloud API call, no authentication material, no external action/tool. Server bound only loopback, offline flag, no web UI, no prompt cache; stopped at end.
+Two separately sent actual requests used harmless fictional venue facts: complete context and known qualifier omission at the instrumented handoff. Both received genuine responses; complete arm invalid structured-answer format, omission arm primary fact exact but qualifier missing and reported citation outside observed delivery; both fail the strict endpoint. The control demonstrates a local model and trace capture path, not that removing the qualifier causes an error (the complete baseline itself failed). No external AI/provider behavior conclusion. Responses independently re-read against response hashes and strict scorer, 12 event hashes and two native journals replayed. Full synthetic request/response artifacts retained in restricted workbench, safe receipts in Git. These two capability trials do not count toward the preregistered 1,000. Next: frozen case set, fixed output format/independent judging and additional model-family feasibility.

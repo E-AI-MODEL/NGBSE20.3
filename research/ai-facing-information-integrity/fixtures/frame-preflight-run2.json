@@ -1,0 +1,83 @@
+{
+  "selection_version": "1.0.0",
+  "psl_sha256": "7ecd6f01abce58910eafb7c4c6995ef2110c2bb1c492e25744cc0c9f4546d041",
+  "frame_size": 1000000,
+  "eligible_by_stratum": [
+    99994,
+    99995,
+    99998,
+    99997,
+    99997,
+    99998,
+    99998,
+    99999,
+    100000,
+    99999
+  ],
+  "exclusions": {
+    "unmappable_host": 24,
+    "duplicate_domain_unit": 1
+  },
+  "source": "https://tranco-list.eu/list/N4ZGW/1000000",
+  "frame_id": "N4ZGW",
+  "frame_generated": "2026-12-23",
+  "frame_zip_sha256": "3ce28f44dc1561fec71d03f20ac2acafa94128da542a32e37761a1b8db3152f4",
+  "frame_csv_sha256": "f85f7aa461cf98f6f1196a852136e0a521c2f9f95e064395391e219ecd76455e",
+  "frame_zip_bytes": 9693389,
+  "frame_csv_bytes": 22706492,
+  "psl_revision": "fb7b2f6c14cfb03225337305b59adbc9a0fadc1e",
+  "idna_version": "3.18",
+  "seed": "NGBSE20.3|AI-integrity|N4ZGW|protocol1.0.0|c4f735761dff9edca17334e7abaf6d917c6f50b63295c4f4314d881bac085028",
+  "selected_distinct_units": 100000,
+  "selection_sha256": "1abfefc748e2b7829c0d5ef7f972b670fed3ccb2b8a905764421fddcd0206c8f",
+  "selected_by_stratum": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000
+  ],
+  "eligible_population": 999975,
+  "frame_field_domains": 0,
+  "selection_scope": "offline frame only; no target DNS, network, content or security measurements",
+  "reuse": "research use; no list or selected domain identifiers redistributed; underlying provider terms separate",
+  "coverage_limitations": "popularity-ranked frame, includes infrastructure; country, language, sector and website availability unknown",
+  "seed_frozen_at": "2026-12-24T10:05:49Z",
+  "metadata_sha256": "4be903f6dc19715990f584aaac8ee85b3e50581cee5e6b99b71677eda9a53325",
+  "frame_last_modified": "2026-12-23T22:21:51Z",
+  "composition_dates": [
+    "2026-11-24",
+    "2026-12-23"
+  ],
+  "raw_ranks_by_stratum": [
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000,
+    100000
+  ],
+  "total_attrition_by_stratum": [
+    6,
+    5,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1,
+    0,
+    1
+  ],
+  "private_selection_readback_verified": true,
+  "private_selection_mode": "0600"
+}

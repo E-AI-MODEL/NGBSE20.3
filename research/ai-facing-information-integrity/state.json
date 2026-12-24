@@ -3,26 +3,29 @@
   "phase": "foundation_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 1,
-  "active_run": {
-    "lease_id": "run2-schedule-20261224T100000Z",
-    "parent_commit": "d6eda22a3358a6ff280d9f68d35bfcfa21c712eb",
-    "started_at": "2026-12-24T10:04:10.722Z",
-    "number": 2
-  },
+  "run_number": 2,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
     "attempted": 0,
     "observed": 0,
-    "new_usable_representations": 0
+    "new_usable_representations": 0,
+    "frame": {
+      "id": "N4ZGW",
+      "rank_rows": 1000000,
+      "eligible_units": 999975,
+      "selected_units": 100000,
+      "selection_sha256": "1abfefc748e2b7829c0d5ef7f972b670fed3ccb2b8a905764421fddcd0206c8f",
+      "field_measurement_started": false
+    }
   },
   "targeted": {
     "new_domains_processed": 0,
     "new_usable_representations": 0
   },
   "confirmed_findings": 0,
-  "research_candidates": 3,
+  "research_candidates": 4,
   "controlled_model_runs": 0,
   "trace_experiments": 0,
   "longitudinal": {
@@ -32,10 +35,10 @@
   "gate": {
     "broad_collection": false,
     "reasons": [
-      "material historical experimental and acquisition flaws still open",
-      "frame rights/coverage and sample-to-ingestion integration not verified",
-      "general safe acquisition/content validity not verified",
-      "durable field storage and replay not validated"
+      "material archive acquisition/experimental provenance gaps still open",
+      "broad frozen frame complete but representative archive coverage and explicit negatives not established",
+      "general authorized field acquisition/content validation and reuse rights not verified",
+      "durable field storage/replay and controlled reference-case freeze not validated"
     ]
   },
   "completed": [
@@ -58,15 +61,24 @@
     "publisher_warc_control",
     "instrumented_deterministic_trace_controls",
     "field_counter_gate_tests",
-    "manual_automation_wake"
+    "manual_automation_wake",
+    "first_scheduled_automation_wake",
+    "frozen_tranco_frame_preflight",
+    "private_sample_readback",
+    "archive_frame_admission",
+    "archive_completeness_control",
+    "bounded_repeated_archive_metadata_control",
+    "weighted_missingness_tests",
+    "strict_qualifier_scorer",
+    "local_model_capability_smoke"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-24T11:00:00+01:00",
+    "next_local": "2026-12-24T12:00:00+01:00",
     "observed_wake": true,
-    "observed_scheduled_wake": false
+    "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T09:53:46.550519+00:00",
+  "last_updated_at": "2026-12-24T10:20:11.135609+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -76,16 +88,24 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 424,
-    "combined_passed": 421,
-    "combined_skipped": 3,
+    "combined_total": 448,
+    "combined_passed": 444,
+    "combined_skipped": 4,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
     "psl_upstream_cases_passed": 78,
     "archive_control_tests_passed": 3,
     "fixture_storage_replay_batches": 2,
     "deterministic_trace_controls": 5,
-    "trace_control_events": 33
+    "trace_control_events": 33,
+    "actual_frame_admission_tests_passed": 3,
+    "archive_metadata_control_rows": 20,
+    "actual_local_model_smoke_responses": 2
   },
-  "controlled_deterministic_trace_trials": 5
+  "controlled_deterministic_trace_trials": 5,
+  "model_capability_runs": 2,
+  "model_capability_families": [
+    "Qwen2.5"
+  ],
+  "model_capability_trace_events": 12
 }
