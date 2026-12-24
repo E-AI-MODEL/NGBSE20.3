@@ -373,6 +373,18 @@ def cve5_fields(doc):
     return f
 
 
+def cve5_references(doc):
+    """Reference address -> short names of the containers that list it. Kept beside the fields: who added it is part of the answer."""
+    c = doc.get("containers") or {}
+    out = {}
+    for part in [c.get("cna") or {}] + [x for x in c.get("adp") or [] if isinstance(x, dict)]:
+        name = (part.get("providerMetadata") or {}).get("shortName") or "unknown"
+        for r in part.get("references") or []:
+            if isinstance(r, dict) and r.get("url"):
+                out[r["url"]] = sorted(set(out.get(r["url"], [])) | {name})
+    return out
+
+
 KEV_FIELDS = (("dateAdded", "date_added"), ("dueDate", "due_date"), ("requiredAction", "required_action"),
               ("vulnerabilityName", "vulnerability_name"), ("knownRansomwareCampaignUse", "ransomware_use"),
               ("notes", "notes"), ("shortDescription", "short_description"), ("vendorProject", "vendor_project"),
@@ -698,8 +710,9 @@ class Routes:
         return cap, commits, reps
 
     # CISA KEV (cisagov/kev-data mirror, CSV and the CISA feed) -------------
-    def _git_commits(self, repo, path, since_iso=None, per_page=30):
-        params = [("path", path), ("per_page", per_page)] + ([("since", since_iso)] if since_iso else [])
+    def _git_commits(self, repo, path, since_iso=None, per_page=30, until_iso=None):
+        params = [("path", path), ("per_page", per_page)] + ([("since", since_iso)] if since_iso else []) \
+            + ([("until", until_iso)] if until_iso else [])
         cap = self.f.get("api.github.com", f"/repos/{repo}/commits", params)
         commits = []
         if cap.status == "observed":
@@ -795,22 +808,25 @@ class Routes:
         return [cap, r0, r1], {"parent": parents[0], "date": date, "before": d0, "after": d1, "before_capture": r0, "after_capture": r1}
 
     # CVE Program records in git (CVEProject/cvelistV5) ---------------------
-    def cve_history(self, cve, max_versions=2):
+    def cve_history(self, cve, max_versions=2, until=None):
+        """The newest versions of a CVE record, or with `until` the newest ones committed no later than that moment."""
         path = cvelist_path(cve)
         if not path:
             return None, [], []
-        cap, commits = self._git_commits("CVEProject/cvelistV5", path, per_page=10)
+        cap, commits = self._git_commits("CVEProject/cvelistV5", path, per_page=10, until_iso=until)
         reps = []
         for c in commits[:max_versions]:
             raw = self.f.get("raw.githubusercontent.com", f"/CVEProject/cvelistV5/{c['sha']}/{path}", accept={"text/plain", "application/json"})
             if raw.status != "observed":
                 continue
             d = raw.json()
+            containers = cve5_references(d)
             reps.append(Representation(cve, "cve-program", "cvelist-git", f"https://github.com/CVEProject/cvelistV5/blob/{c['sha']}/{path}",
                                        "CVE Program record (CVEProject/cvelistV5 git)",
                                        iso((d.get("cveMetadata") or {}).get("dateUpdated")), cve5_fields(d), raw.sha256, raw.url,
                                        published_at=iso((d.get("cveMetadata") or {}).get("datePublished")), event_at=c["date"],
-                                       meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path}))
+                                       meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path,
+                                             "references": sorted(containers), "reference_containers": containers}))
         return cap, commits, reps
 
     def cve_at_commit(self, cve, sha_):

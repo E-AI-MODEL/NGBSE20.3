@@ -39,6 +39,11 @@ def urls(value):
     return {value} if isinstance(value, str) and value.startswith("https://") and " " not in value else set()
 
 
+def explained(finding):
+    """Observations behind the possible origins that a finding names."""
+    return {oid for x in finding.get("explanations") or [] for oid in x["observations"]}
+
+
 def lives(directories):
     runs = [load(d) for d in directories]
     for before, after in zip(runs, runs[1:]):
@@ -58,6 +63,15 @@ def lives(directories):
         read = {s["sources"][a["source_id"]]["reference"] for a in s["attempts"].values() if a["status"] in {"observed", "partial"}}
         cited = set().union(*(urls(run["result"]["categories"].get(k, [])) for k in FINDINGS))
         repeats = urls(run["result"]["categories"].get("previously_reported", []))
+        # A seed can also look a record up. That lists no pages, so it is counted by itself.
+        looked = {}
+        for aid, a in s["attempts"].items():
+            gap_id = (s["seeds"].get(a.get("seed_id")) or {}).get("gap_id")
+            if gap_id in carried:
+                looked.setdefault(gap_id, []).append(aid)
+        in_findings = {s["observations"][o]["attempt_id"] for k in FINDINGS for f in run["result"]["categories"].get(k, []) for o in explained(f)}
+        in_repeats = {s["observations"][o]["attempt_id"] for f in run["result"]["categories"].get("previously_reported", []) for o in explained(f)}
+        lookups = {aid for ids in looked.values() for aid in ids}
         reached_all, queries = set(), set()
         for gid, gap in carried.items():
             life = seeds.setdefault(gid, {"question": gap["question"], "weight": WEIGHT, "runs": []})
@@ -68,7 +82,7 @@ def lives(directories):
             reached_all |= reached
             for row, _ in by_seed.get(gid, []):
                 queries.add((row["provider"], row["query"]))
-            life["runs"].append({"run": run["id"], "state": state, "searches": len(by_seed.get(gid, [])), "reached": len(reached),
+            life["runs"].append({"run": run["id"], "state": state, "searches": len(by_seed.get(gid, [])), "lookups": len(looked.get(gid, [])), "reached": len(reached),
                                  "read": len(reached & read), "cited": len(reached & cited)})
         repeated = len(queries & asked)
         states = [life["runs"][-1]["state"] for life in seeds.values() if life["runs"][-1]["run"] == run["id"]]
@@ -76,7 +90,9 @@ def lives(directories):
                       "searches": len(queries), "same_search_as_earlier_run": repeated, "pages_reached": len(reached_all),
                       "pages_read": len(reached_all & read), "pages_cited_in_findings": len(reached_all & cited),
                       "pages_cited_in_repeated_findings": len(reached_all & repeats),
-                      "pages_of_other_searches_cited_in_findings": len(elsewhere & cited)})
+                      "pages_of_other_searches_cited_in_findings": len(elsewhere & cited),
+                      "lookups": len(lookups), "lookups_observed": sum(s["attempts"][a]["status"] == "observed" for a in lookups),
+                      "lookups_cited_in_findings": len(lookups & in_findings), "lookups_cited_in_repeated_findings": len(lookups & in_repeats)})
         asked |= {(r["provider"], r["query"]) for r in s["discovery_searches"].values()}
         seen |= elsewhere | {u for rows in by_seed.values() for _, hits in rows for u in hits}
     all_runs = [r for x in seeds.values() for r in x["runs"]]
@@ -84,7 +100,7 @@ def lives(directories):
             "ever_worded_a_search": sum(any(r["searches"] for r in x["runs"]) for x in seeds.values()),
             "ever_reached_a_page": sum(any(r["reached"] for r in x["runs"]) for x in seeds.values()),
             "ever_cited_in_a_finding": sum(any(r["cited"] for r in x["runs"]) for x in seeds.values()),
-            "woken_without_a_search": sum(r["state"] == "reactivated" and not r["searches"] for r in all_runs),
+            "woken_without_a_search": sum(r["state"] == "reactivated" and not r["searches"] and not r["lookups"] for r in all_runs),
             "lives": seeds}
 
 

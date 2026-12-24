@@ -34,7 +34,7 @@ Runtime needs: outbound HTTPS to api.github.com, raw.githubusercontent.com, api.
 | BALLM | `ballm.intake` unchanged | New opt-in `ngbse/model_runtime.py` makes the model call from Python. Docs previously said Python never invokes a model |
 | Discovery / documents | Native search, review and registration events; `documents.retrieve_public` for web hits | Adapters are closures over SIL routes |
 | Transport | New `public_transport.api_request` | Query strings and POST for reviewed API hosts. Same pinned DNS/TLS, no redirects, no ambient proxy, credentials on stdin |
-| Shadowseed | Not present as code in this repository | Seed carry implements weightless retention between runs: a carried question is reopened only when a new observation names one of its terms, otherwise recorded dormant, and dismissed after three dormant runs |
+| Shadowseed | Not present as code in this repository | Seed carry implements weightless retention between runs: a carried question is reopened only when its own subject is observed again and a step is left that follows from what was absent (`follow_up_steps`), otherwise recorded dormant, and dismissed after three dormant runs. See `docs/WEIGHTLESS.md` |
 
 ## Known limits
 

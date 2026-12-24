@@ -15,6 +15,7 @@
     "max_tasks_per_round": 36,
     "initial_advisories": 12,
     "history_lookups": 8,
+    "carry_steps": 19,
     "issue_reads_per_search": 2,
     "stop_after_empty_rounds": 2,
     "max_relation_claims": 40,

@@ -1,0 +1,798 @@
+{
+ "seeds": 165,
+ "unreadable": 0,
+ "questions": {
+  "GHSA-23r2-6gqr-3m38@2026-12-21T00:30:28+00:00": {
+   "record": "GHSA-23r2-6gqr-3m38",
+   "cve": "CVE-2026-72463",
+   "after": "2026-10-03T12:31:03+00:00",
+   "until": "2026-12-21T00:30:28+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/b13bc8de5d47591a16cfa0c100a7e7f6df638ab8"
+   ]
+  },
+  "GHSA-28cj-v8rj-mq63@2026-12-21T00:30:29+00:00": {
+   "record": "GHSA-28cj-v8rj-mq63",
+   "cve": "CVE-2026-80580",
+   "after": "2026-11-30T12:30:26+00:00",
+   "until": "2026-12-21T00:30:29+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/a5bc3cb2266b546c30e1cb62bb07016024330cdf"
+   ]
+  },
+  "GHSA-xrxg-rjqm-5pr4@2026-12-21T00:30:27+00:00": {
+   "record": "GHSA-xrxg-rjqm-5pr4",
+   "cve": "CVE-2026-72397",
+   "after": "2026-10-21T15:40:52+00:00",
+   "until": "2026-12-21T00:30:27+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/08ff62321ff6a999cfb0ef22dfef91b1933790f5"
+   ]
+  },
+  "GHSA-9v5w-7xmr-346p@2026-12-21T00:30:28+00:00": {
+   "record": "GHSA-9v5w-7xmr-346p",
+   "cve": "CVE-2026-74677",
+   "after": "2026-08-22T18:30:29+00:00",
+   "until": "2026-12-21T00:30:28+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/4a3f0b22d94748eab3e1b41a17e2c8bf4ae3079f"
+   ]
+  },
+  "GHSA-3494-mfxc-798j@2026-12-21T00:30:29+00:00": {
+   "record": "GHSA-3494-mfxc-798j",
+   "cve": "CVE-2026-74752",
+   "after": "2026-12-06T03:30:28+00:00",
+   "until": "2026-12-21T00:30:29+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/48cd9ebe7f02d34f59cd4189d3ff14f867526539"
+   ]
+  },
+  "GHSA-ppqm-p5h9-4x92@2026-12-21T00:30:29+00:00": {
+   "record": "GHSA-ppqm-p5h9-4x92",
+   "cve": "CVE-2026-80579",
+   "after": "2026-11-30T12:30:26+00:00",
+   "until": "2026-12-21T00:30:29+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/1677734092f99011f0db424095c4920bfa3ecd9d"
+   ]
+  },
+  "GHSA-g887-j6m8-c6gc@2026-12-21T00:30:28+00:00": {
+   "record": "GHSA-g887-j6m8-c6gc",
+   "cve": "CVE-2026-74638",
+   "after": "2026-08-22T18:30:27+00:00",
+   "until": "2026-12-21T00:30:28+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/e7cdbfc54e56be4175ecc921c49f295faf8fb325"
+   ]
+  },
+  "GHSA-r6m9-5pwq-jfm2@2026-12-21T00:30:28+00:00": {
+   "record": "GHSA-r6m9-5pwq-jfm2",
+   "cve": "CVE-2026-72472",
+   "after": "2026-10-30T15:33:06+00:00",
+   "until": "2026-12-21T00:30:28+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/c572c8b4191a276f5d5fe1ee04608ccf514634a0"
+   ]
+  },
+  "GHSA-5qw8-f2g9-ff29@2026-12-19T01:20:37+00:00": {
+   "record": "GHSA-5qw8-f2g9-ff29",
+   "cve": "CVE-2026-56836",
+   "after": "2026-07-20T21:23:33+00:00",
+   "until": "2026-12-19T01:20:37+00:00",
+   "values": [
+    "<= 4.6.58",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3502.yaml",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-56836",
+    "https://pypi.org/project/praisonai"
+   ]
+  },
+  "GHSA-8579-rgg5-ph2m@2026-12-19T01:23:10+00:00": {
+   "record": "GHSA-8579-rgg5-ph2m",
+   "cve": "CVE-2026-56832",
+   "after": "2026-07-20T21:23:11+00:00",
+   "until": "2026-12-19T01:23:10+00:00",
+   "values": [
+    "<= 4.6.58",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3506.yaml",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-56832",
+    "https://pypi.org/project/praisonai"
+   ]
+  },
+  "GHSA-vmf9-xx9w-86wx@2026-12-19T01:21:47+00:00": {
+   "record": "GHSA-vmf9-xx9w-86wx",
+   "cve": "CVE-2026-57112",
+   "after": "2026-07-20T21:23:59+00:00",
+   "until": "2026-12-19T01:21:47+00:00",
+   "values": [
+    "<= 1.6.58",
+    "<= 4.6.58",
+    "https://github.com/MervinPraison/PraisonAI/commit/2adfe7e8323f6deec66925cf15a885b6238895e9",
+    "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.6.59",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3521.yaml",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/praisonaiagents/PYSEC-2026-3534.yaml",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-57112",
+    "https://pypi.org/project/praisonai",
+    "https://pypi.org/project/praisonaiagents"
+   ]
+  },
+  "GHSA-xrf5-hv85-5f65@2026-12-20T21:30:23+00:00": {
+   "record": "GHSA-xrf5-hv85-5f65",
+   "cve": "CVE-2024-56544",
+   "after": "2026-10-21T15:39:56+00:00",
+   "until": "2026-12-20T21:30:23+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/add6167423398256c2c354a250c626c432cc73ca"
+   ]
+  },
+  "GHSA-f5p7-fm92-q7hr@2026-12-20T21:30:26+00:00": {
+   "record": "GHSA-f5p7-fm92-q7hr",
+   "cve": "CVE-2026-107176",
+   "after": "2026-12-11T12:30:32+00:00",
+   "until": "2026-12-20T21:30:26+00:00",
+   "values": [
+    "https://access.redhat.com/errata/RHSA-2026:116567"
+   ]
+  },
+  "GHSA-pc2w-7g9p-pr43@2026-12-20T21:30:28+00:00": {
+   "record": "GHSA-pc2w-7g9p-pr43",
+   "cve": "CVE-2026-120194",
+   "after": "2026-12-18T06:30:43+00:00",
+   "until": "2026-12-20T21:30:28+00:00",
+   "values": [
+    "https://access.redhat.com/errata/RHSA-2026:116565"
+   ]
+  },
+  "GHSA-3mg7-wf33-wpf5@2026-12-20T21:30:29+00:00": {
+   "record": "GHSA-3mg7-wf33-wpf5",
+   "cve": "CVE-2026-133879",
+   "after": "2026-12-18T06:30:49+00:00",
+   "until": "2026-12-20T21:30:29+00:00",
+   "values": [
+    "https://access.redhat.com/errata/RHSA-2026:118722",
+    "https://access.redhat.com/errata/RHSA-2026:118832"
+   ]
+  },
+  "GHSA-jc8g-4mch-vjcv@2026-12-20T21:30:23+00:00": {
+   "record": "GHSA-jc8g-4mch-vjcv",
+   "cve": "CVE-2025-39965",
+   "after": "2026-02-03T15:30:20+00:00",
+   "until": "2026-12-20T21:30:23+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/5d3d52e48f311f04e3236254cf45048991b58860"
+   ]
+  },
+  "GHSA-22cj-m4wf-fv2c@2026-12-19T01:22:23+00:00": {
+   "record": "GHSA-22cj-m4wf-fv2c",
+   "cve": "CVE-2026-56833",
+   "after": "2026-07-20T21:23:20+00:00",
+   "until": "2026-12-19T01:22:23+00:00",
+   "values": [
+    "<= 4.6.58",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/praisonai/PYSEC-2026-3499.yaml",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-56833",
+    "https://pypi.org/project/praisonai"
+   ]
+  },
+  "GHSA-q6gm-wm39-84ch@2026-12-20T21:30:23+00:00": {
+   "record": "GHSA-q6gm-wm39-84ch",
+   "cve": "CVE-2025-38039",
+   "after": "2025-11-14T18:31:21+00:00",
+   "until": "2026-12-20T21:30:23+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/373700f2942635ffe98105b1696f455f0756540b"
+   ]
+  },
+  "GHSA-6wrv-26wj-mm4c@2026-12-20T21:30:30+00:00": {
+   "record": "GHSA-6wrv-26wj-mm4c",
+   "cve": "CVE-2026-139194",
+   "after": "2026-11-30T15:32:21+00:00",
+   "until": "2026-12-20T21:30:30+00:00",
+   "values": [
+    "https://git.kernel.org/stable/c/7df2462d0f0f137c49cc4fe7ec131cf2d23c0943"
+   ]
+  }
+ },
+ "old": [
+  {
+   "query": "CVE-2026-47378",
+   "seeds": [
+    "carried:e8bdd7b8cbed6fc63d34ab24"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "f9d4865f29352f3e3bf786f29ea3edbf9f0baaf34df97767d13a80b260d15186"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-22cj-m4wf-fv2c",
+   "seeds": [
+    "carried:1725ff4ac93305006889c0cb"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "5ba5531514795ec4789b297910e9d5fdfbebfd90a9fd0e56b60492d34b94b39b"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-23r2-6gqr-3m38",
+   "seeds": [
+    "carried:8904419c6ca29b7a82502329"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-28cj-v8rj-mq63",
+   "seeds": [
+    "carried:9e7fbece381772d0a321b4f2"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-3494-mfxc-798j",
+   "seeds": [
+    "carried:cd4574d08e1add30fd4418d2"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-3924-r96c-gp9w",
+   "seeds": [
+    "carried:16157b0cff080e5f5950a418"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "77f9ac5b3ec46bdbc94836a4fa60986ff603eb497362ab8eaa9162fa9a690086"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-8579-rgg5-ph2m",
+   "seeds": [
+    "carried:77e7337fde4950dd9021d6bd"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "da1690f7b8cccf71d5cf426569069afb52c0069b771c9e899783fa30b1006f04"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-8qpj-27x8-pwpq",
+   "seeds": [
+    "carried:cbaace238f84c162e9b6fb92"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "af4a2e3fedecc4efbb7ad6bca4f024ad99465336fbf934fbafae070cfd1cb1f1"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-8w5h-q76f-7mc7",
+   "seeds": [
+    "carried:0b6659918caa1acb31506489"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "443dadcc42a630126a9b9850149215edc575517c8dc92a0a2c863ca7ce358d14"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-9j5h-q8xc-hppq",
+   "seeds": [
+    "carried:ad01fe5023c8f9af501675ad"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "443dadcc42a630126a9b9850149215edc575517c8dc92a0a2c863ca7ce358d14"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-9v5w-7xmr-346p",
+   "seeds": [
+    "carried:5f9f30bf50307b3179e8ab44"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-g887-j6m8-c6gc",
+   "seeds": [
+    "carried:9c3a5062da711ac486b4b556"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-ppqm-p5h9-4x92",
+   "seeds": [
+    "carried:167e99b45ce42ed40cc47fa3"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-q84f-53jg-9ppm",
+   "seeds": [
+    "carried:65d11b4ce15ed794337e95ad"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "1690089f90ff8152e84e7c4270c752b5dff8c52ba7cc7897bf9d3aafe65e6d78"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-q92j-grw3-h492",
+   "seeds": [
+    "carried:a5b207ac98e7876026fcddb5"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "852bce9fbebd5515c282ff47a01dd499260e4aded30eca89303d246e2b669f5e"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-r6m9-5pwq-jfm2",
+   "seeds": [
+    "carried:d9f2c80ba4e19d9c495fdcb8"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-rfgr-cjwv-66j6",
+   "seeds": [
+    "carried:db7c4c67fea6bbe828873cae"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "e5608e1c04e32d0a5a86078f9ee79ded458a21ed3ec27322c10b075d4b767474"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-vmf9-xx9w-86wx",
+   "seeds": [
+    "carried:2f9b82b64aa8fef6e97d2da4"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "988bc1f86976ff0f19feb183f4bb2f7d5bd879cb78b39eda2fe422657e037369"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "query": "GHSA-xrxg-rjqm-5pr4",
+   "seeds": [
+    "carried:79f75701564d63d924f2ec3d"
+   ],
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  }
+ ],
+ "new": [
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2025-27407@2026-12-20T21:30:25+00:00",
+   "gap_id": "carried:a5b207ac98e7876026fcddb5",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "fa96a32faed57642efe12112e4894ef40f36efd39b8d77f81387e8380a335076",
+     "version_at": "2026-12-19T10:04:17.359000+00:00",
+     "commit": "dd1b7ffb3ee6f3f6aaa9474b9a05ba14a0af5607"
+    },
+    {
+     "sha256": "367da7b7acc8b53bf32944cbbff4db0fd341c8f2c3e2b8191b2e44f2da1363a5",
+     "version_at": "2025-11-03T19:45:32.739000+00:00",
+     "commit": "6967a9a189fa231b4ce161f2352bea42c50b3a9b"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-56832@2026-12-19T01:23:10+00:00",
+   "gap_id": "carried:e54119d476d853c7f417fca5",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "e3799c86aba1e118f1b59b783fc742b5587dfb7beb6d41aa30b6fe16a7049427",
+     "version_at": "2026-10-30T16:01:44.271000+00:00",
+     "commit": "52408409ce2a766d916f7a10c578d10655ec3113"
+    },
+    {
+     "sha256": "4f50da09acf876b5d3ea4ddf9afa3f41107b7743a78002a245e41bd54b1fa798",
+     "version_at": "2026-10-23T11:55:53.084000+00:00",
+     "commit": "8a602f8a1aea6a85af32c7fda923c58c5caacd2b"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-56833@2026-12-19T01:22:23+00:00",
+   "gap_id": "carried:069c9a2e592570b6c336f488",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "33f1cde9ab30b901135e56b4ce2c7266215cd13b1106a28bb9010aa132b66776",
+     "version_at": "2026-10-23T21:05:34.632000+00:00",
+     "commit": "0bfcb4a0db026bd19929694234eddc30870130af"
+    },
+    {
+     "sha256": "656d42eea1e07a2ee5e693ab19d7952e1f5aba802cee646a78c0697e0fe2d269",
+     "version_at": "2026-10-23T11:56:09.502000+00:00",
+     "commit": "8a602f8a1aea6a85af32c7fda923c58c5caacd2b"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-57112@2026-12-19T01:21:47+00:00",
+   "gap_id": "carried:6282b3957440b672dba24cdb",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "d054b366cf6594290a093aeedfd820ca92d542990b276a2c53efd065c6ea5b1d",
+     "version_at": "2026-09-16T17:51:54.611000+00:00",
+     "commit": "b4f1cfa7c6a685aab3235b57b630549daee95479"
+    },
+    {
+     "sha256": "7ce7e2c235b9b1cbd50d47415ae714de6a3c66cd8b4abf67e6721601c1253d9c",
+     "version_at": "2026-09-15T10:13:21.700000+00:00",
+     "commit": "a1c18222017bb1ceb118336d0964070becbf6206"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-72397@2026-12-21T00:30:27+00:00",
+   "gap_id": "carried:79f75701564d63d924f2ec3d",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "79290cde666d1da589123c2ebe0ca37bf9e74e8f10e43d467692eda4cada037e",
+     "version_at": "2026-12-19T13:00:11.496000+00:00",
+     "commit": "3fc417ec0c3ff3936be467effd9ff3bff29e8a35"
+    },
+    {
+     "sha256": "0a70187b584584661c5acb508fba36d4d3fe8f8ec300e2dd0ccfcc9d189a7350",
+     "version_at": "2026-10-21T12:44:48.405000+00:00",
+     "commit": "fed9be4ab26c4ec0d75fc6b96941404a25542fd5"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-72463@2026-12-21T00:30:28+00:00",
+   "gap_id": "carried:8904419c6ca29b7a82502329",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "d25e844e2512fd6d70744658363b9957d3b6501adb8d6ed357550a608f8f6e6c",
+     "version_at": "2026-12-19T13:00:13.959000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "0ba5fcdd5eab6832f266d0f98c01b800426b60cbcb293c5faedddb02cacb9f7b",
+     "version_at": "2026-10-30T12:29:27.386000+00:00",
+     "commit": "1f312381e38164a43607eebab851b151dd16861e"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-72472@2026-12-21T00:30:28+00:00",
+   "gap_id": "carried:d9f2c80ba4e19d9c495fdcb8",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "8ab8e3d2950d5a621cf850d0297374439d8d4094234e241de39b8491956f75e9",
+     "version_at": "2026-12-19T13:00:17.630000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "64ddeffee6400ff2ee409021748956feff4c39a57b4d2a49ef90f89a0cb086dd",
+     "version_at": "2026-10-30T12:29:29.497000+00:00",
+     "commit": "1f312381e38164a43607eebab851b151dd16861e"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-74638@2026-12-21T00:30:28+00:00",
+   "gap_id": "carried:9c3a5062da711ac486b4b556",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "04456a216fb453fbeaf5a8f5c394065ee8434d9caa0b0f2d09d1d9c567b4d3b1",
+     "version_at": "2026-12-19T13:00:19.143000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "f309d85063892135e614b9f63afaaeb310f528a200652753d8b2836e9feeb268",
+     "version_at": "2026-08-25T05:23:13.123000+00:00",
+     "commit": "83e9f8587bd1facfc08dcc7a10ffbd6a8253c23d"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-74677@2026-12-21T00:30:28+00:00",
+   "gap_id": "carried:5f9f30bf50307b3179e8ab44",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "cf05cc06cb0ba1eb62fddd046b0be704c4ab75ef15291a8a09d619f06f8424a1",
+     "version_at": "2026-12-19T13:00:20.669000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "ac3cd18b98bba0097822eaa8aebeee23e69b40b4163ec21195a6e0dc89bdb2d6",
+     "version_at": "2026-08-22T15:32:46.001000+00:00",
+     "commit": "d12608a1029ea073bcfcf6fb5122541b94fec65e"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-74752@2026-12-21T00:30:29+00:00",
+   "gap_id": "carried:cd4574d08e1add30fd4418d2",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "26e1dff171bd193f7097ab99f92869084ce028251f431103199c5cc34cb6ed55",
+     "version_at": "2026-12-19T13:00:22.234000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "bb5c1639e624273f5628e91a372a6a3a96a54f12e2d402a7c3dc74eba544fbde",
+     "version_at": "2026-12-06T00:42:42.365000+00:00",
+     "commit": "aae4286ea28e6b46e94c1e0cb6d4ca2c0f8bff31"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-80579@2026-12-21T00:30:29+00:00",
+   "gap_id": "carried:167e99b45ce42ed40cc47fa3",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "5413ff4b078ebd6249af48cfb0320ec2486c8f03091eed05ee05ca51a8e782f7",
+     "version_at": "2026-12-19T13:00:23.772000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "50be0bf81090ba184a8087eb1009b5efcde3c506fb02680053beb65bed802a95",
+     "version_at": "2026-11-30T12:08:32.825000+00:00",
+     "commit": "a80f01e60a6fcb00d41c6f975281160a92ee72d2"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-80580@2026-12-21T00:30:29+00:00",
+   "gap_id": "carried:9e7fbece381772d0a321b4f2",
+   "reason": "carried question: the CVE record as it changed up to this revision",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "f7e73c6e8f32023dccfcbedc09ebb37c2f47468395122095253d375f2347f5b8",
+     "version_at": "2026-12-19T13:00:25.370000+00:00",
+     "commit": "d88cfc4cf7e13973d8196ef91ccba61dfce967d9"
+    },
+    {
+     "sha256": "4f3e3f8226c24c9e1a69d1b8f3d1555476f52b29fd4c00caf2c42d4e3051e641",
+     "version_at": "2026-11-30T12:08:33.737000+00:00",
+     "commit": "a80f01e60a6fcb00d41c6f975281160a92ee72d2"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "kind": "search",
+   "provider": "github-commits",
+   "query": "repo:ChematWalid/cod-commerce GHSA-rfgr-cjwv-66j6",
+   "gap_id": "carried:db7c4c67fea6bbe828873cae",
+   "reason": "carried question: does the party's own history show where it takes the data from",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-commits",
+   "query": "repo:OWASP/cve-lite-cli GHSA-4w6r-5c2j-qf5f",
+   "gap_id": "carried:e8bdd7b8cbed6fc63d34ab24",
+   "reason": "carried question: does the party's own history show where it takes the data from",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-commits",
+   "query": "repo:Soa4P/soapbot CVE-2026-57112",
+   "gap_id": "carried:59ab29d7767fdf9be5d15715",
+   "reason": "carried question: does the party's own history show where it takes the data from",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "363587d4c66375cf415268ff163ecfbd79eb0a27bf6139c4e6111011572efc12"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-commits",
+   "query": "repo:benggri/cve-monitoring CVE-2026-34583",
+   "gap_id": "carried:09ee6eadff22f57926952ec8",
+   "reason": "carried question: does the party's own history show where it takes the data from",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-commits",
+   "query": "repo:edlsh/guildmas-naughty-or-nice GHSA-3924-r96c-gp9w",
+   "gap_id": "carried:16157b0cff080e5f5950a418",
+   "reason": "carried question: does the party's own history show where it takes the data from",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-prs",
+   "query": "repo:github/advisory-database GHSA-22cj-m4wf-fv2c",
+   "gap_id": "carried:20e0c60c1a470d661156b52a",
+   "reason": "carried question: a documented reason in the publisher's own change proposals",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "de75b77c97bf9bfd840f373e803ef83ec5cbefde97607308dd3c0cb19ff8629d"
+    }
+   ],
+   "requests": 1
+  },
+  {
+   "kind": "search",
+   "provider": "github-prs",
+   "query": "repo:github/advisory-database GHSA-23r2-6gqr-3m38",
+   "gap_id": "carried:3fcad37bf518cafff7716093",
+   "reason": "carried question: a documented reason in the publisher's own change proposals",
+   "status": "observed",
+   "captures": [
+    {
+     "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    }
+   ],
+   "requests": 1
+  }
+ ],
+ "planned_new": 41,
+ "commit_lists_from": "git clone"
+}

@@ -7,7 +7,8 @@ Checks, per run:
   1. the append-only journal replays (hash chain) and its head equals result.json;
   2. every captured body matches the SHA-256 in captures/manifest.json;
   3. every advisory revision finding is recomputed from the two captured file versions, and each
-     field in the pipeline's change list must appear in that recomputed difference;
+     field in the pipeline's change list must appear in that recomputed difference; a possible origin in a
+     CVE record must follow from the two captured versions of that record;
   4. report.md is exactly what sil_readable renders from result.json and the captures.
 Exit status 0 only if every check passes. Nothing is written.
 """
@@ -27,6 +28,7 @@ from ngbse.ledger import Ledger  # noqa: E402
 import sil_readable  # noqa: E402
 import sil_readable_v1  # noqa: E402
 import sil_readable_v2  # noqa: E402
+from sil_sources import cve5_references  # noqa: E402
 
 RENDERERS = {1: sil_readable_v1, 2: sil_readable_v2, 3: sil_readable}
 
@@ -70,6 +72,11 @@ def verify_run(run_dir):
                              "also_changed": v.get("also_changed", []), "problem": v.get("problem")})
             if v["status"] != "confirmed":
                 out["problems"].append(f"{f['id']}: {v['status']}" + (f" ({v.get('problem')})" if v.get("problem") else ""))
+            for x in f.get("explanations") or []:  # the CVE record gained the reference between two captured versions
+                docs = [caps.load_sha(sha)[1] or {} for sha in x["captures"]]
+                before, after = (set(cve5_references(doc)) for doc in docs)
+                if not x["added"] or not set(x["added"]) <= after - before or any((doc.get("cveMetadata") or {}).get("cveId") != x["record"] for doc in docs):
+                    out["problems"].append(f"{f['id']}: possible origin in {x['record']} not found in the captured versions")
     out["revision_findings"] = findings
 
     report = d / "report.md"

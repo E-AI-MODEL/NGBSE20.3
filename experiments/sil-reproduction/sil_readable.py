@@ -330,6 +330,11 @@ def recompute(f, caps):
     return out
 
 
+def origins(f):
+    return [f"Possible origin: {x['record']} gained the same reference(s) {when(x['version_at'])} (container {', '.join(x['containers']) or 'unknown'}): "
+            f"{', '.join(x['added'])}. Transfer not established. {x['url']}" for x in f.get("explanations") or []]
+
+
 def finding_block(f, caps, n):
     lines = []
     if f.get("type") == "source_revision_with_propagation_check":
@@ -364,6 +369,7 @@ def finding_block(f, caps, n):
             down.append(f"NVD CPE change after the CNA revision: {when(fu['nvd_cpe_event_at'])} ({fu['lag_days']} days later)"
                         if fu.get("nvd_cpe_event_at") else f"NVD: {fu['summary']}")
         lines.append("Downstream check: " + ("; ".join(down) if down else "none completed in this run") + ".")
+        lines += origins(f)
         for m in f.get("downstream_issues") or []:
             if m.get("value_checked"):
                 shown = ("shows the former value " + m["old_value"] if m["shows_old"] and not m["shows_new"] else
@@ -487,6 +493,7 @@ def render(r, run_dir=None):
         ident = f.get("identifier") or (f.get("event") or "").split(" ", 1)[0]
         lines.append(f"- {ident}: same change as `{first.get('id')}` in run {first.get('run')} "
                      f"(now {f.get('status_now', '').replace('_', ' ')})")
+        lines += ["  " + x for x in origins(f)]
     if rep:
         lines.append("")
     lines += ["## Dossier findings re-checked", ""]
