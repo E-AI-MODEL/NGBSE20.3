@@ -1,0 +1,16 @@
+{
+  "psl_repo": "https://github.com/publicsuffix/list",
+  "psl_commit": "fb7b2f6c14cfb03225337305b59adbc9a0fadc1e",
+  "psl_sha256": "7ecd6f01abce58910eafb7c4c6995ef2110c2bb1c492e25744cc0c9f4546d041",
+  "test_psl_sha256": "8f50ad958916d6a8f79fba2363501475571acce752757f9126fe9d2f17dd920d",
+  "idna_version": "3.18",
+  "rules": {
+    "ICANN": 6953,
+    "PRIVATE": 3684
+  },
+  "official_cases": 78,
+  "passed": 78,
+  "failed": 0,
+  "mode": "offline official specification conformance; allow_unknown=True only here; production research selection excludes unknown",
+  "field_domains": 0
+}

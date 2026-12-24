@@ -34,12 +34,21 @@ def finish(state, *, lease_id, ended_at, counters, validation):
         raise RuntimeError("Unknown or wrong run lease")
     if _utc(ended_at)<_utc(active["started_at"]):
         raise ValueError("End before start")
-    required={"new_domains","new_representations","confirmed_findings","new_candidates"}
+    required={"new_domains","new_representations","confirmed_findings","new_candidates",
+              "new_targeted_domains","new_broad_representations","new_targeted_representations",
+              "overlap_domains"}
     if set(counters)!=required or any(type(x) is not int or x<0 for x in counters.values()):
         raise ValueError("Non-negative exact integer counters required")
     new=counters["new_domains"]
-    if new>500 or (new and not state["gate"]["broad_collection"]):
-        raise ValueError("Domain acquisition gate/budget violation")
+    targeted=counters["new_targeted_domains"]
+    overlap=counters["overlap_domains"]
+    if overlap>min(new,targeted) or new+targeted-overlap>500:
+        raise ValueError("Combined distinct domain budget exceeded")
+    if (new or targeted or counters["new_representations"] or counters["new_broad_representations"]
+            or counters["new_targeted_representations"]) and not state["gate"]["broad_collection"]:
+        raise ValueError("Field acquisition gate closed")
+    if counters["new_representations"] != counters["new_broad_representations"] + counters["new_targeted_representations"]:
+        raise ValueError("Representation counts must have exclusive sample attribution")
     if new+state["broad"]["new_unique_domains_processed"]>state["broad"]["target_unique_domains"]:
         raise ValueError("Broad target exceeded")
     if counters["confirmed_findings"]:
@@ -50,7 +59,9 @@ def finish(state, *, lease_id, ended_at, counters, validation):
     out["run_number"]=active["number"]
     out["active_run"]=None
     out["broad"]["new_unique_domains_processed"]+=new
-    out["targeted"]["new_usable_representations"]+=counters["new_representations"]
+    out["broad"]["new_usable_representations"]=out["broad"].get("new_usable_representations",0)+counters["new_broad_representations"]
+    out["targeted"]["new_domains_processed"]+=targeted
+    out["targeted"]["new_usable_representations"]+=counters["new_targeted_representations"]
     out["research_candidates"]+=counters["new_candidates"]
     out["last_updated_at"]=ended_at
     record={**active,"ended_at":ended_at,**counters,"validation":validation}

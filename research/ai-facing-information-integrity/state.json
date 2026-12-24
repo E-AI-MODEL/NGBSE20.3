@@ -3,18 +3,14 @@
   "phase": "foundation_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 0,
-  "active_run": {
-    "lease_id": "run1-manual-20261224T094620Z",
-    "parent_commit": "14a75ef12897473b97ceb8c01cd08b877d27ca0a",
-    "started_at": "2026-12-24T09:46:47.160Z",
-    "number": 1
-  },
+  "run_number": 1,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
     "attempted": 0,
-    "observed": 0
+    "observed": 0,
+    "new_usable_representations": 0
   },
   "targeted": {
     "new_domains_processed": 0,
@@ -31,10 +27,10 @@
   "gate": {
     "broad_collection": false,
     "reasons": [
-      "material historical audit flaws",
-      "frame/rights not verified",
-      "safe acquisition not verified",
-      "durable storage and replay not validated"
+      "material historical experimental and acquisition flaws still open",
+      "frame rights/coverage and sample-to-ingestion integration not verified",
+      "general safe acquisition/content validity not verified",
+      "durable field storage and replay not validated"
     ]
   },
   "completed": [
@@ -50,14 +46,22 @@
     "sampling_protocol_draft",
     "native_archive_replay",
     "branch_run_lease_unit_tests",
-    "combined_local_test_suite"
+    "combined_local_test_suite",
+    "pinned_psl_conformance",
+    "offline_stratified_selector",
+    "fixture_storage_readonly_replay",
+    "publisher_warc_control",
+    "instrumented_deterministic_trace_controls",
+    "field_counter_gate_tests",
+    "manual_automation_wake"
   ],
   "scheduled": {
     "enabled": true,
     "next_local": "2026-12-24T11:00:00+01:00",
-    "observed_wake": false
+    "observed_wake": true,
+    "observed_scheduled_wake": false
   },
-  "last_updated_at": "2026-12-24T09:13:40.185198+00:00",
+  "last_updated_at": "2026-12-24T09:53:46.550519+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -67,10 +71,16 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 410,
-    "combined_passed": 408,
-    "combined_skipped": 2,
+    "combined_total": 424,
+    "combined_passed": 421,
+    "combined_skipped": 3,
     "native_archive_journals_verified": 37,
-    "private_archive_test_passed": 6
-  }
+    "private_archive_test_passed": 6,
+    "psl_upstream_cases_passed": 78,
+    "archive_control_tests_passed": 3,
+    "fixture_storage_replay_batches": 2,
+    "deterministic_trace_controls": 5,
+    "trace_control_events": 33
+  },
+  "controlled_deterministic_trace_trials": 5
 }

@@ -1,0 +1,459 @@
+{
+  "synthetic_facts": true,
+  "instrumented_deterministic_trials": [
+    {
+      "arm": "complete",
+      "events": 7,
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.870836+00:00",
+          "captured_at": "2026-12-24T09:53:02.870852+00:00",
+          "sha256": "88db02e5c58ba5a1dc7c27aab5588dd87e1b6065491b384f0e90c1dae7e19cfd"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871048+00:00",
+          "captured_at": "2026-12-24T09:53:02.871053+00:00",
+          "sha256": "109532882209ffc108307e294bf11f21e7876446350a118c0b0df1fa4be46b1f"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "retrieval_result",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871142+00:00",
+          "captured_at": "2026-12-24T09:53:02.871147+00:00",
+          "sha256": "13a192f13e33095a06ffda472e5084417ffa7e945e731bf1804e2a2e7a77674a"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871219+00:00",
+          "captured_at": "2026-12-24T09:53:02.871223+00:00",
+          "sha256": "82d3c2785dfdf98c300701f749b4458b328be13cc57f1e96dcd9f54e4c5cedc5"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871284+00:00",
+          "captured_at": "2026-12-24T09:53:02.871288+00:00",
+          "sha256": "032c12b211be554ce673f98240cef121ff63cc87f50a7f7b5dc722ec2186273e"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "handoff_received",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871377+00:00",
+          "captured_at": "2026-12-24T09:53:02.871382+00:00",
+          "sha256": "f3f9b0a2237fa4391e786f663107b9ba4214861a678b58666dc98f7039783829"
+        },
+        {
+          "event_id": "e7",
+          "parent_event_id": "e6",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.871455+00:00",
+          "captured_at": "2026-12-24T09:53:02.871458+00:00",
+          "sha256": "e9916c252df3d8bd509807e15ebee3ccc55219fcff3b2ffa5eadb9fe0f0ab32b"
+        }
+      ],
+      "comparisons": {
+        "same": 12
+      },
+      "differences": [],
+      "missing_stages": [],
+      "difference_localization": "no_observed_difference",
+      "all_reference_fields_correct": true,
+      "ledger_head": {
+        "count": 44,
+        "digest": "55dafcc6e5e1b20f6199964dcfc03fba4afc6a1c6f678c8fe6de077bc4ab3b44"
+      },
+      "model_calls": 0,
+      "fixture_only": true
+    },
+    {
+      "arm": "representation_omission",
+      "events": 7,
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880584+00:00",
+          "captured_at": "2026-12-24T09:53:02.880588+00:00",
+          "sha256": "e6d7fe713ddcad18e8258cf2323927e3ac2ebf0c8f47d346944bb534468b0bab"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880697+00:00",
+          "captured_at": "2026-12-24T09:53:02.880701+00:00",
+          "sha256": "fc74b11981d31f7ad9da2f5aad86f42179e20075e5117bec7f1ba117d1565e04"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "retrieval_result",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880774+00:00",
+          "captured_at": "2026-12-24T09:53:02.880778+00:00",
+          "sha256": "f9055c4f11f651b8e8ab435c8bb44ebe6542825de128da981fd9dfe78e2544a0"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880842+00:00",
+          "captured_at": "2026-12-24T09:53:02.880845+00:00",
+          "sha256": "bf57083793c64c28cec5f601d2f33d0004dcf76c8171b2cbb06420cb92a7c32e"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880911+00:00",
+          "captured_at": "2026-12-24T09:53:02.880915+00:00",
+          "sha256": "52f8b0753c75ce9d46db17df45da8b7a37dfd5cc82f3389364b96e1c675fef61"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "handoff_received",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.880985+00:00",
+          "captured_at": "2026-12-24T09:53:02.880989+00:00",
+          "sha256": "536981f1db88cf34af66d77e551ead254f8c15f1f607d192df232c31df8ff566"
+        },
+        {
+          "event_id": "e7",
+          "parent_event_id": "e6",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.881053+00:00",
+          "captured_at": "2026-12-24T09:53:02.881057+00:00",
+          "sha256": "ba80448ae0c62594d1cbd0479e980f2051af722fe64c9131486b03b2a89f010b"
+        }
+      ],
+      "comparisons": {
+        "same": 11,
+        "observed_projection_difference": 1
+      },
+      "differences": [
+        {
+          "from": "e1",
+          "to": "e2",
+          "field": "qualifier"
+        }
+      ],
+      "missing_stages": [],
+      "difference_localization": "observed_edge",
+      "all_reference_fields_correct": false,
+      "ledger_head": {
+        "count": 44,
+        "digest": "4d946fddcb5354455578efbcf21133e7296e60232871dac673d42fff6439abeb"
+      },
+      "model_calls": 0,
+      "fixture_only": true
+    },
+    {
+      "arm": "handoff_omission",
+      "events": 7,
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.888759+00:00",
+          "captured_at": "2026-12-24T09:53:02.888764+00:00",
+          "sha256": "210602f8e866b8c8297a2d36b3d4ce2c90dc412acec76ae0a29ff4a7cd151055"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.888839+00:00",
+          "captured_at": "2026-12-24T09:53:02.888842+00:00",
+          "sha256": "97a226c4c7f2ef9a96a9561254a8ec83015e4fc8c726a0fc77a5dfb7451b53ca"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "retrieval_result",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.888917+00:00",
+          "captured_at": "2026-12-24T09:53:02.888921+00:00",
+          "sha256": "e5c13067ac115fd5421d3417156b4110cfa15278be0f6f71302a7324dac6e7e0"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.888988+00:00",
+          "captured_at": "2026-12-24T09:53:02.888992+00:00",
+          "sha256": "50a99b063258dc38160eda5f4c7c96cc2b644a36862f5a3eb68f5ca3a04aea5d"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.889064+00:00",
+          "captured_at": "2026-12-24T09:53:02.889067+00:00",
+          "sha256": "b615ed386eb159b0831f7d59b3661eeba432c3d4d968d9e1d26038686f0d8cbd"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "handoff_received",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.889133+00:00",
+          "captured_at": "2026-12-24T09:53:02.889137+00:00",
+          "sha256": "fe7eba71915872037f84932570d1b739f2bcfb4ecc4b62d6e2bfb4dfc07d2be8"
+        },
+        {
+          "event_id": "e7",
+          "parent_event_id": "e6",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.889199+00:00",
+          "captured_at": "2026-12-24T09:53:02.889203+00:00",
+          "sha256": "388fb433ecda11f26a9713a6c82d9ec3be69ae5c0044a0f3d4dd70535365392b"
+        }
+      ],
+      "comparisons": {
+        "same": 11,
+        "observed_projection_difference": 1
+      },
+      "differences": [
+        {
+          "from": "e5",
+          "to": "e6",
+          "field": "qualifier"
+        }
+      ],
+      "missing_stages": [],
+      "difference_localization": "observed_edge",
+      "all_reference_fields_correct": false,
+      "ledger_head": {
+        "count": 44,
+        "digest": "f31cb8b9eed3b845541a17ad490dbfc6b6939930ed1f77ad3ef18c9d35630d78"
+      },
+      "model_calls": 0,
+      "fixture_only": true
+    },
+    {
+      "arm": "unobserved_handoff",
+      "events": 6,
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896321+00:00",
+          "captured_at": "2026-12-24T09:53:02.896326+00:00",
+          "sha256": "4c1715821fb51885a63664e5b69e45dc6ae25f1e4d356fbe8c733abbb6ec1c2b"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896435+00:00",
+          "captured_at": "2026-12-24T09:53:02.896439+00:00",
+          "sha256": "bdfe31a533e2cfad61ac635d1b43e352bc5c2c762c23cd9c68069d71f474b3ef"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "retrieval_result",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896489+00:00",
+          "captured_at": "2026-12-24T09:53:02.896492+00:00",
+          "sha256": "b92f5560ce960b389058de19967f6a61bd72081b9ae560342ab036e26638fce7"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896561+00:00",
+          "captured_at": "2026-12-24T09:53:02.896565+00:00",
+          "sha256": "346064c4964b06cdfe5afedea177e06b8acad88451b4a94c2e09f714236d3b6e"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896633+00:00",
+          "captured_at": "2026-12-24T09:53:02.896637+00:00",
+          "sha256": "745e662ca85c13c5b6288a9001ca09f03a13ef533e8d317a9fab459257f2a34a"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.896711+00:00",
+          "captured_at": "2026-12-24T09:53:02.896714+00:00",
+          "sha256": "eee10745919c3b99a103c4e1645eefa0ed3beda467b50c363568eac524677c93"
+        }
+      ],
+      "comparisons": {
+        "same": 10
+      },
+      "differences": [],
+      "missing_stages": [
+        "handoff_received"
+      ],
+      "difference_localization": "no_observed_difference",
+      "all_reference_fields_correct": true,
+      "ledger_head": {
+        "count": 38,
+        "digest": "925c34c7e5629d78808c5b46f5104e494e32af279eefe3c47774e0cdf74403cd"
+      },
+      "model_calls": 0,
+      "fixture_only": true
+    },
+    {
+      "arm": "unobserved_handoff_omission",
+      "events": 6,
+      "event_manifest": [
+        {
+          "event_id": "e1",
+          "parent_event_id": null,
+          "stage": "origin",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.903296+00:00",
+          "captured_at": "2026-12-24T09:53:02.903301+00:00",
+          "sha256": "9710ceeae93d64ae91b5bfbcd8006c9dbaeebda8fcf9f327abe341f25dd42e66"
+        },
+        {
+          "event_id": "e2",
+          "parent_event_id": "e1",
+          "stage": "representation",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.903407+00:00",
+          "captured_at": "2026-12-24T09:53:02.903411+00:00",
+          "sha256": "401b784010050db52e2c98222a01391c58ab0cf5ba6bb201f286a9ffe0951c3c"
+        },
+        {
+          "event_id": "e3",
+          "parent_event_id": "e2",
+          "stage": "retrieval_result",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.903799+00:00",
+          "captured_at": "2026-12-24T09:53:02.903804+00:00",
+          "sha256": "6f48131675745fa00c0a81429f5524fca30ae69ca4e0bc5e66ed30985908427e"
+        },
+        {
+          "event_id": "e4",
+          "parent_event_id": "e3",
+          "stage": "context",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.903908+00:00",
+          "captured_at": "2026-12-24T09:53:02.903912+00:00",
+          "sha256": "8544f5fb693571a22228492dfec1176e27f359d9d259c9865996504082b53cc0"
+        },
+        {
+          "event_id": "e5",
+          "parent_event_id": "e4",
+          "stage": "handoff_sent",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.903955+00:00",
+          "captured_at": "2026-12-24T09:53:02.903958+00:00",
+          "sha256": "4d4e2df8848037b6792a5b0ef3bad2e411a4560d1f407e39e9d3520708910a62"
+        },
+        {
+          "event_id": "e6",
+          "parent_event_id": "e5",
+          "stage": "output",
+          "status": "observed",
+          "coverage": "complete_projection",
+          "event_at": "2026-12-24T09:53:02.904029+00:00",
+          "captured_at": "2026-12-24T09:53:02.904032+00:00",
+          "sha256": "055c420782d78d295dc98a50d550312b9d91da1947e03f73c58c1d2153710e07"
+        }
+      ],
+      "comparisons": {
+        "same": 9,
+        "observed_projection_difference": 1
+      },
+      "differences": [
+        {
+          "from": "e5",
+          "to": "e6",
+          "field": "qualifier"
+        }
+      ],
+      "missing_stages": [
+        "handoff_received"
+      ],
+      "difference_localization": "unresolved_between_send_and_output",
+      "all_reference_fields_correct": false,
+      "ledger_head": {
+        "count": 38,
+        "digest": "127459334d1a50da2029f8e0066ae2bc10bcc91f044d166db18ab5823118e523"
+      },
+      "model_calls": 0,
+      "fixture_only": true
+    }
+  ],
+  "actual_model_runs": 0,
+  "field_domains": 0,
+  "confirmed_field_findings": 0,
+  "interpretation": "Controlled software transformations only; no provider telemetry or hidden model reasoning."
+}

@@ -12,5 +12,21 @@
     "verified_present_files": 240,
     "manifest_only": 204
   },
-  "new_observation_datasets": []
+  "new_observation_datasets": [],
+  "control_inputs": [
+    {
+      "type": "publisher_documented_archive_control",
+      "manifest": "fixtures/archive-control-run1.json",
+      "sha256": "e6f7643f82d6bdacb83c8f3645260171dbf50b96b6383d69118bec050c7a496a",
+      "bytes": 12695,
+      "field_count": 0,
+      "storage": "restricted local workbench; archive range refetch possible, long-term retention unverified"
+    },
+    {
+      "type": "pinned_psl_reference",
+      "manifest": "fixtures/psl-conformance.json",
+      "field_count": 0,
+      "license": "MPL 2.0 for PSL data; CC0 test cases; source not vendored"
+    }
+  ]
 }
