@@ -47,12 +47,13 @@ Herkomst: **bekend** = stond in de opdracht; **engine** = komt nu uit `sil_conne
 | Opgeslagen toestand | `node: latest v26.15.1, security: false` in Base64 | Issue #651 |
 | Volgende actor | `dotsweeper[bot]` reageert op 21-12, 10:36 UTC | Live run |
 | Vervolg | De eigenaar verwijst op 25-12 naar #652. De commits noemen Claude Code | Live run, git |
-| Resultaat | #652 is op 25-12 om 03:00 UTC gemerged. `check-pinned-runtimes.mjs` is niet gewijzigd | git |
+| Resultaat | #652 is op 25-12 om 03:00 UTC gemerged. Die wijzigt `check-pinned-runtimes.mjs` niet | git |
+| Reparatie | #654 is om 03:23 UTC gemerged en wijzigt de detectie wel. De watcher leest nu ook de beveiligingsberichten van Node.js. De commits noemen Claude Code en sluiten #653 | git, Agent Trace-export |
 
 Tegenbewijs en nuance:
 
 - De misser verhinderde de review niet: `outdated: true` was genoeg om die te starten.
-- De blinde vlek is inmiddels erkend. De PR-tekst noemt #653 als opvolging.
+- **Rectificatie, 25-12:** de eerste versie van dit rapport stopte bij #652. De reparatie in #654 was toen al gemerged, maar niet door mij gezien. De misser is binnen het project dus erkend (#653) en hersteld. Of de nieuwe detectie altijd werkt, is niet onderzocht.
 - Dat dotsweeper de onjuiste classificatie zelf benoemde, is hier niet bevestigd: de tekst van die reactie is niet gelezen. De PR-tekst benoemt de misser wel.
 - Dat de ontbrekende zin de indexvlag veroorzaakt, volgt uit code en changelog. De index zelf is niet gelezen.
 - Een credit voor Claude bewijst een toeschrijving, niet welke handeling is verricht.
