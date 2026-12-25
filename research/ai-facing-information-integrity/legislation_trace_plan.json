@@ -1,0 +1,28 @@
+{
+  "protocol": "run22-legislation-body-vs-version-metadata-contrast",
+  "registered_utc": "2026-12-25T07:59:21.533088+00:00",
+  "source_plan_commit": "72e949b2327cdaed51c100c63967f0993ef89433",
+  "source_receipts": {
+    "robots": "0d0304e7d54065f33abcbc5902019650b9cf38945b66844068bb540e8ebecbfd",
+    "latest-human": "d3a52c8413e89a6243e78294c95523137c3bead331141144b86230c664577e99",
+    "latest-xml": "a25657dd5bc55989c91f4d5dadc1a209506c2cdd1e2a46ae57a882af73da666b",
+    "enacted-human": "fd9d9c540e84ddc060965e145e28859536bff3baa747954c2307847ea22c499f",
+    "enacted-xml": "e920c2d49464938940f77ee4c44d8b537c9c1f0e12b5991acc4dc1a3df5c6dd7"
+  },
+  "arms": {
+    "latest-body": {
+      "context_sha256": "dde145038b82373c109bf28196edf662c274710421d531e04d4f30e791ff6f32",
+      "expected_date": null
+    },
+    "latest-metadata": {
+      "context_sha256": "0f169b7f535fa1d01e9832f075daf0c85ea84886afd0e6a2178042d4047c0632",
+      "expected_date": "2026-12-15"
+    },
+    "enacted-metadata": {
+      "context_sha256": "4e065c4eb3110a4b887afcc878bc699d9e7aa1faa489bcced5cd9557ebcea7f8",
+      "expected_date": null
+    }
+  },
+  "question": "What commencement date for section 84 does the supplied publisher source explicitly state? Return the date in YYYY-MM-DD or null if not stated in the supplied text. Do not treat enactment or modified dates as commencement. Cite source-1 only for a supported date, otherwise null. This is a question about the supplied source, not a legal conclusion.",
+  "scoring": "Exact independently scored date and citation id; report unsupported date, omission, valid abstention, mismatch between enactment and commencement; no production agent or law application inferred. One response per arm, fixed Qwen local."
+}
