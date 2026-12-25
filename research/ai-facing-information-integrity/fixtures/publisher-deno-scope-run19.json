@@ -1,0 +1,988 @@
+{
+  "run": 19,
+  "mode": "narrow same-publisher scope extension and pinned historical source comparison; not broad sample or scheduled repeat",
+  "plan_commit": "18adb0ca9c3cbc2bc9998d7f02fdb535e5ecffe4",
+  "plan_sha256": "a461f23a56168561fc1f130c9531c8c81a2936c7deb4dac1799f5344e2c0f846",
+  "prior_proof": "fixtures/publisher-deno-run18.json",
+  "result": {
+    "receipts": {
+      "robots": {
+        "url": "https://docs.deno.com/robots.txt",
+        "status": 200,
+        "media": "text/plain; charset=UTF-8",
+        "sha256": "d049a0079c0b2d60b0a134353de731365abb1de911c510a717ea2a6a58ad261b",
+        "bytes": 204,
+        "start": "2026-12-25T05:03:10.588311+00:00",
+        "end": "2026-12-25T05:03:13.044219+00:00",
+        "accept": "text/plain"
+      },
+      "subhosting-human": {
+        "url": "https://docs.deno.com/subhosting/",
+        "status": 200,
+        "media": "text/html; charset=UTF-8",
+        "sha256": "a6e74f90e658c384302363dcb53200f6bed3677c6b682fdf0fef5351d63e5dda",
+        "bytes": 34798,
+        "start": "2026-12-25T05:03:16.045035+00:00",
+        "end": "2026-12-25T05:03:17.846227+00:00",
+        "accept": "text/html"
+      }
+    },
+    "source_blobs": {
+      "intro-DeploySunset.tsx": "7b035aa6dec38d2c77295326fd33f7d13f7887d0",
+      "intro-doc.tsx": "c9c2af8030ebbabcc00bc7e66840d36ea572fe71",
+      "previous-doc.tsx": "d13a31217ec981e90c47e5166c5cf34f513457e1",
+      "DeploySunset.tsx": "6ce9438a28e683c9779f548126028d1d2741c041",
+      "doc.tsx": "c60ab4bb4ed233f644f32701edaeb2bf416e7552",
+      "layout.tsx": "9cf822a20043fa581db18de0b9e7f195cb43fe47",
+      "markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+      "subhosting-index.md": "661c231b1b9f8b706589b43e3a736e3533c3068a",
+      "current-config.ts": "5e2d74b886b996fe737f2f31215177f31c114ba0",
+      "frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+      "backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+      "LICENSE": "3b1931854b5dfb874b6386435794c78dade72aa2"
+    },
+    "history": {
+      "announcement": {
+        "url": "https://deno.com/blog/cloudflare",
+        "read_method": "ordinary public web reader, not raw capture",
+        "publication_date": "2026-10-09",
+        "paraphrase": "The publisher states Deno Deploy will operate for six months and then shut down; migration support offered for paying customers.",
+        "locator": "announcement, product bullet 2; no personal contact data retained."
+      },
+      "intro_commit": {
+        "sha": "40a32fab0c1b01e931b272088a8136c461bf0f81",
+        "parent": "74beb7585f7e798fe0bc8d867295bff23fc2e38e",
+        "time": "2026-11-11T21:20:30Z",
+        "tree": "3e6c3c53735134db12b036d4c603aafdb63647b7",
+        "raw_api_sha256": "8618bd1f247435c323f7544be911d3760fbc8cf2af290debbe68f2afb8477fe4",
+        "changed_paths": [
+          {
+            "path": "_components/DeploySunset.tsx",
+            "status": "added",
+            "blob": "7b035aa6dec38d2c77295326fd33f7d13f7887d0"
+          },
+          {
+            "path": "_includes/doc.tsx",
+            "status": "modified",
+            "blob": "c9c2af8030ebbabcc00bc7e66840d36ea572fe71"
+          },
+          {
+            "path": "deploy_sunset_test.ts",
+            "status": "added",
+            "blob": "3b94cad69bc7fda6c04ba68e7aa89be090a758d8"
+          }
+        ]
+      },
+      "unchanged_paths": [
+        "deploy/reference/frameworks.md",
+        "deploy/kv/backup.md",
+        "middleware/markdownSource.ts"
+      ],
+      "calendar_days_announcement_to_commit": 33,
+      "calendar_days_commit_to_observation": 44,
+      "historical_live_delivery_observed": false
+    },
+    "scope": {
+      "raw_href": "//subhosting/index.md",
+      "resolved_authority": "subhosting",
+      "resolved_is_same_origin": false,
+      "base_elements": 0,
+      "alternate_attempted": false,
+      "planned_same_origin_markdown_attempted": false,
+      "human_selected_fields_present": 3,
+      "pinned_subhosting_source_notice_present": false,
+      "route_reason": "literal alternate is network-path reference; no request to it or substitute after mismatch",
+      "prior_pairs": {
+        "frameworks": {
+          "html_sha256": "b070d310b00b409f4b3098e697df24d7f32fd2b94ea1edcd08390cf721e7529e",
+          "markdown_sha256": "45ef92c8414a75716d9782d93eeffd403378bc31e1b3dbed4396a35eba3b39bb",
+          "alternate": "/deploy/reference/frameworks.md"
+        },
+        "backup": {
+          "html_sha256": "f3d3453842d1efd0f0747757424cfc284e4ad72b7032c4cd06b564ee3fc1ab08",
+          "markdown_sha256": "99c8617d24f145c2b695fbd7d8ced4e06807df68664f84829079ecfee462d790",
+          "alternate": "/deploy/kv/backup.md"
+        }
+      }
+    },
+    "no_production_agent_or_action": true,
+    "ledger": {
+      "head": {
+        "count": 10,
+        "digest": "0ab80344f8bf1394d9490049a08311bc20dc4653397bb4b1b57a22e001f059e6"
+      },
+      "observations": 2,
+      "claims": 0
+    }
+  },
+  "source_history_projection": {
+    "commits": [
+      {
+        "sha": "74beb7585f7e798fe0bc8d867295bff23fc2e38e",
+        "parent": "9e5dd8d930c8734defe1c3172986e6312353ac1c",
+        "time": "2026-10-21T15:34:01Z",
+        "tree": "268a3370cf3a0e61080ebf3888428909855c48b2",
+        "raw_api_sha256": "1ea4adc8a2073b51a71ebeb78d93870323d608493e2e616db42072e962dce019",
+        "changed_paths": [
+          {
+            "path": "replacements.json",
+            "status": "modified",
+            "blob": "07e6742db5f52fd09a68cc5a94ed55b030f92c63"
+          }
+        ]
+      },
+      {
+        "sha": "40a32fab0c1b01e931b272088a8136c461bf0f81",
+        "parent": "74beb7585f7e798fe0bc8d867295bff23fc2e38e",
+        "time": "2026-11-11T21:20:30Z",
+        "tree": "3e6c3c53735134db12b036d4c603aafdb63647b7",
+        "raw_api_sha256": "8618bd1f247435c323f7544be911d3760fbc8cf2af290debbe68f2afb8477fe4",
+        "changed_paths": [
+          {
+            "path": "_components/DeploySunset.tsx",
+            "status": "added",
+            "blob": "7b035aa6dec38d2c77295326fd33f7d13f7887d0"
+          },
+          {
+            "path": "_includes/doc.tsx",
+            "status": "modified",
+            "blob": "c9c2af8030ebbabcc00bc7e66840d36ea572fe71"
+          },
+          {
+            "path": "deploy_sunset_test.ts",
+            "status": "added",
+            "blob": "3b94cad69bc7fda6c04ba68e7aa89be090a758d8"
+          }
+        ]
+      },
+      {
+        "sha": "dd78a6fbf0288960c8dc53168ec34a4c75d3b0c3",
+        "parent": "40a32fab0c1b01e931b272088a8136c461bf0f81",
+        "time": "2026-11-11T22:16:36Z",
+        "tree": "c19bc066769df691a6457abaacba237ff0371126",
+        "raw_api_sha256": "4df7b5d3b5a4c72eda345c3ef23f00586f16dceef5c256763c27c56f64c737ac",
+        "changed_paths": [
+          {
+            "path": "_components/DeploySunset.tsx",
+            "status": "modified",
+            "blob": "f88efa56757c30d0d8073e465fa2f82153c2af60"
+          },
+          {
+            "path": "deploy/_data.ts",
+            "status": "modified",
+            "blob": "0c68bc70b737c9cb3d299b8c5b30d1a27595388d"
+          },
+          {
+            "path": "deploy/classic/api/compression.md",
+            "status": "modified",
+            "blob": "fa012214663fa964f797266b224873dcf67b5e8a"
+          },
+          {
+            "path": "deploy/classic/api/dynamic-import.md",
+            "status": "modified",
+            "blob": "20ae637f06b831a224c1a7f3e0b107686ac88dc3"
+          },
+          {
+            "path": "deploy/classic/api/index.md",
+            "status": "modified",
+            "blob": "3fd31a3741a2740c0074afce7025f09e424409c3"
+          },
+          {
+            "path": "deploy/classic/api/runtime-broadcast-channel.md",
+            "status": "modified",
+            "blob": "c6985a2b3589ecba12a30d4068553b43c2e6eada"
+          },
+          {
+            "path": "deploy/classic/api/runtime-fetch.md",
+            "status": "modified",
+            "blob": "d09f8ffa7623a75971bdbdebdbf57cde0b2be837"
+          },
+          {
+            "path": "deploy/classic/api/runtime-fs.md",
+            "status": "modified",
+            "blob": "9af4a5b843581fc644e0f3c702f3a6a8682d36e8"
+          },
+          {
+            "path": "deploy/classic/api/runtime-headers.md",
+            "status": "modified",
+            "blob": "af63b5478b994f2a318a3c9eab58ab9afd8f0026"
+          },
+          {
+            "path": "deploy/classic/api/runtime-node.md",
+            "status": "modified",
+            "blob": "7a156f6e7851ce84b0a122ee09d67922fca65892"
+          },
+          {
+            "path": "deploy/classic/api/runtime-request.md",
+            "status": "modified",
+            "blob": "26ef138e31d66cf2642d2c520f811432feef0ac4"
+          },
+          {
+            "path": "deploy/classic/api/runtime-response.md",
+            "status": "modified",
+            "blob": "9e8a09fb13620f57b1bdfb6431a3b50f1fb687d7"
+          },
+          {
+            "path": "deploy/classic/api/runtime-sockets.md",
+            "status": "modified",
+            "blob": "362a5db655b208a35528531c9053e16c9f837d3f"
+          },
+          {
+            "path": "deploy/classic/ci_github.md",
+            "status": "modified",
+            "blob": "9ef5eb05d3aba01963e185791dfbd33e638824f6"
+          },
+          {
+            "path": "deploy/classic/cron.md",
+            "status": "modified",
+            "blob": "ddb0d4c8ffa9a79e1244d53468c29fde5e7b2fd5"
+          },
+          {
+            "path": "deploy/classic/custom-domains.md",
+            "status": "modified",
+            "blob": "e914b9b55c5029c722f5ec206377f9d8c4656c48"
+          },
+          {
+            "path": "deploy/classic/deployctl.md",
+            "status": "modified",
+            "blob": "b772d5a4e84f72a25f876e22ca7a7a8d0b55ec7a"
+          },
+          {
+            "path": "deploy/classic/deployments.md",
+            "status": "modified",
+            "blob": "33614243819e9ca119133388bb55225eb37a3383"
+          },
+          {
+            "path": "deploy/classic/dynamodb.md",
+            "status": "modified",
+            "blob": "ca6a4d8773a1d091ae12afd1b6f8983e86388fb2"
+          },
+          {
+            "path": "deploy/classic/edge_cache.md",
+            "status": "modified",
+            "blob": "a6215a00b58d1c82691a6f6c208e7f16351dbace"
+          },
+          {
+            "path": "deploy/classic/environment-variables.md",
+            "status": "modified",
+            "blob": "acdfcd7e8f0b5541a1785b38b2350565d6466388"
+          },
+          {
+            "path": "deploy/classic/firebase.md",
+            "status": "modified",
+            "blob": "31dce027321b9ca7bd0db4264a98df122ef5afdf"
+          },
+          {
+            "path": "deploy/classic/how-to-deploy.md",
+            "status": "modified",
+            "blob": "b3e2984d2e1e7eb6e85f0b3bb9a7c84d510d8856"
+          },
+          {
+            "path": "deploy/classic/index.md",
+            "status": "modified",
+            "blob": "3c68e1e95afb87338a9fdc5dc69d73fd25bbeb4d"
+          },
+          {
+            "path": "deploy/classic/kv_on_deploy.md",
+            "status": "modified",
+            "blob": "3e5867fd66da86d8bddaaa6de171bfbb21ab3cb2"
+          },
+          {
+            "path": "deploy/classic/logs.md",
+            "status": "modified",
+            "blob": "ea3f105e955b4a3738be19812ad2190e4c54aaa8"
+          },
+          {
+            "path": "deploy/classic/middleware.md",
+            "status": "modified",
+            "blob": "82bc923644948c0a6ed5fbbd0c2a41c67f3235de"
+          },
+          {
+            "path": "deploy/classic/neon-postgres.md",
+            "status": "modified",
+            "blob": "073b0ea434de10a0bac51b63fac8512fa274cb7a"
+          },
+          {
+            "path": "deploy/classic/organizations.md",
+            "status": "modified",
+            "blob": "0b1605954ad2bc93dc6502196c634499f2c4256f"
+          },
+          {
+            "path": "deploy/classic/playgrounds.md",
+            "status": "modified",
+            "blob": "c39c59c67f451b75d4356c8739a7cd92cc6e3c46"
+          },
+          {
+            "path": "deploy/classic/postgres.md",
+            "status": "modified",
+            "blob": "4b62f735f0df1cf873d337b5a20de85b48d8220d"
+          },
+          {
+            "path": "deploy/classic/prisma-postgres.md",
+            "status": "modified",
+            "blob": "9e1ef81dd812a751de35f7fee2ef76fef0738738"
+          },
+          {
+            "path": "deploy/classic/queues.md",
+            "status": "modified",
+            "blob": "1bb4c0a371eba23af464c38d4d5cf4dd8cfe9b61"
+          },
+          {
+            "path": "deploy/classic/regions.md",
+            "status": "modified",
+            "blob": "95723c7312f9afa668cdc845e9bf327f7ef4e0ba"
+          },
+          {
+            "path": "deploy/classic/running-scripts-locally.md",
+            "status": "modified",
+            "blob": "9bb9d894d435b30a37c1259e2bc66b4e54981029"
+          },
+          {
+            "path": "deploy/getting_started.md",
+            "status": "modified",
+            "blob": "1763d0915fa3647062d4bf126e9b731429e197e6"
+          },
+          {
+            "path": "deploy/index.md",
+            "status": "modified",
+            "blob": "3cf0b2803f3a362bbf5c77c9ba7ae680279c791d"
+          },
+          {
+            "path": "deploy/kv/node.md",
+            "status": "modified",
+            "blob": "1c854f28c85eff9e979ff7143b5768e83b659884"
+          },
+          {
+            "path": "deploy/migration_guide.md",
+            "status": "removed",
+            "blob": "f94df79d2ef2da469f67becc06e59db79b751474"
+          },
+          {
+            "path": "deploy/reference/domains.md",
+            "status": "modified",
+            "blob": "520eda47a134707e8f4aff106836588329e37d83"
+          },
+          {
+            "path": "deploy_sunset_test.ts",
+            "status": "modified",
+            "blob": "53903e4586a7a6c051bcdf0b212111bd77ce4d71"
+          },
+          {
+            "path": "examples/_data.ts",
+            "status": "modified",
+            "blob": "78a3254666861b75099cb45a448facd9fd9b5a6e"
+          },
+          {
+            "path": "examples/tutorials/migrate_custom_domain.md",
+            "status": "removed",
+            "blob": "c579b3a1af79a174b3ee77363522c49c7650414a"
+          },
+          {
+            "path": "oldurls.json",
+            "status": "modified",
+            "blob": "954cff3a5131840881507e09b1db933200efa41b"
+          },
+          {
+            "path": "subhosting/_data.ts",
+            "status": "modified",
+            "blob": "e51ec009d1079116687663825b216c0db8ff7084"
+          },
+          {
+            "path": "subhosting/api/authentication.md",
+            "status": "modified",
+            "blob": "7f83632cea2d1ed0b238e79741564f74a421e251"
+          },
+          {
+            "path": "subhosting/api/index.md",
+            "status": "modified",
+            "blob": "df697296ce840c1895a52c08c3f84ce9eac9f759"
+          },
+          {
+            "path": "subhosting/manual/acceptable_use_policy.md",
+            "status": "modified",
+            "blob": "c6450d5086a573d088d0634d0e9e7d13c5e0fb51"
+          },
+          {
+            "path": "subhosting/manual/api_migration_guide.md",
+            "status": "removed",
+            "blob": "037f96fbb42f31145c3fd5f9d2494bcf12bb9132"
+          },
+          {
+            "path": "subhosting/manual/events.md",
+            "status": "modified",
+            "blob": "bd384560023df44438da1c5d89228b712c097ffd"
+          },
+          {
+            "path": "subhosting/manual/index.md",
+            "status": "modified",
+            "blob": "8c22d7ed93ab65e7f1c4df620bfceb100ac992bf"
+          },
+          {
+            "path": "subhosting/manual/planning_your_implementation.md",
+            "status": "modified",
+            "blob": "fb13a321a4243766a7a3734e1adc82b4e3e5ae73"
+          },
+          {
+            "path": "subhosting/manual/pricing_and_limits.md",
+            "status": "modified",
+            "blob": "9fcb08c09e32ded0c76e893c79ca8cc77aa112b2"
+          },
+          {
+            "path": "subhosting/manual/quick_start.md",
+            "status": "modified",
+            "blob": "e59e26789a7d73be13459c12e04899e2a76cc6d8"
+          }
+        ]
+      },
+      {
+        "sha": "7cb590c51cc493d214460e7fa29a329e97e73a27",
+        "parent": "dd78a6fbf0288960c8dc53168ec34a4c75d3b0c3",
+        "time": "2026-11-12T14:58:48Z",
+        "tree": "6fea310f568b198e23cb21f7f9faab34dd09b18a",
+        "raw_api_sha256": "117ef545bf93cb0146afa3ec1c2ade965a6040e987cacdbfbf49a190a9facf21",
+        "changed_paths": [
+          {
+            "path": "_components/DeploySunset.tsx",
+            "status": "modified",
+            "blob": "6ce9438a28e683c9779f548126028d1d2741c041"
+          },
+          {
+            "path": "_components/Footer.tsx",
+            "status": "modified",
+            "blob": "0a60aee8ca81a751b876da51730be3cfc5d655b1"
+          },
+          {
+            "path": "_config.ts",
+            "status": "modified",
+            "blob": "5e2d74b886b996fe737f2f31215177f31c114ba0"
+          },
+          {
+            "path": "deploy/_data.ts",
+            "status": "modified",
+            "blob": "ba4fb0f9b8bd47d3039e5c9429d89630c9c358db"
+          },
+          {
+            "path": "deploy/acceptable_use_policy.md",
+            "status": "modified",
+            "blob": "4fef2779d547204a72722c22b2e5dae2a38f6ddc"
+          },
+          {
+            "path": "deploy/classic/_data.ts",
+            "status": "removed",
+            "blob": "efed658e306e6361228c399c7bd4ad71dcfdd94a"
+          },
+          {
+            "path": "deploy/classic/api/compression.md",
+            "status": "removed",
+            "blob": "fa012214663fa964f797266b224873dcf67b5e8a"
+          },
+          {
+            "path": "deploy/classic/api/dynamic-import.md",
+            "status": "removed",
+            "blob": "20ae637f06b831a224c1a7f3e0b107686ac88dc3"
+          },
+          {
+            "path": "deploy/classic/api/index.md",
+            "status": "removed",
+            "blob": "3fd31a3741a2740c0074afce7025f09e424409c3"
+          },
+          {
+            "path": "deploy/classic/api/runtime-broadcast-channel.md",
+            "status": "removed",
+            "blob": "c6985a2b3589ecba12a30d4068553b43c2e6eada"
+          },
+          {
+            "path": "deploy/classic/api/runtime-fetch.md",
+            "status": "removed",
+            "blob": "d09f8ffa7623a75971bdbdebdbf57cde0b2be837"
+          },
+          {
+            "path": "deploy/classic/api/runtime-fs.md",
+            "status": "removed",
+            "blob": "9af4a5b843581fc644e0f3c702f3a6a8682d36e8"
+          },
+          {
+            "path": "deploy/classic/api/runtime-headers.md",
+            "status": "removed",
+            "blob": "af63b5478b994f2a318a3c9eab58ab9afd8f0026"
+          },
+          {
+            "path": "deploy/classic/api/runtime-node.md",
+            "status": "removed",
+            "blob": "7a156f6e7851ce84b0a122ee09d67922fca65892"
+          },
+          {
+            "path": "deploy/classic/api/runtime-request.md",
+            "status": "removed",
+            "blob": "26ef138e31d66cf2642d2c520f811432feef0ac4"
+          },
+          {
+            "path": "deploy/classic/api/runtime-response.md",
+            "status": "removed",
+            "blob": "9e8a09fb13620f57b1bdfb6431a3b50f1fb687d7"
+          },
+          {
+            "path": "deploy/classic/api/runtime-sockets.md",
+            "status": "removed",
+            "blob": "362a5db655b208a35528531c9053e16c9f837d3f"
+          },
+          {
+            "path": "deploy/classic/ci_github.md",
+            "status": "removed",
+            "blob": "9ef5eb05d3aba01963e185791dfbd33e638824f6"
+          },
+          {
+            "path": "deploy/classic/cron.md",
+            "status": "removed",
+            "blob": "ddb0d4c8ffa9a79e1244d53468c29fde5e7b2fd5"
+          },
+          {
+            "path": "deploy/classic/custom-domains.md",
+            "status": "removed",
+            "blob": "e914b9b55c5029c722f5ec206377f9d8c4656c48"
+          },
+          {
+            "path": "deploy/classic/deployctl.md",
+            "status": "removed",
+            "blob": "b772d5a4e84f72a25f876e22ca7a7a8d0b55ec7a"
+          },
+          {
+            "path": "deploy/classic/deployments.md",
+            "status": "removed",
+            "blob": "33614243819e9ca119133388bb55225eb37a3383"
+          },
+          {
+            "path": "deploy/classic/docs-images/blank_project.png",
+            "status": "removed",
+            "blob": "e296c1b7b99d573c822a67fccd3e5f81f82b933f"
+          },
+          {
+            "path": "deploy/classic/docs-images/discord-slash-command.png",
+            "status": "removed",
+            "blob": "8b6930bce34a6bf8780563bf27ff8eb14fe46c64"
+          },
+          {
+            "path": "deploy/classic/docs-images/fauna1.png",
+            "status": "removed",
+            "blob": "ddc4ebffd92ad980258885d5f93568401ae03f8f"
+          },
+          {
+            "path": "deploy/classic/docs-images/fauna2.png",
+            "status": "removed",
+            "blob": "cac0d72e81dfe85dd3be9d3aa2319e57d95b6182"
+          },
+          {
+            "path": "deploy/classic/docs-images/neon_postgres_env_variable.png",
+            "status": "removed",
+            "blob": "091f7dc7b46453b557c8c567a2aa0d09bac0994a"
+          },
+          {
+            "path": "deploy/classic/docs-images/new_github_repo.png",
+            "status": "removed",
+            "blob": "24ca41bb84e8564a73bcca260997e3c9dc1d56b3"
+          },
+          {
+            "path": "deploy/classic/docs-images/organizations.png",
+            "status": "removed",
+            "blob": "013f0241772cab0cde074ff0083fa2e08cf80024"
+          },
+          {
+            "path": "deploy/classic/docs-images/postgres_env_variable.png",
+            "status": "removed",
+            "blob": "a2dce6e1ada4ed4074593379e5f3e8417ad2c572"
+          },
+          {
+            "path": "deploy/classic/docs-images/preview_deployment.png",
+            "status": "removed",
+            "blob": "e8cc36248f513cf82b7de7ad882b7f2300fd5eca"
+          },
+          {
+            "path": "deploy/classic/docs-images/prisma_postgres_env_variable.png",
+            "status": "removed",
+            "blob": "c3b6fd58bbf69bab99618072a84e41474c958875"
+          },
+          {
+            "path": "deploy/classic/docs-images/project_name.png",
+            "status": "removed",
+            "blob": "f198f4e9be8033448cd0ba9b15daa177efe67e5c"
+          },
+          {
+            "path": "deploy/classic/docs-images/promote_to_production.png",
+            "status": "removed",
+            "blob": "432f470a67dd5d429e220774334adfbac8369618"
+          },
+          {
+            "path": "deploy/classic/docs-images/proxy_to_example.png",
+            "status": "removed",
+            "blob": "ab4d0661a1c0c6083a448dcd6fe4130c002172f9"
+          },
+          {
+            "path": "deploy/classic/docs-images/vite-branch.png",
+            "status": "removed",
+            "blob": "faca8d1130930ee92025b149680621f63fd9b693"
+          },
+          {
+            "path": "deploy/classic/docs-images/vite-deploy-yaml.png",
+            "status": "removed",
+            "blob": "f0a39c585cc5ddd66c003bddbd48573c829f9892"
+          },
+          {
+            "path": "deploy/classic/docs-images/vite-link.png",
+            "status": "removed",
+            "blob": "2e36c72a16c06992253f6e230359c78b03da7cd1"
+          },
+          {
+            "path": "deploy/classic/docs-images/vite-ok.png",
+            "status": "removed",
+            "blob": "7403b13a167aacf6dea6d0410db7cfad79f09791"
+          },
+          {
+            "path": "deploy/classic/docs-images/vite-project.png",
+            "status": "removed",
+            "blob": "2694ce4b3f9c5fffb4b5c24d15e2060df38f66a4"
+          },
+          {
+            "path": "deploy/classic/dynamodb.md",
+            "status": "removed",
+            "blob": "ca6a4d8773a1d091ae12afd1b6f8983e86388fb2"
+          },
+          {
+            "path": "deploy/classic/edge_cache.md",
+            "status": "removed",
+            "blob": "a6215a00b58d1c82691a6f6c208e7f16351dbace"
+          },
+          {
+            "path": "deploy/classic/environment-variables.md",
+            "status": "removed",
+            "blob": "acdfcd7e8f0b5541a1785b38b2350565d6466388"
+          },
+          {
+            "path": "deploy/classic/firebase.md",
+            "status": "removed",
+            "blob": "31dce027321b9ca7bd0db4264a98df122ef5afdf"
+          },
+          {
+            "path": "deploy/classic/how-to-deploy.md",
+            "status": "removed",
+            "blob": "b3e2984d2e1e7eb6e85f0b3bb9a7c84d510d8856"
+          },
+          {
+            "path": "deploy/classic/images/cron-tasks.png",
+            "status": "removed",
+            "blob": "61965f8777486534bd6e484a83646d291bb998fe"
+          },
+          {
+            "path": "deploy/classic/images/deploy_onboarding.png",
+            "status": "removed",
+            "blob": "f5bddd6e6995a334e55b82148fa1e2f13f52a6d8"
+          },
+          {
+            "path": "deploy/classic/images/deployctl-deployments-list.png",
+            "status": "removed",
+            "blob": "614edf2f6bb949622baffd252e0bf2d526d5a825"
+          },
+          {
+            "path": "deploy/classic/images/deployctl-deployments-show.png",
+            "status": "removed",
+            "blob": "06b6f9149d8038db31559ebf412271b3fb17e636"
+          },
+          {
+            "path": "deploy/classic/images/project_deployments.png",
+            "status": "removed",
+            "blob": "129e981ebed07a91934736e80db51f6579566b2a"
+          },
+          {
+            "path": "deploy/classic/index.md",
+            "status": "removed",
+            "blob": "3c68e1e95afb87338a9fdc5dc69d73fd25bbeb4d"
+          },
+          {
+            "path": "deploy/classic/kv_on_deploy.md",
+            "status": "removed",
+            "blob": "3e5867fd66da86d8bddaaa6de171bfbb21ab3cb2"
+          },
+          {
+            "path": "deploy/classic/logs.md",
+            "status": "removed",
+            "blob": "ea3f105e955b4a3738be19812ad2190e4c54aaa8"
+          },
+          {
+            "path": "deploy/classic/middleware.md",
+            "status": "removed",
+            "blob": "82bc923644948c0a6ed5fbbd0c2a41c67f3235de"
+          },
+          {
+            "path": "deploy/classic/neon-postgres.md",
+            "status": "removed",
+            "blob": "073b0ea434de10a0bac51b63fac8512fa274cb7a"
+          },
+          {
+            "path": "deploy/classic/organizations.md",
+            "status": "removed",
+            "blob": "0b1605954ad2bc93dc6502196c634499f2c4256f"
+          },
+          {
+            "path": "deploy/classic/playgrounds.md",
+            "status": "removed",
+            "blob": "c39c59c67f451b75d4356c8739a7cd92cc6e3c46"
+          },
+          {
+            "path": "deploy/classic/postgres.md",
+            "status": "removed",
+            "blob": "4b62f735f0df1cf873d337b5a20de85b48d8220d"
+          },
+          {
+            "path": "deploy/classic/prisma-postgres.md",
+            "status": "removed",
+            "blob": "9e1ef81dd812a751de35f7fee2ef76fef0738738"
+          },
+          {
+            "path": "deploy/classic/queues.md",
+            "status": "removed",
+            "blob": "1bb4c0a371eba23af464c38d4d5cf4dd8cfe9b61"
+          },
+          {
+            "path": "deploy/classic/regions.md",
+            "status": "removed",
+            "blob": "95723c7312f9afa668cdc845e9bf327f7ef4e0ba"
+          },
+          {
+            "path": "deploy/classic/running-scripts-locally.md",
+            "status": "removed",
+            "blob": "9bb9d894d435b30a37c1259e2bc66b4e54981029"
+          },
+          {
+            "path": "deploy/fulfillment_policy.md",
+            "status": "modified",
+            "blob": "34f8c26d103415b4a5a03ef7863c1c796ee55eaf"
+          },
+          {
+            "path": "deploy/getting_started.md",
+            "status": "modified",
+            "blob": "cc95a73e630b18b5de7d81e632acb3e71ac67a62"
+          },
+          {
+            "path": "deploy/index.md",
+            "status": "modified",
+            "blob": "b7ce248a11ba51739087b54dc07caa159988029c"
+          },
+          {
+            "path": "deploy/kv/node.md",
+            "status": "removed",
+            "blob": "1c854f28c85eff9e979ff7143b5768e83b659884"
+          },
+          {
+            "path": "deploy/pricing_and_limits.md",
+            "status": "modified",
+            "blob": "bda138da134644922a6a297a8a339990a0b4b51a"
+          },
+          {
+            "path": "deploy/privacy_policy.md",
+            "status": "modified",
+            "blob": "7ac85bf1037d423693ccbd573c18b264289bd7d2"
+          },
+          {
+            "path": "deploy/reference/domains.md",
+            "status": "modified",
+            "blob": "b451cb7bf5e636fc969c67f4fcde98cd21f69321"
+          },
+          {
+            "path": "deploy/reference/organizations.md",
+            "status": "modified",
+            "blob": "6826fd9e0bf08f4766615678d952f525e55618e3"
+          },
+          {
+            "path": "deploy/terms_and_conditions.md",
+            "status": "modified",
+            "blob": "e362d0da249d5a8d1d181b3da3d4ad1a82d15f8c"
+          },
+          {
+            "path": "deploy_sunset_test.ts",
+            "status": "modified",
+            "blob": "fca562a88898dfe0496adb4266a6735069140f1b"
+          },
+          {
+            "path": "examples/scripts/broadcast_channel.ts",
+            "status": "modified",
+            "blob": "bc841ef33128cd71d3588e838e540c2b31bd71a9"
+          },
+          {
+            "path": "examples/scripts/environment_variables.ts",
+            "status": "modified",
+            "blob": "005212d837b1079b72e17c2c41ec421c96451021"
+          },
+          {
+            "path": "examples/scripts/http_server.ts",
+            "status": "modified",
+            "blob": "89fc454a4060892b15d27ff222e36c5b0bc10ea0"
+          },
+          {
+            "path": "examples/scripts/http_server_routing.ts",
+            "status": "modified",
+            "blob": "5f4a3c97ae5ece016f7858b899392be7f04de7cd"
+          },
+          {
+            "path": "examples/scripts/http_server_streaming.ts",
+            "status": "modified",
+            "blob": "ce8bb92076915118f6260a8e18a9ab8b7ac4b369"
+          },
+          {
+            "path": "examples/scripts/queues.ts",
+            "status": "modified",
+            "blob": "3077186195ba23185549261e8101a259e6784f0a"
+          },
+          {
+            "path": "examples/tutorials/deploy_command.md",
+            "status": "modified",
+            "blob": "9f45c56c13cdf427131a146723cce861081158e8"
+          },
+          {
+            "path": "middleware/redirects.ts",
+            "status": "modified",
+            "blob": "db06a1f0bb6b5c27b8f78cb73300dbd5818bc37a"
+          },
+          {
+            "path": "oldurls.json",
+            "status": "modified",
+            "blob": "f79575ad14d30e3866a20182b8393ceea7c32509"
+          },
+          {
+            "path": "sandbox/_data.ts",
+            "status": "modified",
+            "blob": "39d3f5a3979abc7d8530cd3f374dbb3927a963a9"
+          },
+          {
+            "path": "sidebar_test.ts",
+            "status": "modified",
+            "blob": "6aead73dadc502ba5f650d10fac951e62af0be77"
+          },
+          {
+            "path": "subhosting/_data.ts",
+            "status": "modified",
+            "blob": "4b07ed67661f8c2e1c66f7a9eddcb5281b5836ac"
+          },
+          {
+            "path": "subhosting/api/authentication.md",
+            "status": "removed",
+            "blob": "7f83632cea2d1ed0b238e79741564f74a421e251"
+          },
+          {
+            "path": "subhosting/api/images/org-id.png",
+            "status": "removed",
+            "blob": "70bc80aebe42547e459b63ff3590856f93de2280"
+          },
+          {
+            "path": "subhosting/api/images/subhosting-org-structure.svg",
+            "status": "removed",
+            "blob": "da8229c224bcdfd136e2c00d1fbd7dd60829c8dd"
+          },
+          {
+            "path": "subhosting/api/index.md",
+            "status": "removed",
+            "blob": "df697296ce840c1895a52c08c3f84ce9eac9f759"
+          },
+          {
+            "path": "subhosting/index.md",
+            "status": "modified",
+            "blob": "661c231b1b9f8b706589b43e3a736e3533c3068a"
+          },
+          {
+            "path": "subhosting/manual/acceptable_use_policy.md",
+            "status": "removed",
+            "blob": "c6450d5086a573d088d0634d0e9e7d13c5e0fb51"
+          },
+          {
+            "path": "subhosting/manual/events.md",
+            "status": "removed",
+            "blob": "bd384560023df44438da1c5d89228b712c097ffd"
+          },
+          {
+            "path": "subhosting/manual/index.md",
+            "status": "removed",
+            "blob": "8c22d7ed93ab65e7f1c4df620bfceb100ac992bf"
+          },
+          {
+            "path": "subhosting/manual/planning_your_implementation.md",
+            "status": "removed",
+            "blob": "fb13a321a4243766a7a3734e1adc82b4e3e5ae73"
+          },
+          {
+            "path": "subhosting/manual/pricing_and_limits.md",
+            "status": "removed",
+            "blob": "9fcb08c09e32ded0c76e893c79ca8cc77aa112b2"
+          },
+          {
+            "path": "subhosting/manual/quick_start.md",
+            "status": "removed",
+            "blob": "e59e26789a7d73be13459c12e04899e2a76cc6d8"
+          }
+        ]
+      }
+    ],
+    "trees": {
+      "74beb7585f7e798fe0bc8d867295bff23fc2e38e": {
+        "raw_api_sha256": "b6cc917e9e2727eb9a6662ecfbbf190e8c2d36b32b4506120c16713c6cc7cfbc",
+        "paths": {
+          "_components/DeploySunset.tsx": null,
+          "_includes/doc.tsx": "d13a31217ec981e90c47e5166c5cf34f513457e1",
+          "_includes/layout.tsx": "899376115c8df36a4473780b9dbf4b8b75b80eb7",
+          "middleware/markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+          "deploy/reference/frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+          "deploy/kv/backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+          "subhosting/index.md": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "_config.ts": "78b4efecea5b05f1a7acc247e2c0171932ce1411"
+        },
+        "complete": true
+      },
+      "40a32fab0c1b01e931b272088a8136c461bf0f81": {
+        "raw_api_sha256": "bc6268517193de39bd6345c74c1dc8c85a4e1bc5d9392f7e9a6eefc6999d3478",
+        "paths": {
+          "_components/DeploySunset.tsx": "7b035aa6dec38d2c77295326fd33f7d13f7887d0",
+          "_includes/doc.tsx": "c9c2af8030ebbabcc00bc7e66840d36ea572fe71",
+          "_includes/layout.tsx": "899376115c8df36a4473780b9dbf4b8b75b80eb7",
+          "middleware/markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+          "deploy/reference/frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+          "deploy/kv/backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+          "subhosting/index.md": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "_config.ts": "78b4efecea5b05f1a7acc247e2c0171932ce1411"
+        },
+        "complete": true
+      },
+      "d80c71ec75a60ca180fc68c06b266274c4680d08": {
+        "raw_api_sha256": "70d0e02e46ecfdb5fbedcd9b74e941410df699201972a60ee6d91675821bca23",
+        "paths": {
+          "_components/DeploySunset.tsx": "6ce9438a28e683c9779f548126028d1d2741c041",
+          "_includes/doc.tsx": "c60ab4bb4ed233f644f32701edaeb2bf416e7552",
+          "_includes/layout.tsx": "9cf822a20043fa581db18de0b9e7f195cb43fe47",
+          "middleware/markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+          "deploy/reference/frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+          "deploy/kv/backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+          "subhosting/index.md": "661c231b1b9f8b706589b43e3a736e3533c3068a",
+          "_config.ts": "5e2d74b886b996fe737f2f31215177f31c114ba0"
+        },
+        "complete": true
+      }
+    },
+    "announcement": {
+      "url": "https://deno.com/blog/cloudflare",
+      "read_method": "ordinary public web reader, not raw capture",
+      "publication_date": "2026-10-09",
+      "paraphrase": "The publisher states Deno Deploy will operate for six months and then shut down; migration support offered for paying customers.",
+      "locator": "announcement, product bullet 2; no personal contact data retained."
+    }
+  },
+  "owner_evidence": {
+    "name": "NGBSE-AI-integrity-run19-deno-scope.zip",
+    "sha256": "c454ba391ae2cbd1614ad6d18300356322dadeab0492c407a6b4cd54b0483278",
+    "bytes": 91388,
+    "verified_members": 34,
+    "readback_exact": true
+  },
+  "validation": "479 executed: 473 passed, 6 skipped (96.439 s); 34 exact owner-readback members; 12 pinned Git blobs; 2 current HTTP receipts; 1 native journal with 2 source observations; independent HTML parser comparison and tamper rejection",
+  "limitations": [
+    "No request to resolved out-of-scope authority or planned same-origin Markdown after alternate mismatch.",
+    "No historical live HTML, deployment identity/date, agent retrieval, or consequences established.",
+    "Source-history API metadata projected only; original source bytes verified against Git blob identities; no broad inference.",
+    "Independent deterministic replay is not independent human review."
+  ]
+}

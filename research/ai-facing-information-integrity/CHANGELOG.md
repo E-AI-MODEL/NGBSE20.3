@@ -42,3 +42,6 @@ Run 16: added replayable exact archive inquiry, actual capture lexical retrieval
 Run 17: bounded Vite current source inquiry, separately preregistered relative-link correction and three local fixed retrieval arms, owner readback and citation check. No new admitted domain or representation.
 
 Run 18: actual targeted Deno current layout-level warning omission, same-URL negotiation, negative control, two local model traces, third prospective repeat panel. Add exactly one targeted domain and two unique scoped representations.
+
+
+Run 19: trace publisher announcement to pinned historical layout introduction and unchanged document blobs; actual Subhosting alternate resolves to different host; stop before destination. Two additional observations and candidates, no new sample counts.

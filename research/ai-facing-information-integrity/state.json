@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 18,
-  "active_run": {
-    "lease_id": "dot-run19-20261225T0500Z",
-    "parent_commit": "76bea6e4aacb60c687182029df28e8531aafbd5a",
-    "started_at": "2026-12-25T05:00:59.573007+00:00",
-    "number": 19
-  },
+  "run_number": 19,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 7
   },
   "confirmed_findings": 0,
-  "research_candidates": 28,
+  "research_candidates": 30,
   "controlled_model_runs": 75,
   "trace_experiments": 75,
   "longitudinal": {
@@ -163,15 +158,18 @@
     "actual_layout_warning_vs_advertised_markdown",
     "current_same_url_content_negotiation_observation",
     "restricted_deno_readback",
-    "deno_scoped_targeted_admission"
+    "deno_scoped_targeted_admission",
+    "deno_pinned_history_reconstruction",
+    "current_subhosting_alternate_authority_observation",
+    "run19_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T06:00:00+01:00",
+    "next_local": "2026-12-25T07:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T04:02:05.560315+00:00",
+  "last_updated_at": "2026-12-25T05:05:37.437759+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -298,7 +296,12 @@
     "run18_trace_events": 12,
     "run18_tamper_controls_passed": 1,
     "run18_exact_http_receipts": 8,
-    "run18_pinned_source_blobs": 10
+    "run18_pinned_source_blobs": 10,
+    "run19_bundle_members_verified": 34,
+    "run19_native_journals": 1,
+    "run19_exact_http_receipts": 2,
+    "run19_pinned_source_blobs": 12,
+    "run19_tamper_controls_passed": 1
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -460,7 +463,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 24,
+    "total": 26,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -473,7 +476,8 @@
     "new_run15": 2,
     "new_run16": 3,
     "new_run17": 2,
-    "new_run18": 3
+    "new_run18": 3,
+    "new_run19": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -574,6 +578,16 @@
     "notice_absent_from_deploy_markdown_pairs": 2,
     "same_url_negotiated_html": true,
     "unsupported_local_date_from_markdown": true,
+    "formal_finding_confirmed": false
+  },
+  "publisher_deno_scope_inquiry": {
+    "proof_ref": "fixtures/publisher-deno-scope-run19.json",
+    "actual_origin_http_requests": 2,
+    "new_scope_observations": 2,
+    "new_candidates": 2,
+    "alternate_same_origin": false,
+    "alternate_attempted": false,
+    "historical_live_delivery_observed": false,
     "formal_finding_confirmed": false
   }
 }
