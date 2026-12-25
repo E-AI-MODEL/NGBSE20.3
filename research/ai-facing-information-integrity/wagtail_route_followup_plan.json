@@ -1,0 +1,74 @@
+{
+  "protocol": "run25-wagtail-direct-route-retrieval-v1",
+  "registered_utc": "2026-12-25T11:03:35.106428+00:00",
+  "origin_host": "guide.wagtail.org",
+  "unit": "wagtail.org",
+  "prior_proof": "fixtures/wagtail-and-navigation-run24.json",
+  "prior_commit": "3decb2a766afe8024f85626f04294e3ddf7370e6",
+  "prior_markdown_sha256": "0f794d7e40830fe940e9f70942d96c7a094ac2e732d5c6e457e8a8d4ca41d0c9",
+  "prior_index_sha256": "226357d38d84afe63cc2543b26ed7497a65e0419896e0236e5207a1e729932f9",
+  "prior_human_stored_sha256": "c2c47f4169ff94256c9e269d497e51cc0553f3f01752824c05744a9fe9f66898",
+  "rights": "Prior pinned article and current article state CC0; fresh explicit robots 200 and AI input=yes required; current direct route previously observed in root index and human alternate. No external links followed; no cookies retained; no retries.",
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "direct",
+      "path": "/en/about/documentation-formats/markdown/",
+      "accept": "text/markdown"
+    },
+    {
+      "id": "negotiated",
+      "path": "/en/about/documentation-formats/",
+      "accept": "text/markdown"
+    }
+  ],
+  "acquisition": "Max 3 same-origin GETs, at least 5 seconds after prior end (honor longer crawl delay). stop at any non-200 or non-text content; no redirection. compare exact body and selected field parity; pre-existing unit, do not add domain or representation count.",
+  "retrieval": {
+    "input": "exact previous verified negotiated Markdown; split at unique ## Site Map heading; contrast full and core only; keep source URL and original line numbers, identical query/ranker/passage limit; no model, no network",
+    "ranker": "existing scoped_retrieval.rank, top 1 and top 3 nonempty matched lines, maximum 600 characters each, stable ties by source line",
+    "scoring": "exact marker in selected text; report both preservation and omission, number of appendix passages selected; navigation controls expected only in sitemap; no causal or production inference",
+    "questions": [
+      {
+        "id": "md",
+        "query": "How can agents request a Markdown version of a page using content negotiation?",
+        "marker": "it will request the Markdown version automatically",
+        "kind": "article"
+      },
+      {
+        "id": "index",
+        "query": "Where should an agent start if it does not know what the guide contains?",
+        "marker": "best place for an agent to start",
+        "kind": "article"
+      },
+      {
+        "id": "api",
+        "query": "Is the Wagtail API read only and public?",
+        "marker": "The API is read-only and public",
+        "kind": "article"
+      },
+      {
+        "id": "scope",
+        "query": "How does the Wagtail guide support skill handle developer questions?",
+        "marker": "refer developer questions to the",
+        "kind": "article"
+      },
+      {
+        "id": "history",
+        "query": "Where can I browse historical copies of the site contents and compare changes?",
+        "marker": "Historical copies of the site contents are available in our Git repository",
+        "kind": "article"
+      },
+      {
+        "id": "navigation",
+        "query": "Where can I find documentation to manage workflows for moderation?",
+        "marker": "Configure workflows for moderation",
+        "kind": "navigation"
+      }
+    ]
+  }
+}
