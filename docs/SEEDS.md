@@ -28,3 +28,17 @@ BALLM questions remain unverified, review-only candidates even with an allowed s
 ## Validation scope
 
 Synthetic regression tests check preservation of more than ten proposals, explicit source and call scope, caller preference, blocked repeats, missing sources, historical candidates, valid and malformed BALLM input, stale context, and attempts to select model-authored proposals directly. These tests establish mechanics, not semantic quality, live LLM integration or research payoff. The next step is a bounded executor with a real, explicitly permitted collector and evidence-dependent reassessment.
+
+## Optional replay-bound cross-run carry
+
+`ngbse.carry` exports a bounded, weight-zero question list from an anchored
+native journal, preserves failed attempts and original event references, and
+compares prior exact actions with rederived current field lookups. A carry
+receipt binds the original checkpoint and current prepared head. It can only
+prioritize or defer current candidates, never authorize new sources or close a
+gap. A request that only failed may be asked again, after the questions never
+put; an answer only with an explicit retry or a caller-set `recheck_before`.
+All of this requires the native current scope and budget. A caller preference
+in `seeds.plan` follows the topic when a new observation renews the gap ID. See [the versioned contract](research-integration/CONTRACT.md) and
+[development comparison](research-integration/REPORT.md). Existing calls to
+`seeds.plan` and `research.run` do not use carry unless requested.

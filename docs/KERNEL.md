@@ -35,3 +35,11 @@ reviewed decision after the experiment.
 1. State which canon invariant it serves (`docs/CANON.md`).
 2. State which countable event it changes.
 3. If it adds surface without changing a countable event, it waits.
+
+Optional trace projection and carry support (`ngbse/trace.py`, `ngbse/carry.py`)
+serves the kernel by recording scoped comparisons and transferring only
+replay-bound questions at weight zero. These paths reuse ledger/gaps/seeds;
+see [the experimental research contract](research-integration/CONTRACT.md).
+They do not grant external execution, generate new evidence or establish the
+longitudinal effect. Maintain only while the measured research question
+warrants it.

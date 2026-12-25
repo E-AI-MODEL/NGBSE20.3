@@ -1,0 +1,18 @@
+{
+  "version": "consolidation-development-v1",
+  "status": "frozen developmental regression; known synthetic cases, not held-out or prospective field evidence",
+  "base_revision": "bfc7a2e143d97da1e0447cfd7c7be091e4584be5",
+  "arms": ["ordinary notes with exact previously attempted action deferred unless explicitly authorized", "existing native NGBSE research.run without cross-run carry", "native NGBSE research.run_with_carry with replay-verified question memory"],
+  "case_order": ["refused", "completed_no_result", "newly_available_counterexample", "explicit_reopen"],
+  "cases": [
+    {"id":"refused","prior_status":"blocked","second_pass":{"a":"blocked","b":"observed","c":"observed"},"explicit_retry":false},
+    {"id":"completed_no_result","prior_status":"no_result","second_pass":{"a":"no_result","b":"observed","c":"observed"},"explicit_retry":false},
+    {"id":"newly_available_counterexample","prior_status":"unreachable","second_pass":{"a":"observed","b":"observed","c":"no_result"},"explicit_retry":false},
+    {"id":"explicit_reopen","prior_status":"blocked","second_pass":{"a":"observed","b":"observed","c":"no_result"},"explicit_retry":true}
+  ],
+  "inputs": "same three explicit field expectations a,b,c for one fictional source; initial one attempted a; exact same second-pass collector and frozen source outcomes for all arms; ordinary notes retain exact action and status. Reopen applies to a in ordinary and carry; baseline gets the same explicit current preference a. No oracle in the selection function.",
+  "budget": {"prior_attempts":1,"second_pass_max_attempts":2,"tokens":0,"external_requests":0,"paid_cost_eur":0},
+  "metrics": ["actual second-pass calls", "repeat prior action", "distinct requested fields observed", "unresolved fields", "access failures", "no_result", "journal replay", "false promoted information-loss claims"],
+  "interpretation": "A completed query without a result is not proof of absence. An observed required field does not prove source truth. Ordinary notes may tie. A changed source can make deferral harmful until new evidence or explicit reopen; report all cases. For attribution compare exact native baseline planner and improved planner; not a statistical or earlier-detection claim.",
+  "prospective_separate": "Independent preregistration, future source snapshots, time to first evidence, 30 days or event window, equal retrieval and notes budgets, no future labels. Not executed by this developmental protocol."
+}

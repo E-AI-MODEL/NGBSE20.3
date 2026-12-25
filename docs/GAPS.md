@@ -38,3 +38,11 @@ An explicit expectation can be registered before collecting:
 The source IDs must already exist. For multiple required versions, sources must share one declared origin. Field/record matching is exact; comparable semantics, actual source identity and data authenticity are not validated by these rules. Timestamp aliases are normalized to UTC. The existing journal format remains readable; new event types require the new reader.
 
 The detector never resolves a gap by itself and never starts a collector. The legacy resolved_for_observed_versions assessment is blocked for detected gaps; a future rule-specific resolver must establish the correct evidence conditions. A user or model may still record an assessment with its reason; this is not an authoritative proof mechanism. Model-based semantic gap discovery, selection and authorized execution are separate subsequent work. Test coverage is deterministic and synthetic; no measured superiority over ordinary research is claimed.
+
+## Trace projections (opt-in contract v2)
+
+A native run explicitly using `ngbse-trace/v2` scope can derive review-only
+trace coverage, alignment and difference candidates from exact recorded
+projection hashes and declared connections. These are not evidence of relevant
+information loss or of a missing hidden event. Older trace journals are not
+reclassified. See [the research contract](research-integration/CONTRACT.md).

@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime, timezone
@@ -561,7 +562,11 @@ def apply(state, eid, kind, p):
             raise ValueError("Every intake item must be accounted for")
         state["ballm_intakes"][eid] = dict(p)
     elif kind == "seed_plan_recorded":
-        fields(p, "allowed_sources preferred_gaps call_limit decisions")
+        fields(p, "allowed_sources preferred_gaps call_limit decisions" + (" deferred_candidates" if "deferred_candidates" in p else ""))
+        deferred = p.get("deferred_candidates", [])
+        refs(deferred, state["seed_candidates"])
+        if any(state["seed_candidates"][cid]["origin"] != "rule" or state["seed_candidates"][cid]["task"] != "field_lookup" for cid in deferred):
+            raise ValueError("Invalid advisory carry deferral")
         refs(p["allowed_sources"], state["sources"])
         refs(p["preferred_gaps"], state["gaps"])
         if type(p["call_limit"]) is not int or not 0 <= p["call_limit"] <= state["run"]["max_calls"] - len(state["attempts"]):
@@ -581,8 +586,10 @@ def apply(state, eid, kind, p):
             if status not in {"selected", "budget_deferred", "same_topic_deferred",
                               "source_not_allowed", "needs_review", "no_source",
                               "already_attempted", "historical", "gap_inactive", "source_kind_ineligible",
-                              "pending_source"}:
+                              "pending_source", "carry_review_deferred"}:
                 raise ValueError("Invalid decision status")
+            if (sid in deferred) != (status == "carry_review_deferred"):
+                raise ValueError("Carry deferral and candidate decision disagree")
             if status == "selected":
                 gap = state["gaps"].get(seed["gap_id"], {})
                 topic = gap.get("topic_key")
@@ -603,8 +610,24 @@ def apply(state, eid, kind, p):
             raise ValueError("Incomplete plan or exceeded budget")
         state["seed_plans"][eid] = dict(p)
     elif kind == "research_loop_started":
-        fields(p, "allowed_sources call_limit")
+        fields(p, "allowed_sources call_limit" + (" carry_receipt" if "carry_receipt" in p else ""))
         refs(p["allowed_sources"], state["sources"])
+        if "carry_receipt" in p:
+            cr = p["carry_receipt"]
+            fields(cr, "schema origin_head envelope_sha256 engine_revision_asserted retry_question_ids current_head deferred_candidates preferred_gaps" + (" recheck_before" if "recheck_before" in cr else ""))
+            if "recheck_before" in cr and utc_time(cr["recheck_before"]) != cr["recheck_before"]:
+                raise ValueError("Invalid carry recheck time")
+            if cr["schema"] != "ngbse-weightless-carry/v1" or not valid_digest(cr["envelope_sha256"]) or not isinstance(cr["engine_revision_asserted"], str) or not re.fullmatch(r"[0-9a-f]{40}", cr["engine_revision_asserted"]):
+                raise ValueError("Invalid carry receipt")
+            for head in (cr["origin_head"], cr["current_head"]):
+                fields(head, "count digest")
+                if type(head["count"]) is not int or head["count"] < 0 or not valid_digest(head["digest"]):
+                    raise ValueError("Invalid carry checkpoint")
+            retry = cr["retry_question_ids"]
+            if not isinstance(retry, list) or any(not valid_digest(q) for q in retry) or len(set(retry)) != len(retry):
+                raise ValueError("Invalid carry retry IDs")
+            refs(cr["deferred_candidates"], state["seed_candidates"])
+            refs(cr["preferred_gaps"], state["gaps"])
         if (type(p["call_limit"]) is not int
                 or not 0 <= p["call_limit"] <= state["run"]["max_calls"] - len(state["attempts"])
                 or any(loop["status"] == "running" for loop in state["research_loops"].values())
@@ -638,6 +661,11 @@ def apply(state, eid, kind, p):
                        (a["source_id"] == sid and a["query"] == seed["query"])
                        for a in state["attempts"].values())):
             raise ValueError("Candidate is not currently eligible")
+        if "carry_receipt" in loop and any(
+                state["seed_candidates"][cid]["source_id"] == sid
+                and state["seed_candidates"][cid]["query"] == seed["query"]
+                for cid in loop["carry_receipt"]["deferred_candidates"]):
+            raise ValueError("Candidate repeats a carry-deferred action in this loop")
         exp_id = seed_expectation(state, seed)
         _, versions = expectation_records(state, state["expectations"][exp_id])
         if len(versions) >= state["expectations"][exp_id]["min_versions"]:
@@ -964,6 +992,8 @@ class Ledger:
                         or canonical(payload) != raw or utc_time(at) != at
                         or hash_event(event) != digest):
                     raise IntegrityError("Journal chain mismatch")
+                if kind == "research_loop_started" and "carry_receipt" in payload and payload["carry_receipt"]["current_head"] != {"count": seq - 1, "digest": prev}:
+                    raise IntegrityError("Carry receipt does not bind to preceding journal head")
                 apply(state, eid, kind, payload)
                 events.append({**event, "digest": digest})
                 seen.add(eid)
@@ -1020,6 +1050,8 @@ class Ledger:
                     raise ConflictError("Journal head changed")
                 # Copy the caller's payload before replay, never mutate input.
                 data = json.loads(raw)
+                if kind == "research_loop_started" and "carry_receipt" in data and data["carry_receipt"].get("current_head") != {"count": count, "digest": previous}:
+                    raise ConflictError("Carry receipt does not bind to preceding journal head")
                 apply(state, eid, kind, data)
                 count += 1
                 at = datetime.now(timezone.utc).isoformat()
