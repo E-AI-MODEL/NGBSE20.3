@@ -1,0 +1,16 @@
+{
+  "protocol": "run23-historical-license-qualification-v1",
+  "registered_utc": "2026-12-25T09:03:48.887885+00:00",
+  "source": "r-three/common-pile",
+  "revision": "9457f04a14cb2355ab00023420369d46ffd4a395",
+  "files": {
+    "LICENSE": "ed61d962f7e4346b0da1e1981a457ce8229ecbc2",
+    "sources/cccc/README.md": "cfca0e2eab2d76a68872eb77989f46cad0952835",
+    "sources/cccc/scripts/urls_to_keep.txt": "781acb934e89a2093504995a1c1a4f7a8587c5b5"
+  },
+  "scope": "Read exact pinned metadata and compare exact normalized host names only to prior frozen run21 panel projection, no newly selected units, no origin queries, no bodies. Exclude path/wildcard entries unless exact host-only. Report aggregate overlap and unknowns, no domain lists, no automatic license transfer to 2026 capture. Do not equate reported license acceptance with current rights. No target ranking. License file scope is software; provenance metadata is a lead only.",
+  "prior_selection": "run21 owner-readback projection frozen 500 ranks / 498 distinct units; exact prior bundle evidence digest stored in DATA_MANIFEST.",
+  "max_requests": 3,
+  "max_bytes_each": 30000,
+  "cost_eur": 0
+}
