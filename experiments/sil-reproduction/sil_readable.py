@@ -499,7 +499,9 @@ def render(r, run_dir=None):
         lines.append("")
     if p := r.get("publications"):
         lines += ["## Published in the CVE list during the window", "",
-                  f"{p['listed_records']} new record(s) in {p['listed_commits']} commit(s){', or more' if p['list_cut_off'] else ''}. Read: {p['read_records']} record(s) from {p['read_commits']} commit(s), "
+                  (f"The list of new records could not be read in full ({p['list_problem'].replace('_', ' ')}). The counts below are not an absence. " if p.get("list_problem") else "")
+                  + (f"{p['refused_commits']} commit(s) were asked for and did not answer. " if p.get("refused_commits") else "")
+                  + f"{p['listed_records']} new record(s) in {p['listed_commits']} commit(s){', or more' if p['list_cut_off'] else ''}. Read: {p['read_records']} record(s) from {p['read_commits']} commit(s), "
                   f"in {len(p['publications'])} publication(s). What was not read is not judged.", "",
                   "Looked at further, by facts that the author states: its own product, critical over the network without a login, number of records, date. That is an order, not a claim about urgency.", "",
                   "| Author | Publication | Records | Highest score given | First commit |", "|---|---|---|---|---|"]

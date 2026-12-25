@@ -1402,7 +1402,7 @@ class Pipeline:
         except (ValueError, KeyError, TypeError, AttributeError):
             caps, commits = [], []
         failed = next((c.status for c in caps if c.status != "observed"), None if caps else "error")
-        rows, unread, missed, reads = [], [], [], B.order_of_reading(commits, b.get("publication_reads", 0))
+        rows, unread, missed, refused, reads = [], [], [], [], B.order_of_reading(commits, b.get("publication_reads", 0))
         for n, commit in enumerate(reads):
             if not self.can_act():
                 unread = reads[n:]
@@ -1420,6 +1420,8 @@ class Pipeline:
                 found, extra = [], []
             self.finish(aid, ("no_result" if cap.status == "observed" else cap.status) if cap else "error", [], extra)
             rows += [{**r, "capture": cap.sha256} for r in found]
+            if cap is None or cap.status != "observed":
+                refused.append(commit["sha"])
         everything = B.publications(rows)
         chosen = B.order_to_follow(everything)[:b.get("publication_followups", 2)]
         listed = sum(len(c["new"]) for c in commits)
@@ -1429,7 +1431,7 @@ class Pipeline:
         self.trace.append({"round": self.round, "task": "publications", "route": "cve-publications", "target": "new in the CVE list", "attempt": aid,
                            "status": failed or ("observed" if rows else "no_result"), "observations": len(rows), "reason": "What was new in the CVE list during the window"})
         self.publications = {"window": [self.window.start.isoformat(), self.window.reference.isoformat()], "listed_commits": len(commits), "listed_records": listed, "list_cut_off": cut,
-                             "read_commits": len(reads) - len(unread), "read_records": len(rows), "unreadable_records": len(missed), "captures": sorted({r["capture"] for r in rows}),
+                             "list_problem": failed, "read_commits": len(reads) - len(unread) - len(refused), "refused_commits": len(refused), "read_records": len(rows), "unreadable_records": len(missed), "captures": sorted({r["capture"] for r in rows}),
                              "followed": [p["id"] for p in chosen], "publications": sorted(everything, key=lambda p: p["id"])}
         if listed > len(rows):
             self.negatives.append({"kind": "discovery_sample_limit", "identifier": "New records in the CVE list",

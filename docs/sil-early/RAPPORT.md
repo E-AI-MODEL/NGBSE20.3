@@ -66,6 +66,8 @@ later. Het bulletin van IBM draagt de datum 21 december. Of de inhoud er die dag
 Run 51789872116, commit `f162e34`: 570 nieuwe records in 200 commits, daarvan 268 gelezen uit 246 publicaties; bewijs nagerekend met
 `fetch_ci_pilot.py`. De lijst stopt bij 200 commits. Bij een venster van 30 dagen ziet een run dus alleen het nieuwste deel, en dat staat in het rapport.
 Run 51791083789, commit `3c039ac`, **mislukte** door de fout onder punt 6.
+Run 51793859764, commit `7b17a06`, slaagde technisch, maar GitHub weigerde 37 verzoeken en er is niets uit de CVE-lijst gelezen. Het rapport noemde dat
+"0 new records". Dat is hersteld: een weigering staat er nu als weigering. In CI is GitHub zonder sleutel dus niet altijd bereikbaar.
 
 ## Afwijkingen van het protocol
 

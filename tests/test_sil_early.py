@@ -138,6 +138,8 @@ class InARun(unittest.TestCase):
                 self.assertEqual(result["publications"]["read_records"], 0)
                 self.assertIn("rate_limited", {a["status"] for a in pipe.ledger.read()["state"]["attempts"].values()})
                 self.assertTrue(V.verify_run(pipe.dir)["ok"])
+                self.assertIn("could not be read in full (rate limited)" if refuse == "all" else "1 commit(s) were asked for and did not answer", (pipe.dir / "report.md").read_text())
+                self.assertEqual(result["publications"]["read_commits"], 0)
 
     def test_without_the_step_nothing_is_added(self):
         with tempfile.TemporaryDirectory() as tmp:
