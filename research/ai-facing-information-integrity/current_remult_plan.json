@@ -1,0 +1,14 @@
+{
+  "protocol": "run27-current-remult-publisher-pilot-amendment-v1",
+  "registered_utc": "2026-12-25T13:04:55.855431+00:00",
+  "question": "Does an explicitly AI-oriented current docs publisher provide differently scoped index/small/full files, and do neutral markers differ?",
+  "publisher": "Remult",
+  "publisher_repo": "remult/remult",
+  "pinned_revision": "36f9806883699a4eaf3290240f72224b0f0afa27",
+  "license_blob": "d042eddb4afd693b0af50b1169edfb88d15294a0",
+  "license_scope": "Publisher documentation page displays MIT Licensed, exact publisher repository MIT LICENSE verified; no other sites or user data.",
+  "source_document": "https://remult.github.io/docs/llms",
+  "robots_first": "https://remult.github.io/robots.txt",
+  "requests": "One ordinary GET robots, must return explicit permissive policy; no fallback or retry on denial/unreachable/redirect; then exact source documentation page, parse three advertised same-origin AI links; do not guess paths or follow outside authority. Up to five bounded GETs, 1 MiB per body; preserve exact bytes and SHA immediately, no cookies/header secrets, no query or third-party requests. User-agent NGBSE research; 5 second connect, 15 second total timeout.",
+  "analysis": "Reuse run26 lexical definitions, compare designated short, small/full distinct byte hashes and counts; do not use appearance of markers to label intent or impact. Source role and current reachability independent from broad statistical admission. If tests/rights/transport fail, status separately and no admission. The intermediary lane remains separate; no counter inflation."
+}
