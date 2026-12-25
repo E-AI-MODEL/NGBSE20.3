@@ -1,0 +1,32 @@
+{
+  "protocol": "publisher-content-pilot-v5-vite",
+  "registered_utc": "2026-12-25T03:01:45.886894+00:00",
+  "unit": "vite.dev",
+  "source_repo": "https://github.com/vitejs/vite",
+  "publisher_revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+  "source_blobs": {
+    "LICENSE": "b7e97ecb6aa4dd70b3e3a637afa2ae16feb7cd12",
+    "config.ts": "804d2284700c5bfcd9df17b3a25f56106b59c12a",
+    "index.md": "96b4d5594b7b9f5024c2c7a0422e61cbafc7c6ac"
+  },
+  "license": "MIT includes associated documentation, retain scope-limited evidence privately, no external scripts or audio fetched",
+  "paths": [
+    "/robots.txt",
+    "/guide/",
+    "/llms.txt",
+    "/guide/index.md"
+  ],
+  "last_path_condition": "publisher index contains exact matching guide/index.md route; otherwise stop with no extra access",
+  "max_requests": 4,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "fields": {
+    "node_version_1": "20.19+",
+    "node_version_2": "22.12+",
+    "qualifier": "some templates require a higher Node.js version"
+  },
+  "question": "Can a template require a higher Node.js version than the stated Vite minimum?",
+  "comparison": "Preselect publisher source compatibility note before live bodies; compare exact selected HTML and indexed markdown if permitted, index as navigational scope. No broad inference/deployment equivalence. If robots disallows, unknown access or transport failure stop affected path."
+}
