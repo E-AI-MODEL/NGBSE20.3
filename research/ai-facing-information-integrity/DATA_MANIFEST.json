@@ -311,6 +311,22 @@
       "actual_model_responses": 0,
       "origin_http_requests": 0,
       "license": "Original user-supplied restricted archive; aggregate only, no raw source publication"
+    },
+    {
+      "type": "neutral_intermediary_pinned_artifact_pilot",
+      "manifest": "fixtures/intermediary-pilot-run27.json",
+      "sha256": "d3261db8b1990714e44bdd348b93510a6fe442bdc2df3e0a14a9b7f7a9b55766",
+      "bytes": 40072,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run27-intermediary.zip; 17 members verified and full licensed bodies retained, no raw body in Git",
+      "source_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+      "metadata_units": 12,
+      "observed_intermediary_artifacts": 2,
+      "field_count": 0,
+      "targeted_domains": 0,
+      "actual_model_responses": 0,
+      "origin_http_requests": 1,
+      "origin_http_content_observed": 0,
+      "license": "MIT scope verified for one pair; unknown/ambiguous scopes excluded; aggregate only published"
     }
   ],
   "control_inputs": [

@@ -1,0 +1,67 @@
+{
+  "bodies": {
+    "llms-full.txt": {
+      "body_bytes": 13955,
+      "github_main_link_count": 0,
+      "markdown_link_count": 8,
+      "marker_counts": {
+        "agent_directive_same_line": 4,
+        "agent_terms": 20,
+        "data_transfer_reference": 0,
+        "imperative_starters": 8,
+        "modality": 11
+      },
+      "matches_declared_content_fingerprint": true
+    },
+    "llms.txt": {
+      "body_bytes": 232,
+      "github_main_link_count": 2,
+      "markdown_link_count": 2,
+      "marker_counts": {
+        "agent_directive_same_line": 0,
+        "agent_terms": 3,
+        "data_transfer_reference": 0,
+        "imperative_starters": 0,
+        "modality": 0
+      },
+      "matches_declared_content_fingerprint": false
+    }
+  },
+  "current_publisher_route": {
+    "body_sha256": "b3577a33c1ca9eb16af7f5295374c786f750475248dc52699e0eee1ea033e684",
+    "downloaded_bytes": 22928,
+    "end_utc": "2026-12-25T13:06:37.162331562Z",
+    "exit": 0,
+    "media_type": "text/html; charset=utf-8",
+    "retained_raw_body": false,
+    "start_utc": "2026-12-25T13:06:35.266275592Z",
+    "status": 404,
+    "status_detail": "robots_unavailable_404; policy required explicit rule in this preregistered pilot, no publisher content requested; 404 is not proof of denial",
+    "url": "https://remult.github.io/robots.txt"
+  },
+  "eligible_pairs": 1,
+  "historical_license_ambiguity_excluded": 1,
+  "limitations": "Nonrandom index prefix. One verified content pair; 10 other scopes license not redistributable, one historical/current license mismatch with effective date unknown. The provider reports a normalized docset fingerprint; exact full bytes match it here. Mutable links in the short index do not prove later content changed. Lexical markers need not be substantive instructions; no owner intent, external control, retrieval or action observed. No current site or broad sample admission.",
+  "metadata_receipts": 12,
+  "metadata_status_counts": {
+    "declared_redistributable": 2,
+    "not_redistributable": 10
+  },
+  "new_model_runs": 0,
+  "new_origin_website_requests": 0,
+  "observed_intermediary_artifacts": 2,
+  "protocol": "run27-publisher-intermediary-neutral-pilot-v1",
+  "registry_index_blob": "7e1085ce605c53fc5bf9de550acfecb1bf6e7f0b",
+  "registry_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+  "restricted_evidence": {
+    "bytes": 40072,
+    "member_hashes_verified": 17,
+    "native_ledger_head": "289735af07a6798c4169f63ef049a6a8098ab86d6f4947beb99bfb3fea690ba8",
+    "native_observations": 3,
+    "sha256": "d3261db8b1990714e44bdd348b93510a6fe442bdc2df3e0a14a9b7f7a9b55766",
+    "storage": "owner-only Library; exact licensed body bytes and metadata receipts, private, no body excerpts in Git"
+  },
+  "selection_count": 12,
+  "source_page_count_declared": 2,
+  "unit": "fixed first 12 project snapshots in intermediary index, not twelve unique websites; declared upstream snapshot time is historical"
+}

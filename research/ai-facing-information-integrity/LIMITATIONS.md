@@ -48,3 +48,6 @@ Run 25: one negotiated body invalidated by local copy error; transport only. Fiv
 
 
 Run 26: original convenience sample and lexical cooccurrence; no estimate of actual prompt injection prevalence, owner intent, production agent use or effects. One HTML and eleven missing full bodies excluded from text projection; nonresponse remains substantial. No current website measurements; direct Git transport timed out, connector GitHub available. Large-scale rights-qualified current/archive collection and representative coverage remain unresolved.
+
+
+Run 27: intermediary index prefix is not a domain sample; 10 redistribution-denied metadata records and one historical license transition uncertainty cannot be interpreted as missing documents. One qualified content pair only. No current Remult representation captured, no origin access after robots 404; not proof of publisher refusal. No model or action; two new intermediary artifacts counted separately from current sample.

@@ -96,3 +96,7 @@ Full existing suite: 479 executed: 473 passed, 6 skipped (100.444 s); 63 owner-s
 
 ## Run 26
 483 existing tests executed, 477 passed, six skipped (94.813 s); eight new lane checks passed, eight existing state-transition regression tests rerun after final batch change; six owner-readback members, 113 original body digests and lengths verified, archive tamper rejected, aggregate equality replayed. Canonical output ordering repaired after owner readback; parsed aggregate identical. Scope changes limited to research directory. Original archive bytes and 113 source body manifest hashes verified, strict nonempty text projections exclude one HTML document. Parsed replay from readback exact; stable sorted output subsequently reproduced same aggregate. 8 new scope regression controls and 8 existing run_state controls passed after final batch change.
+
+
+## Run 27
+483 tests executed: 477 passed, six skipped (92.266 s); 12 exact metadata blobs, two exact licensed artifact blobs, three earlier/current license checks and one separate publisher license; 17 private owner-readback members; exact aggregate and proof replay, body tamper rejected; one native journal (17 events; 3 observations, no claims). Current publisher robots-only HTTP404 receipt. Owner replay exact aggregate and per-source proof; previous and current license bytes verified against their Git blobs. Two full native suite executions before preregistration commits were green (477 passed/6 skipped). No formal findings promoted.

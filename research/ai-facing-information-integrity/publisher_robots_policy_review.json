@@ -1,0 +1,15 @@
+{
+  "id": "publisher-named-ai-artifact-robots-policy-review-v1",
+  "status": "prospective protocol for independently qualified later run; not an amendment to completed run27 field plan; no broad gate change",
+  "reference": "https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.3",
+  "principle": "Distinguish unavailable robots resource from unreachable service, actual restrictions and publisher permission. RFC9309 does not grant authorization. Source rights, public publisher invitation, explicitly named AI artifact, approved bounded safe transport and durable receipts remain independently required.",
+  "admission": {
+    "http_200": "parse valid rules for exact research user agent and path; honor disallow, delay and limits",
+    "http_404_or_410": "unavailable robots resource, not a denial or authorization; only admit an independent prospectively fixed narrow current publisher observation if owner explicitly advertises those exact resources for machine consumption and verified content license permits research; document actual status",
+    "http_401_403_429": "stop, respect access and rate restrictions; no route substitution",
+    "http_5xx_network_failure": "stop, no retry or alternate route to avoid restriction",
+    "redirect_or_ambiguous": "stop under narrow pilot",
+    "other": "stop and review"
+  },
+  "limits": "No broad crawling, no arbitrary path probing, no external links followed; at most one robots fetch and exact advertised origin documents within registered source budget, unique exclusive capture paths and immediate digest, rate limit, public safe content, no secrets. No evidence that this resolves representative or rights gate. Current route is tested only after a new plan is recorded. Do not retry run27 or recategorize its 404 as website absence."
+}

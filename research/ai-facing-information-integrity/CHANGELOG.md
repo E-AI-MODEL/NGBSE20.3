@@ -66,3 +66,6 @@ Run 25: verified direct Wagtail Markdown route and fixed retrieval contrast; sto
 
 
 Run 26: neutral passive archive content observation, explicit independent gates, multi-publisher targeted batch receipt and negative controls. Original 113 bodies analysed, 112 text projections, two file types separately; no new current websites.
+
+
+Run 27: neutral intermediary snapshot evidence, license-history exclusion and exact full-fingerprint comparison; current public publisher robots-only negative route. Prospective narrow robots status policy recorded without changing the research core or broad gate.

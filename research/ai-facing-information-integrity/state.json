@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 26,
-  "active_run": {
-    "lease_id": "dot-run27-20261225T1300Z",
-    "parent_commit": "f61b256a020de2ac8dfe820567bc183c566cffbc",
-    "started_at": "2026-12-25T12:59:28.728431+00:00",
-    "number": 27
-  },
+  "run_number": 27,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 9
   },
   "confirmed_findings": 0,
-  "research_candidates": 39,
+  "research_candidates": 40,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -225,7 +220,9 @@
     "separate_passive_inquiry_effect_and_finding_lanes",
     "multi_publisher_targeted_batch_accounting",
     "original_archive_neutral_artifact_marker_census",
-    "run26_owner_readback"
+    "run26_owner_readback",
+    "verified_intermediary_registry_metadata_and_one_licensed_pair",
+    "prospective_robots_unavailable_policy_review"
   ],
   "scheduled": {
     "enabled": true,
@@ -233,7 +230,7 @@
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T12:21:07.214799+00:00",
+  "last_updated_at": "2026-12-25T13:10:06.280241+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -403,7 +400,10 @@
     "run26_lane_tests": 8,
     "run26_old_state_regression_tests": 8,
     "run26_archive_bodies_verified": 113,
-    "run26_owner_members": 6
+    "run26_owner_members": 6,
+    "run27_private_readback_members": 17,
+    "run27_intermediary_metadata_blobs": 12,
+    "run27_intermediary_body_blobs": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -583,7 +583,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 40,
+    "total": 42,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -604,7 +604,8 @@
     "new_run23": 2,
     "new_run24": 3,
     "new_run25": 2,
-    "new_run26": 1
+    "new_run26": 1,
+    "new_run27": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -824,5 +825,17 @@
     "new_origin_requests": 0,
     "new_model_runs": 0,
     "formal_finding_confirmed": false
+  },
+  "intermediary_pilot": {
+    "proof_ref": "fixtures/intermediary-pilot-run27.json",
+    "registry_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+    "metadata_units": 12,
+    "observed_artifact_bodies": 2,
+    "origin_field_units": 0,
+    "owner_bundle_sha256": "d3261db8b1990714e44bdd348b93510a6fe442bdc2df3e0a14a9b7f7a9b55766",
+    "current_origin_attempts": 1,
+    "current_origin_bodies": 0,
+    "robots_status": 404,
+    "next_method_review": "publisher_robots_policy_review.json"
   }
 }
