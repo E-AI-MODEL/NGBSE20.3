@@ -92,3 +92,7 @@ Full existing suite: 479 executed: 473 passed, 6 skipped (100.444 s); 63 owner-s
 
 ## Run 25 readback
 483 tests: 477 passed, six skipped (100.021 s); 30 owner-readback members; two complete origin captures plus one transport-only receipt; two native observations, two negative controls. A local copy error invalidated the third capture body; full comparison rejected, no reacquisition or substituted bytes. Scope includes five article and one navigation question with identical full/core rank and top1/top3. Exact marker scoring replayed from prior capture; navigation rank8 is posthoc diagnostic, not modified preregistered score. No same-run equality inferred from lengths. Owner archive readback 30 exact members and native journal 2 observations, no claims.
+
+
+## Run 26
+483 existing tests executed, 477 passed, six skipped (94.813 s); eight new lane checks passed, eight existing state-transition regression tests rerun after final batch change; six owner-readback members, 113 original body digests and lengths verified, archive tamper rejected, aggregate equality replayed. Canonical output ordering repaired after owner readback; parsed aggregate identical. Scope changes limited to research directory. Original archive bytes and 113 source body manifest hashes verified, strict nonempty text projections exclude one HTML document. Parsed replay from readback exact; stable sorted output subsequently reproduced same aggregate. 8 new scope regression controls and 8 existing run_state controls passed after final batch change.

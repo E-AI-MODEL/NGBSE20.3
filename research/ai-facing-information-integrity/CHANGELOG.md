@@ -63,3 +63,6 @@ Run 24: scoped Wagtail current human/Markdown preservation and navigation overhe
 
 
 Run 25: verified direct Wagtail Markdown route and fixed retrieval contrast; storage collision recorded and invalidated affected current body; two verified observations, no extra counts.
+
+
+Run 26: neutral passive archive content observation, explicit independent gates, multi-publisher targeted batch receipt and negative controls. Original 113 bodies analysed, 112 text projections, two file types separately; no new current websites.

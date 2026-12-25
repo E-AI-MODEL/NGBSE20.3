@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 25,
-  "active_run": {
-    "lease_id": "dot-run26-20261225T1200Z",
-    "parent_commit": "2d501cec6ce538cde9dcd64980ae1504c8a9e331",
-    "started_at": "2026-12-25T12:16:49.525928+00:00",
-    "number": 26
-  },
+  "run_number": 26,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 9
   },
   "confirmed_findings": 0,
-  "research_candidates": 38,
+  "research_candidates": 39,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -52,11 +47,9 @@
   "gate": {
     "broad_collection": false,
     "reasons": [
-      "material archive acquisition/experimental provenance gaps still open",
       "broad frozen frame complete but representative archive coverage and explicit negatives not established",
       "general authorized field acquisition/content validation and reuse rights not verified",
-      "durable actual field content storage/replay and evidence qualification not validated",
-      "one actual Firecrawl conversion succeeded but receipt exceeded one-credit plan; connector rights/cost and broad sampling admission remain unresolved"
+      "durable actual broad field content storage/replay and evidence qualification not validated"
     ],
     "retrospective_metadata": true,
     "targeted_content_admitted_units": [
@@ -79,7 +72,8 @@
           "explicit source reuse rights",
           "per-origin access and safe bounded transport",
           "immediate per-capture integrity and durable replay"
-        ]
+        ],
+        "batch_receipts_supported": true
       },
       "broad_statistical_admission": {
         "eligible": false,
@@ -96,6 +90,11 @@
       "finding_promotion": {
         "eligible": "separate independent evidence review"
       }
+    },
+    "separate_unresolved": {
+      "historical_repair": "material archive acquisition/experimental provenance gaps still open; affects historical completeness only",
+      "model_and_connector": "Firecrawl credit discrepancy; no paid calls; controlled model-family completion separate from passive observation",
+      "formal_review": "independent finding review required only for promotion"
     }
   },
   "completed": [
@@ -217,15 +216,19 @@
     "run24_owner_readback",
     "actual_wagtail_direct_markdown_route",
     "wagtail_appendix_retrieval_contrast",
-    "run25_owner_readback"
+    "run25_owner_readback",
+    "separate_passive_inquiry_effect_and_finding_lanes",
+    "multi_publisher_targeted_batch_accounting",
+    "original_archive_neutral_artifact_marker_census",
+    "run26_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T13:00:00+01:00",
+    "next_local": "2026-12-25T14:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T11:06:36.439112+00:00",
+  "last_updated_at": "2026-12-25T12:21:07.214799+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -391,7 +394,11 @@
     "run25_bundle_members_verified": 30,
     "run25_origin_http_requests": 3,
     "run25_complete_captures": 2,
-    "run25_negative_controls_passed": 2
+    "run25_negative_controls_passed": 2,
+    "run26_lane_tests": 8,
+    "run26_old_state_regression_tests": 8,
+    "run26_archive_bodies_verified": 113,
+    "run26_owner_members": 6
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -571,7 +578,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 39,
+    "total": 40,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -591,7 +598,8 @@
     "new_run22": 2,
     "new_run23": 2,
     "new_run24": 3,
-    "new_run25": 2
+    "new_run25": 2,
+    "new_run26": 1
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -785,6 +793,31 @@
     "navigation_support_top3": false,
     "navigation_posthoc_rank": 8,
     "own_model_runs": 0,
+    "formal_finding_confirmed": false
+  },
+  "passive_observation_receipts": [
+    {
+      "lane": "owner_provided_archive",
+      "scope_units": 266,
+      "verified_bodies": 113,
+      "text_projections": 112,
+      "source_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+      "protocol_sha256": "d7328febc83371c9fb2c473858c134df2cbf9658b1f35dd1b099fcb52a55486a",
+      "bundle_sha256": "dc7216541e8e977e7042b90a2608b9d14f1b5207f4b96d2357529e328ad085ab",
+      "proof_ref": "fixtures/neutral-artifact-observation-run26.json"
+    }
+  ],
+  "neutral_artifact_observation": {
+    "proof_ref": "fixtures/neutral-artifact-observation-run26.json",
+    "historical_scope_units": 266,
+    "verified_bodies": 113,
+    "text_projections": 112,
+    "agent_directive_short": 30,
+    "short_denominator": 87,
+    "agent_directive_full": 14,
+    "full_denominator": 25,
+    "new_origin_requests": 0,
+    "new_model_runs": 0,
     "formal_finding_confirmed": false
   }
 }

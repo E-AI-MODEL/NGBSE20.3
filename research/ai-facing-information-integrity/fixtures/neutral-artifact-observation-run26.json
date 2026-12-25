@@ -1,0 +1,135 @@
+{
+  "run": 26,
+  "lease_and_preregistration": "c67e81f058a902059d7a062e88c2c7ba1f106f5e",
+  "aggregate": {
+    "archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+    "distinct_all_body_digests": 102,
+    "groups": {
+      "llms_full_txt": {
+        "distinct_text_bodies_with_marker": {
+          "agent_directive_same_line": 14,
+          "agent_terms": 24,
+          "data_transfer_reference": 9,
+          "imperative_starters": 16,
+          "modality": 22
+        },
+        "distinct_text_body_digests": 25,
+        "files_with_marker": {
+          "agent_directive_same_line": 14,
+          "agent_terms": 24,
+          "data_transfer_reference": 9,
+          "imperative_starters": 16,
+          "modality": 22
+        },
+        "lines_with_marker": {
+          "agent_directive_same_line": 292,
+          "agent_terms": 3975,
+          "data_transfer_reference": 31,
+          "imperative_starters": 930,
+          "modality": 2928
+        },
+        "source_statuses": {
+          "blocked": 10,
+          "error": 8,
+          "not_recorded": 178,
+          "observed": 37,
+          "rate_limited": 1,
+          "unreachable": 32
+        },
+        "stored_body_states": {
+          "html_document": 1,
+          "original_body_missing": 11,
+          "text_projection": 25
+        }
+      },
+      "llms_txt": {
+        "distinct_text_bodies_with_marker": {
+          "agent_directive_same_line": 30,
+          "agent_terms": 80,
+          "data_transfer_reference": 14,
+          "imperative_starters": 29,
+          "modality": 62
+        },
+        "distinct_text_body_digests": 87,
+        "files_with_marker": {
+          "agent_directive_same_line": 30,
+          "agent_terms": 80,
+          "data_transfer_reference": 14,
+          "imperative_starters": 29,
+          "modality": 62
+        },
+        "lines_with_marker": {
+          "agent_directive_same_line": 116,
+          "agent_terms": 4166,
+          "data_transfer_reference": 27,
+          "imperative_starters": 391,
+          "modality": 1533
+        },
+        "source_statuses": {
+          "blocked": 103,
+          "error": 3,
+          "not_recorded": 1,
+          "observed": 87,
+          "rate_limited": 1,
+          "unreachable": 71
+        },
+        "stored_body_states": {
+          "text_projection": 87
+        }
+      }
+    },
+    "limitations": "Lexical observations only. Ordinary documentation and navigation may use the same markers. No inference of attacker, owner intent, actual requested action, model use, effect or risk ranking. Historical bodies only; only nonempty decoded non-HTML text projection is measured, not independently established semantic usefulness. Missing originals and no-results separate. No per-domain data emitted.",
+    "new_model_runs": 0,
+    "new_origin_requests": 0,
+    "paired_marker_presence": {
+      "agent_directive_same_line": {
+        "absent->absent": 9,
+        "absent->present": 6,
+        "present->absent": 2,
+        "present->present": 8
+      },
+      "agent_terms": {
+        "absent->absent": 1,
+        "present->present": 24
+      },
+      "data_transfer_reference": {
+        "absent->absent": 16,
+        "absent->present": 4,
+        "present->present": 5
+      },
+      "imperative_starters": {
+        "absent->absent": 6,
+        "absent->present": 10,
+        "present->absent": 3,
+        "present->present": 6
+      },
+      "modality": {
+        "absent->absent": 2,
+        "absent->present": 5,
+        "present->absent": 1,
+        "present->present": 17
+      }
+    },
+    "paired_text_projections": 25,
+    "protocol": "run26-neutral-archive-artifact-observation-v1",
+    "source_units": 266,
+    "unit": "original convenience sample; not new website measurements or statistical broad field sample",
+    "verified_available_bodies": 113,
+    "verified_body_bytes": 15309696
+  },
+  "owner_evidence": {
+    "sha256": "dc7216541e8e977e7042b90a2608b9d14f1b5207f4b96d2357529e328ad085ab",
+    "bytes": 9494,
+    "members_verified": 6
+  },
+  "validation": {
+    "original_capture_hashes_verified": 113,
+    "exact_parsed_aggregate_match": true,
+    "original_tamper_rejected": true,
+    "new_lane_tests_passed": 8,
+    "old_state_tests_rerun": 8,
+    "ordering_only_canonicalized_after_owner_readback": true
+  },
+  "field_admission": false,
+  "formal_finding_confirmed": false
+}

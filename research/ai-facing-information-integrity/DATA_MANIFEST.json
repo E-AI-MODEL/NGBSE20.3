@@ -295,6 +295,22 @@
       "origin_http_requests": 3,
       "complete_origin_captures": 2,
       "license": "Wagtail guide authored content CC0; prior human anonymous CSRF redacted; no third-party assets"
+    },
+    {
+      "type": "neutral_passive_archived_artifact_aggregate",
+      "manifest": "fixtures/neutral-artifact-observation-run26.json",
+      "sha256": "dc7216541e8e977e7042b90a2608b9d14f1b5207f4b96d2357529e328ad085ab",
+      "bytes": 9494,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run26-passive-observation.zip; 6 members verified; original separately owner-stored unchanged",
+      "source_archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+      "historical_scope_units": 266,
+      "verified_available_bodies": 113,
+      "text_projections": 112,
+      "field_count": 0,
+      "targeted_domains": 0,
+      "actual_model_responses": 0,
+      "origin_http_requests": 0,
+      "license": "Original user-supplied restricted archive; aggregate only, no raw source publication"
     }
   ],
   "control_inputs": [

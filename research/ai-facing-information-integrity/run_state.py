@@ -28,7 +28,7 @@ def acquire(state, *, lease_id, parent_commit, started_at):
         "started_at":started_at, "number":state["run_number"]+1}
     return out
 
-def finish(state, *, lease_id, ended_at, counters, validation, retrospective=None, targeted_content=None):
+def finish(state, *, lease_id, ended_at, counters, validation, retrospective=None, targeted_content=None, passive_observation=None, targeted_content_batch=None):
     active=state.get("active_run")
     if not active or active["lease_id"] != lease_id:
         raise RuntimeError("Unknown or wrong run lease")
@@ -46,7 +46,7 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
         raise ValueError("Combined distinct domain budget exceeded")
     if (new or counters["new_broad_representations"] or overlap) and not state["gate"]["broad_collection"]:
         raise ValueError("Broad field acquisition gate closed")
-    if (targeted or counters["new_targeted_representations"]) and not state["gate"]["broad_collection"] and targeted_content is None:
+    if (targeted or counters["new_targeted_representations"]) and not state["gate"]["broad_collection"] and targeted_content is None and targeted_content_batch is None:
         raise ValueError("Targeted field acquisition requires a separately admitted content receipt")
     if counters["new_representations"] != counters["new_broad_representations"] + counters["new_targeted_representations"]:
         raise ValueError("Representation counts must have exclusive sample attribution")
@@ -57,22 +57,31 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
     if not isinstance(validation,str) or not validation:
         raise ValueError("Validation status required")
     out=deepcopy(state)
-    if targeted_content is not None:
-        expected={"unit","representations","selection_sha256","bundle_sha256","publisher_revision","proof_ref","verified_projections"}
-        if set(targeted_content)!=expected or new or overlap or retrospective is not None:
+    if targeted_content_batch is not None and targeted_content is not None:
+        raise ValueError("Choose one targeted receipt format")
+    batch=targeted_content_batch if targeted_content_batch is not None else ([targeted_content] if targeted_content is not None else None)
+    if batch is not None:
+        if not isinstance(batch,list) or not batch or len(batch)!=targeted or new or overlap or retrospective is not None or passive_observation is not None:
             raise ValueError("Targeted publisher content pilot is an exclusive lane")
+        expected={"unit","representations","selection_sha256","bundle_sha256","publisher_revision","proof_ref","verified_projections"}
         admitted=state["gate"].get("targeted_content_admitted_units",[])
-        unit=targeted_content["unit"]
-        if unit not in admitted or targeted!=1 or type(targeted_content["representations"]) is not int or not 1<=targeted_content["representations"]<=2 or targeted_content["representations"]!=counters["new_targeted_representations"]:
-            raise ValueError("Targeted unit or representation count not admitted")
-        if type(targeted_content["verified_projections"]) is not int or targeted_content["verified_projections"]<targeted_content["representations"]:
-            raise ValueError("Targeted proof projections missing")
-        if any(not isinstance(targeted_content[k],str) or not re.fullmatch(r"[a-f0-9]{64}",targeted_content[k]) for k in ("selection_sha256","bundle_sha256")) or not isinstance(targeted_content["publisher_revision"],str) or not SHA.fullmatch(targeted_content["publisher_revision"]) or not isinstance(targeted_content["proof_ref"],str) or not targeted_content["proof_ref"]:
-            raise ValueError("Targeted provenance missing")
         receipts=out.setdefault("targeted_content_receipts",[])
-        if any(r["unit"]==unit or r["selection_sha256"]==targeted_content["selection_sha256"] for r in receipts):
-            raise ValueError("Previously counted targeted unit; repeats are longitudinal only")
-        receipts.append(deepcopy(targeted_content))
+        total=0
+        for row in batch:
+            if not isinstance(row,dict) or set(row)!=expected:
+                raise ValueError("Incomplete targeted content receipt")
+            unit=row["unit"]
+            if unit not in admitted or type(row["representations"]) is not int or not 1<=row["representations"]<=2:
+                raise ValueError("Targeted unit or representation count not admitted")
+            if type(row["verified_projections"]) is not int or row["verified_projections"]<row["representations"]:
+                raise ValueError("Targeted proof projections missing")
+            if any(not isinstance(row[k],str) or not re.fullmatch(r"[a-f0-9]{64}",row[k]) for k in ("selection_sha256","bundle_sha256")) or not isinstance(row["publisher_revision"],str) or not SHA.fullmatch(row["publisher_revision"]) or not isinstance(row["proof_ref"],str) or not row["proof_ref"]:
+                raise ValueError("Targeted provenance missing")
+            if any(r["unit"]==unit or r["selection_sha256"]==row["selection_sha256"] for r in receipts):
+                raise ValueError("Previously counted targeted unit; repeats are longitudinal only")
+            receipts.append(deepcopy(row));total+=row["representations"]
+        if total!=counters["new_targeted_representations"]:
+            raise ValueError("Representation counts must match each verified publisher receipt")
     if retrospective is not None:
         required_retro={"batch_number","units_assessed","matched_any","matched_both","native_observations",
                          "selection_sha256","bundle_sha256","source_revision","verified_source_rows","proof_ref"}
@@ -101,6 +110,33 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
         for k in ("units_assessed","matched_any","matched_both","native_observations"):
             retro[k]+=retrospective[k]
         retro["batches"].append(deepcopy(retrospective))
+    # Passive source observations have their own receipt. They are neither a
+    # formal finding nor a current broad-sample success. Authoritative evidence
+    # source, access and storage verification are performed before this transition.
+    if passive_observation is not None:
+        required_passive={"lane","scope_units","verified_bodies","text_projections","source_sha256","protocol_sha256","bundle_sha256","proof_ref"}
+        if set(passive_observation)!=required_passive or new or targeted or counters["new_representations"] or retrospective is not None or targeted_content is not None:
+            raise ValueError("Passive archival observation has exclusive sample accounting")
+        policy=state["gate"].get("lanes",{}).get("passive_archive_content",{})
+        if policy.get("eligible") is not True or passive_observation["lane"]!="owner_provided_archive":
+            raise ValueError("Passive archive lane not admitted")
+        if passive_observation["source_sha256"]!="cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b":
+            raise ValueError("Unapproved original archive")
+        for key in ("scope_units","verified_bodies","text_projections"):
+            if type(passive_observation[key]) is not int or passive_observation[key]<0:
+                raise ValueError("Invalid passive measurement count")
+        n=passive_observation["scope_units"]; b=passive_observation["verified_bodies"]; t=passive_observation["text_projections"]
+        if not 1<=n<=500 or not 0<t<=b<=2*n:
+            raise ValueError("Passive observation scope or cardinality")
+        for k in ("source_sha256","protocol_sha256","bundle_sha256"):
+            if not isinstance(passive_observation[k],str) or not re.fullmatch(r"[a-f0-9]{64}",passive_observation[k]):
+                raise ValueError("Missing passive evidence digest")
+        if not isinstance(passive_observation["proof_ref"],str) or not passive_observation["proof_ref"]:
+            raise ValueError("Missing passive evidence proof")
+        entries=out.setdefault("passive_observation_receipts",[])
+        if any((e["source_sha256"],e["protocol_sha256"])==(passive_observation["source_sha256"],passive_observation["protocol_sha256"]) for e in entries):
+            raise ValueError("Repeated passive protocol is a replay, not new measurement")
+        entries.append(deepcopy(passive_observation))
     out["run_number"]=active["number"]
     out["active_run"]=None
     out["broad"]["new_unique_domains_processed"]+=new
@@ -114,4 +150,8 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
         record["retrospective_metadata"]=deepcopy(retrospective)
     if targeted_content is not None:
         record["targeted_content"]=deepcopy(targeted_content)
+    if targeted_content_batch is not None:
+        record["targeted_content_batch"]=deepcopy(targeted_content_batch)
+    if passive_observation is not None:
+        record["passive_observation"]=deepcopy(passive_observation)
     return out,record

@@ -45,3 +45,6 @@ Run 24: one current Wagtail article, no independent production trace acquisition
 
 
 Run 25: one negotiated body invalidated by local copy error; transport only. Five selected article questions retain support under simple lexical retrieval despite sitemap overhead; navigation control misses its marker under this ranker. Not an agent outcome or general retrieval benchmark; no model response. No broad gate activation.
+
+
+Run 26: original convenience sample and lexical cooccurrence; no estimate of actual prompt injection prevalence, owner intent, production agent use or effects. One HTML and eleven missing full bodies excluded from text projection; nonresponse remains substantial. No current website measurements; direct Git transport timed out, connector GitHub available. Large-scale rights-qualified current/archive collection and representative coverage remain unresolved.
