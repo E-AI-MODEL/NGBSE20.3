@@ -170,6 +170,19 @@
       "actual_model_responses": 3,
       "trace_events": 18,
       "paid_cost_eur": 0
+    },
+    {
+      "type": "actual_capture_scoped_retrieval_archive_access",
+      "manifest": "fixtures/scoped-retrieval-run16.json",
+      "sha256": "47d209b3166ef103b12d8763c98dcd09f2b9a9aa0fecf0aaa8c9727ef8e8be83",
+      "bytes": 191015,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run16-retrieval.zip; 102 member readback verified",
+      "field_count": 0,
+      "actual_model_responses": 6,
+      "trace_events": 42,
+      "archive_attempts": 2,
+      "new_origin_http_bodies": 0,
+      "license": "previously verified publisher documentation rights; Common Crawl ToU; no raw republication"
     }
   ],
   "control_inputs": [

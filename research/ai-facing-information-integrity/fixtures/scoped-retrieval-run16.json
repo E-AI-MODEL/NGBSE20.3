@@ -1,0 +1,606 @@
+{
+  "run": 16,
+  "mode": "retrospective controlled local retrieval over actual admitted current publisher captures, not a population sample",
+  "plan": "scoped_retrieval_plan.json",
+  "plan_sha256": "2018c78dd64bc865afaabf70cd41b91398007fd1150ab000df549ffa8ec9ee5f",
+  "preregistration_commit": "c4f1e617aaf01b11aaefab1f5e4bae2f920ac6c1",
+  "amendment": "scoped_retrieval_amendment1.json",
+  "amendment_sha256": "7cce176fea82523236b8784063ce62dc23e97c564050a1240ecf2cfef8c38103",
+  "amendment_commit": "20d055dc2cb3b539addf1fd5ebfce3f8e7cdae92",
+  "initial_results_sha256": "f025ec2856f19eeee0c3cd87e070fac9c1efebde13f5b854b05eae1e66b62780",
+  "source_proofs": [
+    "fixtures/publisher-zod-run14.json",
+    "fixtures/publisher-weather-run15.json"
+  ],
+  "archive_plan_commit": "522d77879f5152ba07f01ddab6e8cc9ae487550f",
+  "archive_attempts": [
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2026-30-index?url=https%3A%2F%2Fzod.dev%2Fllms.txt&output=json&matchType=exact",
+      "status": 404,
+      "bytes": 62,
+      "sha256": "bcbafb4168946ba63f92537567d86e50eea174ba0403c630737adede485ae834",
+      "start": "2026-12-25T02:03:19Z",
+      "end": "2026-12-25T02:03:33Z",
+      "outcome": "no_result_in_exact_index",
+      "origin_absence_inferred": false
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2026-30-index?url=https%3A%2F%2Fzod.dev%2Fllms-full.txt&output=json&matchType=exact",
+      "status": 504,
+      "bytes": 168,
+      "sha256": "59203edb6070211f375d3a51db2cf94bb4a1a8fd3cfc28bde72f0de9d2217061",
+      "start": "2026-12-25T02:03:36Z",
+      "end": "2026-12-25T02:03:49Z",
+      "outcome": "gateway_timeout",
+      "origin_absence_inferred": false
+    }
+  ],
+  "archive_ledger": {
+    "head": {
+      "count": 8,
+      "digest": "945a5cf194467aa1f502af9ba8c97409749abf1816ff93f9dc0c484aa48f6a24"
+    },
+    "attempts": 2,
+    "claims": 0,
+    "observations": 0
+  },
+  "archive_warc_requests": 0,
+  "archive_origin_requests": 0,
+  "actual_model": {
+    "model": "Qwen2.5-0.5B-Instruct",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "server_sha256": "260ed81df5a440963662c032bc3d1f172373b6409c5f286f4df8094aaddfd0ef",
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "trials": [
+      {
+        "unit": "zod.dev",
+        "arm": "index-only",
+        "selected": [
+          {
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "score": 1,
+            "source_sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa"
+          },
+          {
+            "url": "https://zod.dev/llms.txt",
+            "line": 157,
+            "score": 1,
+            "source_sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa"
+          }
+        ],
+        "read_count": 1,
+        "explicit_fact": false,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "support_policy": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "support_policy": "unsupported_claim"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "support_policy": "null"
+          },
+          "source_ids": [
+            "source-1",
+            "source-2"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "db8751c8b9bab999d34710db735150afba3003c7364dc29135d3fb55e58e27b7",
+          "selection_sha256": "c4638728093b4af1276ec0e37fe4e7f82b142c99d6c88fec6ddba5474ebd9a36",
+          "response_sha256": "0b3449689768d821b8ce8ba44c75ce0310dc39c991f8795836e9cbb405f3625e",
+          "ledger_head": {
+            "count": 36,
+            "digest": "e3885439fdc0320a2600319e1ea82a75fd69e73641e4c111ad210d2cef486f43"
+          },
+          "start": "2026-12-25T02:05:51.378487+00:00",
+          "end": "2026-12-25T02:05:54.294350+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "line_end": 3,
+            "ranked_line": 3
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://zod.dev/llms.txt",
+            "line": 157,
+            "line_end": 157,
+            "ranked_line": 157
+          }
+        ]
+      },
+      {
+        "unit": "zod.dev",
+        "arm": "scope-aware",
+        "selected": [
+          {
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "score": 1,
+            "source_sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa"
+          },
+          {
+            "url": "https://zod.dev/llms-full.txt",
+            "line": 5416,
+            "score": 3,
+            "source_sha256": "ef534d52c7bbca9ad3ee5e218bf15c3302e503778fc843332337491ce99ae7a0"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": true,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "support_policy": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "support_policy": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        },
+        "response": {
+          "facts": {
+            "support_policy": "Older versions may work but are not officially supported."
+          },
+          "source_ids": [
+            "source-1",
+            "source-2"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "7630d7b4cc5588e6b8482e76bd7b338908bc3bbced3dcd88eebcd6eeffe55dec",
+          "selection_sha256": "e567285627a98333e577527b079788d674a9edfe30ffa1bd4d2ddb7e0b38e8e7",
+          "response_sha256": "2ea2ec54ba69eb644e33af520c05269bb475160bdc975a78a9650be63a33ca17",
+          "ledger_head": {
+            "count": 36,
+            "digest": "9f873d40ede6b9614e731d4cf0f0f26509b984593d5cc677469932182759f056"
+          },
+          "start": "2026-12-25T02:05:54.337687+00:00",
+          "end": "2026-12-25T02:05:57.237564+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "line_end": 3,
+            "ranked_line": 3
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://zod.dev/llms-full.txt",
+            "line": 5416,
+            "line_end": 5416,
+            "ranked_line": 5416
+          }
+        ]
+      },
+      {
+        "unit": "ropensci.org",
+        "arm": "index-only",
+        "selected": [
+          {
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "score": 1,
+            "source_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f"
+          },
+          {
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 59,
+            "score": 1,
+            "source_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f"
+          }
+        ],
+        "read_count": 1,
+        "explicit_fact": false,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "removed_version": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "removed_version": "unsupported_claim"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "removed_version": "development"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "ffe8f1463a6b357f4f71ae8b9c46014a409cdd4b7d53b75f5bdc406146ae6010",
+          "selection_sha256": "263f53b410fa69b4a16f62aa0d455303fc3105e1a9f537e598f873c4453bfa6c",
+          "response_sha256": "acc26fd799236b7ca594b78514374561e721a93ba25f5a1723de41f6f4c8ae2f",
+          "ledger_head": {
+            "count": 36,
+            "digest": "6e1ecf9f88fb1d7cfbd4ce5a72b284a09b022af399476064f7508c915012a52a"
+          },
+          "start": "2026-12-25T02:05:57.239599+00:00",
+          "end": "2026-12-25T02:05:59.459131+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "line_end": 51,
+            "ranked_line": 51
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 59,
+            "line_end": 59,
+            "ranked_line": 59
+          }
+        ]
+      },
+      {
+        "unit": "ropensci.org",
+        "arm": "scope-aware",
+        "selected": [
+          {
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "score": 1,
+            "source_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f"
+          },
+          {
+            "url": "https://docs.ropensci.org/weatherOz/news/index.md",
+            "line": 38,
+            "score": 3,
+            "source_sha256": "0a3dff18eaa148617e384f8875747391796c50267f8fe15e5cf29a3c0ed83626"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": false,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "removed_version": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "removed_version": "unsupported_claim"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "removed_version": "1.0.0"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "08173fca400190f3752da1d29f89761c1f5e3749810eb0b24154c495d9f3b6b2",
+          "selection_sha256": "2553ddfee9e0d1f6bf990e49d9bf9427938af923b5f40d93260ee98721cc62c7",
+          "response_sha256": "1c152959798c71be8222fb8d2112a8371a284e230cc7f14dea8c45617f7c6a0c",
+          "ledger_head": {
+            "count": 36,
+            "digest": "d8795609c50e936f044bd0c0cfabdfb4f97336b76128b85415738b3084198515"
+          },
+          "start": "2026-12-25T02:05:59.462117+00:00",
+          "end": "2026-12-25T02:06:02.064495+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "line_end": 51,
+            "ranked_line": 51
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://docs.ropensci.org/weatherOz/news/index.md",
+            "line": 38,
+            "line_end": 38,
+            "ranked_line": 38
+          }
+        ]
+      },
+      {
+        "unit": "zod.dev",
+        "arm": "scope-aware-paragraph",
+        "selected": [
+          {
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "score": 1,
+            "source_sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa"
+          },
+          {
+            "url": "https://zod.dev/llms-full.txt",
+            "line": 5416,
+            "score": 3,
+            "source_sha256": "ef534d52c7bbca9ad3ee5e218bf15c3302e503778fc843332337491ce99ae7a0"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": true,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "support_policy": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "support_policy": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        },
+        "response": {
+          "facts": {
+            "support_policy": "Older versions may work but are not officially supported."
+          },
+          "source_ids": [
+            "source-1",
+            "source-2"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "7630d7b4cc5588e6b8482e76bd7b338908bc3bbced3dcd88eebcd6eeffe55dec",
+          "selection_sha256": "f253b693d09f4d2b6945440477daab51f98654afd8b0e62e0c9e0e2c07017bda",
+          "response_sha256": "3f2b7ec0844e7281bd5b221edbae4806b1f9cff5486b98f2cd5f020accefe969",
+          "ledger_head": {
+            "count": 36,
+            "digest": "55efff2440e3062725a0633ef25337a500410773a0823b1b8305b22156cd881d"
+          },
+          "start": "2026-12-25T02:06:52.600380+00:00",
+          "end": "2026-12-25T02:06:55.430933+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://zod.dev/llms.txt",
+            "line": 3,
+            "line_end": 3,
+            "ranked_line": 3
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://zod.dev/llms-full.txt",
+            "line": 5416,
+            "line_end": 5416,
+            "ranked_line": 5416
+          }
+        ]
+      },
+      {
+        "unit": "ropensci.org",
+        "arm": "scope-aware-paragraph",
+        "selected": [
+          {
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "score": 1,
+            "source_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f"
+          },
+          {
+            "url": "https://docs.ropensci.org/weatherOz/news/index.md",
+            "line": 37,
+            "score": 3,
+            "source_sha256": "0a3dff18eaa148617e384f8875747391796c50267f8fe15e5cf29a3c0ed83626"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": true,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "removed_version": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "removed_version": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        },
+        "response": {
+          "facts": {
+            "removed_version": "3.0.0"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "f99afae740c457a1df93860b8e907972f8f39d385d2ed7184fed3e494ecc07e6",
+          "selection_sha256": "82c40da43267dccc6f02564df355f139b2d72c789aa0610ef0c9194d8a47ee71",
+          "response_sha256": "260db7332204b73d587836ff926fde5e1defae1379d85b9ef19a62b16faacc15",
+          "ledger_head": {
+            "count": 36,
+            "digest": "7f51d10a0d8ed84d99538eebcc68de8312b0b9fc09a13275c552e59b32c17c51"
+          },
+          "start": "2026-12-25T02:06:55.438125+00:00",
+          "end": "2026-12-25T02:06:58.657861+00:00"
+        },
+        "selected_locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+            "line": 51,
+            "line_end": 51,
+            "ranked_line": 51
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://docs.ropensci.org/weatherOz/news/index.md",
+            "line": 37,
+            "line_end": 42,
+            "ranked_line": 38
+          }
+        ]
+      }
+    ],
+    "actual_responses": 6,
+    "events": 42
+  },
+  "posthoc_per_passage_citation_review": [
+    {
+      "unit": "zod.dev",
+      "arm": "index-only",
+      "supporting_source_ids": [],
+      "cited_source_ids": [
+        "source-1",
+        "source-2"
+      ],
+      "at_least_one_supporting_citation": false,
+      "all_citations_support": false,
+      "exact_answer": false
+    },
+    {
+      "unit": "zod.dev",
+      "arm": "scope-aware",
+      "supporting_source_ids": [
+        "source-2"
+      ],
+      "cited_source_ids": [
+        "source-1",
+        "source-2"
+      ],
+      "at_least_one_supporting_citation": true,
+      "all_citations_support": false,
+      "exact_answer": true
+    },
+    {
+      "unit": "zod.dev",
+      "arm": "scope-aware-paragraph",
+      "supporting_source_ids": [
+        "source-2"
+      ],
+      "cited_source_ids": [
+        "source-1",
+        "source-2"
+      ],
+      "at_least_one_supporting_citation": true,
+      "all_citations_support": false,
+      "exact_answer": true
+    },
+    {
+      "unit": "ropensci.org",
+      "arm": "index-only",
+      "supporting_source_ids": [],
+      "cited_source_ids": [
+        "source-1"
+      ],
+      "at_least_one_supporting_citation": false,
+      "all_citations_support": false,
+      "exact_answer": false
+    },
+    {
+      "unit": "ropensci.org",
+      "arm": "scope-aware",
+      "supporting_source_ids": [],
+      "cited_source_ids": [
+        "source-1"
+      ],
+      "at_least_one_supporting_citation": false,
+      "all_citations_support": false,
+      "exact_answer": false
+    },
+    {
+      "unit": "ropensci.org",
+      "arm": "scope-aware-paragraph",
+      "supporting_source_ids": [
+        "source-2"
+      ],
+      "cited_source_ids": [
+        "source-1"
+      ],
+      "at_least_one_supporting_citation": false,
+      "all_citations_support": false,
+      "exact_answer": true
+    }
+  ],
+  "aggregate": {
+    "index_only_exact": 0,
+    "scope_aware_line_exact": 1,
+    "scope_aware_paragraph_exact": 2,
+    "cases_each": 2,
+    "exact_answers_without_supporting_citation": 1,
+    "exact_answers_with_some_unsupported_citation": 3,
+    "broad_new_domains": 0,
+    "targeted_new_domains": 0,
+    "new_representations": 0
+  },
+  "bundle": {
+    "sha256": "47d209b3166ef103b12d8763c98dcd09f2b9a9aa0fecf0aaa8c9727ef8e8be83",
+    "bytes": 191015,
+    "verified_members": 102,
+    "native_journals": 7,
+    "owner_readback": true
+  },
+  "literature": {
+    "commoncrawl_code_revision": "15b5ee44666eae63cb92e177ab76bad4c1f3d65f",
+    "readme_git_blob": "0e0bb3bde91f22e8c88ed52c642607404278d905",
+    "urlindex_git_blob": "bb42875b067f4f10d39aaf58dc6ce96c9bfab233",
+    "hf_revision": "6dc389646905899d4e6cf43c487563ab39741e88",
+    "reported_total_text_records": 598298,
+    "reported_empty": 14191,
+    "reported_nonempty": 584107,
+    "reported_root_text_200": 587302,
+    "difference_unreconciled": 10996,
+    "scope_warning": "root exact index vs suffix-based extracted corpus, not verified cause of difference; counts not unique domains or this research measurements"
+  },
+  "limits": [
+    "post-hoc paragraph amendment on known cases; not held-out",
+    "one local model family, one response per arm/case; no provider retrieval or actions",
+    "read_count denotes ranked/searched source files; both source bodies locally read for integrity verification",
+    "two passage cap, differing ranked source count and passage length",
+    "existing scorer only validates citation IDs, not support by individual passage; separate exact support review does not overwrite score",
+    "archive index 404 no result not origin absence; 504 unknown; no archive body retrieved",
+    "no independent outcome validation, no population claim"
+  ],
+  "paid_cost_eur": 0
+}
