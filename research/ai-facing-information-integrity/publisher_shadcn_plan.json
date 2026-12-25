@@ -1,0 +1,52 @@
+{
+  "protocol": "publisher-content-pilot-v7-shadcn-callout-positive-control",
+  "registered_utc": "2026-12-25T06:05:41.781099+00:00",
+  "unit": "shadcn.com",
+  "host": "ui.shadcn.com",
+  "source_repo": "https://github.com/shadcn-ui/ui",
+  "publisher_revision": "3f0c4acdb926c227e3d39f500802815f8de261c3",
+  "source_blobs": {
+    "LICENSE.md": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+    "components-json.mdx": "4064f89223223b08a7e97e1b40d130a75b322549",
+    "llms.txt": "55b027dfc75cfae97a867986af32309904887b80",
+    "route.ts": "63e45d266955b31f3f2f3951525949d7b704dd83",
+    "next.config.mjs": "9404dd9dac0c73de5e57ee2de67434f0f859b47b",
+    "robots.ts": "d12c590556854b382fcf29069a964c64054fac05",
+    "llm.ts": "7ad77f174cd9251df5e08016ad1a14bc6ba45b84"
+  },
+  "license": "MIT explicitly includes associated documentation. Bounded public page, robots checked first, no linked commands or API calls; private evidence, no raw republication.",
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "index",
+      "path": "/llms.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "human",
+      "path": "/docs/components-json",
+      "accept": "text/html"
+    },
+    {
+      "id": "md",
+      "path": "/docs/components-json.md",
+      "accept": "text/markdown"
+    }
+  ],
+  "max_requests": 4,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "preselected_fields": {
+    "required_cli": "only required if you're using the CLI",
+    "copy_paste_exception": "If you're using the copy and paste method, you don't need this file.",
+    "deprecation": "The `default` style has been deprecated. Use the `new-york` style instead.",
+    "tailwind4": "For Tailwind CSS v4, leave this blank."
+  },
+  "comparison": "Source Callout body and conditions vs human page and publisher direct Markdown; separate navigational index. Known fixed direct route from pinned Next.js rewrite, not guessed from arbitrary scraped URL. Check if Callout title/body survive as data, syntax not a loss by itself. Compare original source text vs served representation, bound access; if robots unavailable mark exploratory only. No model trial unless separately registered."
+}
