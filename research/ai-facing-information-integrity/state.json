@@ -4,7 +4,12 @@
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
   "run_number": 13,
-  "active_run": null,
+  "active_run": {
+    "lease_id": "dot-run14-20261225T0000Z",
+    "parent_commit": "39d2718e84f5722adc3187bf3ba760a8ca0b2bd8",
+    "started_at": "2026-12-25T00:04:01.174151+00:00",
+    "number": 14
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -56,7 +61,8 @@
     "retrospective_metadata": true,
     "targeted_content_admitted_units": [
       "data-landscape.com",
-      "svelte.dev"
+      "svelte.dev",
+      "zod.dev"
     ]
   },
   "completed": [

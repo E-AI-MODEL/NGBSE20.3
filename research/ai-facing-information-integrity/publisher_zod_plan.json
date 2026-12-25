@@ -1,0 +1,32 @@
+{
+  "protocol": "publisher-content-pilot-v3-zod",
+  "registered_utc": "2026-12-25T00:04:01.174151+00:00",
+  "unit": "zod.dev",
+  "publisher": "Zod",
+  "source_repo": "https://github.com/colinhacks/zod",
+  "publisher_revision": "43ef1883df72bf73116cd49c5f9e5be057a6ced1",
+  "license": "MIT includes associated documentation; corroborated by owner issue 5368",
+  "source_blobs": {
+    "LICENSE": "c06579627b432d09779094cd0166b7f37fe51db8",
+    "packages/docs/content/index.mdx": "aa847f5152acb88bc468ff624de99614664e9e92",
+    "packages/zod/package.json": "5ba776c0d5bdf1487da2f26af302a1ab7e1e40ce"
+  },
+  "paths": [
+    "/robots.txt",
+    "/",
+    "/llms.txt",
+    "/llms-full.txt"
+  ],
+  "max_requests": 4,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 3000000,
+  "no_redirects": true,
+  "preselected_record": "Intro / Requirements",
+  "preselected_fields": {
+    "typescript_tested_floor": "TypeScript v5.5",
+    "older_versions": "Older versions may work but are not officially supported.",
+    "strict_mode": "You must enable strict mode in your tsconfig.json."
+  },
+  "comparison": "Human visible requirements section versus explicit full intro requirements and index only; index navigation != full content, exact scoped explicit facts and absence distinguished. Actual origin body and valid source projections, private archive independent readback required before targeted receipt. No model or live third-party agent actions; optional controlled local direct context. No broad inclusion. If robots or content access is disallowed stop. No deployment equivalence claimed."
+}
