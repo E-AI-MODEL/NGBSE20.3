@@ -1,0 +1,38 @@
+{
+  "protocol": "run24-licensed-navigation-followup-v1",
+  "registered_utc": "2026-12-25T10:07:47.396752+00:00",
+  "host": "defaultlibrary.org",
+  "publisher": "The Default Library",
+  "prior_proof": "fixtures/publisher-default-library-run23.json",
+  "prior_target": "/piece/36-what-each-major-knows-iii/20-environmental-data-and-gis-reading-the-planet-from-orbit/",
+  "category_label": "What Each Major Knows III",
+  "article_label": "Environmental Data & GIS: Reading the Planet from Orbit",
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "pace_seconds": 5,
+  "max_requests": 6,
+  "max_bytes": 1500000,
+  "retry": 0,
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "license",
+      "path": "/license/",
+      "accept": "text/html"
+    },
+    {
+      "id": "index",
+      "path": "/llms.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "library",
+      "path": "/library/",
+      "accept": "text/html"
+    }
+  ],
+  "route": "Stop on robots not explicit 200 permission or missing license. Root index must have exact /library/ links. At library page, if exact article link present go directly to article; otherwise select only a unique same-origin anchor matching category label (case and whitespace normalized, no inferred paths), check robots against new target, freeze explicit amendment before GET. Then if category directly links exact article scope, freeze last exact article GET. Stop if route condition not met, max six requests. All steps no redirects, retries, query, fragments, external resources, personal information or other pages. Verify publisher-authored text only, no third-party content reuse. Compare exact four prior article field phrases and source hashes; stage-level actual observed navigation/retrieval, not provider usage. No additional content admission from same publisher without separate receipt."
+}
