@@ -1,0 +1,37 @@
+{
+  "protocol": "run31-two-current-publisher-pilots-v1",
+  "registered_utc": "2026-12-25T17:04:14.088345+00:00",
+  "scope": "Two separately rights-qualified public publisher candidates discovered from explicit first-party documentation announcements. No broad inclusion, adversarial testing, API calls, model instructions or external effect. Fixed HTTPS public hosts, no redirects, 3s same-origin pace, 5s connect, 20s total, cap each 4 MiB (robots 512 KiB). Robots first; conservative stop on ambiguous rule, refusal, 429 or transport error, no retry. 404/410 robots only after publisher named paths and rights verified. For second DotApp host robots independently, no redirects/substituted access. Capture exact HTTP bytes only and discard incidental personal/secrets; model-free visible projection comparisons.",
+  "targets": [
+    {
+      "unit": "usagescale.org",
+      "origin": "https://www.usagescale.org",
+      "paths": {
+        "robots": "/robots.txt",
+        "entry": "/integrations",
+        "short": "/llms.txt",
+        "full": "/llms-full.txt",
+        "levels": "/levels.json",
+        "human": "/3"
+      },
+      "rights": "Confirm explicit current published text CC BY 4.0, marks and levels CC0, static AI paths. Human claim same standard; compare selected level 3 semantics and machine-readable disclosure scope, no normative inference. Full body may include unrelated personal/third-party citations; withhold if unsuitable; no automatic admission for routing-only."
+    },
+    {
+      "unit": "dotapp.dev",
+      "origin": "https://www.dotapp.dev",
+      "paths": {
+        "robots": "/robots.txt",
+        "entry": "/documentation/ai-agents"
+      },
+      "artifact_origin": "https://dotapp.dev",
+      "artifact_paths": {
+        "robots": "/robots.txt",
+        "short": "/llms.txt",
+        "well-known": "/.well-known/llms.txt",
+        "full": "/llms-full.txt"
+      },
+      "rights": "Current publisher entry explicitly says public MIT licensed files, names exact apex paths and same index. Independently validate apex robots. Compare short/well-known body equality and full scope, neutral instruction-like markers; no MCP/API or actions."
+    }
+  ],
+  "accounting": "Count only separately admitted current exact substantive text representation after private exact readback and rights identity; no routing-only counted. Missing/failed separately. Source declarations are not actual agent behavior. No domain count from archive."
+}
