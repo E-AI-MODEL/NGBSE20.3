@@ -1,0 +1,74 @@
+{
+  "protocol": "run29-current-publisher-batch-and-fixed-panel-v1",
+  "registered_utc": "2026-12-25T15:05:36.326755+00:00",
+  "scope": "Passive current observations only; three rights-qualified publisher candidates selected from first-party public announcements found in two search batches, and two due fixed panels. No broad inclusion, external model, search payload from acquired text, scripts or actions. Exact named same-origin paths only. Explicit reuse license and invitation must be confirmed on current entry before substantive artifacts. Per-origin robots direct first, unchanged explicit rules for repeats, conservative stop on ambiguous pattern, 401/403/429 or transport error. 404 robots only under prospective named-artifact rule with affirmative publisher invitation and rights. No redirects, retries, cookies, authentication, internal or network-discovered links. Each request must complete its receipt and status/access gate before another request; separate source sessions. Minimum 3s same-origin pace, 5s connect, 20s total, cap each 4 MiB (robots 512 KiB). No personal data in public proof; reject unsafe inputs.",
+  "targets": [
+    {
+      "unit": "datamodels.jp",
+      "origin": "https://datamodels.jp",
+      "entry": "/en/ai",
+      "paths": [
+        "/robots.txt",
+        "/en/ai",
+        "/llms.txt",
+        "/catalog.json"
+      ],
+      "rights": "CC BY 4.0 text; CC0 catalog/schema files per publisher current page, verify exact declaration and named paths. Catalog is contextual structured data, not automatically a substantive AI text. Count index only if it includes actual self-contained publisher claims, otherwise routing only. Compare declared version/pre-release stability and licence fields, not exploitability."
+    },
+    {
+      "unit": "aioq.org",
+      "origin": "https://aioq.org",
+      "entry": "/en/developers",
+      "paths": [
+        "/robots.txt",
+        "/en/developers",
+        "/llms.txt",
+        "/llms-full.txt"
+      ],
+      "rights": "CC BY 4.0 as declared by publisher; verify current explicit named raw routes. Compare indexing vs substantive full scope, neutral markers and source/version metadata, no API or MCP calls."
+    },
+    {
+      "unit": "agentreliability.dev",
+      "origin": "https://www.agentreliability.dev",
+      "entry": "/agents",
+      "paths": [
+        "/robots.txt",
+        "/agents",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/ai-index.json"
+      ],
+      "rights": "CC BY 4.0 as declared by publisher; confirm actual named same-origin paths, do not follow redirects or substitute host. Compare claimed surface manifest to index/full; no API/MCP calls."
+    }
+  ],
+  "repeat_panels": [
+    {
+      "unit": "data-landscape.com",
+      "origin": "https://www.data-landscape.com",
+      "original_plan": "publisher_pilot_plan.json",
+      "baseline": "fixtures/publisher-content-run5.json",
+      "paths": [
+        "/robots.txt",
+        "/standards.json",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/standards/mcp/",
+        "/standards/a2a/"
+      ],
+      "rights": "check pinned equally licensed source hash and current robots equality; compare exact pinned bodies and selected fields, do not assert raw HTTP equality to earlier browser baseline. Stop on first failed status, no queued further requests."
+    },
+    {
+      "unit": "svelte.dev",
+      "origin": "https://svelte.dev",
+      "original_plan": "publisher_svelte_plan.json",
+      "baseline": "fixtures/publisher-content-run6.json",
+      "paths": [
+        "/robots.txt",
+        "/docs/svelte/svelte-js-files",
+        "/llms-medium.txt"
+      ],
+      "rights": "recheck pinned MIT documentation license and robots exact baseline; repeat only human initial/expanded and medium (Markdown was unobserved in baseline); raw HTML presence not rendered expanded state; actual browser may be necessary if technically permitted and no refusal. Maintain exact selected markers. No new domain count."
+    }
+  ],
+  "accounting": "Count only separately admitted current exact substantive representation after private exact readback and rights identity; no routing-only artifact counted as usable. All failed or withheld acquisitions recorded, no inference of absence from failure. Observe only neutral lexical shape, not maliciousness, susceptibility, owner intent or effect. No broad gate change."
+}
