@@ -12,6 +12,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "experiments" / "sil-reproduction"), str(R
 
 import sil_connect as C  # noqa: E402
 import sil_pipeline as P  # noqa: E402
+import sil_readable as RD  # noqa: E402
 import sil_sources as S  # noqa: E402
 from sil_fixture_world import World, A1, C1, cve5  # noqa: E402
 from ngbse.gaps import detect  # noqa: E402
@@ -242,6 +243,19 @@ class Engine(unittest.TestCase):
             pipe._linked_records(A1, ["http://www.openwall.com/lists/oss-security/2026/12/24/16", "mailto:x", "https://example.org"], "2026-12-24T22:04:56+00:00", [])
             self.assertEqual(sum(n["kind"] == "reference_not_followed" for n in pipe.negatives), 2)
             self.assertIn("example.org", pipe.parties)
+
+    def test_the_verifier_can_recompute_every_kept_cve_field(self):
+        self.assertLessEqual({"cna_default_status", "adp_ssvc", *S.CNA_SUBSTANCE}, set(RD.CVE5_PATHS))
+        doc = cve5(C1, "2026-12-10T10:00:00.000Z", [])
+        doc["containers"]["adp"] = [{"providerMetadata": {"shortName": "CISA-ADP"}, "metrics": [{"other": {"type": "ssvc", "content": {"options": [{"Exploitation": "none"}]}}}]}]
+        flat = RD.flatten_cve5(doc)
+        for field in ("cna_default_status", "adp_ssvc"):
+            self.assertTrue(any(RD.CVE5_PATHS[field](p) for p in flat), field)
+
+    def test_one_thread_per_round_goes_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe, _, _ = run(tmp, world=Comments(), cfg=config(max_tasks_per_round=6))
+            self.assertIn("read_thread", [t.get("task") for t in pipe.trace])
 
     def test_more_commit_hits_than_room_end_no_run(self):
         with tempfile.TemporaryDirectory() as tmp:

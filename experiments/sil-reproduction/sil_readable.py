@@ -15,7 +15,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from sil_sources import stated_dates
+from sil_sources import cve5_ssvc, stated_dates
 
 LEVEL_WORDS = {
     "observed_information_difference": "observed difference between two recorded versions (not established loss)",
@@ -44,7 +44,9 @@ KEV_PATHS = {"due_date": "dueDate", "date_added": "dateAdded", "required_action"
              "vulnerability_name": "vulnerabilityName", "ransomware_use": "knownRansomwareCampaignUse", "notes": "notes",
              "short_description": "shortDescription", "vendor_project": "vendorProject", "product": "product",
              "cwes": "cwes", "listed": "listed", "forensic_triage": "forensicTriage"}
-CVE5_PATHS = {"cna_affected": lambda p: p.startswith("affected["), "state": lambda p: p == "state",
+CVE5_PATHS = {"cna_affected": lambda p: p.startswith("affected["),
+              "cna_default_status": lambda p: p.startswith("affected["), "adp_ssvc": lambda p: p == "ssvc",
+              "state": lambda p: p == "state",
               "assigner": lambda p: p == "assigner", "cna_cvssv3_1_vector": lambda p: p == "metrics",
               "cna_cvssv3_0_vector": lambda p: p == "metrics", "cna_cvssv4_0_vector": lambda p: p == "metrics"}
 PUBLISHER = {"advisory-db-git": "GitHub Advisory Database", "kev-git": "CISA KEV catalog (cisagov/kev-data mirror)",
@@ -131,6 +133,7 @@ def flatten_cve5(doc):
                            for ver in a.get("versions") or [] if isinstance(ver, dict))
         if a.get("defaultStatus"):
             out[base + ".defaultStatus"] = a["defaultStatus"]
+    out["ssvc"] = [f"{name}: " + ", ".join(f"{k} {v}" for k, v in points) for name, points in cve5_ssvc(doc or {})]
     out["references"] = sorted(r.get("url", "") for r in cna.get("references") or [] if isinstance(r, dict))
     out["metrics"] = sorted(m[k]["vectorString"] for m in cna.get("metrics") or [] if isinstance(m, dict)
                             for k in m if isinstance(m.get(k), dict) and m[k].get("vectorString"))

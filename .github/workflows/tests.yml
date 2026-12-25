@@ -429,6 +429,7 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
+          set -o pipefail  # without it, tee hides that the verifier refused a run
           REF=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
           echo "reference=$REF commit=$GITHUB_SHA"
           PREV=none

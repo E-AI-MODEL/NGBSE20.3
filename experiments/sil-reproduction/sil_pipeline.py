@@ -1217,6 +1217,9 @@ class Pipeline:
             decisions.append({"gap": gap.id, "type": gap.type, "candidate": cid, "tasks": len(found),
                               "decision": "tasked" if found else self._why_not(gap, s)})
             tasks.extend(found)
+        threads = [t for t in tasks if t["kind"] == "thread"]
+        if threads:  # one per round goes first, the issue about the fewest records; in a broad run they would otherwise wait for ever
+            min(threads, key=lambda t: (t["order"], t["target"]))["priority"] = 0
         return plan, current, tasks, decisions
 
     def _why_not(self, gap, s):
