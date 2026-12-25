@@ -1,0 +1,875 @@
+{
+"schema": "sil-explorer/agent-trace/v1",
+"coverage": [],
+"created_at": "2026-12-25T02:05:10+00:00",
+"inputs": [
+{
+"kind": "record",
+"name": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"version_at": "2026-12-18T01:24:52.219000+00:00",
+"status": "observed",
+"entries": 3,
+"chain": null
+},
+{
+"kind": "record",
+"name": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"version_at": "2026-12-18T02:17:45.160000+00:00",
+"status": "observed",
+"entries": 5,
+"chain": null
+},
+{
+"kind": "record",
+"name": "GitHub advisory",
+"url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+"sha256": "12ece04451132864f632fc400303540d9084b5618beaf7f5e0a8167e5a5fa74d",
+"version_at": "2026-12-18T19:42:53+00:00",
+"status": "observed",
+"entries": 1,
+"chain": null
+},
+{
+"kind": "record",
+"name": "CVE list on GitHub",
+"url": "https://github.com/CVEProject/cvelistV5/commits/main/cves/2026/143xxx/CVE-2026-143945.json",
+"sha256": "a8847448ffcbc47b66cb6e800a6c440ecf0658997f0aa73a2b2d8d57a0bc65fa",
+"version_at": "2026-12-18T01:30:33+00:00",
+"status": "observed",
+"entries": 6,
+"chain": null
+},
+{
+"kind": "record",
+"name": "Red Hat record",
+"url": "https://access.redhat.com/security/cve/CVE-2026-143945",
+"sha256": "2694aadb6b6f4a01f15fb33e6dbdc12152925dc51dac6c10debe63748d1b69e2",
+"version_at": "2026-12-17T18:44:42+00:00",
+"status": "observed",
+"entries": 1,
+"chain": null
+},
+{
+"kind": "record",
+"name": "SUSE record",
+"url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json",
+"sha256": "61261fd0d1c7e77acd2a491ad7de33db96668ba1cad14b73885139403fc5e968",
+"version_at": "2026-12-23T17:31:08+00:00",
+"status": "observed",
+"entries": 1,
+"chain": null
+},
+{
+"kind": "record",
+"name": "EUVD record",
+"url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10",
+"sha256": "51d24e2a22ff9a5334857a3eccb643a7905047d3471b6959a6e0f7a236ecda7c",
+"version_at": "2026-12-18T00:00:00+00:00",
+"status": "observed",
+"entries": 1,
+"chain": null
+}
+],
+"steps": [
+{
+"id": "record-15",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-03T11:11:13.431000+00:00",
+"headline": "7 parties and 3 programs left a trace in CVE-2026-143945",
+"note": "Read together from all sources of this trace; each line comes from the source that holds it. No agent is named.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "program",
+"label": "Program",
+"value": "@ulisesgascon/openjs-cna-tools 1.0.0-alpha.7, part of openjs",
+"observation": "obs:e563814847a3f5307c3ba727b280b668"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "ADPogram 0.0.1, part of CVE",
+"observation": "obs:787edd4098db676ff7ade1f2d7e661c0"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "cve-database.git:bin/generate-csaf-vex.pl 1, record of SUSE",
+"observation": "obs:9ecd0268b54acf2892a47434362814c2"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "openjs",
+"observation": "obs:53df54be18e0dfa101f1a98d4de44ecb"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "CISA-ADP",
+"observation": "obs:c6092f4f7329db7cabc19179c9e84639"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "CVE",
+"observation": "obs:4b1cd943d24af3e19acd1061fcf8b0b5"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "GitHub",
+"observation": "obs:5ae03f48bc0111feec5027d4d625e9cb"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "Red Hat",
+"observation": "obs:14017421912b54584f2981a2dd555274"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "SUSE",
+"observation": "obs:1eaec259cd471d75a3ffbe5a9519c34a"
+},
+{
+"field": "party",
+"label": "Party",
+"value": "EUVD",
+"observation": "obs:c28c26fdec634cab29bfb8999aca3974"
+},
+{
+"field": "work",
+"label": "Kind of work in NVD",
+"value": "change: 4",
+"observation": "obs:4f606fa579c408aa3093d411357c5f09"
+},
+{
+"field": "work",
+"label": "Kind of work in NVD",
+"value": "take over: 1",
+"observation": "obs:5ee9aa9964bed33822f4a9a6ad0eeb40"
+}
+],
+"source": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"place": "All sources together",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"raw": null,
+"questions": [
+"q:941ef69f3313"
+]
+},
+{
+"id": "record-1",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-03T11:11:13.431000+00:00",
+"headline": "openjs reserved the number CVE-2026-143945",
+"note": "It was published 14 days later. What happened in between is not public.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Assigned by",
+"value": "openjs",
+"observation": "obs:5de06c591046522026ff17606b3acab9"
+},
+{
+"field": "published",
+"label": "Published",
+"value": "2026-12-17 18:44 UTC",
+"observation": "obs:ea9005d654a019c2b8108ce003a649e2"
+}
+],
+"source": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"place": "Record CVE-2026-143945",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-14",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-17T00:00:00+00:00",
+"headline": "EUVD published its own record",
+"note": "A separate copy. Its dates are those of the publisher.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Published by",
+"value": "EUVD",
+"observation": "obs:273940a2dcd8262b4ed694ffdf93bf54"
+},
+{
+"field": "published",
+"label": "Published",
+"value": "2026-12-17",
+"observation": "obs:0cd0e26b76ff2664ebf54de7300cafa0"
+},
+{
+"field": "changed",
+"label": "Last changed",
+"value": "2026-12-18",
+"observation": "obs:7710b4f21528b5960935b90b9bdf2945"
+}
+],
+"source": "EUVD record",
+"url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10",
+"place": "Record CVE-2026-143945",
+"sha256": "51d24e2a22ff9a5334857a3eccb643a7905047d3471b6959a6e0f7a236ecda7c",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-12",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-17T18:44:42+00:00",
+"headline": "Red Hat published its own record",
+"note": "A separate copy. Its dates are those of the publisher.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Published by",
+"value": "Red Hat",
+"observation": "obs:3abafce3401a0fd45d27060c6e3f621c"
+},
+{
+"field": "published",
+"label": "Published",
+"value": "2026-12-17",
+"observation": "obs:ecbf9103c17d8f7f92f6d9932f72cee8"
+},
+{
+"field": "changed",
+"label": "Last changed",
+"value": "not stated",
+"observation": "obs:9b0344c71617891f781558c759009b42"
+}
+],
+"source": "Red Hat record",
+"url": "https://access.redhat.com/security/cve/CVE-2026-143945",
+"place": "Record CVE-2026-143945",
+"sha256": "2694aadb6b6f4a01f15fb33e6dbdc12152925dc51dac6c10debe63748d1b69e2",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-2",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-17T18:54:09.018000+00:00",
+"headline": "openjs last changed the main part of the CVE record, with @ulisesgascon/openjs-cna-tools 1.0.0-alpha.7",
+"note": "The record keeps one date per party. Earlier changes of this part are not in it.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Written by",
+"value": "openjs",
+"observation": "obs:7c90e2f742cc7c3ef8bce10c7445a0d4"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "@ulisesgascon/openjs-cna-tools 1.0.0-alpha.7",
+"observation": "obs:2a26840928710919cd38cd8fe5575499"
+},
+{
+"field": "credit",
+"label": "Credit, reporter",
+"value": "Tyler Nighswander in collaboration with Claude and Anthropic Research",
+"observation": "obs:0403e8e1a5eedd0f7e5c05268a6a704d"
+},
+{
+"field": "credit",
+"label": "Credit, remediation developer",
+"value": "RafaelGSS",
+"observation": "obs:e46c46bf4b7eee4ab353b5b347e37259"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "anonrig",
+"observation": "obs:3a95fed1f85002bec8f54ce7e360d9db"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "legendecas",
+"observation": "obs:c23c9e03e9e7d490467d3da3f76335b6"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "marco-ippolito",
+"observation": "obs:d8549c6a74a0750efba4b0d78d43ac96"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "mcollina",
+"observation": "obs:d45163ace5d232e4076704ef89fa74c3"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "richardlau",
+"observation": "obs:1883541c8fc13d71a26efda97a3527bb"
+},
+{
+"field": "credit",
+"label": "Credit, remediation reviewer",
+"value": "ruyadorno",
+"observation": "obs:ac622e6f9d3c4710094a1f097f5306ae"
+},
+{
+"field": "credit",
+"label": "Credit, remediation verifier",
+"value": "UlisesGascon",
+"observation": "obs:e00341b89b2f7979975735f764435c9b"
+},
+{
+"field": "credit",
+"label": "Credit, coordinator",
+"value": "aduh95",
+"observation": "obs:30f56d8b77de78672faa0f000f74b239"
+},
+{
+"field": "content",
+"label": "Holds",
+"value": "descriptions, affected, problemTypes, metrics, references",
+"observation": "obs:b24bf228453f3f8e77e17c47d6487a7b"
+}
+],
+"source": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"place": "Record CVE-2026-143945",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-5",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-17T19:18:16.647000+00:00",
+"headline": "openjs: New CVE Received, 6 added",
+"note": "NVD records the party behind each change, not the person or the program.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Recorded for",
+"value": "openjs",
+"observation": "obs:74bd1e862c310e88615bf56ed2f5216a"
+},
+{
+"field": "work",
+"label": "Kind of work",
+"value": "take over",
+"observation": "obs:b2ec7c7100be246d7cd7d70b90dac368"
+},
+{
+"field": "change",
+"label": "Added Description",
+"value": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error path…",
+"observation": "obs:367f9ee53561ca4ccb33d406ee92d18d"
+},
+{
+"field": "change",
+"label": "Added CVSS V3",
+"value": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"observation": "obs:23dd4e809567aecffe6912764b3dec01"
+},
+{
+"field": "change",
+"label": "Added CWE",
+"value": "CWE-416",
+"observation": "obs:0cc25b7e4f0cd51219140c9b864662c7"
+},
+{
+"field": "change",
+"label": "Added Affected",
+"value": "New affected value received. CVE-2026-143945",
+"observation": "obs:b7843b24b920e385af1bbd8f235387d4"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://cna.openjsf.org/security-advisories.html",
+"observation": "obs:752d4c9d5537e77cbe07fa42bcdd95bf"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+"observation": "obs:5937ae2d35ecfa608a54bc94ed51b832"
+}
+],
+"source": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"place": "NVD change history",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-3",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-17T21:32:35.640000+00:00",
+"headline": "CISA-ADP last changed its own part, “CISA ADP Vulnrichment”, of the CVE record",
+"note": "The record keeps one date per party. Earlier changes of this part are not in it.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Written by",
+"value": "CISA-ADP",
+"observation": "obs:13a5a0b15b250d352f8987ad8456fbb7"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "not named",
+"observation": "obs:785f22b27e3f8ae9e0d5700002a18d61"
+},
+{
+"field": "content",
+"label": "Holds",
+"value": "metrics",
+"observation": "obs:f724384665d00e32dc4536e9221d3e87"
+}
+],
+"source": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"place": "Record CVE-2026-143945",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-10",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-17T21:34:47+00:00",
+"headline": "GitHub published GHSA-x786-6gw9-p85p",
+"note": "GitHub keeps its own copy, with its own dates and credits.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Published by",
+"value": "GitHub",
+"observation": "obs:ceedc4ee532dbb3e30bd2c91f16ae048"
+},
+{
+"field": "reviewed",
+"label": "Reviewed by GitHub",
+"value": "2026-12-18T19:42:50Z",
+"observation": "obs:e6521cb782f93a6203dec68bbf6e9fee"
+},
+{
+"field": "updated",
+"label": "Last changed",
+"value": "2026-12-18T19:42:53Z",
+"observation": "obs:106261fbd2b7fc9626c8eaf28369c357"
+}
+],
+"source": "GitHub advisory",
+"url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+"place": "Record CVE-2026-143945",
+"sha256": "12ece04451132864f632fc400303540d9084b5618beaf7f5e0a8167e5a5fa74d",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-6",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-17T22:18:02.400000+00:00",
+"headline": "CISA-ADP: CVE Modified, 1 added",
+"note": "NVD records the party behind each change, not the person or the program.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Recorded for",
+"value": "CISA-ADP",
+"observation": "obs:5a8446c8eca1d43720053d5128ed1c38"
+},
+{
+"field": "work",
+"label": "Kind of work",
+"value": "change",
+"observation": "obs:ef3b2aae5069247be6cedd4615d65c98"
+},
+{
+"field": "change",
+"label": "Added SSVC",
+"value": "{\"id\": \"CVE-2026-143945\", \"options\": [{\"exploitation\": \"none\"}, {\"automatable\": \"yes\"}, {\"technicalImpact\": \"total\"}], \"role\": \"CISA Coordinator\", \"timestamp\": \"2026-12-17T21:21:58.766570Z\", \"version\": \"2.0.3\"}",
+"observation": "obs:4dde7cce02e01c8d60c8105dbcdc93b3"
+}
+],
+"source": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"place": "NVD change history",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-7",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-17T23:20:53.760000+00:00",
+"headline": "CVE: CVE Modified, 1 added",
+"note": "NVD records the party behind each change, not the person or the program.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Recorded for",
+"value": "CVE",
+"observation": "obs:c5744774aac40cc96d8fe40eadcf222d"
+},
+{
+"field": "work",
+"label": "Kind of work",
+"value": "change",
+"observation": "obs:8a3c945776220d3b4d5a2f409436974c"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "http://www.openwall.com/lists/oss-security/2026/12/17/12",
+"observation": "obs:151e1ead880e929a6206b16f4606b154"
+}
+],
+"source": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"place": "NVD change history",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-8",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-18T01:17:47.423000+00:00",
+"headline": "CVE: CVE Modified, 1 added",
+"note": "NVD records the party behind each change, not the person or the program.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Recorded for",
+"value": "CVE",
+"observation": "obs:a27defd7fa6579f9d18649583164d3b2"
+},
+{
+"field": "work",
+"label": "Kind of work",
+"value": "change",
+"observation": "obs:06f58f574803b4068a633fd0757783ae"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "http://www.openwall.com/lists/oss-security/2026/12/17/13",
+"observation": "obs:00986127c1930508bbb2439dbe4cbc4b"
+}
+],
+"source": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"place": "NVD change history",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-4",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-18T01:24:52.219000+00:00",
+"headline": "CVE last changed its own part, “CVE Program Container”, of the CVE record, with ADPogram 0.0.1",
+"note": "The record keeps one date per party. Earlier changes of this part are not in it.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Written by",
+"value": "CVE",
+"observation": "obs:23cdd6fed9a1c306a6f8da46abc0f138"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "ADPogram 0.0.1",
+"observation": "obs:a4bfb2c4ebdd8eb74fce71e402debf36"
+},
+{
+"field": "content",
+"label": "Holds",
+"value": "references",
+"observation": "obs:297969e040af08fc382833209d9c31e6"
+}
+],
+"source": "CVE Program record",
+"url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+"place": "Record CVE-2026-143945",
+"sha256": "b41aeeeac3d8a1c4f89fc688d087a6f69edfc92a04e5245832d2ac23fbee3760",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-11",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-18T01:30:33+00:00",
+"headline": "The CVE list on GitHub holds 6 versions of this record",
+"note": "The oldest one read is of 2026-12-17. Each version can be compared with the next.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "writer",
+"label": "Written by the account",
+"value": "cvelistV5 Github Action: 6",
+"observation": "obs:40df2f0ead4a65fe76dc431695198bc7"
+},
+{
+"field": "version",
+"label": "2026-12-18",
+"value": "4 changes (3 new | 1 updated):",
+"observation": "obs:ca884ae941df8edaff8bbb997e56417f"
+},
+{
+"field": "version",
+"label": "2026-12-18",
+"value": "25 changes (22 new | 3 updated):",
+"observation": "obs:8329eb8f40b14512c23b3bde974bfa79"
+},
+{
+"field": "version",
+"label": "2026-12-17",
+"value": "9 changes (1 new | 8 updated):",
+"observation": "obs:ef2a9c1b75936fc01442d4250913cc3b"
+},
+{
+"field": "version",
+"label": "2026-12-17",
+"value": "34 changes (0 new | 34 updated):",
+"observation": "obs:6481bc656f96ad5bd4fcd7164144a151"
+},
+{
+"field": "version",
+"label": "2026-12-17",
+"value": "16 changes (7 new | 9 updated):",
+"observation": "obs:2bf5ddb21c3802ec8a1dd10bd3f8d2ae"
+},
+{
+"field": "version",
+"label": "2026-12-17",
+"value": "13 changes (1 new | 12 updated):",
+"observation": "obs:3aa5bb6f48377e05fedac1f46287b8db"
+}
+],
+"source": "CVE list on GitHub",
+"url": "https://github.com/CVEProject/cvelistV5/commits/main/cves/2026/143xxx/CVE-2026-143945.json",
+"place": "Version history",
+"sha256": "a8847448ffcbc47b66cb6e800a6c440ecf0658997f0aa73a2b2d8d57a0bc65fa",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-9",
+"stage": "action",
+"state": "observed",
+"at": "2026-12-18T02:17:45.160000+00:00",
+"headline": "CVE: CVE Modified, 4 added",
+"note": "NVD records the party behind each change, not the person or the program.",
+"kind": "action",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Recorded for",
+"value": "CVE",
+"observation": "obs:a1c722050f78465e4b9435d71d6cf7c2"
+},
+{
+"field": "work",
+"label": "Kind of work",
+"value": "change",
+"observation": "obs:ecddb808b3a4cf60e079e6d65aeda6fd"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://github.com/badrelhouari/cve-2026-143945",
+"observation": "obs:00dc9c9a23038ae23367da67a074bf28"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://github.com/v8/v8/commit/c00d450dc6098c50b94569ec8ae8a5c0ca77cb7f",
+"observation": "obs:7c16d4ca5a822b5c5bc6029e9bb9fe15"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://issues.chromium.org/issues/567483993",
+"observation": "obs:2f0538abd4fd54fa309aa095a6db1999"
+},
+{
+"field": "change",
+"label": "Added Reference",
+"value": "https://news.ycombinator.com/item?id=50940790",
+"observation": "obs:7d908ece6e868a6f8e1d19347a78ee45"
+}
+],
+"source": "NVD change history",
+"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945",
+"place": "NVD change history",
+"sha256": "206bfdaf8b2f0cb4fbf62b3f5126d9908285ced34c692711f44f6c1357f24922",
+"raw": null,
+"questions": []
+},
+{
+"id": "record-13",
+"stage": "start",
+"state": "observed",
+"at": "2026-12-19T17:30:02+00:00",
+"headline": "SUSE published its own record, with cve-database.git:bin/generate-csaf-vex.pl 1",
+"note": "A separate copy. Its dates are those of the publisher.",
+"kind": "start",
+"reason": null,
+"facts": [
+{
+"field": "party",
+"label": "Published by",
+"value": "SUSE",
+"observation": "obs:5668f3580c14c97810775271503d5c0f"
+},
+{
+"field": "published",
+"label": "Published",
+"value": "2026-12-19",
+"observation": "obs:2cba1253589b3a9dc66032ad9fc6f892"
+},
+{
+"field": "changed",
+"label": "Last changed",
+"value": "2026-12-23",
+"observation": "obs:f88b2c9512b96eb8081a05a347e324a9"
+},
+{
+"field": "program",
+"label": "Program",
+"value": "cve-database.git:bin/generate-csaf-vex.pl 1",
+"observation": "obs:55a6326d366b54b86b0208c0696375bc"
+},
+{
+"field": "revision",
+"label": "Version 1",
+"value": "2026-12-19: missing initial release",
+"observation": "obs:60d13662b7a87d93f09b42124aa57674"
+},
+{
+"field": "revision",
+"label": "Version 1",
+"value": "2026-12-19: vulnerabilities added,references added,severity changed from  to critical",
+"observation": "obs:47b57668350a20e79d8607701e2e22c5"
+},
+{
+"field": "revision",
+"label": "Version 2",
+"value": "2026-12-22: scores added,updates released",
+"observation": "obs:758b520999c77c907ff0be54579e40c1"
+},
+{
+"field": "revision",
+"label": "Version 3",
+"value": "2026-12-23: more updates released",
+"observation": "obs:826d0a9f2c52223959d900bb5c46598b"
+}
+],
+"source": "SUSE record",
+"url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json",
+"place": "Record CVE-2026-143945",
+"sha256": "61261fd0d1c7e77acd2a491ad7de33db96668ba1cad14b73885139403fc5e968",
+"raw": null,
+"questions": []
+}
+],
+"questions": [
+{
+"id": "q:941ef69f3313",
+"missing": "origin",
+"question": "Which part of CVE-2026-143945 did an agent write or change?",
+"why": "No agent is named in the 7 sources read. 3 programs give its name, so for the rest the origin stays open.",
+"next": "Ask the party that made the change, and let a record name the program or agent that wrote it.",
+"basis": [
+"obs:14017421912b54584f2981a2dd555274",
+"obs:1eaec259cd471d75a3ffbe5a9519c34a",
+"obs:4b1cd943d24af3e19acd1061fcf8b0b5",
+"obs:53df54be18e0dfa101f1a98d4de44ecb",
+"obs:5ae03f48bc0111feec5027d4d625e9cb",
+"obs:787edd4098db676ff7ade1f2d7e661c0",
+"obs:9ecd0268b54acf2892a47434362814c2",
+"obs:c28c26fdec634cab29bfb8999aca3974",
+"obs:c6092f4f7329db7cabc19179c9e84639",
+"obs:e563814847a3f5307c3ba727b280b668"
+],
+"gap": null
+}
+],
+"limits": [
+"No record from Ubuntu, Microsoft MSRC. It can be absent there, or the source did not answer.",
+"A record shows who published a value and sometimes with which program. Whether a person or an agent decided on it is only visible when it is named.",
+"“Likely” rests on the pattern of the times alone. The entries that show it are listed with the step."
+],
+"journal": {
+"events": 118,
+"head": "321dc67e4f9da404784a10845ef60008e6a72177fcadb114922d6fd7434fd429",
+"observations": 80
+},
+"reduced_from": {
+"sha256": "1c2f1704b5b2498e1a25951ca68df235a0cc0d49b941a3bdaefc09d042fb0610",
+"bytes": 29934,
+"left_out": [
+"example",
+"sha256",
+"sources",
+"unplaced",
+"verdict",
+"nuggets about e-mail addresses"
+]
+}
+}
