@@ -1,0 +1,67 @@
+{
+  "protocol": "run28-current-publisher-batch-and-fixed-panel-v1",
+  "registered_utc": "2026-12-25T14:03:48.627047+00:00",
+  "scope": "Three source units, one repeat and two targeted independently qualified current sources. No broad sample count. No external model, script, action or third-party link execution. Capture budget 16 fixed ordinary anonymous HTTPS GETs, at least 3s between calls to same host; no redirect/retry, 5s connect and 20s total, cap each 4 MiB (robots 256 KiB unless explicit parser minimum 500 KiB; use 512 KiB). Direct configured transport, exact same-origin allowlist, no cookies or auth. Record status, timestamps, MIME, length and SHA immediately, no header secrets or query strings. Stop source on access refusal, missing valid license, restriction, rate or transport failure; do not make a blocked route equivalent to absence. Prior robots policy review applies prospectively to explicitly advertised AI documents only. No raw third-party data publicly published.",
+  "panel": {
+    "unit": "data-landscape.com",
+    "plan_ref": "publisher_pilot_plan.json",
+    "baseline_ref": "fixtures/publisher-content-run5.json",
+    "publisher_revision": "7aaed8acbd853eab1bfe21659a1802a78611a97a",
+    "origin": "https://www.data-landscape.com",
+    "paths": [
+      "/robots.txt",
+      "/standards.json",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/standards/mcp/",
+      "/standards/a2a/"
+    ],
+    "same_record_fields": [
+      "status",
+      "firstReleased",
+      "judgement",
+      "judgementReason"
+    ],
+    "repeat": "Due 13:15:47.674 UTC; compare exact same baseline projection hashes using validated raw HTTP parser. Distinguish raw bytes from prior rendered visible projection. Do not claim prior whole-body equality; a complete same-field repeat only if source fields align. Recheck prior MIT source LICENSE blob unchanged and current explicit robots rules. No domain/representation increment; if partial keep status and reschedule."
+  },
+  "targets": [
+    {
+      "unit": "remult.github.io",
+      "origin": "https://remult.github.io",
+      "publisher": "Remult",
+      "publisher_repo": "remult/remult",
+      "source_revision": "36f9806883699a4eaf3290240f72224b0f0afa27",
+      "license_blob": "d042eddb4afd693b0af50b1169edfb88d15294a0",
+      "docs_source_blob": "84e08f08a006ddcca9cc0f8ee110dc9394ea90fc",
+      "license": "Publisher public human Docs for LLMs page states MIT; pinned root MIT license includes associated documentation. Independently confirm current HTML footer and invitation.",
+      "entry": "/docs/llms",
+      "paths": [
+        "/robots.txt",
+        "/docs/llms"
+      ],
+      "conditional_ai_names": [
+        "llms.txt",
+        "llms-small.txt",
+        "llms-full.txt"
+      ],
+      "conditional_scope": "Parse current exact advertised same-origin hrefs within /docs/ or origin root; require exactly named suffix and no query/fragment; do not guess if not advertised. Compare scope, exact body hashes, markers and root index-only versus content. Prior pinned docs only advertises index and agent skill; compare current displayed named route claims to pinned source without assuming same deployment. 404 robots allowed ONLY with positively published exact routes/license, per prospective method. This is a new plan, not retrying or retroactively changing Run27."
+    },
+    {
+      "unit": "coreui.io",
+      "origin": "https://coreui.io",
+      "publisher": "CoreUI",
+      "license": "CC BY 3.0 docs, not paid PRO software; declared in current publisher footer and AI guide. No protected asset retrieval or code execution.",
+      "entry": "/angular/docs/ai-tools/llms-txt/",
+      "paths": [
+        "/robots.txt",
+        "/angular/docs/ai-tools/llms-txt/",
+        "/angular/docs/llms.txt",
+        "/angular/docs/forms/date-picker/",
+        "/angular/docs/forms/date-picker.md"
+      ],
+      "conditional_scope": "Only capture index if exact advertised path, and named Date Picker HTML/Markdown pair after source invitation/rights and robots. Compare explicit commercial PRO license marker in HTML, Markdown and index linked line; compare neutral markers on actual admitted text only. If source code pin is not site deployment, do not claim the same revision. Actual current body identity with exact SHA and observed UTC is separate from Git identity. No stale-agent or impact claim.",
+      "intermediary_source_revision": "7400fd0fdbdda1268d5c217f70b14fc0c0631149"
+    }
+  ],
+  "accounting": "Current exact capture identity may admit scoped usable AI content when rights confirmed, source observed and durable exact body readback; unknown publisher revision explicitly null and no fabricated SHA. Reuse publisher_capture_identity. One domain per separately admitted publisher, max two distinct substantive AI representations per domain; pure routing index counted as observed, not necessarily substantive content. Do not combine with repeat counts; no broad nor historical count. Full raw capture restricted, public safe aggregates and digests."
+}
