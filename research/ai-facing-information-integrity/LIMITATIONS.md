@@ -69,3 +69,8 @@ Run 32: targeted three publisher candidates, actual content acquired only from l
 
 
 Run 33: external dataset search metadata available, robots conservative path overlaps stopped actual dataset retrieval; no independent CSV prevalence or raw body analysis. Two current publishers and four observed AI texts; only one exact licensed substantive root file admitted. Full ReHumanities raw not retained; exact record block and source hash, no whole-body readback. Maguyva contact-like raw not retained, positive scope markers independently checked from selected spans; negative markers and whole-body count not independently reproduced from raw archive. No actual agent retrieval/context/handoff/action/model output. Three source paths tested at one configured HTTPS vantage, no population inference.
+
+
+Run 34: fixed nonrepresentative external publisher cohort, snapshots dated 2 April 2026. Exact hostname matching does not verify same redirected final origin; no raw HTTP responses or exact capture times for llms/robots, no text bodies/agent actions. Publisher False is not absence. Public proof aggregate only; private evidence deidentified row projections, raw locally checked against immutable Git blobs, not owner-retained. No current website or representative broad count.
+
+Run 34 publication boundary: the existing owner-retention manifest was not modified; this run publishes a minimized aggregate proof without restricted storage locator or bundle digest. Exact private evidence receipt is held separately.

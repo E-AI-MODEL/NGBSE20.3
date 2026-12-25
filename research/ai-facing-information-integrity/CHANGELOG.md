@@ -87,3 +87,6 @@ Run 32: eleven real bounded current receipts; one new durable AI text from one a
 
 
 Run 33: one external metadata permission preflight, ten actual current publisher captures, four observed AI texts, one new exact substantive licensed root artifact; record-level and language-scope comparisons, safe evidence replay, new longitudinal baseline; no NGBSE core modifications.
+
+
+Run 34: eight verified pinned GitHub blobs, 239 external historical units, 549 recorded metadata observations, 2 new substantive registered observations and candidates, no current website requests or engine changes.

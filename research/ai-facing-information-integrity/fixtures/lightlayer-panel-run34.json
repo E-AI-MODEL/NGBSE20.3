@@ -1,0 +1,176 @@
+{
+  "actual_source_blobs": 3,
+  "broad_or_targeted_count": 0,
+  "counts": {
+    "agents_survey_date_distribution": {
+      "2026-04-02": 239
+    },
+    "llms_agents_all_pairs": {
+      "rejected_representation / rejected_or_nonqualifying_200": 24,
+      "reported_positive / rejected_or_nonqualifying_200": 5,
+      "reported_positive / reported_root_404": 57,
+      "reported_positive / unresolved": 3,
+      "reported_root_404 / reported_root_404": 126,
+      "unresolved / unresolved": 24
+    },
+    "llms_agents_explicit_comparable": {
+      "reported_positive / reported_root_404": 57,
+      "reported_root_404 / reported_root_404": 126
+    },
+    "outcomes": {
+      "agents": {
+        "rejected_or_nonqualifying_200": 29,
+        "reported_root_404": 183,
+        "unresolved": 27
+      },
+      "llms": {
+        "rejected_representation": 24,
+        "reported_positive": 65,
+        "reported_root_404": 126,
+        "unresolved": 24
+      },
+      "robots": {
+        "not_in_source": 168,
+        "reported_response": 69,
+        "reported_root_404": 1,
+        "unresolved": 1
+      }
+    },
+    "overlap": {
+      "all_three_matched": 71,
+      "robots_matched": 71
+    },
+    "positive_counts": {
+      "llms": 65
+    },
+    "positive_reported_length_bands_codepoints": {
+      "agents": {},
+      "llms": {
+        "10k–<100k": 22,
+        "1k–<10k": 27,
+        "<1k": 4,
+        ">=100k": 12
+      }
+    }
+  },
+  "distinct_units_assessed": 239,
+  "limits": "Different survey dates/selection and redirects, classification thresholds, content types; overlap may not identify same final origin, 404 only root at survey time. Found may be non-HTML text unrelated to convention; raw full file not preserved. No general prevalence.",
+  "models_run": 0,
+  "origin_site_calls": 0,
+  "protocol": "run34-lightlayer-fixed-retrospective-comparison-v1",
+  "publisher_revision": "334e688018207af4975e07b2a6ea25f374bd53af",
+  "raw_llms_or_agents_bodies": 0,
+  "selection": "one primary llms publisher frame, source-order exact host, no backfill",
+  "source_metadata": {
+    "agents": {
+      "bytes": 66901,
+      "distinct_hosts": 239,
+      "duplicate_host_units": 0,
+      "pinned_blob": "ffa90d97861372cd1ede27d7cbde9f76c8a51c46",
+      "publisher_date": "2026-04-02",
+      "publisher_positive": 0,
+      "publisher_total_sites": 239,
+      "sha256": "4cac16d1749ab06187043ced7b13e2cfcad026b6fb502a40b2e10272745b797b"
+    },
+    "llms": {
+      "bytes": 53131,
+      "distinct_hosts": 239,
+      "duplicate_host_units": 0,
+      "pinned_blob": "a9d5ebe2c71b52e4a30073371e249435456b291e",
+      "publisher_date": "2026-04-02",
+      "publisher_positive": 65,
+      "publisher_total_sites": 239,
+      "sha256": "14fc88a4a2bef2de4683970eee92436b917fd1e2887ca0de093dee44dc5a31e6"
+    },
+    "robots": {
+      "bytes": 41749,
+      "distinct_hosts": 99,
+      "duplicate_host_units": 0,
+      "pinned_blob": "2f6f63452820573ef5c0887ab23973ec53aa5d4c",
+      "publisher_date": "2026-04-02",
+      "publisher_total_sites": 99,
+      "sha256": "dfb525488e943cf7f4071a2468339fc2770a5190523d90d9430dcddcb93dcc81"
+    }
+  },
+  "posthoc_mime_group_check": {
+    "classification": "posthoc check of documented MIME claim, no body inspected",
+    "positive_mime_groups": {
+      "declared_plain_or_markdown": 65
+    },
+    "source_blob": "a9d5ebe2c71b52e4a30073371e249435456b291e"
+  },
+  "support_proof": {
+    "agents_collector": {
+      "lines": [
+        {
+          "line": 404,
+          "text": "content = resp.text.strip()"
+        },
+        {
+          "line": 422,
+          "text": "result.content_length = len(content)"
+        },
+        {
+          "line": 429,
+          "text": "result.status_code = 0"
+        },
+        {
+          "line": 431,
+          "text": "result.status_code = -1"
+        },
+        {
+          "line": 490,
+          "text": "\"has_agents_txt\","
+        }
+      ],
+      "source_blob": "65577fbb2d698a0a32357772c754a760f847f7c8"
+    },
+    "llms_collector": {
+      "lines": [
+        {
+          "line": 316,
+          "text": "content = resp.text.strip()"
+        },
+        {
+          "line": 333,
+          "text": "result.content_length = len(content)"
+        },
+        {
+          "line": 336,
+          "text": "elif resp.status_code == 404:"
+        },
+        {
+          "line": 402,
+          "text": "\"content_length_bytes\","
+        }
+      ],
+      "source_blob": "b36168d3e7da74d20a3e543ceea7f3faf5e9ed6c"
+    },
+    "robots_collector": {
+      "lines": [
+        {
+          "line": 174,
+          "text": "result.robots_txt_status = \"ok\""
+        },
+        {
+          "line": 177,
+          "text": "result.robots_txt_status = \"not_found\""
+        },
+        {
+          "line": 188,
+          "text": "result.robots_txt_status = \"timeout\""
+        }
+      ],
+      "source_blob": "d251185f5e8ffe87aeefda3c1308371a54fc1725"
+    }
+  },
+  "public_validation": {
+    "native_events": 560,
+    "native_metadata_observations": 549,
+    "formal_claims": 0,
+    "mutation_controls": 3,
+    "restricted_projection_readback_members": 12,
+    "raw_site_bodies": 0,
+    "source_scope": "Pinned public GitHub source JSON and collector lines; metadata aggregate only, no target list or owner archive identifiers. Restricted evidence retained separately."
+  }
+}
