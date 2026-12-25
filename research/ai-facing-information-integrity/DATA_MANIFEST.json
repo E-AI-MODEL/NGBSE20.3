@@ -232,6 +232,17 @@
       "trace_events": 18,
       "origin_http_requests": 4,
       "license": "MIT publisher docs; private bounded evidence with license; no raw republication"
+    },
+    {
+      "type": "external_licensed_panel_retrospective_comparison",
+      "manifest": "fixtures/external-panel-run21.json",
+      "sha256": "506fadecbe2c712fd331f68c073aafc4ebb3331e2f278e20482efab40bc59cd3",
+      "bytes": 505171,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run21-external-panel.zip; 10 member digests verified; exact source CSV URLs/digests preserved, raw CSVs not republished",
+      "field_count": 0,
+      "external_selected_domain_units": 498,
+      "native_observations": 1336,
+      "license": "QueryRev Research CC BY 4.0; ForgeCrawl MIT. Attribution and exact revisions in proof."
     }
   ],
   "control_inputs": [

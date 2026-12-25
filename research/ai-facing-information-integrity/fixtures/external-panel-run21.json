@@ -1,0 +1,166 @@
+{
+  "run": 21,
+  "mode": "actual external historical dataset comparison only; not broad field count",
+  "plan_commit": "955469d173fd9e26b9b32b384a099f0722d66cf8",
+  "result": {
+    "plan_sha256": "789a9ce09f4f9e965c690d8cde2a262e0cba1a2bb34eb4b4c72ed9e02734873f",
+    "selection_sha256": "3a593ebbf284b395dc19ed8fd40b774083b710d5c247f2e765d3307117837785",
+    "rank_positions": 500,
+    "distinct_units": 498,
+    "source_row_counts": {
+      "oct": 9973,
+      "nov": 9973,
+      "dec": 10000
+    },
+    "inputs": {
+      "oct": {
+        "sha256": "ccd50c7d9d3cb75ee3341a5bba6ce32688e26696fba87770e4570f90b08ce486",
+        "bytes": 1543565,
+        "source": {
+          "repo": "QueryRevResearch/ai-crawler-access",
+          "revision": "f7267ccab681960d68eb6e98b62862bbd86e1921",
+          "file": "domains.csv",
+          "license": "CC BY 4.0",
+          "date": "2026-10-15",
+          "readme_sha256": "eb71d0f04b1964f455ccc2ded7350852d187ef6cbcbf3c6d3b64a64b5d0a0a07"
+        },
+        "receipt": {
+          "url": "https://huggingface.co/datasets/QueryRevResearch/ai-crawler-access/resolve/f7267ccab681960d68eb6e98b62862bbd86e1921/domains.csv",
+          "start": "2026-12-25T06:59:55.403643+00:00",
+          "end": "2026-12-25T06:59:57.440410+00:00",
+          "result": "200 text/plain; charset=utf-8 1543565",
+          "exit": 0
+        }
+      },
+      "nov": {
+        "sha256": "98162341bbfba23f71d54698dc73e74fd3b2eaf68bc161a979a4f07d1a4e08dc",
+        "bytes": 1543118,
+        "source": {
+          "repo": "QueryRevResearch/ai-crawler-access",
+          "revision": "f7267ccab681960d68eb6e98b62862bbd86e1921",
+          "file": "2026-11/domains.csv",
+          "license": "CC BY 4.0",
+          "date": "2026-11-27"
+        },
+        "receipt": {
+          "url": "https://huggingface.co/datasets/QueryRevResearch/ai-crawler-access/resolve/f7267ccab681960d68eb6e98b62862bbd86e1921/2026-11/domains.csv",
+          "start": "2026-12-25T06:59:59.440716+00:00",
+          "end": "2026-12-25T07:00:02.926417+00:00",
+          "result": "200 text/plain; charset=utf-8 1543118",
+          "exit": 0
+        }
+      },
+      "dec": {
+        "sha256": "6b8811bc69500ba5b0485f73a43269ceae71e1b6d93c46c343eb2105c338e1a7",
+        "bytes": 1365637,
+        "source": {
+          "repo": "ForgeCrawl/ai-readiness-llms-txt-10k-dec-2026",
+          "revision": "9560ce37fb879e385c80b46ef0d0e3f8c1ee6bb3",
+          "file": "train.csv",
+          "license": "MIT",
+          "date": "2026-12-07",
+          "readme_sha256": "fee6add535e67d967a2780f29579fd5abcb32df7309fde05459225c3264d7599"
+        },
+        "receipt": {
+          "url": "https://huggingface.co/datasets/ForgeCrawl/ai-readiness-llms-txt-10k-dec-2026/resolve/9560ce37fb879e385c80b46ef0d0e3f8c1ee6bb3/train.csv",
+          "start": "2026-12-25T07:00:04.926641+00:00",
+          "end": "2026-12-25T07:00:06.674178+00:00",
+          "result": "200 text/plain; charset=utf-8 1365637",
+          "exit": 0
+        }
+      }
+    },
+    "matched_oct_nov": 498,
+    "matched_dec": 340,
+    "dec_duplicates": 0,
+    "counts": {
+      "outcomes": {
+        "oct": {
+          "absent": 273,
+          "not_recorded": 177,
+          "not_fetched": 13,
+          "found": 35,
+          "not_in_source": 2
+        },
+        "nov": {
+          "absent": 271,
+          "not_recorded": 178,
+          "not_fetched": 13,
+          "found": 36,
+          "not_in_source": 2
+        },
+        "dec": {
+          "not_in_source": 160,
+          "publisher_negative_reachable": 172,
+          "not_observed_unreachable": 127,
+          "reported_found": 39,
+          "reported_positive_with_unreachable_flag": 2
+        }
+      },
+      "oct_nov_all_transitions": {
+        "absent -> absent": 261,
+        "not_recorded -> not_recorded": 168,
+        "not_fetched -> not_fetched": 11,
+        "found -> found": 32,
+        "absent -> not_recorded": 7,
+        "not_recorded -> absent": 8,
+        "not_fetched -> absent": 1,
+        "absent -> not_fetched": 2,
+        "absent -> found": 3,
+        "not_in_source -> not_in_source": 2,
+        "found -> not_recorded": 2,
+        "not_recorded -> found": 1,
+        "not_fetched -> not_recorded": 1,
+        "found -> absent": 1
+      },
+      "oct_nov_explicit_same_identity": {
+        "absent -> absent": 261,
+        "found -> found": 32,
+        "absent -> found": 3,
+        "found -> absent": 1
+      },
+      "nov_dec_explicit_cross_publisher": {
+        "absent -> publisher_negative_reachable": 135,
+        "found -> reported_found": 27,
+        "absent -> reported_found": 8,
+        "found -> publisher_negative_reachable": 1
+      },
+      "excluded_or_uncertain": {
+        "dec_unreachable_not_negative": 129,
+        "not_fetched_transition_excluded": 4
+      }
+    },
+    "record_projection_sha256": "6c87bb5e017500481bea0d87011ca21743f904f37b88a907a4143dfc8ca76d07",
+    "limits": [
+      "Source publisher heuristics, not raw representation content or current observation; no broad count.",
+      "Different measurement dates and method definitions; no causal or precise change-time inference.",
+      "No site-identifying results or crawler access policies in public output. Top-10k external frame is not frozen study frame."
+    ],
+    "native_ledger": {
+      "head": {
+        "count": 1347,
+        "digest": "bbea6a8ab1de6a34bd4bb3d41791fdb929264d648524555ba492d6adeac19880"
+      },
+      "observations": 1336,
+      "claims": 0
+    }
+  },
+  "computed_counts": {
+    "explicit_oct_nov_comparable": 297,
+    "explicit_oct_nov_changes": 4,
+    "matched_but_not_explicit_comparable": 201,
+    "explicit_nov_dec_comparable": 171,
+    "cross_publisher_disagreements": 9
+  },
+  "owner_evidence": {
+    "name": "NGBSE-AI-integrity-run21-external-panel.zip",
+    "sha256": "506fadecbe2c712fd331f68c073aafc4ebb3331e2f278e20482efab40bc59cd3",
+    "bytes": 505171,
+    "verified_members": 10,
+    "readback_exact": true,
+    "raw_csv_storage": "not republished or archived in owner ZIP; three exact pinned public source URLs/digests, private selected row projections and original category version; owner replay uses separately retained local inputs"
+  },
+  "validation": "479 executed: 473 passed, 6 skipped (100.950 s); 10 exact owner-readback members; 3 pinned CSV dataset receipts and two licensed README files; 500 frozen rank positions, 498 distinct units; 1,336 selected native observations, one valid final journal, exact projection replay; earlier representation of category preserved; tampering rejected",
+  "formal_finding_confirmed": false,
+  "method_note": "Initial parser rejected blank values. Preserve blank as not_recorded, not absent or not_fetched. Initial ledger and projection for two positive/unreachable co-occurrences kept privately; final label descriptive rather than inconsistent. No selection, count, source byte, or explicit outcome comparator change. No provenance from the old URL beyond file receipt. Raw domain and bot-policy tables omitted from repository."
+}

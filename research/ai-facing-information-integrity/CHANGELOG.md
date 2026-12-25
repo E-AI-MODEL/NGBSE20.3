@@ -48,3 +48,6 @@ Run 19: trace publisher announcement to pinned historical layout introduction an
 
 
 Run 20: independent shadcn current positive control and one admitted domain/representation; three actual Deno product-scope contrast model trials. Two new observations, one candidate; no formal finding promotion.
+
+
+Run 21: three real licensed external CSVs, fixed 500-rank scope, 498 distinct units and 1336 selected observations. Two aggregate research observations and one candidate; no broad count or model run.

@@ -30,3 +30,6 @@ Run 19: Git timestamps do not prove deployed website timing. No historical serve
 
 
 Run 20: no global fidelity or model-family claim from one selected current page and three local trials. Exact byte equality applies to two representations, not human HTML whole-page equality. Distinct date precision, content availability and citation results retained; no observed product/date misassociation. Broad rights, archive coverage and reproducible general field acquisition remain open.
+
+
+Run 21: exact data dates and different panel selection/heuristics prevent interpreting all disagreements as temporal changes. Generic reachability is not file-specific availability. No raw publisher bytes or independent website observation; no selection by vulnerability or crawler policies. External rank positions are a distinct historical benchmark, no combination with targeted or broad counts. Pinned source CSVs reproducibly located, full raw data not redistributed.
