@@ -375,6 +375,24 @@
       "independently_qualified_pairs": 2,
       "actual_model_responses": 0,
       "license": "MIT associated documentation for qualified bodies; source rights scope reviewed; restricted candidate body withheld"
+    },
+    {
+      "type": "two_current_publisher_scope_batch",
+      "manifest": "fixtures/current-publisher-batch-run31.json",
+      "sha256": "9f48a325948def211aaa28d534f0a3ae6fb9b4b3dbda5334335a7c05e7f5640e",
+      "bytes": 73171,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run31-current-publishers.zip; 40 verified members; 8 exact bodies plus four receipt-bound safe projections",
+      "field_count": 2,
+      "targeted_domains": 1,
+      "observed_current_publisher_units": 2,
+      "usable_ai_representations_scoped": 2,
+      "observed_ai_text_artifacts": 5,
+      "withheld_ai_artifacts": 3,
+      "origin_http_attempts": 12,
+      "origin_http_success_receipts": 12,
+      "new_longitudinal_baselines": 1,
+      "actual_model_responses": 0,
+      "license": "AI Usage Scale CC BY 4.0 text / CC0 levels; DotApp explicit MIT declaration, four contact-like bodies withheld"
     }
   ],
   "control_inputs": [

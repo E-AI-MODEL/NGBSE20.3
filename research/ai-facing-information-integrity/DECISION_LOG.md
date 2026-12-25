@@ -91,3 +91,6 @@ Run 29: source-specific sequential stop gates replaced manual queued same-origin
 
 
 Run 30: selected next disjoint 50 fixed ordinal index entries before metadata measurement. Two actual MIT associated-documentation pairs retained; check current opt-out (main exactly pinned registry) and historical license. Unqualified artifact content withheld. Discovered scope-specific upstream license exception and an entire agent instructions document transmitted through the intermediary, which the same-line lexical rule misses. Keep neutral structure as candidate measurement, not an injection classification. Preserve current/domain counters and the repeat schedule unchanged. No general broad gate admission.
+
+
+Run 31: two new fixed public publisher scopes with 12 complete ordinary HTTPS responses. One rights-qualified and exact readback current target admitted (two substantive representations); do not count DotApp because contact-like raw bodies withheld. Freeze level 3 panel, no change to unrelated gates. Measured summary granularity and retained review caveat are separate positive/negative observations. Internal start import failure occurred before request; corrected local PATH and ran only once per exact route.

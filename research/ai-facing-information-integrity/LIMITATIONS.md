@@ -60,3 +60,6 @@ Run 29: first repeat is a negative observation in two selected records across tw
 
 
 Run 30: 50 archived intermediary project snapshots (not random domains); only two scope-qualified content pairs. 19 declared-eligible records not yet independently reviewed; scope mismatch one record, no body acquired. Exact embedded source demonstrates transmission, not actual agent use. The lexical same-line detector misses document-level instruction form; no inference concerning maliciousness or vulnerability. Case-sensitive route and current Git tree distinction preserved.
+
+
+Run 31: two intentionally selected publisher units, not statistical broad sample. DotApp raw contact-like content not in owner archive, so usable count withheld; exact local receipts and safe projections retained. Lexical counts incomparable without length/context; no demonstrated real behavior. Human visible projection is parser-derived, not browser execution. No inference of legal effect from classification scheme.

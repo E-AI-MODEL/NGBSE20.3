@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 30,
-  "active_run": {
-    "lease_id": "dot-run31-20261225T1700Z",
-    "parent_commit": "6aa9a348fe8ebf213bdac4403a761416a083cdea",
-    "started_at": "2026-12-25T17:04:14.088345+00:00",
-    "number": 31
-  },
+  "run_number": 31,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,11 +21,11 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 9,
-    "new_usable_representations": 11
+    "new_domains_processed": 10,
+    "new_usable_representations": 13
   },
   "confirmed_findings": 0,
-  "research_candidates": 46,
+  "research_candidates": 48,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -71,7 +66,8 @@
       "shadcn.com",
       "wagtail.org",
       "remult.github.io",
-      "coreui.io"
+      "coreui.io",
+      "usagescale.org"
     ],
     "lanes": {
       "passive_archive_content": {
@@ -122,6 +118,14 @@
         "rights_proof_sha256": "5183277a324177120bcff4b0098d94727229e310b5450b8299ad280b3ab7cf91",
         "representation_capture_ids": [
           "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d"
+        ]
+      },
+      "usagescale.org": {
+        "capture_manifest_sha256": "c8959f96525dad71ed9d0f1d3c43d39e6c2f52a0e93158b9ac2a92cf4492791d",
+        "rights_proof_sha256": "8782b5719f7ac0788212d71c06cac6f883ea18205e2e7fd34321cf852302bbed",
+        "representation_capture_ids": [
+          "capture:db5dc696fa53a4fad9a73cd6e21742f33cd47ab4ea0edef5fabb5b51895d75b5",
+          "capture:69ba589e1d6d2265ca12c040a1597b350236b9c5bb008a9541b54279caa72c2e"
         ]
       }
     }
@@ -257,15 +261,17 @@
     "first_complete_fixed_panel_repeat",
     "actual_two_publisher_entry_policy_observations",
     "run29_owner_readback",
-    "run30_disjoint_intermediary_content_and_license_scope_replay"
+    "run30_disjoint_intermediary_content_and_license_scope_replay",
+    "run31_current_publisher_exact_field_comparison",
+    "usage_scale_longitudinal_baseline"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T17:00:00+01:00",
+    "next_local": "2026-12-25T19:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T16:13:46.140435+00:00",
+  "last_updated_at": "2026-12-25T17:11:00.834669+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -449,7 +455,11 @@
     "run29_tamper_controls_passed": 2,
     "run30_private_readback_members": 15,
     "run30_intermediary_metadata_blobs": 50,
-    "run30_intermediary_body_blobs": 4
+    "run30_intermediary_body_blobs": 4,
+    "run31_private_readback_members": 40,
+    "run31_http_receipts": 12,
+    "run31_http_success_receipts": 12,
+    "run31_tamper_controls": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -602,6 +612,21 @@
       "representation_capture_ids": [
         "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d"
       ]
+    },
+    {
+      "unit": "usagescale.org",
+      "representations": 2,
+      "selection_sha256": "81639095f091fa24ca490e36693999175b734e57c4ccdfc9d113f7d2c26fec80",
+      "bundle_sha256": "9f48a325948def211aaa28d534f0a3ae6fb9b4b3dbda5334335a7c05e7f5640e",
+      "publisher_revision": null,
+      "proof_ref": "fixtures/current-publisher-batch-run31.json",
+      "verified_projections": 6,
+      "capture_manifest_sha256": "c8959f96525dad71ed9d0f1d3c43d39e6c2f52a0e93158b9ac2a92cf4492791d",
+      "rights_proof_sha256": "8782b5719f7ac0788212d71c06cac6f883ea18205e2e7fd34321cf852302bbed",
+      "representation_capture_ids": [
+        "capture:db5dc696fa53a4fad9a73cd6e21742f33cd47ab4ea0edef5fabb5b51895d75b5",
+        "capture:69ba589e1d6d2265ca12c040a1597b350236b9c5bb008a9541b54279caa72c2e"
+      ]
     }
   ],
   "publisher_content_trace_model_runs": 41,
@@ -645,6 +670,21 @@
       "plan_ref": "publisher_deno_plan.json",
       "baseline_proof_ref": "fixtures/publisher-deno-run18.json",
       "method": "Freeze follow-up at end of run18: recheck rights and robots, two human and direct same-path Markdown pairs, exact notice/continuity/body marker and hashes; max five ordinary paced requests/day. Separate from origin publication timestamp and broad/target counts. No retry; preserve missingness; no repeat before 24h."
+    },
+    {
+      "unit": "usagescale.org",
+      "record_ids": [
+        "level-3"
+      ],
+      "status": "baseline_recorded",
+      "days_completed": 0,
+      "observations": 1,
+      "baseline_utc": "2026-12-25T17:07:23.908096+00:00",
+      "next_repeat_not_before_utc": "2026-12-26T17:07:23.908096+00:00",
+      "target_end_not_before_utc": "2027-01-24T17:07:23.908096+00:00",
+      "plan_ref": "current_publisher_batch_run31_plan.json",
+      "baseline_proof_ref": "fixtures/current-publisher-batch-run31.json",
+      "method": "Freeze level 3, six one-line summaries, exact definition/prompt qualification, review boundary, version and mapping. Recheck robots and explicit rights, six fixed paths, preserve exact receipt hashes and selected projections; distinguish site change, missingness and semantic divergence. No extra domain count; no repeat before 24h."
     }
   ],
   "connector_route_observations": {
@@ -660,7 +700,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 53,
+    "total": 57,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -685,7 +725,8 @@
     "new_run27": 2,
     "new_run28": 4,
     "new_run29": 3,
-    "new_run30": 4
+    "new_run30": 4,
+    "new_run31": 4
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -944,5 +985,15 @@
     "new_current_origin_websites": 0,
     "status": "verified_licensed_historical_content_and_license_scope_inquiry",
     "next": "Use source-independent rights qualification in another lawful corpus; controlled inert trace of heading-level instruction classification only in authorized setting."
+  },
+  "current_publisher_batch_run31": {
+    "proof_ref": "fixtures/current-publisher-batch-run31.json",
+    "actual_http_receipts": 12,
+    "observed_candidate_domains": 2,
+    "new_targeted_domains": 1,
+    "new_usable_representations": 2,
+    "observed_ai_text_artifacts": 5,
+    "withheld_ai_artifacts": 3,
+    "longitudinal_panel": "usagescale.org"
   }
 }

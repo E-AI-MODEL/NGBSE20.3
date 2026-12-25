@@ -78,3 +78,6 @@ Run 29: first fixed panel full repeat; 15 actual HTTP receipts, 11 success/four 
 
 
 Run 30: fixed disjoint metadata sample, four actual licensed intermediary texts, exact source body transfer, license-scope contradiction and neutral detector limitation; owner readback and native ledger. No main/core or live domain counts changed.
+
+
+Run 31: twelve real current HTTPS responses, two new durable AI text representations from one admitted publisher, selected level-3 comparison and fixed repeat baseline, second publisher exact index parity and safe metrics. No core changes.
