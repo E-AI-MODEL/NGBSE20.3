@@ -484,7 +484,7 @@ jobs:
               from ngbse.ledger import Ledger
               s = Ledger(f).read()["state"]
               for o in s["observations"].values():
-                  if o["field"].split(":")[0] in {"cna_affected", "cna_default_status", "adp_ssvc", "comment_author", "comment_pull", "comment_state"}:
+                  if o["field"].split(":")[0] in {"cna_affected", "cna_default_status", "adp_ssvc", "comment_author", "comment_ref", "comment_state"}:
                       print(o["version_at"], o["record"], o["field"], o["value"][:400])
           EOF
           for d in sil-follow-ups/*/; do cat "$d/report.md"; done

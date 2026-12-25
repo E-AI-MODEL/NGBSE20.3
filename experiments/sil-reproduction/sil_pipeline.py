@@ -785,8 +785,8 @@ class Pipeline:
             cap, rows = self.routes.issue_comments(repo, number)
             for n, row in enumerate(rows):
                 extra += self._thread_facts(aid, ident, f"{repo}#{number}/{n + 1}", row["at"], cap, row, "comment")
-                extra += [("obs:" + sha(canonical([aid, n, pull]))[:32], ident, f"comment_pull:{repo}#{number}/{n + 1}", str(pull), row["at"],
-                           f"{cap.url}#sha256={cap.sha256}") for pull in row["pulls"]]
+                extra += [("obs:" + sha(canonical([aid, n, ref]))[:32], ident, f"comment_ref:{repo}#{number}/{n + 1}", str(ref), row["at"],
+                           f"{cap.url}#sha256={cap.sha256}") for ref in row["refs"]]
         except (ValueError, KeyError, TypeError, AttributeError):
             cap, extra = cap or S.Capture("error", url, self.clock().isoformat()), []
         status, ids = self.finish(aid, cap.status if cap else "error", [], extra)
@@ -842,6 +842,9 @@ class Pipeline:
         """References added by a revision can name records in other databases: a relation documented
         by the publisher's own record (not inferred from product names). Followed up via OSV when possible."""
         for url in added_refs:
+            if not re.match(r"https://[^/\s]+(?:/|$)", str(url)):  # source content: an http link, for one, once ended the whole run
+                self.negatives.append({"kind": "reference_not_followed", "identifier": ident, "detail": "An added reference has no https address"})
+                continue
             linked = sorted((set(S.OSV_ID.findall(url)) | set(S.GHSA.findall(url)) | set(S.CVE.findall(url))) - {ident, self.alias.get(ident)})
             m = re.match(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/", url)
             party = m.group(1) if m else (re.match(r"https://([^/]+)/", url + "/").group(1))

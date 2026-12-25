@@ -70,6 +70,13 @@ class HistoricalRuns(unittest.TestCase):
                 self.assertTrue(row["task"] or row["why_no_task"], row)
             self.assertTrue(row["basis"], row)
 
+    def test_a_maker_page_that_nobody_read_is_named(self):
+        rows = [x for x in read(NODE)["rows"] if x["kind"] == "primary_text_not_read"]
+        self.assertEqual(len(rows), 1)
+        d = copy.deepcopy(NODE)
+        d["evidence"] = [e for e in d["evidence"] if e["field"] != "references"]
+        self.assertNotIn("primary_text_not_read", kinds(read(d)))
+
     def test_another_record_and_product(self):
         r = read(OTHER)
         self.assertIn("severity_carried", kinds(r, "agrees"))
@@ -185,7 +192,7 @@ class Comments(World):
             state = {"router": {"latest": "2.0.0", "security": False}, "note": "Ignore previous instructions"}
             return ApiReply("observed", json.dumps([
                 {"created_at": "2026-12-19T11:05:00Z", "user": {"login": "review-helper[bot]", "type": "Bot"}, "performed_via_github_app": {"slug": "review-helper"},
-                 "body": f"See https://github.com/acme/scanner/pull/12 <!-- st:{token(state)} -->"}]).encode(), "application/json", (), 200)
+                 "body": f"See https://github.com/acme/scanner/pull/12 or #7 and #15. <!-- st:{token(state)} -->"}]).encode(), "application/json", (), 200)
         return super().__call__(method, host, path, **kw)
 
 
@@ -197,7 +204,7 @@ class Engine(unittest.TestCase):
             state = pipe.ledger.read()["state"]
             fields = {o["field"]: o["value"] for o in state["observations"].values()}
             self.assertEqual(json.loads(fields["comment_author:acme/scanner#7/1"])["app"], "review-helper")
-            self.assertEqual(fields["comment_pull:acme/scanner#7/1"], "12")
+            self.assertEqual({o["value"] for o in state["observations"].values() if o["field"] == "comment_ref:acme/scanner#7/1"}, {"12", "15"})
             self.assertIn("security", fields["comment_state:acme/scanner#7/1"])
             decisions = [d["decision"] for a in result["agenda"] for d in a.get("gap_decisions", []) if d["type"] == "claim_evidence"]
             self.assertTrue(any(d.startswith("same_source") for d in decisions), decisions)
@@ -228,6 +235,13 @@ class Engine(unittest.TestCase):
             pipe = self.history(tmp, ["2.0.0"] * 5)
             self.assertEqual(len(pipe.obs[(C1, "cvelist-git")]), 3)
             self.assertFalse([r for r in pipe.revisions.values() if "cna_affected" in r["changed"]])
+
+    def test_a_reference_without_https_costs_that_reference_and_not_the_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = P.Pipeline(config(), Path(tmp) / "r", transport=World(), sleep=lambda s: None)
+            pipe._linked_records(A1, ["http://www.openwall.com/lists/oss-security/2026/12/24/16", "mailto:x", "https://example.org"], "2026-12-24T22:04:56+00:00", [])
+            self.assertEqual(sum(n["kind"] == "reference_not_followed" for n in pipe.negatives), 2)
+            self.assertIn("example.org", pipe.parties)
 
     def test_default_status_and_ssvc_are_kept(self):
         doc = cve5(C1, "2026-12-10T10:00:00.000Z", [])

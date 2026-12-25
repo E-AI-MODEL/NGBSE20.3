@@ -32,6 +32,7 @@ REPORT, TRACE = "sil-explorer/report/v3", "sil-explorer/agent-trace/v1"
 SCHEMA = "sil-connect/v1"
 TASK_LIMIT, MAX_TRIES = 12, 3
 LEVEL = {"low": 1, "medium": 2, "moderate": 2, "high": 3, "important": 3, "critical": 4}
+PROSE = re.compile(r"/(?:blog/)?(?:vulnerabilit(?:y|ies)|security-(?:bulletins?|releases?)|security/vulnerabilities)/[\w-]", re.I)
 STATUS_ORDER = {"shown": 0, "candidate": 1, "explained": 2, "agrees": 3}
 
 
@@ -184,6 +185,7 @@ class Reading:
             self.versions(record)
             self.statement(record)
             self.advisories(record)
+            self.primary_text(record)
         self.machine_state()
         self.trace_against_itself()
         self.between_lines()
@@ -304,6 +306,17 @@ class Reading:
         for p, missing in sorted(short.items()):
             self.row("advisories_missing", "candidate", record, f"{p} lists {len(whole) - len(missing)} of the {len(whole)} vendor advisories that the copies together name. Missing: {', '.join(sorted(missing))}. It can still be waiting for a refresh.",
                      [self.ref(e) for e, _ in sets.values()], why_no_task="No known route reads the vendor's own record again; run the same question later.")
+
+    def primary_text(self, record):
+        """A page of the maker that the records point to, and that no run read. Structured copies agree easily when all come from one record."""
+        pages, seen = {}, {str(e.get("source_url")) for d in self.reports for e in d.get("evidence") or []}
+        for p, e in self.newest(record, "references").items():
+            for url in re.findall(r"https://[^\s\"]+", str(e["value"])):
+                if PROSE.search(url) and url not in seen:
+                    pages[url] = e
+        for url, e in sorted(pages.items()):
+            self.row("primary_text_not_read", "candidate", record, f"The records point to {url}. No run read it, so whether its release lines and mitigations all reached the structured copies is unknown.",
+                     [self.ref(e)], why_no_task="The engine reads documents of reviewed hosts only; the owner decides whether this host may be added.")
 
     # -------------------------------------------------------------- state that a program kept
     def machine_state(self):

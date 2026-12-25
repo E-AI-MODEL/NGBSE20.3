@@ -1108,7 +1108,8 @@ class Routes:
             raise ValueError("Unexpected comment list")
         return cap, [{"at": iso(r.get("created_at")), "author": account(r.get("user"), r.get("performed_via_github_app")),
                       "ids": identifiers(r.get("body") or ""), "states": machine_states(r.get("body")),
-                      "pulls": sorted({int(n) for n in re.findall(rf"github\.com/{re.escape(repo)}/pull/(\d{{1,9}})\b", r.get("body") or "")})[:10]}
+                      # The number of an issue or a pull request in the same repository; the text does not say which of the two.
+                      "refs": sorted({int(a or b) for a, b in re.findall(rf"github\.com/{re.escape(repo)}/(?:pull|issues)/(\d{{1,9}})\b|(?<![\w/&#])#(\d{{1,9}})\b", r.get("body") or "")} - {int(number)})[:10]}
                      for r in rows if isinstance(r, dict) and iso(r.get("created_at"))]
 
     # Optional paid search providers --------------------------------------
