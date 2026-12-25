@@ -1,0 +1,20 @@
+{
+  "protocol": "targeted-historical-publisher-zod-v1",
+  "registered_utc": "2026-12-25T02:03:00.262488+00:00",
+  "unit": "zod.dev",
+  "source": "Common Crawl documented CDXJ index CC-MAIN-2026-30; known publisher MIT documentation, see publisher_zod_plan.json; underlying rights remain source-specific",
+  "endpoints": [
+    "https://index.commoncrawl.org/CC-MAIN-2026-30-index?url=https%3A%2F%2Fzod.dev%2Fllms.txt&output=json&matchType=exact",
+    "https://index.commoncrawl.org/CC-MAIN-2026-30-index?url=https%3A%2F%2Fzod.dev%2Fllms-full.txt&output=json&matchType=exact"
+  ],
+  "max_index_requests": 2,
+  "max_record_requests": 2,
+  "min_spacing_seconds": 3,
+  "max_index_bytes": 100000,
+  "max_record_compressed_bytes": 1000000,
+  "max_decompressed_bytes": 8388608,
+  "retries": 0,
+  "redirects": false,
+  "selection": "exact URL only; earliest successful text response with valid timestamp, digest, length, offset and fixed Common Crawl archive path; record bytes read only with exact valid 206, validate block and payload. No source requests or other sites. Non-response is unknown; archive absence is not source absence.",
+  "comparison": "preselected Run14 three Zod intro requirements; compare historical AI representations to current observed scope; temporal difference not deployment time or harm. No new domain count or longitudinal panel replacement; no historic human content assumed; no model trial absent matched source scope."
+}
