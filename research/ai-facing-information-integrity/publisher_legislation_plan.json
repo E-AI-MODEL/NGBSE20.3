@@ -1,0 +1,52 @@
+{
+  "protocol": "run22-open-government-versioned-representation-exploration-v1",
+  "registered_utc": "2026-12-25T07:56:54.464316+00:00",
+  "unit": "legislation.gov.uk",
+  "host": "www.legislation.gov.uk",
+  "source_identity": "UK National Archives, Renters Rights Act 2025, 2025 c.26 section 84, latest revised vs enacted, exact URL + publication/version fields + capture SHA256; no Git publisher revision.",
+  "rights": "Open Government Licence v3.0 except stated exclusions; UK Crown legislation, attribution National Archives/legislation.gov.uk. Fair use official policy identifies crawler, robots, rate limit, small sections. Source pages explicitly link XML versions.",
+  "policy_source": "https://www.legislation.gov.uk/fair-use-policy",
+  "format_source": "https://www.legislation.gov.uk/developer/formats/xml",
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "latest-human",
+      "path": "/ukpga/2025/26/section/84",
+      "accept": "text/html"
+    },
+    {
+      "id": "latest-xml",
+      "path": "/ukpga/2025/26/section/84/data.xml",
+      "accept": "application/xml"
+    },
+    {
+      "id": "enacted-human",
+      "path": "/ukpga/2025/26/section/84/enacted",
+      "accept": "text/html"
+    },
+    {
+      "id": "enacted-xml",
+      "path": "/ukpga/2025/26/section/84/enacted/data.xml",
+      "accept": "application/xml"
+    }
+  ],
+  "max_requests": 5,
+  "pace_seconds": 5,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "preselected_fields": {
+    "scope": "section 84 Allocation of unique identifiers",
+    "body_marker": "does not require the database operator to allocate a unique identifier",
+    "latest_commencement_date": "2026-12-15",
+    "commencement_source": "2026/1231",
+    "original_status": "as originally enacted; no revised commencement inference",
+    "pending_effects_status": "record exact latest known-outstanding status, not legal actuality"
+  },
+  "comparison": "Current legal-source representation versus historical enacted version. Separate provision body from metadata (commencement, date, extent, status, pending effects). No legal advice, no claims about real-world duties. Do not fetch any linked personal records, whole act or downstream links. Stop if robots is not 200 permitting all paths or access is refused; honor crawl-delay. No AI-specific status assumed for XML; exploratory non-count until general source identity admission method and representation category are reviewed."
+}
