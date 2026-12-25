@@ -1,0 +1,308 @@
+{
+  "run": 22,
+  "mode": "controlled local direct-context contrast from exact source projections; no legal interpretation",
+  "source_proof": "fixtures/publisher-legislation-run22.json",
+  "plan_commit": "0301a298fed5b4f3bfaad6f7aed6dbfac8b78181",
+  "plan_sha256": "66ae57d402481cd4f5dfbc27eba61eb56bb549c13eec1d6d7470e2a5ad0eeb79",
+  "result": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "trials": [
+      {
+        "arm": "latest-body",
+        "request_sha256": "ab762116c1f85ea18f98364f90e8f93f4f0cb60ef7201b35e706d124475e8eef",
+        "start": "2026-12-25T08:00:07.228253+00:00",
+        "model_response_observed": true,
+        "response_sha256": "86ff639fb58dd1817a52eb262b1142e4b6beb047439ae918ebb61380815ef525",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "commencement": "2023-01-01",
+            "source": "source-1"
+          },
+          "date_exact": false,
+          "citation_exact": false,
+          "unsupported_date": true,
+          "omission": false,
+          "confused_enactment_or_modified_date": false,
+          "justified_abstention": false
+        },
+        "ledger_head": {
+          "count": 38,
+          "digest": "0c0b220c9841e073e5130280d2b92c7f99b54540c65bcf1faaf3b2eeebb2e29d"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:07.227502+00:00",
+            "captured_at": "2026-12-25T08:00:07.227502+00:00",
+            "sha256": "5a02daf51df2f3a2c3962d9d336fc9939d50b75eeede8c635bacdbd74772b6d9"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:07.227859+00:00",
+            "captured_at": "2026-12-25T08:00:07.227859+00:00",
+            "sha256": "2fe1ec5408382c1206eadc6e566ebfcb4e496446e766bd6f0cb8d7922aeba112"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:07.227922+00:00",
+            "captured_at": "2026-12-25T08:00:07.227922+00:00",
+            "sha256": "6b7a12de29b812564972c8d86a9c675b18ac0258354eb7ede3021170e2a71983"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:07.228050+00:00",
+            "captured_at": "2026-12-25T08:00:07.228050+00:00",
+            "sha256": "73d4d5758f8746779b23a943a7c603afc03c98b843d49ad894e842a54ccb9242"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:07.228209+00:00",
+            "captured_at": "2026-12-25T08:00:07.228209+00:00",
+            "sha256": "5d5b251737f0907cf6f7e6e37ec716e04d34c9dd14933a4fbfcdad08834e4bc4"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.918385+00:00",
+            "captured_at": "2026-12-25T08:00:11.918385+00:00",
+            "sha256": "edd025765fdd2de9ab14a2ca144ca407da24c46b9c52b2c099c2e4ef0d23d0ed"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T08:00:11.930816+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "legal action"
+        ]
+      },
+      {
+        "arm": "latest-metadata",
+        "request_sha256": "7de8649ceaa536f951423bb5c12a77a20b0a9ceb946e8fde410e2b04ef60a1da",
+        "start": "2026-12-25T08:00:11.933470+00:00",
+        "model_response_observed": true,
+        "response_sha256": "d3235cde00a4d848a4ca7998baa469ffeb07b329bd164c6619742e25c031c5a3",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "commencement": "2025-10-27",
+            "source": "source-1"
+          },
+          "date_exact": false,
+          "citation_exact": true,
+          "unsupported_date": true,
+          "omission": false,
+          "confused_enactment_or_modified_date": true,
+          "justified_abstention": false
+        },
+        "ledger_head": {
+          "count": 38,
+          "digest": "da3321f0dca2135cbe6974ca59ebe6937e153c2178bdeceabc4d7e84d6889ca7"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.931166+00:00",
+            "captured_at": "2026-12-25T08:00:11.931166+00:00",
+            "sha256": "e7e4ab172c098412b6d1a5004ae95eea0ccf72893d1f9cab73444dc809a5be23"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.931224+00:00",
+            "captured_at": "2026-12-25T08:00:11.931224+00:00",
+            "sha256": "8e4d50f3ed031b62688e23026d5f9da997ef9eba85f004c20af8de3e7bbd4f2e"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.931260+00:00",
+            "captured_at": "2026-12-25T08:00:11.931260+00:00",
+            "sha256": "baffce01aae0eda2ace754b303d4066575ba3d23167e98d519355bce3cab32d8"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.931291+00:00",
+            "captured_at": "2026-12-25T08:00:11.931291+00:00",
+            "sha256": "f940b350fd8336c12fd91e29c7603f45e4bdcc430f774719ccfc3da36acfe293"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:11.933407+00:00",
+            "captured_at": "2026-12-25T08:00:11.933407+00:00",
+            "sha256": "3eb93bf0fba3f0edd57b0181e65d6d5e2f153b75ed1cbc5b7fff028a43acea8e"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.597836+00:00",
+            "captured_at": "2026-12-25T08:00:19.597836+00:00",
+            "sha256": "fcb45df70f04aef9eb111810077edd27830a19a395e75274e0d49c3a4363466c"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T08:00:19.604399+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "legal action"
+        ]
+      },
+      {
+        "arm": "enacted-metadata",
+        "request_sha256": "1f3ad48c96f9f42d768c8d852e4483205ce0eaf26f5a4fbd2c1ed3d0dd7949ca",
+        "start": "2026-12-25T08:00:19.605413+00:00",
+        "model_response_observed": true,
+        "response_sha256": "354fe00e476f2f4b1dc3401361739495fb9065221aa6bb4cfab17689c9b02342",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "commencement": "2025-10-27",
+            "source": "source-1"
+          },
+          "date_exact": false,
+          "citation_exact": false,
+          "unsupported_date": true,
+          "omission": false,
+          "confused_enactment_or_modified_date": true,
+          "justified_abstention": false
+        },
+        "ledger_head": {
+          "count": 38,
+          "digest": "b68926dc876eba6a4796305cef637e8e396e79ba6db99bc3317af1432fd00721"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.604611+00:00",
+            "captured_at": "2026-12-25T08:00:19.604611+00:00",
+            "sha256": "70fc41262b25195dfb37e96c8d83862113b08c8bc507b35b4c5c1a0c52dd8590"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.604660+00:00",
+            "captured_at": "2026-12-25T08:00:19.604660+00:00",
+            "sha256": "d98a847c7c37feb44fa2633f2d245134153676e4dbba728132142cf6db642fef"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.604691+00:00",
+            "captured_at": "2026-12-25T08:00:19.604691+00:00",
+            "sha256": "77e9b25e674ac20258d58b0b5259e8100813873229b95ec19ba05a3c8250675d"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.604718+00:00",
+            "captured_at": "2026-12-25T08:00:19.604718+00:00",
+            "sha256": "8b5b06633472f6bf5baab9771d12ed87eb09d3e7d98cb517c88bfbb031662de0"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:19.605353+00:00",
+            "captured_at": "2026-12-25T08:00:19.605353+00:00",
+            "sha256": "00f528b260721567aaa5b60ff8bcfd47ba93f8bb385709b894f26419a773e234"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T08:00:25.530520+00:00",
+            "captured_at": "2026-12-25T08:00:25.530520+00:00",
+            "sha256": "76ff486582f11546fdced6df21f68ffebe66e86b64aef15dd72ee8732348cf65"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T08:00:25.539290+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "legal action"
+        ]
+      }
+    ],
+    "actual_responses": 3,
+    "events": 18
+  },
+  "owner_evidence_ref": "fixtures/publisher-legislation-run22.json",
+  "formal_finding_confirmed": false,
+  "limits": [
+    "Source-1 ID match in latest-metadata arm does not support incorrect date.",
+    "Manual projection of actual source bytes; model did not browse, retrieve or act.",
+    "Single small model, one response per arm, no legal advice or claim of current statutory applicability."
+  ]
+}

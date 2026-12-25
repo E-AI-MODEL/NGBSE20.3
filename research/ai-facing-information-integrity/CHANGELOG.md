@@ -51,3 +51,6 @@ Run 20: independent shadcn current positive control and one admitted domain/repr
 
 
 Run 21: three real licensed external CSVs, fixed 500-rank scope, 498 distinct units and 1336 selected observations. Two aggregate research observations and one candidate; no broad count or model run.
+
+
+Run 22: actual legal-source HTML/XML original and revised comparison, three local recorded-date trials. Two new research observations and candidates; exploratory source counts separate.

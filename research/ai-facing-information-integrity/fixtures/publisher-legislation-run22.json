@@ -1,0 +1,161 @@
+{
+  "run": 22,
+  "mode": "actual non-developer open-government source, exploratory non-count",
+  "source_identity": "UK National Archives, Renters Rights Act 2025, 2025 c.26 section 84, latest revised vs enacted, exact URL + publication/version fields + capture SHA256; no Git publisher revision.",
+  "rights": "Open Government Licence v3.0 except stated exclusions; UK Crown legislation, attribution National Archives/legislation.gov.uk. Fair use official policy identifies crawler, robots, rate limit, small sections. Source pages explicitly link XML versions.",
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0, except stated exclusions; The National Archives/legislation.gov.uk, Crown and database right. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "plan_commit": "72e949b2327cdaed51c100c63967f0993ef89433",
+  "plan_sha256": "ed219075fc6627100f1a3fcaef2da64e3e9afb5e81ed1739b3a45306ecb40e03",
+  "result": {
+    "receipts": {
+      "robots": {
+        "url": "https://www.legislation.gov.uk/robots.txt",
+        "status": 200,
+        "media": "text/plain; charset=UTF-8",
+        "sha256": "0d0304e7d54065f33abcbc5902019650b9cf38945b66844068bb540e8ebecbfd",
+        "bytes": 1735,
+        "start": "2026-12-25T07:57:18.784304+00:00",
+        "end": "2026-12-25T07:57:21.159312+00:00",
+        "accept": "text/plain",
+        "last_modified_header": "Fri, 18 Dec 2026 21:46:28 GMT",
+        "age_seconds": 24230
+      },
+      "latest-human": {
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84",
+        "status": 200,
+        "media": "text/html;charset=utf-8",
+        "sha256": "d3a52c8413e89a6243e78294c95523137c3bead331141144b86230c664577e99",
+        "bytes": 37750,
+        "start": "2026-12-25T07:57:26.162659+00:00",
+        "end": "2026-12-25T07:57:29.516315+00:00",
+        "accept": "text/html",
+        "last_modified_header": "Mon, 21 Dec 2026 22:32:23 GMT",
+        "age_seconds": 293106
+      },
+      "latest-xml": {
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84/data.xml",
+        "status": 200,
+        "media": "application/xml;charset=utf-8",
+        "sha256": "a25657dd5bc55989c91f4d5dadc1a209506c2cdd1e2a46ae57a882af73da666b",
+        "bytes": 9658,
+        "start": "2026-12-25T07:57:34.517408+00:00",
+        "end": "2026-12-25T07:57:37.094993+00:00",
+        "accept": "application/xml",
+        "last_modified_header": "Mon, 21 Dec 2026 23:59:59 GMT",
+        "age_seconds": 264988
+      },
+      "enacted-human": {
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84/enacted",
+        "status": 200,
+        "media": "text/html;charset=utf-8",
+        "sha256": "fd9d9c540e84ddc060965e145e28859536bff3baa747954c2307847ea22c499f",
+        "bytes": 34209,
+        "start": "2026-12-25T07:57:42.096511+00:00",
+        "end": "2026-12-25T07:57:46.489550+00:00",
+        "accept": "text/html",
+        "last_modified_header": "Thu, 26 Nov 2026 17:05:01 GMT",
+        "age_seconds": null
+      },
+      "enacted-xml": {
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84/enacted/data.xml",
+        "status": 200,
+        "media": "application/xml;charset=utf-8",
+        "sha256": "e920c2d49464938940f77ee4c44d8b537c9c1f0e12b5991acc4dc1a3df5c6dd7",
+        "bytes": 8280,
+        "start": "2026-12-25T07:57:51.489825+00:00",
+        "end": "2026-12-25T07:58:08.468938+00:00",
+        "accept": "application/xml",
+        "last_modified_header": "Thu, 26 Nov 2026 17:05:01 GMT",
+        "age_seconds": null
+      }
+    },
+    "results": {
+      "latest-human": {
+        "body_sha256": "4ed49b7cdb9957ce06ff456e78f22c99345d751de175112df38d8fc62ab1e0cd",
+        "alternate_xml": "/ukpga/2025/26/section/84/data.xml",
+        "original_status_explicit": false,
+        "latest_no_known_outstanding_explicit": true,
+        "commencement_date_explicit": true,
+        "commencement_source_explicit": true,
+        "body_title_present": true,
+        "extent_explicit": true,
+        "ogl_notice": true
+      },
+      "latest-xml": {
+        "identifier": "http://www.legislation.gov.uk/ukpga/2025/26/section/84",
+        "document_status": "revised",
+        "enacted_date": "2025-10-27",
+        "metadata_modified": "2026-12-21",
+        "metadata_valid": "2026-12-15",
+        "restrict_extent": "E+W",
+        "restrict_start_date": "2026-12-15",
+        "body_sha256": "4ed49b7cdb9957ce06ff456e78f22c99345d751de175112df38d8fc62ab1e0cd",
+        "commentary": [
+          {
+            "type": "I",
+            "text": "S. 84 not in force at Royal Assent, see s. 145(1)(7)"
+          },
+          {
+            "type": "I",
+            "text": "S. 84 in force at 15.12.2026 by S.I. 2026/1231 , reg. 3(g)"
+          }
+        ],
+        "unapplied_effect_elements": 0,
+        "self_link": "http://www.legislation.gov.uk/ukpga/2025/26/section/84/data.xml"
+      },
+      "enacted-human": {
+        "body_sha256": "4ed49b7cdb9957ce06ff456e78f22c99345d751de175112df38d8fc62ab1e0cd",
+        "alternate_xml": "/ukpga/2025/26/section/84/enacted/data.xml",
+        "original_status_explicit": true,
+        "latest_no_known_outstanding_explicit": false,
+        "commencement_date_explicit": false,
+        "commencement_source_explicit": false,
+        "body_title_present": true,
+        "extent_explicit": false,
+        "ogl_notice": true
+      },
+      "enacted-xml": {
+        "identifier": "http://www.legislation.gov.uk/ukpga/2025/26/section/84/enacted",
+        "document_status": "final",
+        "enacted_date": "2025-10-27",
+        "metadata_modified": "2025-11-03",
+        "metadata_valid": null,
+        "restrict_extent": null,
+        "restrict_start_date": null,
+        "body_sha256": "4ed49b7cdb9957ce06ff456e78f22c99345d751de175112df38d8fc62ab1e0cd",
+        "commentary": [],
+        "unapplied_effect_elements": 0,
+        "self_link": "http://www.legislation.gov.uk/ukpga/2025/26/section/84/enacted/data.xml"
+      }
+    },
+    "same_body_sha256_all_four": "4ed49b7cdb9957ce06ff456e78f22c99345d751de175112df38d8fc62ab1e0cd",
+    "explicit_robots_permission": true,
+    "crawl_delay": 5,
+    "origin_version_not_git": true,
+    "scope": "selected primary legislation text and publisher-reported metadata only; not legal advice",
+    "not_ai_specific": true,
+    "formal_admission": false,
+    "limits": [
+      "Whole-body equality not claimed: only three normalized paragraphs. XML retains commencement in metadata/commentary; no missing commencement in full latest XML. No explicit UnappliedEffects collection is not independent confirmation of no effects.",
+      "Historical and current versions differ intentionally; date metadata not a measure of deployment or legal actuality."
+    ],
+    "ledger": {
+      "head": {
+        "count": 22,
+        "digest": "5d6c15783e4e27522021e56c44d0d16d3230e66eddc371f1a00f7d3c3bbc1e01"
+      },
+      "observations": 5,
+      "claims": 0
+    }
+  },
+  "owner_evidence": {
+    "name": "NGBSE-AI-integrity-run22-legislation.zip",
+    "sha256": "c75bccf805824e1976d628a92076127ef8bf995b667b2e3e77074b3dd0fa5ca0",
+    "bytes": 84328,
+    "verified_members": 74,
+    "readback_exact": true
+  },
+  "validation": "479 executed: 473 passed, 6 skipped (113.446 s); 74 exact owner-readback members; five current HTTP 200 receipts; four native journals, five source observations; three actual local model responses, 18 event hashes; altered same-length XML date rejected",
+  "formal_finding_confirmed": false,
+  "admission_note": "No fake Git SHA; versioned official record identity/content digest verified but existing targeted receipt needs prospectively generalized identity contract; XML not shown AI-specific."
+}

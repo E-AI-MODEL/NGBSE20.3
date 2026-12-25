@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 21,
-  "active_run": {
-    "lease_id": "dot-run22-20261225T0800Z",
-    "parent_commit": "08fe7acf678960866fea4c301d4cef6265d6bf19",
-    "started_at": "2026-12-25T07:55:59.465835+00:00",
-    "number": 22
-  },
+  "run_number": 22,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,9 +25,9 @@
     "new_usable_representations": 8
   },
   "confirmed_findings": 0,
-  "research_candidates": 32,
-  "controlled_model_runs": 78,
-  "trace_experiments": 78,
+  "research_candidates": 34,
+  "controlled_model_runs": 81,
+  "trace_experiments": 81,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -172,15 +167,18 @@
     "deno_product_scope_precision_contrast",
     "run20_owner_readback",
     "licensed_external_panel_cross_source_coverage",
-    "run21_owner_readback"
+    "run21_owner_readback",
+    "actual_open_government_version_metadata_comparison",
+    "actual_date_role_contrast",
+    "run22_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T09:00:00+01:00",
+    "next_local": "2026-12-25T10:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T07:03:03.652298+00:00",
+  "last_updated_at": "2026-12-25T08:02:21.214504+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -324,7 +322,13 @@
     "run21_native_journals": 1,
     "run21_exact_dataset_receipts": 3,
     "run21_tamper_controls_passed": 1,
-    "run21_selected_metadata_observations": 1336
+    "run21_selected_metadata_observations": 1336,
+    "run22_bundle_members_verified": 74,
+    "run22_native_journals": 4,
+    "run22_exact_http_receipts": 5,
+    "run22_tamper_controls_passed": 1,
+    "run22_actual_model_responses": 3,
+    "run22_trace_events": 18
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -442,8 +446,8 @@
       "verified_projections": 16
     }
   ],
-  "publisher_content_trace_model_runs": 38,
-  "publisher_content_trace_events": 235,
+  "publisher_content_trace_model_runs": 41,
+  "publisher_content_trace_events": 253,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -495,7 +499,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 30,
+    "total": 32,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -511,7 +515,8 @@
     "new_run18": 3,
     "new_run19": 2,
     "new_run20": 2,
-    "new_run21": 2
+    "new_run21": 2,
+    "new_run22": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -655,6 +660,19 @@
     "native_observations": 1336,
     "broad_field_count": 0,
     "raw_bodies_observed": 0,
+    "formal_finding_confirmed": false
+  },
+  "publisher_legislation_inquiry": {
+    "proof_ref": "fixtures/publisher-legislation-run22.json",
+    "trace_proof_ref": "fixtures/legislation-trace-run22.json",
+    "actual_exploratory_domains": 1,
+    "observed_public_machine_representations": 2,
+    "counted_ai_representations": 0,
+    "same_body_projections": 4,
+    "actual_responses": 3,
+    "trace_events": 18,
+    "exact_date_citation_pairs": 0,
+    "observed_date_role_confusion": 2,
     "formal_finding_confirmed": false
   }
 }

@@ -243,6 +243,19 @@
       "external_selected_domain_units": 498,
       "native_observations": 1336,
       "license": "QueryRev Research CC BY 4.0; ForgeCrawl MIT. Attribution and exact revisions in proof."
+    },
+    {
+      "type": "open_government_exploratory_versioned_representation_and_trace",
+      "manifest": "fixtures/publisher-legislation-run22.json",
+      "trace_manifest": "fixtures/legislation-trace-run22.json",
+      "sha256": "c75bccf805824e1976d628a92076127ef8bf995b667b2e3e77074b3dd0fa5ca0",
+      "bytes": 84328,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run22-legislation.zip; 74 member digests verified",
+      "field_count": 0,
+      "actual_model_responses": 3,
+      "trace_events": 18,
+      "origin_http_requests": 5,
+      "license": "OGL v3.0, Crown and database right, The National Archives; attribution in bundle and proof"
     }
   ],
   "control_inputs": [

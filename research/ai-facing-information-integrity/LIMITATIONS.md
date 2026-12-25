@@ -33,3 +33,6 @@ Run 20: no global fidelity or model-family claim from one selected current page 
 
 
 Run 21: exact data dates and different panel selection/heuristics prevent interpreting all disagreements as temporal changes. Generic reachability is not file-specific availability. No raw publisher bytes or independent website observation; no selection by vulnerability or crawler policies. External rank positions are a distinct historical benchmark, no combination with targeted or broad counts. Pinned source CSVs reproducibly located, full raw data not redistributed.
+
+
+Run 22: one deliberately selected statutory section; no current legal-effect or legal-advice claim. No new AI-specific artifact admitted from general-purpose XML. Cannot generalize source metadata differences or Qwen output to other sources/models. Existing Git-only targeted admission requires a version-identity extension for non-Git publishers; no retrospective count inflation.
