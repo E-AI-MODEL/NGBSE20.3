@@ -1,0 +1,37 @@
+{
+  "protocol": "run34-lightlayer-fixed-retrospective-comparison-v1",
+  "registered_utc": "2026-12-25T19:59:43.930048+00:00",
+  "publisher": "LightLayer-dev/agent-bench",
+  "revision": "334e688018207af4975e07b2a6ea25f374bd53af",
+  "license": "Repository MIT; published survey metadata and derived numerical factual aggregates only, with attribution. MIT software licence does not establish third-party body rights. Do not retain or transmit domain lists, actual directives, bot permissions, raw snippets, headers, IP addresses, or source code target lists. No original site calls, no use of collector code to scan sites; fixed GitHub source blobs only.",
+  "sources": {
+    "llms": {
+      "path": "research/llms_txt_survey.json",
+      "blob": "a9d5ebe2c71b52e4a30073371e249435456b291e"
+    },
+    "agents": {
+      "path": "research/agents_txt_survey.json",
+      "blob": "ffa90d97861372cd1ede27d7cbde9f76c8a51c46"
+    },
+    "robots": {
+      "path": "research/robots_txt_survey.json",
+      "blob": "2f6f63452820573ef5c0887ab23973ec53aa5d4c"
+    }
+  },
+  "support": {
+    "license": "LICENSE",
+    "readme": "research/README.md",
+    "llms_collector": "research/fetch_llms_txt.py",
+    "agents_collector": "research/fetch_agents_txt.py",
+    "robots_collector": "research/fetch_robots_txt.py"
+  },
+  "selection": "Define one primary frame from published llms snapshot. Traverse its records in source order; identify first <=500 distinct exact normalized host strings, no ranking by contents. If duplicates preserve conflict/ambiguous state for that unit; no agents/robots-only additions. Compare only exact host match from other published datasets, distinct survey dates and population methods. Missing row is not observed. Never emit host, hostname hash, or site-identifying row list publicly. Restricted deidentified selected ordinal projections/row hashes can be rechecked against pinned exact source; raw source downloaded once to ephemeral restricted storage, no raw capture in owner archive. Aggregate only; 0 new broad/targeted domains and representations.",
+  "measurement": "For llms, publisher found with 200 -> reported positive, 404 -> root-route negative, 200 HTML/parked/empty -> rejected representation, timeout/non-404/error -> unresolved, unknown -> unknown. For agents, True with 200 -> reported positive, False with 404 -> root-route negative, False with 200 -> rejected or nonqualifying response (reason not retained); False with 0/-1/other statuses -> unresolved; no assumption that False means nonexistence. For robots status only, 200/ok -> reported robots response, 404 -> reported missing root file, other error/refusal -> unresolved. No bot-level access details or individual request directives. Compare explicit positive/root-negative only when both records present; preserve dates, no concurrent measurements inferred. Inspect collector length units/source code; note `len(resp.text.strip())` is codepoints, not bytes, preserve declared labels not relabel raw content. No original content fetched or current status. Report count of explicit vs unresolved and compare to publisher Boolean denominator; no intent or agent effect inference.",
+  "budget": {
+    "max_distinct_units": 500,
+    "fixed_snapshot_sources": 3,
+    "origin_http_requests": 0,
+    "model_runs": 0
+  },
+  "counter_observation": "Different survey dates/selection and redirects, classification thresholds, content types; overlap may not identify same final origin, 404 only root at survey time. Found may be non-HTML text unrelated to convention; raw full file not preserved. No general prevalence."
+}
