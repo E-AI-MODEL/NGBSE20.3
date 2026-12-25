@@ -1,0 +1,125 @@
+{
+  "run": 20,
+  "mode": "narrow targeted actual public publisher content; positive control, not broad sample",
+  "unit": "shadcn.com",
+  "publisher_revision": "3f0c4acdb926c227e3d39f500802815f8de261c3",
+  "source_blobs": {
+    "LICENSE.md": "fad4d887a681dd49233e5ed01ee2c7a1513089a0",
+    "components-json.mdx": "4064f89223223b08a7e97e1b40d130a75b322549",
+    "llms.txt": "55b027dfc75cfae97a867986af32309904887b80",
+    "route.ts": "63e45d266955b31f3f2f3951525949d7b704dd83",
+    "next.config.mjs": "9404dd9dac0c73de5e57ee2de67434f0f859b47b",
+    "robots.ts": "d12c590556854b382fcf29069a964c64054fac05",
+    "llm.ts": "7ad77f174cd9251df5e08016ad1a14bc6ba45b84"
+  },
+  "license": "MIT explicitly includes associated documentation. Bounded public page, robots checked first, no linked commands or API calls; private evidence, no raw republication.",
+  "plan_commit": "2c032e106ace37c6a63554c01f8316c6ab836c96",
+  "plan_sha256": "a0419c82cca1a8bb81392eea2eb65ef97c19b8d72f4c2144082c29763fa2e7d1",
+  "result": {
+    "receipts": {
+      "robots": {
+        "url": "https://ui.shadcn.com/robots.txt",
+        "status": 200,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "f26f2995ae273a1e0b9ed4629f2e00397002e490c8ea7f752aca0c391b4b71f9",
+        "bytes": 67,
+        "start": "2026-12-25T06:06:03.502274+00:00",
+        "end": "2026-12-25T06:06:05.452194+00:00",
+        "accept": "text/plain",
+        "age_seconds": 783427,
+        "cache_status": "HIT"
+      },
+      "index": {
+        "url": "https://ui.shadcn.com/llms.txt",
+        "status": 200,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "7abce6a2d2d3124d7140e9a684202e1e265d3b7727e2ca7e2bac15d5e214ec72",
+        "bytes": 12260,
+        "start": "2026-12-25T06:06:08.452824+00:00",
+        "end": "2026-12-25T06:06:09.559691+00:00",
+        "accept": "text/plain",
+        "age_seconds": 363558,
+        "cache_status": "HIT"
+      },
+      "human": {
+        "url": "https://ui.shadcn.com/docs/components-json",
+        "status": 200,
+        "media": "text/html; charset=utf-8",
+        "sha256": "d061a147913a41396f1b908e13d5db687b4dc3ee1038660e7a21aa66aaa3d220",
+        "bytes": 821812,
+        "start": "2026-12-25T06:06:12.560061+00:00",
+        "end": "2026-12-25T06:06:15.279729+00:00",
+        "accept": "text/html",
+        "age_seconds": 824908,
+        "cache_status": "STALE"
+      },
+      "md": {
+        "url": "https://ui.shadcn.com/docs/components-json.md",
+        "status": 200,
+        "media": "text/markdown; charset=utf-8",
+        "sha256": "8dd04ec57364664c35a69679de426ae6e74ee24420a15fcee914cd09c77f4106",
+        "bytes": 9025,
+        "start": "2026-12-25T06:06:18.280332+00:00",
+        "end": "2026-12-25T06:06:20.776665+00:00",
+        "accept": "text/markdown",
+        "age_seconds": 825930,
+        "cache_status": "HIT"
+      }
+    },
+    "fields": {
+      "pinned_source": {
+        "required_cli": true,
+        "copy_paste_exception": true,
+        "deprecation": true,
+        "tailwind4": true
+      },
+      "human_main": {
+        "required_cli": true,
+        "copy_paste_exception": true,
+        "deprecation": true,
+        "tailwind4": true
+      },
+      "markdown": {
+        "required_cli": true,
+        "copy_paste_exception": true,
+        "deprecation": true,
+        "tailwind4": true
+      },
+      "index": {
+        "required_cli": false,
+        "copy_paste_exception": false,
+        "deprecation": false,
+        "tailwind4": false
+      }
+    },
+    "exact_pinned_sources": {
+      "md": true,
+      "index": true
+    },
+    "published_index_links_human_url": true,
+    "callout_markup_preserved": true,
+    "explicit_robots_permission": true,
+    "count_usable_representations": 1,
+    "unadmitted_index": 1,
+    "limitations": [
+      "One field-selected page; no all-site fidelity claim. Human HTML response reports STALE and nonzero Age; timing of origin publication not established. No link followed beyond fixed documented publisher paths, and no production agent or action."
+    ],
+    "ledger": {
+      "head": {
+        "count": 18,
+        "digest": "39e637a896b29a0eb09e7e97b5280b42a9a1cd46bd559b8ba81ad1ce545d1fba"
+      },
+      "observations": 4,
+      "claims": 0
+    }
+  },
+  "owner_evidence": {
+    "name": "NGBSE-AI-integrity-run20-shadcn-deno.zip",
+    "sha256": "4cb29c9b6df0ce768f67f54950ea06d070b6c49b955947938955be237cd6851b",
+    "bytes": 159417,
+    "verified_members": 76,
+    "readback_exact": true
+  },
+  "validation": "479 executed: 473 passed, 6 skipped (114.977 s); 76 exact owner-readback members; 8 pinned Git blobs; 4 current HTTP receipts; 4 native journals; 16 scoped source field flags; 3 actual local model responses, 18 event hashes; altered capture rejected",
+  "formal_finding_confirmed": false
+}

@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 19,
-  "active_run": {
-    "lease_id": "dot-run20-20261225T0600Z",
-    "parent_commit": "920be4eb600a8b46d5da4854ad25ebaa3c618336",
-    "started_at": "2026-12-25T06:03:51.554114+00:00",
-    "number": 20
-  },
+  "run_number": 20,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,13 +21,13 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 5,
-    "new_usable_representations": 7
+    "new_domains_processed": 6,
+    "new_usable_representations": 8
   },
   "confirmed_findings": 0,
-  "research_candidates": 30,
-  "controlled_model_runs": 75,
-  "trace_experiments": 75,
+  "research_candidates": 31,
+  "controlled_model_runs": 78,
+  "trace_experiments": 78,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -64,7 +59,8 @@
       "svelte.dev",
       "zod.dev",
       "ropensci.org",
-      "deno.com"
+      "deno.com",
+      "shadcn.com"
     ]
   },
   "completed": [
@@ -166,15 +162,18 @@
     "deno_scoped_targeted_admission",
     "deno_pinned_history_reconstruction",
     "current_subhosting_alternate_authority_observation",
-    "run19_owner_readback"
+    "run19_owner_readback",
+    "independent_shadcn_field_preservation_control",
+    "deno_product_scope_precision_contrast",
+    "run20_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T07:00:00+01:00",
+    "next_local": "2026-12-25T08:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T05:05:37.437759+00:00",
+  "last_updated_at": "2026-12-25T06:09:36.872601+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -306,7 +305,14 @@
     "run19_native_journals": 1,
     "run19_exact_http_receipts": 2,
     "run19_pinned_source_blobs": 12,
-    "run19_tamper_controls_passed": 1
+    "run19_tamper_controls_passed": 1,
+    "run20_bundle_members_verified": 76,
+    "run20_native_journals": 4,
+    "run20_exact_http_receipts": 4,
+    "run20_pinned_source_blobs": 8,
+    "run20_tamper_controls_passed": 1,
+    "run20_actual_model_responses": 3,
+    "run20_trace_events": 18
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -413,10 +419,19 @@
       "publisher_revision": "d80c71ec75a60ca180fc68c06b266274c4680d08",
       "proof_ref": "fixtures/publisher-deno-run18.json",
       "verified_projections": 21
+    },
+    {
+      "unit": "shadcn.com",
+      "representations": 1,
+      "selection_sha256": "a0419c82cca1a8bb81392eea2eb65ef97c19b8d72f4c2144082c29763fa2e7d1",
+      "bundle_sha256": "4cb29c9b6df0ce768f67f54950ea06d070b6c49b955947938955be237cd6851b",
+      "publisher_revision": "3f0c4acdb926c227e3d39f500802815f8de261c3",
+      "proof_ref": "fixtures/publisher-shadcn-run20.json",
+      "verified_projections": 16
     }
   ],
-  "publisher_content_trace_model_runs": 35,
-  "publisher_content_trace_events": 217,
+  "publisher_content_trace_model_runs": 38,
+  "publisher_content_trace_events": 235,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -468,7 +483,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 26,
+    "total": 28,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -482,7 +497,8 @@
     "new_run16": 3,
     "new_run17": 2,
     "new_run18": 3,
-    "new_run19": 2
+    "new_run19": 2,
+    "new_run20": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -593,6 +609,24 @@
     "alternate_same_origin": false,
     "alternate_attempted": false,
     "historical_live_delivery_observed": false,
+    "formal_finding_confirmed": false
+  },
+  "publisher_shadcn_inquiry": {
+    "proof_ref": "fixtures/publisher-shadcn-run20.json",
+    "targeted_domains_admitted": 1,
+    "targeted_representations_admitted": 1,
+    "selected_fields_preserved": 4,
+    "index_observed_not_counted": 1,
+    "formal_finding_confirmed": false
+  },
+  "deno_lifecycle_contrast": {
+    "proof_ref": "fixtures/deno-lifecycle-contrast-run20.json",
+    "actual_responses": 3,
+    "trace_events": 18,
+    "exact_structured_passes": 0,
+    "unsupported_day_observed": 1,
+    "classic_date_omission_observed": 1,
+    "wrong_product_date_observed": 0,
     "formal_finding_confirmed": false
   }
 }

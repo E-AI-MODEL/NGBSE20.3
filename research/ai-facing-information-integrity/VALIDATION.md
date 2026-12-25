@@ -68,3 +68,7 @@ Full existing suite: 479 executed: 473 passed, 6 skipped (100.444 s); 63 owner-s
 
 ## Run 19 readback
 479 executed: 473 passed, 6 skipped (96.439 s); 34 exact owner-readback members; 12 pinned Git blobs; 2 current HTTP receipts; 1 native journal with 2 source observations; independent HTML parser comparison and tamper rejection. Prior two pairs replayed from exact Run18 bytes with separate standard-library HTML parser, compared to direct lxml reading. New Subhosting alternate has no base element; standard URL resolution independently agrees on a distinct host. Tampered capture failed HTTP length integrity. Git source blobs before and after the component introduction verified. Native ledger replay exact. Full suite predates new scope module; actual scope module and owner readback executed separately. No third request, no synthetic experiment counted.
+
+
+## Run 20 readback
+479 executed: 473 passed, 6 skipped (114.977 s); 76 exact owner-readback members; 8 pinned Git blobs; 4 current HTTP receipts; 4 native journals; 16 scoped source field flags; 3 actual local model responses, 18 event hashes; altered capture rejected. Full suite executed around newly added scope modules; both modules separately executed and their exact owner archive replayed. Four HTTP200 receipts, seven shadcn pinned files, one historical Deno pinned source file, three observed local responses and 18 trace event hashes. Altered Markdown rejected at HTTP byte length integrity. No hidden model reasoning. Field preservation is a valid negative result.

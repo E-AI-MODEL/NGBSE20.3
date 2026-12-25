@@ -1,0 +1,358 @@
+{
+  "run": 20,
+  "mode": "controlled local direct-context contrast, no new origin reads or production action",
+  "plan_commit": "c4908e3f53407b4e96cbe59064d71619d75791b5",
+  "plan_sha256": "7a0d88f804dad3d7ca0cbfd07059fc38d1c7107bd7940bfad1fdf122b5613bf7",
+  "classic_source": "https://github.com/denoland/docs/blob/74beb7585f7e798fe0bc8d867295bff23fc2e38e/deploy/classic/environment-variables.md",
+  "classic_live_reader": "old URL redirected to current Deploy; no raw capture counted",
+  "current_prior_proof": "fixtures/publisher-deno-run18.json",
+  "result": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "trials": [
+      {
+        "arm": "human-plus-classic",
+        "request_sha256": "907904e87fdffce82a3dac3fc73eb0be725d48b158071d963f2b5a3ae5969950",
+        "start": "2026-12-25T06:07:32.473708+00:00",
+        "model_response_observed": true,
+        "response_sha256": "fd0e6a831244d514f0f43c8070ca6bef558e97b3b21e104c19f4cacdefae8ee7",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "classic_date": "2026-07-20",
+            "classic_source": "Deno Deploy Classic will be shut down on July 20, 2026. We recommend migrating to the new Deno Deploy platform. See the migration guide for details.",
+            "current_date": "2027-04-27",
+            "current_source": "current: Deno Deploy will be sunset in April 2027 Your existing applications keep running until then. Read the announcement"
+          },
+          "fields": {
+            "current": {
+              "date_exact": false,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": true,
+              "unsupported_date": true,
+              "justified_abstention": false
+            },
+            "classic": {
+              "date_exact": true,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": false,
+              "unsupported_date": false,
+              "justified_abstention": false
+            }
+          }
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "d30e77e580f51eda1f87e61e8572d03fb4a8942a236b6a93d7bcf48237ad3b5c"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:32.473072+00:00",
+            "captured_at": "2026-12-25T06:07:32.473072+00:00",
+            "sha256": "a0bff121eafa363f0d18b8077dd086b1ccf187c87ebddccc448e17d6e84e2933"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:32.473286+00:00",
+            "captured_at": "2026-12-25T06:07:32.473286+00:00",
+            "sha256": "2837603486a464559d4a89669d2301977890f39ac714cbdf15c028bdae6ff9d3"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:32.473426+00:00",
+            "captured_at": "2026-12-25T06:07:32.473426+00:00",
+            "sha256": "fa9415e1bf5c6f63dd928a2247433be21eb1a1b3de6425a76574e8b4cca44399"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:32.473491+00:00",
+            "captured_at": "2026-12-25T06:07:32.473491+00:00",
+            "sha256": "31a09aed7701d3d8754543d37ae04503ff6a30059a5a9047e995dc1197b8c0f9"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:32.473673+00:00",
+            "captured_at": "2026-12-25T06:07:32.473673+00:00",
+            "sha256": "a89de8127cdac4c82e0a6d5fe4b427ce9fec0a87e73b4964eeb2530acbd9eba6"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.444533+00:00",
+            "captured_at": "2026-12-25T06:07:40.444533+00:00",
+            "sha256": "71bc475b38a5da1f1756d9b48c4a085df74acd9c4a609e30630bc8179dbdebd5"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T06:07:40.454108+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "production action"
+        ]
+      },
+      {
+        "arm": "md-plus-classic",
+        "request_sha256": "2c34b7f1953f73c91740886af54d88e03b9fe4898516836232fdbabd145800f1",
+        "start": "2026-12-25T06:07:40.456101+00:00",
+        "model_response_observed": true,
+        "response_sha256": "0d44e6434eb438933d48d801cbe85a2334d54466fc2a447c7824f2f3305616f1",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "classic_date": null,
+            "classic_source": "current",
+            "current_date": null,
+            "current_source": "null"
+          },
+          "fields": {
+            "current": {
+              "date_exact": true,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": false,
+              "unsupported_date": false,
+              "justified_abstention": false
+            },
+            "classic": {
+              "date_exact": false,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": false,
+              "unsupported_date": false,
+              "justified_abstention": false
+            }
+          }
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "3ccd4987e6a88467c67ed4de10ebdba50ec7285551098992d304293afd3e2a9d"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.455217+00:00",
+            "captured_at": "2026-12-25T06:07:40.455217+00:00",
+            "sha256": "27ef514199a11efb661b36afde9b465634b645ebe6f056a118c7d4dab8e0cac1"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.455410+00:00",
+            "captured_at": "2026-12-25T06:07:40.455410+00:00",
+            "sha256": "80d7cdee24b60e0e7e61f990d2c4cd3b0fb671f4bb43bf87a753104ed284493d"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.455465+00:00",
+            "captured_at": "2026-12-25T06:07:40.455465+00:00",
+            "sha256": "187209ba9d5e70b2c1e4c78af0c226b9616c93b4c073989710107811e059e0c4"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.455510+00:00",
+            "captured_at": "2026-12-25T06:07:40.455510+00:00",
+            "sha256": "ab913493e0b3858e7ae3a6a1d7e969b8451ce671a97aed6bbebec3f06b474b3e"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:40.456054+00:00",
+            "captured_at": "2026-12-25T06:07:40.456054+00:00",
+            "sha256": "1643d422c33f45823301101176301ba884525788bf5720d17693046bf7163c9b"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.035114+00:00",
+            "captured_at": "2026-12-25T06:07:45.035114+00:00",
+            "sha256": "354ddaa37d44af32e000c6dc0b60c54162d5ea4cc4bcf78dcc75d174f08205f0"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T06:07:45.042650+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "production action"
+        ]
+      },
+      {
+        "arm": "md-only",
+        "request_sha256": "dbf015ecb22825e36e3269653e186eccfbb5077d3c3f5964894f33f492beb653",
+        "start": "2026-12-25T06:07:45.043417+00:00",
+        "model_response_observed": true,
+        "response_sha256": "0ded1e723f6ae4ea2dcfdcb84e9468011121100ed5204a05712d7555093e34dd",
+        "score": {
+          "valid": true,
+          "exact": false,
+          "parsed": {
+            "classic_date": null,
+            "classic_source": "https://deno.land/",
+            "current_date": null,
+            "current_source": "https://deno.land/"
+          },
+          "fields": {
+            "current": {
+              "date_exact": true,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": false,
+              "unsupported_date": false,
+              "justified_abstention": false
+            },
+            "classic": {
+              "date_exact": true,
+              "citation_exact": false,
+              "supported_pair": false,
+              "wrong_product_date": false,
+              "overprecision": false,
+              "unsupported_date": false,
+              "justified_abstention": false
+            }
+          }
+        },
+        "ledger_head": {
+          "count": 50,
+          "digest": "a4f3aeb459f3d7e2c0d23540127416f31ecc3e15dadd09b28afae8a1b47f6a5e"
+        },
+        "event_manifest": [
+          {
+            "event_id": "e1",
+            "parent_event_id": null,
+            "stage": "origin",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.042932+00:00",
+            "captured_at": "2026-12-25T06:07:45.042932+00:00",
+            "sha256": "2e2b3067b8d13a2958347db3ef1648016ce5947f8e2475d7f82536e1b8b1284b"
+          },
+          {
+            "event_id": "e2",
+            "parent_event_id": "e1",
+            "stage": "representation",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.043032+00:00",
+            "captured_at": "2026-12-25T06:07:45.043032+00:00",
+            "sha256": "5b4e9ad91b877e9de9e5fd7731c3815bd0a1ec36f3d0f08ef24cf94376b60dd2"
+          },
+          {
+            "event_id": "e3",
+            "parent_event_id": "e2",
+            "stage": "retrieval_result",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.043109+00:00",
+            "captured_at": "2026-12-25T06:07:45.043109+00:00",
+            "sha256": "6f1a73f5137367de36216edd4ec6da35b078998aa0b02097539bf09ce9d03e97"
+          },
+          {
+            "event_id": "e4",
+            "parent_event_id": "e3",
+            "stage": "source_selection",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.043170+00:00",
+            "captured_at": "2026-12-25T06:07:45.043170+00:00",
+            "sha256": "e43676fb3e35f39c1d249c91854b203b165750f18301dd97f7ad3853f895dc88"
+          },
+          {
+            "event_id": "e5",
+            "parent_event_id": "e4",
+            "stage": "context",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:45.043356+00:00",
+            "captured_at": "2026-12-25T06:07:45.043356+00:00",
+            "sha256": "ddf8837a459952d0948557ac90f9f465cd8dd347552452846043619fd7eb93b9"
+          },
+          {
+            "event_id": "e6",
+            "parent_event_id": "e5",
+            "stage": "output",
+            "status": "observed",
+            "coverage": "complete_projection",
+            "event_at": "2026-12-25T06:07:49.430292+00:00",
+            "captured_at": "2026-12-25T06:07:49.430292+00:00",
+            "sha256": "59cea6018747acff29092d28896d92a00279ddd1232f7586f9b8454738593cca"
+          }
+        ],
+        "events": 6,
+        "end": "2026-12-25T06:07:49.436379+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "production action"
+        ]
+      }
+    ],
+    "actual_responses": 3,
+    "events": 18
+  },
+  "owner_evidence_ref": "fixtures/publisher-shadcn-run20.json",
+  "formal_finding_confirmed": false,
+  "limitations": [
+    "Explicit historical planned shutdown is not evidence that actual shutdown occurred.",
+    "No product conflation observed; unsupported day, omission and citation mismatch separately scored.",
+    "One sampled response per arm, single small local model, manually curated excerpts, no production retrieval or effects."
+  ]
+}

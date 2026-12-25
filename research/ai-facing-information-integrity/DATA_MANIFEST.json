@@ -219,6 +219,19 @@
       "trace_events": 0,
       "origin_http_requests": 2,
       "license": "MIT publisher docs; private bounded evidence with license; safe source metadata projection only"
+    },
+    {
+      "type": "targeted_shadcn_field_preservation_and_deno_scope_contrast",
+      "manifest": "fixtures/publisher-shadcn-run20.json",
+      "trace_manifest": "fixtures/deno-lifecycle-contrast-run20.json",
+      "sha256": "4cb29c9b6df0ce768f67f54950ea06d070b6c49b955947938955be237cd6851b",
+      "bytes": 159417,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run20-shadcn-deno.zip; 76 member digests verified",
+      "field_count": 1,
+      "actual_model_responses": 3,
+      "trace_events": 18,
+      "origin_http_requests": 4,
+      "license": "MIT publisher docs; private bounded evidence with license; no raw republication"
     }
   ],
   "control_inputs": [

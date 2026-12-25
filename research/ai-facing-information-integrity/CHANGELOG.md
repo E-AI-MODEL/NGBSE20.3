@@ -45,3 +45,6 @@ Run 18: actual targeted Deno current layout-level warning omission, same-URL neg
 
 
 Run 19: trace publisher announcement to pinned historical layout introduction and unchanged document blobs; actual Subhosting alternate resolves to different host; stop before destination. Two additional observations and candidates, no new sample counts.
+
+
+Run 20: independent shadcn current positive control and one admitted domain/representation; three actual Deno product-scope contrast model trials. Two new observations, one candidate; no formal finding promotion.

@@ -54,3 +54,6 @@ Run 18: select one new MIT licensed current documentation publisher and freeze e
 
 
 Run 19: source-history comparison is a separate lane from field admission and longitudinal repeats. Commit plan before new Subhosting field reads. Upon actual alternate mismatch stop the declared acquisition, preserve failed condition and do not request the external authority or substitute a guessed route; pinned source-only absence is not a live Markdown observation. Distinguish published announcement date, Git source commit, actual capture date and deployment date (unknown). No formal confirmation or added sample counters. Exact prior two captures parsed again by independent implementation, not independent human validation.
+
+
+Run 20: choose separate MIT publisher shadcn/ui, predeclare four fields (two from an in-body Callout) and fixed route from pinned rewrite before field acquisition. Confirm explicit robots permit; positive control preserves all selected content; index scope separate. Admit only direct Markdown after storage replay. Separately preregister historical Classic versus current Deploy contrast before model inference; no source URL followed by model. Preserve exact score and note separately that valid dates and source IDs diverged. No wrong-product date observed; do not generate a claim from a hypothesized effect. No broad activation or main change.

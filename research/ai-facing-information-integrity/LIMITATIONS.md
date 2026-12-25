@@ -27,3 +27,6 @@ Run 18: two pages share a layout component/publisher and are not independent pro
 
 
 Run 19: Git timestamps do not prove deployed website timing. No historical served Deno pages recovered. The new Subhosting representation was not retrieved because the observed alternate differs from the predeclared same-origin URL. No inference about DNS, recipient or network behavior, no downstream action. Deterministic parser and native replay are not independent review.
+
+
+Run 20: no global fidelity or model-family claim from one selected current page and three local trials. Exact byte equality applies to two representations, not human HTML whole-page equality. Distinct date precision, content availability and citation results retained; no observed product/date misassociation. Broad rights, archive coverage and reproducible general field acquisition remain open.
