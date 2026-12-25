@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 16,
-  "active_run": {
-    "lease_id": "dot-run17-20261225T0300Z",
-    "parent_commit": "9350a4ea4099c4f8094cb442fea2130c8a72377c",
-    "started_at": "2026-12-25T03:01:45.886894+00:00",
-    "number": 17
-  },
+  "run_number": 17,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,9 +25,9 @@
     "new_usable_representations": 5
   },
   "confirmed_findings": 0,
-  "research_candidates": 25,
-  "controlled_model_runs": 70,
-  "trace_experiments": 70,
+  "research_candidates": 26,
+  "controlled_model_runs": 73,
+  "trace_experiments": 73,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -155,15 +150,18 @@
     "paragraph_boundary_observation",
     "per_passage_citation_support_review",
     "targeted_historical_exact_archive_attempts",
-    "restricted_retrieval_readback"
+    "restricted_retrieval_readback",
+    "actual_relative_publisher_index_route_comparison",
+    "new_case_fixed_retrieval_and_citation_evaluation",
+    "restricted_vite_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T04:00:00+01:00",
+    "next_local": "2026-12-25T05:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T02:09:35.075280+00:00",
+  "last_updated_at": "2026-12-25T03:06:27.907461+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -278,7 +276,12 @@
     "run16_actual_model_responses": 6,
     "run16_trace_events": 42,
     "run16_citation_review_rows": 6,
-    "run16_negative_controls_passed": 1
+    "run16_negative_controls_passed": 1,
+    "run17_bundle_members_verified": 82,
+    "run17_native_journals": 4,
+    "run17_actual_model_responses": 3,
+    "run17_trace_events": 21,
+    "run17_tamper_controls_passed": 1
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -378,8 +381,8 @@
       "verified_projections": 12
     }
   ],
-  "publisher_content_trace_model_runs": 30,
-  "publisher_content_trace_events": 184,
+  "publisher_content_trace_model_runs": 33,
+  "publisher_content_trace_events": 205,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -415,7 +418,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 19,
+    "total": 21,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -426,7 +429,8 @@
     "new_run13": 2,
     "new_run14": 2,
     "new_run15": 2,
-    "new_run16": 3
+    "new_run16": 3,
+    "new_run17": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -503,5 +507,18 @@
     "archive_no_result": 1,
     "archive_error": 1,
     "sample_admitted": false
+  },
+  "publisher_vite_inquiry": {
+    "proof_ref": "fixtures/publisher-vite-run17.json",
+    "actual_responses": 3,
+    "trace_events": 21,
+    "exploratory_current_domains": 1,
+    "observed_ai_representations": 2,
+    "sample_admitted": false,
+    "robots_status": 404,
+    "content_arms_explicit_fact": 2,
+    "content_arms_exact_answer": 0,
+    "content_arms_semantically_affirmative": 2,
+    "content_arms_cites_only_unsupported_source": 1
   }
 }

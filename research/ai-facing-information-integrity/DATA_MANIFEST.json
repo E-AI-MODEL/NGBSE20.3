@@ -183,6 +183,18 @@
       "archive_attempts": 2,
       "new_origin_http_bodies": 0,
       "license": "previously verified publisher documentation rights; Common Crawl ToU; no raw republication"
+    },
+    {
+      "type": "exploratory_vite_current_content_retrieval",
+      "manifest": "fixtures/publisher-vite-run17.json",
+      "sha256": "f8e0133d609948561b2018b9c3a63a43ccf1441d5b1b8d0161a620cfd0fb68c2",
+      "bytes": 93924,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run17-vite.zip; 82 members verified",
+      "field_count": 0,
+      "actual_model_responses": 3,
+      "trace_events": 21,
+      "origin_http_requests": 4,
+      "license": "MIT publisher docs; private bounded evidence with license; no raw republication"
     }
   ],
   "control_inputs": [

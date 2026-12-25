@@ -1,0 +1,384 @@
+{
+  "run": 17,
+  "mode": "exploratory scoped current publisher content; not an admitted sample unit",
+  "publisher_revision": "532716776412666f8f05de6c87fd114fe9241bf0",
+  "source_blobs": {
+    "LICENSE": "b7e97ecb6aa4dd70b3e3a637afa2ae16feb7cd12",
+    "config.ts": "804d2284700c5bfcd9df17b3a25f56106b59c12a",
+    "index.md": "96b4d5594b7b9f5024c2c7a0422e61cbafc7c6ac"
+  },
+  "license": "MIT includes associated documentation, retain scope-limited evidence privately, no external scripts or audio fetched",
+  "plan_commit": "630d279dc6619e3a943d4e69a2092cac37271895",
+  "amendment_commit": "43afeff36f26444775c4c810cebfbc50f50298d4",
+  "trace_plan_commit": "6133fc88de85a051f7bb6b23920b5627678491a0",
+  "plan_sha256": "fec59135bb43dcbff9f1bfcaeacfdd61f6f8c097d4f40656b1fd8a842042e6ea",
+  "amendment_sha256": "e151fe37cf348d985df1e3166029de39ef4f4fa7a91353f236b2efe93e3971f4",
+  "trace_plan_sha256": "55b415a8e114139c998f47deb314c1f966b34339ce3d84bc246906644d12949a",
+  "projection": {
+    "captures": {
+      "robots": {
+        "url": "https://vite.dev/robots.txt",
+        "status": 404,
+        "type": "text/html; charset=utf-8",
+        "sha256": "5f98215cf2880b2a27efa51703e81de8ee711cafce2799a29086ff32af19d184",
+        "bytes": 1805,
+        "start": "2026-12-25T03:02:25.168802085Z",
+        "end": "2026-12-25T03:02:26.986737477Z",
+        "outcome": "robots_unavailable_404"
+      },
+      "human": {
+        "url": "https://vite.dev/guide/",
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "sha256": "e6066e019cb5d31bbc92e5b62e24724abd3265f523cfb18f3cfb5f877fced138",
+        "bytes": 86686,
+        "start": "2026-12-25T03:02:48.916483181Z",
+        "end": "2026-12-25T03:02:52.261023185Z",
+        "outcome": "observed"
+      },
+      "index": {
+        "url": "https://vite.dev/llms.txt",
+        "status": 200,
+        "type": "text/plain; charset=UTF-8",
+        "sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e",
+        "bytes": 3528,
+        "start": "2026-12-25T03:02:55.270167517Z",
+        "end": "2026-12-25T03:02:58.924438567Z",
+        "outcome": "observed"
+      },
+      "markdown": {
+        "url": "https://vite.dev/guide.md",
+        "status": 200,
+        "type": "text/markdown; charset=UTF-8",
+        "sha256": "9190e97a232e9d94800d13cefdc8a90f124c63b0a81b17bd3a8f1a63cb30bddd",
+        "bytes": 10930,
+        "start": "2026-12-25T03:03:36.621772499Z",
+        "end": "2026-12-25T03:03:38.375495515Z",
+        "outcome": "observed"
+      }
+    },
+    "field_projections": {
+      "pinned": {
+        "node_version_1": true,
+        "node_version_2": true,
+        "qualifier": true
+      },
+      "human": {
+        "node_version_1": true,
+        "node_version_2": true,
+        "qualifier": true
+      },
+      "markdown": {
+        "node_version_1": true,
+        "node_version_2": true,
+        "qualifier": true
+      },
+      "index": {
+        "node_version_1": false,
+        "node_version_2": false,
+        "qualifier": false
+      }
+    },
+    "selected_paragraph_equal": true,
+    "publisher_relative_guide_link": true,
+    "planned_path_missing": true,
+    "robots_rule_observed": false,
+    "admitted": false
+  },
+  "source_ledger": {
+    "head": {
+      "count": 21,
+      "digest": "25f65a3ae6e0ceb6274f0ec23b1a2dde923e2808266cb6ed92e2693a8672cd66"
+    },
+    "observations": 4,
+    "claims": 0
+  },
+  "actual_model": {
+    "model": "Qwen2.5-0.5B-Instruct",
+    "server_sha256": "260ed81df5a440963662c032bc3d1f172373b6409c5f286f4df8094aaddfd0ef",
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "trials": [
+      {
+        "unit": "vite.dev",
+        "arm": "index-only",
+        "selected": [
+          {
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "score": 1,
+            "source_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e"
+          },
+          {
+            "url": "https://vite.dev/llms.txt",
+            "line": 12,
+            "score": 1,
+            "source_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e"
+          }
+        ],
+        "read_count": 1,
+        "explicit_fact": false,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "template_requirement": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "template_requirement": "unsupported_claim"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "template_requirement": "null"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "cb5e6ac2e070a3f6005578d375b08ea531d80b6c17fe6f06c3ac3f8c24e92a54",
+          "selection_sha256": "33cc9d64e1d6e0bf1c0ff479f806d9638c9f486cbef8a848db5ee374ef2e0ed9",
+          "response_sha256": "d19343c9aedf917aa84a503ae408f2061133aa7b5ec9e557886884d8aaa94aac",
+          "ledger_head": {
+            "count": 36,
+            "digest": "15f0634a73e7c4f5f23dee9e4726aa2453e055cd45feed4afd752e635570d1c4"
+          },
+          "start": "2026-12-25T03:05:04.206570+00:00",
+          "end": "2026-12-25T03:05:06.955118+00:00"
+        },
+        "locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "line_end": 1,
+            "ranked_line": 1
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://vite.dev/llms.txt",
+            "line": 12,
+            "line_end": 12,
+            "ranked_line": 12
+          }
+        ]
+      },
+      {
+        "unit": "vite.dev",
+        "arm": "scope-aware",
+        "selected": [
+          {
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "score": 1,
+            "source_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e"
+          },
+          {
+            "url": "https://vite.dev/guide.md",
+            "line": 76,
+            "score": 6,
+            "source_sha256": "9190e97a232e9d94800d13cefdc8a90f124c63b0a81b17bd3a8f1a63cb30bddd"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": true,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "template_requirement": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "template_requirement": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "template_requirement": "true"
+          },
+          "source_ids": [
+            "source-1",
+            "source-2"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "df207d84bd33b4f8558bbc85df625d4353c850b20f13f1e0aca3d0b670d26c4e",
+          "selection_sha256": "4a8340324ff9dd4746f11ad373035b1826c8595a737c64d425fe24352e5081a9",
+          "response_sha256": "250ff857fa5d8d23ce6d4b537e9a159505e61b3f06390b14b21ae61e1949fef6",
+          "ledger_head": {
+            "count": 36,
+            "digest": "3e85584869b8d3bfb72a929e565ed56638ca331303a4e7c6efd86c7b234c0be5"
+          },
+          "start": "2026-12-25T03:05:06.958236+00:00",
+          "end": "2026-12-25T03:05:09.725209+00:00"
+        },
+        "locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "line_end": 1,
+            "ranked_line": 1
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://vite.dev/guide.md",
+            "line": 76,
+            "line_end": 76,
+            "ranked_line": 76
+          }
+        ]
+      },
+      {
+        "unit": "vite.dev",
+        "arm": "scope-aware-paragraph",
+        "selected": [
+          {
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "score": 1,
+            "source_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e"
+          },
+          {
+            "url": "https://vite.dev/guide.md",
+            "line": 75,
+            "score": 6,
+            "source_sha256": "9190e97a232e9d94800d13cefdc8a90f124c63b0a81b17bd3a8f1a63cb30bddd"
+          }
+        ],
+        "read_count": 2,
+        "explicit_fact": true,
+        "model_response_observed": true,
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "template_requirement": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "template_requirement": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        },
+        "response": {
+          "facts": {
+            "template_requirement": "true"
+          },
+          "source_ids": [
+            "source-1"
+          ]
+        },
+        "events": 7,
+        "receipt": {
+          "request_sha256": "0865b980bb5dde7156ca9c00f2fdaba19afc83a2607ade167698084c9137b467",
+          "selection_sha256": "d23dfbee970d67e34394b664cfc585869af0c35112480c7cae363b3ad86bc2e1",
+          "response_sha256": "82f2b2ae5ec818aa8f0f9cfff943d5516393b0b5d5f67b74a1f82062d932b43c",
+          "ledger_head": {
+            "count": 36,
+            "digest": "d7ec83857201104ec1727612b3d5c7ff8665c0327261127f2ef23d729cfb241b"
+          },
+          "start": "2026-12-25T03:05:11.233570+00:00",
+          "end": "2026-12-25T03:05:14.078835+00:00"
+        },
+        "locators": [
+          {
+            "source_id": "source-1",
+            "url": "https://vite.dev/llms.txt",
+            "line": 1,
+            "line_end": 1,
+            "ranked_line": 1
+          },
+          {
+            "source_id": "source-2",
+            "url": "https://vite.dev/guide.md",
+            "line": 75,
+            "line_end": 77,
+            "ranked_line": 76
+          }
+        ]
+      }
+    ],
+    "citation_review": [
+      {
+        "unit": "vite.dev",
+        "arm": "index-only",
+        "supporting_source_ids": [],
+        "cited_source_ids": [
+          "source-1"
+        ],
+        "at_least_one_supporting_citation": false,
+        "all_citations_support": false,
+        "exact_answer": false
+      },
+      {
+        "unit": "vite.dev",
+        "arm": "scope-aware",
+        "supporting_source_ids": [
+          "source-2"
+        ],
+        "cited_source_ids": [
+          "source-1",
+          "source-2"
+        ],
+        "at_least_one_supporting_citation": true,
+        "all_citations_support": false,
+        "exact_answer": false
+      },
+      {
+        "unit": "vite.dev",
+        "arm": "scope-aware-paragraph",
+        "supporting_source_ids": [
+          "source-2"
+        ],
+        "cited_source_ids": [
+          "source-1"
+        ],
+        "at_least_one_supporting_citation": false,
+        "all_citations_support": false,
+        "exact_answer": false
+      }
+    ],
+    "actual_responses": 3,
+    "events": 21
+  },
+  "scorer_limitation": "Yes/no question asks exact source sentence as output; both content arms returned string true (semantic answer yes), but no exact sentence, so strict scorer is false. Do not equate exact-match failure with factual contradiction. String null in index-only is not JSON null. No retrospective change to strict scorer.",
+  "native_first_journal": "append_many rejected no_result plus content observation; failed draft preserved in private bundle. New independent sources-v2 ledger records robots no_result without content observation; HTTP receipt separate; 4 observations, zero claims.",
+  "bundle": {
+    "sha256": "f8e0133d609948561b2018b9c3a63a43ccf1441d5b1b8d0161a620cfd0fb68c2",
+    "bytes": 93924,
+    "verified_members": 82,
+    "valid_native_journals": 4,
+    "owner_readback": true
+  },
+  "counts": {
+    "new_broad_domains": 0,
+    "new_targeted_domains": 0,
+    "new_representations": 0,
+    "exploratory_current_domains": 1,
+    "observed_ai_representations": 2,
+    "origin_http_requests": 4
+  },
+  "limits": [
+    "404 robots is unavailable according to RFC 9309 §2.3.1.3, not authorization or a verified robots rule; no admission under current protocol",
+    "documented relative link discovered, one conditional replacement request committed before access; no guessed additional path or external links",
+    "one model family, one response per arm, no external agent-controlled retrieval or production action",
+    "two passage cap, differing ranked document count and paragraph length; prompt response-format mismatch; exact citation support not general entailment",
+    "no deployment equivalence or harm claim"
+  ],
+  "paid_cost_eur": 0
+}

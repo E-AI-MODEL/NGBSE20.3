@@ -38,3 +38,5 @@ Run 13: added actual Hono raw body comparison with replayable publisher_hono_inq
 - Run 15: predeclared weatherOz scientific weather-data documentation pilot; frozen separate retrieval amendment following an index miss, verified actual Markdown changelog and three local source-selection context trials. No historic data changes or broad counts.
 
 Run 16: added replayable exact archive inquiry, actual capture lexical retrieval comparison, separately frozen paragraph follow-up, and per-passage citation support review. Six local responses, three concrete observations; no new domain or representation count.
+
+Run 17: bounded Vite current source inquiry, separately preregistered relative-link correction and three local fixed retrieval arms, owner readback and citation check. No new admitted domain or representation.
