@@ -1,0 +1,9 @@
+{
+  "protocol": "controlled-local-retrieval-v1-amendment1",
+  "registered_utc": "2026-12-25T02:06:19.791853+00:00",
+  "prior_results_sha256": "f025ec2856f19eeee0c3cd87e070fac9c1efebde13f5b854b05eae1e66b62780",
+  "reason": "Actual weatherOz Markdown removes two named functions on line 38 and the version is on adjacent line 39. The selected line omitted the version; retain this measured failure. Content selection, not source publication, lost the value.",
+  "new_arm": "scope-aware-paragraph",
+  "change": "Keep identical lexical ranked lines and first index passage; expand selected content line to the contiguous nonblank paragraph bounded by blank lines or heading, maximum 600 characters. If beyond cap, retain original line and report no expansion. Do not select by expected answer. Evaluate support with whitespace normalization, not modified origin. Both existing cases repeated once with same Qwen system prompt/seed/model; new arm only. No overwrite of earlier outcomes.",
+  "limits": "2 additional model calls, no origin access; post-hoc follow-up on known failures, not held-out. Report exact origin, delivered and citation scores unchanged."
+}
