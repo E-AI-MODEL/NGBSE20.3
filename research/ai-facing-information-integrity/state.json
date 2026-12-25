@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 29,
-  "active_run": {
-    "lease_id": "dot-run30-20261225T1600Z",
-    "parent_commit": "de3705ee23e869861592ac5bdad97be1292ece7f",
-    "started_at": "2026-12-25T16:04:54.394216+00:00",
-    "number": 30
-  },
+  "run_number": 30,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,7 +25,7 @@
     "new_usable_representations": 11
   },
   "confirmed_findings": 0,
-  "research_candidates": 44,
+  "research_candidates": 46,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -256,7 +251,8 @@
     "first_fixed_panel_attempt_partial",
     "first_complete_fixed_panel_repeat",
     "actual_two_publisher_entry_policy_observations",
-    "run29_owner_readback"
+    "run29_owner_readback",
+    "run30_disjoint_intermediary_content_and_license_scope_replay"
   ],
   "scheduled": {
     "enabled": true,
@@ -264,7 +260,7 @@
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T15:15:04.109728+00:00",
+  "last_updated_at": "2026-12-25T16:13:46.140435+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -445,7 +441,10 @@
     "run29_http_attempts": 15,
     "run29_http_success_receipts": 11,
     "run29_complete_repeats": 1,
-    "run29_tamper_controls_passed": 2
+    "run29_tamper_controls_passed": 2,
+    "run30_private_readback_members": 15,
+    "run30_intermediary_metadata_blobs": 50,
+    "run30_intermediary_body_blobs": 4
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -656,7 +655,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 49,
+    "total": 53,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -680,7 +679,8 @@
     "new_run26": 1,
     "new_run27": 2,
     "new_run28": 4,
-    "new_run29": 3
+    "new_run29": 3,
+    "new_run30": 4
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -929,5 +929,15 @@
     "origin_http_attempts": 15,
     "timeouts": 4,
     "bundle_sha256": "a0b39d4949856efb256af7f6eb1ae7105fdf1a5eb47067415bf2acd2c0fa11cc"
+  },
+  "intermediary_batch_run30": {
+    "proof_ref": "fixtures/intermediary-batch-run30.json",
+    "registry_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+    "metadata_units": 50,
+    "new_intermediary_artifacts": 4,
+    "qualified_pairs": 2,
+    "new_current_origin_websites": 0,
+    "status": "verified_licensed_historical_content_and_license_scope_inquiry",
+    "next": "Use source-independent rights qualification in another lawful corpus; controlled inert trace of heading-level instruction classification only in authorized setting."
   }
 }

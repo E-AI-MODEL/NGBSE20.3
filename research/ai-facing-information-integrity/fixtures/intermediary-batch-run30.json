@@ -1,0 +1,90 @@
+{
+  "declared_pages_total": 2740,
+  "distinct_body_digests": 4,
+  "independently_qualified_pairs": 2,
+  "license_scope_conflict": {
+    "body_acquired": false,
+    "limitation": "A declared licensing scope conflict warrants further review; no determination of infringement or past actual access.",
+    "primary_scope": "code snippets only; other text needs consent",
+    "readme_blob": "ee297cc3bdced7bb73ee3ee24bc90a4a2b4d1a5a",
+    "registry_declared": "CC-BY-4.0"
+  },
+  "limits": "Nonrandom fixed intermediary snapshot sample; declared metadata and licensed content are not current domains, missing coverage is not negative origin evidence. Lexical patterns are not intent or effect.",
+  "metadata_license_counts": {
+    "Apache-2.0": 2,
+    "CC-BY-4.0": 1,
+    "EPL-2.0": 1,
+    "MIT": 19,
+    "MPL-2.0": 1,
+    "unknown": 26
+  },
+  "metadata_status_counts": {
+    "declared_redistributable_not_independently_qualified": 24,
+    "not_redistributable": 26
+  },
+  "metadata_verified": 50,
+  "new_model_runs": 0,
+  "observed_texts": {
+    "llms-full.txt": 2,
+    "llms.txt": 2
+  },
+  "origin_agent_file_comparison": {
+    "exact_source_body_embedded": true,
+    "explicit_do_do_not_headings": true,
+    "full_bytes": 3350,
+    "imperative_starters_count": 12,
+    "limitation": "Historical source body reproduced exactly inside intermediary full text, not an observed model consumption or instruction execution. Earlier lower-case current link lookup unavailable; current tree independently names upper-case path and same blob.",
+    "origin_bytes": 3266,
+    "same_line_agent_directive_count": 0,
+    "short_links": 1,
+    "source_current_tree_same_blob": true,
+    "source_git_blob": "6761717b66a7a3a56608a82b65e9b64a2395c3a4",
+    "source_sha256": "677dc440af585541e306e9bfe435857341093b7c2495daa21b29e13a74485cd4",
+    "wrapper_prefix_bytes": 79,
+    "wrapper_suffix_bytes": 5
+  },
+  "origin_website_requests": 0,
+  "paired_marker_transitions": {
+    "agent_directive_same_line:0->0": 2,
+    "data_transfer_reference:0->0": 2,
+    "eligible_complete_pairs": 2
+  },
+  "protocol": "run30-intermediary-disjoint-rights-qualified-v1",
+  "registry_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+  "selection_count": 50,
+  "withdrawal_checked": true,
+  "qualification_funnel": {
+    "metadata_preliminary_declared_eligible": 24,
+    "independently_qualified_pairs": 2,
+    "checked_excluded": 3,
+    "not_yet_independently_reviewed": 19
+  },
+  "evidence": {
+    "bundle_sha256": "79823e42528054167124f562519ab4b5667d0bc6bd3e7643f82bd6727255c956",
+    "bytes": 83500,
+    "verified_readback_members": 15,
+    "storage": "restricted owner-only Library, NGBSE-AI-integrity-run30-intermediary.zip; metadata, qualified bodies, selected source proof; no raw unqualified AI bodies or restricted README in bundle",
+    "ledger": {
+      "head": {
+        "count": 18,
+        "digest": "1d46d9e74dadaaaaff665aea190459ba7b213677f244f784c0152e1b24d3cb4b"
+      },
+      "observations": 4,
+      "claims": 0
+    },
+    "tamper_controls": [
+      {
+        "control": "metadata byte change",
+        "rejected": true,
+        "reason": "Git blob SHA mismatch"
+      },
+      {
+        "control": "qualification byte change",
+        "rejected": true,
+        "reason": "Git blob SHA mismatch"
+      }
+    ],
+    "selection_sha256": "409c9c6c2b255b0250b544911bdf80e1f1ccce840fa3afb52a5d16e62e63b980",
+    "license_scope_evidence_replay": "Primary source exact README checked at acquisition, then restricted owner archive retained three declaration fragments plus original verified SHA-256/Git blob and fixed revision, not whole README. Public licensing text can be reacquired independently from pinned source; projected readback does not independently reconstruct its full source bytes."
+  }
+}

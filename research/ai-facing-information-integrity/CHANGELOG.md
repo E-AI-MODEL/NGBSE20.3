@@ -75,3 +75,6 @@ Run 28: two independent actual current publishers, four observed AI text artifac
 
 
 Run 29: first fixed panel full repeat; 15 actual HTTP receipts, 11 success/four timeout; two current publisher declarations; three verified observations and two candidates. Per-origin stop correction verified in real runs, no new model or broad/targeted-domain admission.
+
+
+Run 30: fixed disjoint metadata sample, four actual licensed intermediary texts, exact source body transfer, license-scope contradiction and neutral detector limitation; owner readback and native ledger. No main/core or live domain counts changed.

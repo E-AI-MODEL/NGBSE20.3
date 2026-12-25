@@ -57,3 +57,6 @@ Run 28: two convenience-selected publishers and two substantive documents, not s
 
 
 Run 29: first repeat is a negative observation in two selected records across two separated observation times and exact matching pinned source hashes; not proof of no intervening change. Contact-like raw canonical/full bytes withheld, safe fields and receipts retained. Four origin timeouts are transport observations, not missing artifacts or denied access. Two current human declarations are not actual agent behavior. No new domain count, no broad population inference, no causal or formal finding.
+
+
+Run 30: 50 archived intermediary project snapshots (not random domains); only two scope-qualified content pairs. 19 declared-eligible records not yet independently reviewed; scope mismatch one record, no body acquired. Exact embedded source demonstrates transmission, not actual agent use. The lexical same-line detector misses document-level instruction form; no inference concerning maliciousness or vulnerability. Case-sensitive route and current Git tree distinction preserved.

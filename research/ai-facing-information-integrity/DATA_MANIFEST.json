@@ -362,6 +362,19 @@
       "transport_timeouts": 4,
       "actual_model_responses": 0,
       "license": "MIT associated documentation (data-landscape/Svelte); CC BY 4.0 (two source entry texts)"
+    },
+    {
+      "type": "disjoint_intermediary_pinned_content_batch",
+      "manifest": "fixtures/intermediary-batch-run30.json",
+      "sha256": "79823e42528054167124f562519ab4b5667d0bc6bd3e7643f82bd6727255c956",
+      "bytes": 83500,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run30-intermediary.zip; 15 readback verified members; two independent MIT docs pairs and metadata, no full restricted README",
+      "field_count": 0,
+      "intermediary_metadata_records": 50,
+      "intermediary_text_artifacts": 4,
+      "independently_qualified_pairs": 2,
+      "actual_model_responses": 0,
+      "license": "MIT associated documentation for qualified bodies; source rights scope reviewed; restricted candidate body withheld"
     }
   ],
   "control_inputs": [
