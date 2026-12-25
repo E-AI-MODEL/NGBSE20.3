@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 14,
-  "active_run": {
-    "lease_id": "dot-run15-20261225T0100Z",
-    "parent_commit": "c51f382ba16bc93fc131490b34242932e032d3b4",
-    "started_at": "2026-12-25T00:57:59.130354+00:00",
-    "number": 15
-  },
+  "run_number": 15,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,13 +21,13 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 3,
-    "new_usable_representations": 4
+    "new_domains_processed": 4,
+    "new_usable_representations": 5
   },
   "confirmed_findings": 0,
-  "research_candidates": 22,
-  "controlled_model_runs": 61,
-  "trace_experiments": 61,
+  "research_candidates": 23,
+  "controlled_model_runs": 64,
+  "trace_experiments": 64,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -147,15 +142,18 @@
     "restricted_raw_http_body_readback",
     "prospective_current_zod_targeted_content_admission",
     "actual_current_navigation_content_comparison",
-    "restricted_zod_readback_and_actual_context_trace"
+    "restricted_zod_readback_and_actual_context_trace",
+    "prospective_current_weatherOz_targeted_content_admission",
+    "actual_current_changelog_index_scope_comparison",
+    "restricted_weatherOz_readback_and_actual_context_trace"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T02:00:00+01:00",
+    "next_local": "2026-12-25T03:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T00:08:43.878825+00:00",
+  "last_updated_at": "2026-12-25T01:05:14.572712+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -254,7 +252,16 @@
     "run14_projection_flags": 12,
     "run14_actual_model_responses": 3,
     "run14_trace_events": 18,
-    "run14_negative_controls_passed": 2
+    "run14_negative_controls_passed": 2,
+    "run15_source_files_verified": 2,
+    "run15_http_bodies_verified": 4,
+    "run15_bundle_members_verified": 63,
+    "run15_native_journals": 4,
+    "run15_source_observations": 5,
+    "run15_projection_flags": 12,
+    "run15_actual_model_responses": 3,
+    "run15_trace_events": 18,
+    "run15_negative_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -343,10 +350,19 @@
       "publisher_revision": "43ef1883df72bf73116cd49c5f9e5be057a6ced1",
       "proof_ref": "fixtures/publisher-zod-run14.json",
       "verified_projections": 12
+    },
+    {
+      "unit": "ropensci.org",
+      "representations": 1,
+      "selection_sha256": "4e45cf85a0945ac74d9ca5664c7ee79d17caded54f904c9b3371c385153708e3",
+      "bundle_sha256": "c76e36580b7c6bb218a4f5669a935e38a7ca705349a5fcd7d0b398acbd30343c",
+      "publisher_revision": "2a8056f6311df6700125d9463ea6a7eae10032a6",
+      "proof_ref": "fixtures/publisher-weather-run15.json",
+      "verified_projections": 12
     }
   ],
-  "publisher_content_trace_model_runs": 21,
-  "publisher_content_trace_events": 124,
+  "publisher_content_trace_model_runs": 24,
+  "publisher_content_trace_events": 142,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -382,7 +398,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 14,
+    "total": 16,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -391,7 +407,8 @@
     "new_run11": 1,
     "new_run12": 1,
     "new_run13": 2,
-    "new_run14": 2
+    "new_run14": 2,
+    "new_run15": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,

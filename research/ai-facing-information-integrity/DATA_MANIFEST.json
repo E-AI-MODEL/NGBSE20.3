@@ -154,6 +154,22 @@
       "actual_model_responses": 3,
       "trace_events": 18,
       "paid_cost_eur": 0
+    },
+    {
+      "type": "current_publisher_content_targeted",
+      "manifest": "fixtures/publisher-weather-run15.json",
+      "field_count": 1,
+      "broad_count": 0,
+      "usable_ai_representations_scoped": 1,
+      "observed_index_not_counted": 1,
+      "sha256": "c76e36580b7c6bb218a4f5669a935e38a7ca705349a5fcd7d0b398acbd30343c",
+      "bytes": 77657,
+      "storage": "restricted owner Library; 63 member readback verified",
+      "source_revision": "2a8056f6311df6700125d9463ea6a7eae10032a6",
+      "license": "GPL >=3, selected package documentation; no underlying data service queried",
+      "actual_model_responses": 3,
+      "trace_events": 18,
+      "paid_cost_eur": 0
     }
   ],
   "control_inputs": [

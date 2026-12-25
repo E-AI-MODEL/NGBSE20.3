@@ -34,3 +34,5 @@
 Run 13: added actual Hono raw body comparison with replayable publisher_hono_inquiry.py and proof; native source ledger and four real local input-to-output trials; preserved negative result and intentional coverage distinction, verified private evidence and restored pinned local model/runtime.
 
 - Run 14: prospectively admitted Zod targeted content pilot, exact HTTP capture replay, scoped three-arm model trace and navigation/content distinction. The short index was observed separately and not counted as usable scoped content. No historical artifacts or broad gates changed.
+
+- Run 15: predeclared weatherOz scientific weather-data documentation pilot; frozen separate retrieval amendment following an index miss, verified actual Markdown changelog and three local source-selection context trials. No historic data changes or broad counts.

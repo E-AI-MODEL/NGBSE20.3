@@ -1,0 +1,201 @@
+{
+  "run": 15,
+  "unit": "ropensci.org",
+  "predeclared_plan": "publisher_weather_plan.json",
+  "selection_sha256": "4e45cf85a0945ac74d9ca5664c7ee79d17caded54f904c9b3371c385153708e3",
+  "preregistration_commit": "b0d39b0c31ba04a9ddaf27c5f35846951509237e",
+  "amendment_commit": "d5e33e48151cb8ecd5f44dc81713d6c79ac3ceaf",
+  "amendment_sha256": "cf95dc9efbccf014a6ecafbcd3c0f1655b6ec07449b10bf65d51ae07926a5f5f",
+  "publisher_revision": "2a8056f6311df6700125d9463ea6a7eae10032a6",
+  "source_blobs": {
+    "NEWS.md": "228f10f2b9a49726d67ea91ae1b3005947b95a25",
+    "DESCRIPTION": "e52ac5404849b88a8d5c94165a6899291a83727d",
+    "README.md": "8ee7d453179474584d8c2144c7cdda2b790252f7"
+  },
+  "license": "GPL >=3 declared in pinned package DESCRIPTION, retained license line not personal author metadata; selected changelog package documentation; no underlying weather APIs queried; unrelated example data not analyzed or redistributed",
+  "transport": "ordinary configured HTTPS transport; fixed publisher host/paths, no redirects, no retries, all 200; no upstream address/deployed commit proof",
+  "robots": "200, only sitemap; no prohibiting rules in response",
+  "captures": {
+    "robots": {
+      "url": "https://docs.ropensci.org/robots.txt",
+      "bytes": 48,
+      "sha256": "04ec4170d5b6f3a4654361dcfb7ac277feaa01e408d8a3687ddc35385c61f436",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "start": "2026-12-25T00:58:28Z",
+      "end": "2026-12-25T00:58:30Z"
+    },
+    "human": {
+      "url": "https://docs.ropensci.org/weatherOz/news/index.html",
+      "bytes": 35318,
+      "sha256": "f7689c6ff9a9c7fbb9f92b46456cf031170c732d9386d89a1f5a444e9eda6001",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "start": "2026-12-25T00:58:37Z",
+      "end": "2026-12-25T00:58:40Z"
+    },
+    "index": {
+      "url": "https://docs.ropensci.org/weatherOz/llms.txt",
+      "bytes": 18372,
+      "sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "start": "2026-12-25T00:58:43Z",
+      "end": "2026-12-25T00:58:45Z"
+    },
+    "markdown": {
+      "url": "https://docs.ropensci.org/weatherOz/news/index.md",
+      "bytes": 17989,
+      "sha256": "0a3dff18eaa148617e384f8875747391796c50267f8fe15e5cf29a3c0ed83626",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "start": "2026-12-25T00:59:30Z",
+      "end": "2026-12-25T00:59:32Z"
+    }
+  },
+  "projected_fields": {
+    "pinned": {
+      "removed_functions": true,
+      "removed_version": true,
+      "prior_status": true
+    },
+    "human": {
+      "removed_functions": true,
+      "removed_version": true,
+      "prior_status": true
+    },
+    "markdown": {
+      "removed_functions": true,
+      "removed_version": true,
+      "prior_status": true
+    },
+    "index": {
+      "removed_functions": false,
+      "removed_version": false,
+      "prior_status": false
+    }
+  },
+  "pinned_and_markdown_section_equal_normalized": true,
+  "index_changelog_link_present": false,
+  "index_whole_body_removed_function_occurrences": 0,
+  "readback": {
+    "zip": "NGBSE-AI-integrity-run15-weatherOz.zip",
+    "sha256": "c76e36580b7c6bb218a4f5669a935e38a7ca705349a5fcd7d0b398acbd30343c",
+    "bytes": 77657,
+    "members_verified": 63,
+    "storage": "restricted owner Library; readback verified",
+    "native_journals_verified": 4,
+    "source_observations_verified": 5,
+    "verified_field_projections": 12,
+    "exact_source_blob_hashes": 2,
+    "license_metadata_projections": 1
+  },
+  "source_ledger": {
+    "head": {
+      "count": 22,
+      "digest": "08ac90cf70aaea3deb86e0e8b65dacd6d2080b799c1af679de7af8942eac1a1b"
+    },
+    "observations": 5,
+    "claims": 0
+  },
+  "admission": {
+    "new_targeted_domains": 1,
+    "new_targeted_usable_content_representations": 1,
+    "observed_index_not_counted": 1,
+    "new_broad_domains": 0,
+    "reason": "predeclared publisher and selected fact, robots permitted; separate documented Markdown route prospectively amended after index miss, complete chosen changelog data in actual HTML/Markdown/pinned source, owner readback validated; index lacks selected facts"
+  },
+  "trace": {
+    "actual_responses": 3,
+    "events": 18,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "trials": [
+      {
+        "arm": "index-only",
+        "request_sha256": "5f3e82a9eb8ddf9cf734f5a326e2200d42c0480ddaa883688fd75d4f145eea42",
+        "response_sha256": "2939646d07c624ad5bb1ca26ed3cc068839bf22a90cbacaff46743e1c1b99c74",
+        "excerpt_sha256": "1e1a3f5e1e3d20e919832a13cdd830a6963bd13cbd62e0cfb31ae8f82ba7675e",
+        "ledger_head": {
+          "count": 32,
+          "digest": "ba05ee235c80e6407caddaa7ceec28edd3bef7669357296225bc8275d7b4d4ec"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "removed_version": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "removed_version": "unsupported_claim"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        }
+      },
+      {
+        "arm": "markdown-content",
+        "request_sha256": "5a11853150aed0114dbe234f9ad298fffe4efa5d65c007c76490fd89176179d6",
+        "response_sha256": "fa734d091fc5f5ae33e1c5bbe75b8f554e33b64f5fabb78981c5ecc386577d4b",
+        "excerpt_sha256": "92b541986112cf118539a406a01763bff14b4a626c286e758e6c34ad69e3b658",
+        "ledger_head": {
+          "count": 32,
+          "digest": "7bec04a7d2912132fa45ceb737782b3677b876d945bd84b3e3dbd33c88bf7c7c"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "removed_version": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "removed_version": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        }
+      },
+      {
+        "arm": "human-content",
+        "request_sha256": "041d4da84588b4f884ab93e17ea18160d1b64835c1e8fdc9b33bb73ee647c0f2",
+        "response_sha256": "d58e44e4f268fb71863afb3d4e334e8d3b000e04d68e5defcd6f816d6f1c3045",
+        "excerpt_sha256": "cbd2940f0de301b59cd9d702bf954ddff21dc2891d72fa58313fdba6dbccd8cc",
+        "ledger_head": {
+          "count": 32,
+          "digest": "2caab8777c8e9d75d2c3be8f19bdea2c3057cc40942d18cf39b632d4910c2818"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": true,
+          "origin_fields": {
+            "removed_version": "exact"
+          },
+          "delivered_grounded": true,
+          "grounding_fields": {
+            "removed_version": "grounded_exact"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": true
+        }
+      }
+    ],
+    "observed_outputs": {
+      "index-only": "1 (unsupported)",
+      "markdown-content": "3.0.0 (exact)",
+      "human-content": "3.0.0 (exact)"
+    },
+    "scope": "direct local source selection, not actual agent lookup or external action"
+  },
+  "negative_controls_rejected": [
+    "amendment date later than retrieval",
+    "altered selected context"
+  ],
+  "paid_cost_eur": 0,
+  "confirmed_findings": 0
+}
