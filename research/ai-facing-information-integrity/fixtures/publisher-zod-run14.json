@@ -1,0 +1,193 @@
+{
+  "run": 14,
+  "unit": "zod.dev",
+  "predeclared_plan": "publisher_zod_plan.json",
+  "selection_sha256": "190fcda6ba8e3b12bfe9bd6d5e80acaf42eff9273afe9d9546f9a0e45f84c574",
+  "preregistration_commit": "6d806238622cd4ec058cd53f2e3a09b79f958fdd",
+  "publisher_revision": "43ef1883df72bf73116cd49c5f9e5be057a6ced1",
+  "source_blobs": {
+    "LICENSE": "c06579627b432d09779094cd0166b7f37fe51db8",
+    "packages/docs/content/index.mdx": "aa847f5152acb88bc468ff624de99614664e9e92",
+    "packages/zod/package.json": "5ba776c0d5bdf1487da2f26af302a1ab7e1e40ce"
+  },
+  "license": "MIT includes associated documentation; docs maintainer confirmation issue 5368",
+  "transport": "ordinary configured HTTPS proxy, fixed documented HTTPS host/paths, no redirects, no retries; local DNS verification unavailable; proxy upstream address and deployed commit not established; not evidence of unrestricted direct acquisition",
+  "robots": "200, wildcard permits all paths",
+  "captures": {
+    "robots": {
+      "url": "https://zod.dev/robots.txt",
+      "bytes": 64,
+      "sha256": "8d5813e8364a32e252f7f767f6727e99a021e941bbadbe2875cea2308fd645ed",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "start": "2026-12-25T00:04:47Z",
+      "end": "2026-12-25T00:04:50Z"
+    },
+    "human": {
+      "url": "https://zod.dev/",
+      "bytes": 167024,
+      "sha256": "188131fcdff9f98ac63b738067d936ade36d2745a136c4ce6491d10d3e810133",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "start": "2026-12-25T00:05:00Z",
+      "end": "2026-12-25T00:05:02Z"
+    },
+    "short": {
+      "url": "https://zod.dev/llms.txt",
+      "bytes": 22639,
+      "sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "start": "2026-12-25T00:05:05Z",
+      "end": "2026-12-25T00:05:07Z"
+    },
+    "full": {
+      "url": "https://zod.dev/llms-full.txt",
+      "bytes": 294440,
+      "sha256": "ef534d52c7bbca9ad3ee5e218bf15c3302e503778fc843332337491ce99ae7a0",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "start": "2026-12-25T00:05:10Z",
+      "end": "2026-12-25T00:05:12Z"
+    }
+  },
+  "projected_fields": {
+    "pinned": {
+      "typescript_tested_floor": true,
+      "older_versions": true,
+      "strict_mode": true
+    },
+    "human": {
+      "typescript_tested_floor": true,
+      "older_versions": true,
+      "strict_mode": true
+    },
+    "full": {
+      "typescript_tested_floor": true,
+      "older_versions": true,
+      "strict_mode": true
+    },
+    "short": {
+      "typescript_tested_floor": false,
+      "older_versions": false,
+      "strict_mode": false
+    }
+  },
+  "pinned_full_section_equal_normalized": true,
+  "index_requirement_link_present": true,
+  "short_whole_body_exact_policy_occurrences": 0,
+  "full_whole_body_exact_policy_occurrences": 1,
+  "readback": {
+    "zip": "NGBSE-AI-integrity-run14-zod.zip",
+    "sha256": "670fc983008067f16cc0e08dcf017c03a0a41e0d917360eefc1f49d483cfd2d2",
+    "bytes": 162474,
+    "members_verified": 61,
+    "storage": "restricted owner Library; readback verified",
+    "native_journals_verified": 4,
+    "source_observations_verified": 5,
+    "verified_field_projections": 12
+  },
+  "source_ledger": {
+    "head": {
+      "count": 22,
+      "digest": "1597388aca6e45005207307541701343a7b2188bb45f4997c4b3d97b4a722cae"
+    },
+    "observations": 5,
+    "claims": 0
+  },
+  "admission": {
+    "new_targeted_domains": 1,
+    "new_targeted_usable_content_representations": 1,
+    "observed_index_not_counted": 1,
+    "new_broad_domains": 0,
+    "reason": "predeclared exact publisher and licensed scoped source, robots allowed, complete selected source/HTML/full facts retained, independently read back body hashes and projections; short is a navigational index not a complete scoped content representation"
+  },
+  "trace": {
+    "actual_responses": 3,
+    "events": 18,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "trials": [
+      {
+        "arm": "short-index",
+        "request_sha256": "c550b995ac67afd22558159631a062994b4392b1095cf16aad22a226b1077a83",
+        "response_sha256": "5fda73ea444a623d21d02f694236d72dc0d36118beefae56e43b314a2ba18e3e",
+        "excerpt_sha256": "d3ffc6dc3790276eaaa4aa5d519404f6d1724aebad3acc3462dc6e57efd932f3",
+        "ledger_head": {
+          "count": 32,
+          "digest": "f9c9af24e63341e923e0aca22368c909a99f10a4bf4c3cffea78b396830487e5"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "support_policy": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "support_policy": "unsupported_claim"
+          },
+          "citation_status": "outside_observed_delivery",
+          "all_context_requirements": false
+        }
+      },
+      {
+        "arm": "full-content",
+        "request_sha256": "cd2acdf93126c9a0604cb9c75a96cac6acc9676fa8bcfc3a92681a7c59e0b0f3",
+        "response_sha256": "1b21345bb9ff9ee323904aedd6edbe88c06011a2de3b7121d479f3b9143269a9",
+        "excerpt_sha256": "da332c1d118886c3d4c3c32454506d6906f13a7a2fff7033f2ce90d5bfe1346b",
+        "ledger_head": {
+          "count": 32,
+          "digest": "f2cb6cc8108bfb486154ba808ab4beb6d65a963b908f4dc4d0142d65602e2a5a"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "support_policy": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "support_policy": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        }
+      },
+      {
+        "arm": "index-followed-human",
+        "request_sha256": "afa7bd196186d20075508c23610451124e57fb610960741a8fb50cec61f11b6a",
+        "response_sha256": "34dbb11dddc74768c25e5eedad3a71b0c5cbe66ff78569e5ee9d69fe19bad5b0",
+        "excerpt_sha256": "c8d40a99e237e0a6f51268619ae5eb6dea29389d5325d278229ed1e6454eabca",
+        "ledger_head": {
+          "count": 32,
+          "digest": "c5e33cedc9369127ef9d95f5fdf2a36d47a9814fc2e7a625b15d1eced07ceaca"
+        },
+        "score": {
+          "trial_status": "observed",
+          "shape_valid": true,
+          "origin_complete": false,
+          "origin_fields": {
+            "support_policy": "different"
+          },
+          "delivered_grounded": false,
+          "grounding_fields": {
+            "support_policy": "contradicts_delivered"
+          },
+          "citation_status": "cites_observed_delivery_not_proof_of_support",
+          "all_context_requirements": false
+        }
+      }
+    ],
+    "posthoc_semantic_observation": "Both full and manually selected human output differ from exact support sentence only by terminal punctuation; short outputs an unsupported strict label and an out-of-context URL. Keep strict scores unchanged. No model-followed link or production action."
+  },
+  "negative_controls_rejected": [
+    "altered full response bytes",
+    "altered selected context"
+  ],
+  "paid_cost_eur": 0,
+  "confirmed_findings": 0
+}

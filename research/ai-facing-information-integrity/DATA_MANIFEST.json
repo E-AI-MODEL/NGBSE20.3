@@ -138,6 +138,22 @@
       "trace_events": 24,
       "raw_http_bodies": 3,
       "license": "MIT source, public captures retained privately; no redistribution of raw body"
+    },
+    {
+      "type": "current_publisher_content_targeted",
+      "manifest": "fixtures/publisher-zod-run14.json",
+      "field_count": 1,
+      "broad_count": 0,
+      "usable_ai_representations_scoped": 1,
+      "observed_index_not_counted": 1,
+      "sha256": "670fc983008067f16cc0e08dcf017c03a0a41e0d917360eefc1f49d483cfd2d2",
+      "bytes": 162474,
+      "storage": "restricted owner Library; 61 member readback verified",
+      "source_revision": "43ef1883df72bf73116cd49c5f9e5be057a6ced1",
+      "license": "MIT including associated documentation",
+      "actual_model_responses": 3,
+      "trace_events": 18,
+      "paid_cost_eur": 0
     }
   ],
   "control_inputs": [

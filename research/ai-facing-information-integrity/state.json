@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 13,
-  "active_run": {
-    "lease_id": "dot-run14-20261225T0000Z",
-    "parent_commit": "39d2718e84f5722adc3187bf3ba760a8ca0b2bd8",
-    "started_at": "2026-12-25T00:04:01.174151+00:00",
-    "number": 14
-  },
+  "run_number": 14,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,13 +21,13 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 2,
-    "new_usable_representations": 3
+    "new_domains_processed": 3,
+    "new_usable_representations": 4
   },
   "confirmed_findings": 0,
-  "research_candidates": 21,
-  "controlled_model_runs": 58,
-  "trace_experiments": 58,
+  "research_candidates": 22,
+  "controlled_model_runs": 61,
+  "trace_experiments": 61,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -143,15 +138,18 @@
     "actual_direct_http_capture_three_current_representations",
     "local_pinned_runtime_and_weights_recovered",
     "current_representation_coverage_trace_trials",
-    "restricted_raw_http_body_readback"
+    "restricted_raw_http_body_readback",
+    "prospective_current_zod_targeted_content_admission",
+    "actual_current_navigation_content_comparison",
+    "restricted_zod_readback_and_actual_context_trace"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T01:00:00+01:00",
+    "next_local": "2026-12-25T02:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-24T23:04:15.256213+00:00",
+  "last_updated_at": "2026-12-25T00:08:43.878825+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -241,7 +239,16 @@
     "run13_source_observations": 6,
     "run13_actual_model_responses": 4,
     "run13_trace_events": 24,
-    "run13_negative_controls_passed": 2
+    "run13_negative_controls_passed": 2,
+    "run14_source_files_verified": 3,
+    "run14_http_bodies_verified": 4,
+    "run14_bundle_members_verified": 61,
+    "run14_native_journals": 4,
+    "run14_source_observations": 5,
+    "run14_projection_flags": 12,
+    "run14_actual_model_responses": 3,
+    "run14_trace_events": 18,
+    "run14_negative_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -321,10 +328,19 @@
       "publisher_revision": "2185d00b751f361ddbd42311bad75888785100e1",
       "proof_ref": "fixtures/publisher-content-run6.json",
       "verified_projections": 3
+    },
+    {
+      "unit": "zod.dev",
+      "representations": 1,
+      "selection_sha256": "190fcda6ba8e3b12bfe9bd6d5e80acaf42eff9273afe9d9546f9a0e45f84c574",
+      "bundle_sha256": "670fc983008067f16cc0e08dcf017c03a0a41e0d917360eefc1f49d483cfd2d2",
+      "publisher_revision": "43ef1883df72bf73116cd49c5f9e5be057a6ced1",
+      "proof_ref": "fixtures/publisher-zod-run14.json",
+      "verified_projections": 12
     }
   ],
-  "publisher_content_trace_model_runs": 18,
-  "publisher_content_trace_events": 106,
+  "publisher_content_trace_model_runs": 21,
+  "publisher_content_trace_events": 124,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -360,7 +376,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 12,
+    "total": 14,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -368,7 +384,8 @@
     "new_run10": 1,
     "new_run11": 1,
     "new_run12": 1,
-    "new_run13": 2
+    "new_run13": 2,
+    "new_run14": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -424,5 +441,14 @@
     "trace_events": 24,
     "runtime_recovered": true,
     "sample_admitted": false
+  },
+  "publisher_zod_inquiry": {
+    "proof_ref": "fixtures/publisher-zod-run14.json",
+    "observed_actual_ai_representations": 2,
+    "counted_usable_scoped_content": 1,
+    "observed_index_not_counted": 1,
+    "actual_model_responses": 3,
+    "trace_events": 18,
+    "sample_admitted": true
   }
 }

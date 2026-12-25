@@ -32,3 +32,5 @@
 - Run 12: actual FastMCP current index/UI projections and exact source descriptors; independent readback with two deterministic source-selection controls, native source-access gap, no new model or sample count.
 
 Run 13: added actual Hono raw body comparison with replayable publisher_hono_inquiry.py and proof; native source ledger and four real local input-to-output trials; preserved negative result and intentional coverage distinction, verified private evidence and restored pinned local model/runtime.
+
+- Run 14: prospectively admitted Zod targeted content pilot, exact HTTP capture replay, scoped three-arm model trace and navigation/content distinction. The short index was observed separately and not counted as usable scoped content. No historical artifacts or broad gates changed.
