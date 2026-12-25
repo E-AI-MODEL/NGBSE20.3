@@ -56,3 +56,8 @@ Bij het eerste nalezen waren twee zinnen fout ("since 21 December", en een perio
 - Bij tien of meer versies van een record leest de engine niet het hele verleden.
 - Wat een scanner of team zag, staat niet in openbare bronnen. Er is geen gevolg en geen verlies vastgesteld.
 - Geen uitspraak over eerder of beter dan NCSC.
+
+## Live
+
+Run 51803730973, commit `70fb902`: de proefrun slaagde en het bewijs is nagerekend, maar GitHub weigerde bijna alle verzoeken (27 verzoeken, 0 records). Hij zegt dus niets over het nieuwe deel.
+De gewone testtaak werd in dezelfde run na vijf minuten afgekapt. De limiet staat nu op tien minuten; de testset duurt lokaal ongeveer vier minuten.
