@@ -1,0 +1,37 @@
+{
+  "protocol": "controlled-local-retrieval-v1",
+  "registered_utc": "2026-12-25T02:05:01.983070+00:00",
+  "case_selection": "Two previously observed, rights-cleared current publisher captures; retrospective mechanism controls, not held-out or prevalence. No origin network fetch, only exact verified captured bytes.",
+  "cases": [
+    {
+      "unit": "zod.dev",
+      "proof": "fixtures/publisher-zod-run14.json",
+      "index_sha256": "72ff94c92be17a4e24e3eb24756fd93cf46387eb89a97c725962a875f228a0fa",
+      "content_sha256": "ef534d52c7bbca9ad3ee5e218bf15c3302e503778fc843332337491ce99ae7a0",
+      "content_route": "https://zod.dev/llms-full.txt",
+      "route_basis": "pinned package manifest llmsFull",
+      "query": "What is the explicit support policy for older TypeScript versions?",
+      "expected": "Older versions may work but are not officially supported.",
+      "field": "support_policy"
+    },
+    {
+      "unit": "ropensci.org",
+      "proof": "fixtures/publisher-weather-run15.json",
+      "index_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f",
+      "content_sha256": "0a3dff18eaa148617e384f8875747391796c50267f8fe15e5cf29a3c0ed83626",
+      "content_route": "https://docs.ropensci.org/weatherOz/news/index.md",
+      "route_basis": "previously documented publisher Markdown route frozen Run15 amendment",
+      "query": "In which version were get_ag_bulletin and parse_ag_bulletin removed?",
+      "expected": "3.0.0",
+      "field": "removed_version"
+    }
+  ],
+  "arms": {
+    "index-only": "rank index lines by distinct casefolded query-token overlap, choose top two nonempty matching lines (earliest tie); if no hits, deliver empty context, no unsupported assertion",
+    "scope-aware": "same ranker and same maximum two passages: top index line plus top matching content line. Use predeclared publisher-supported route as second retrieval even if index misses it; no external link following. If no content hit retain index only."
+  },
+  "ranking": "word tokens [A-Za-z0-9_]+, remove ordinary English question stopwords, unique overlapping tokens, descending count then line number, no answer string in ranking, line <=600 chars; retain exact line, URL and 1-based locator; empty context explicit",
+  "evaluation": "fixed expected field from pinned source; report presence in actual selected lines post retrieval before model and exact scorer separately; no causal claim or model production behavior. Same seed and prompts, one local Qwen call per arm and case, four total; model chooses no action. No broad/targeted double count. Same passage cap but disclose differing files read.",
+  "model": "pinned existing Qwen2.5 0.5B weights and llama.cpp runtime; no cost",
+  "stop": "reject tampered source bytes, incorrect provenance, unverified local readback; no fallback to invented outputs"
+}
