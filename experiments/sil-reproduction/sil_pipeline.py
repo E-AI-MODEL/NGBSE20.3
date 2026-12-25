@@ -43,7 +43,8 @@ from ngbse.discovery_contract import source_candidate_id  # noqa: E402
 from ngbse import research, seeds, ballm, discovery, documents, model_runtime  # noqa: E402
 from ngbse import gaps as gap_engine  # noqa: E402
 from ngbse.public_transport import Download
-import sil_publications as B
+import sil_meaning as M  # noqa: E402
+import sil_publications as B  # noqa: E402
 import sil_sources as S  # noqa: E402
 import sil_freshness as F  # noqa: E402
 import sil_review as R  # noqa: E402
@@ -214,6 +215,7 @@ class Pipeline:
         self.differences = {}
         self.controls = []
         self.reports = {}
+        self.whole = []          # records whose versions were read from the first one on
         self.publications = None # what was new in the CVE list, when that step ran
         self.kev_pairs = []      # consecutive KEV mirror versions compared in this run
         self.reproduction = []
@@ -262,6 +264,7 @@ class Pipeline:
         self.reported_before = st.get("reported_before", {})
         self.kev_pairs = st.get("kev_pairs", [])
         self.publications = st.get("publications")
+        self.whole = st.get("whole", [])
         if st.get("carry_meta"):
             self.carry_meta = st["carry_meta"]
         self.trace, self.agenda = st["trace"], st["agenda"]
@@ -310,7 +313,7 @@ class Pipeline:
               "ids": self.ids, "alias": self.alias, "carry": self.carry, "trace": self.trace,
               "expired": self.expired, "explanations": self.explanations,
               "reported_before": self.reported_before, "carry_meta": getattr(self, "carry_meta", None),
-              "kev_pairs": self.kev_pairs, "publications": self.publications,
+              "kev_pairs": self.kev_pairs, "publications": self.publications, "whole": self.whole,
               "agenda": self.agenda, "parties": self.parties, "claims": self.claims,
               "revisions": self.revisions, "differences": self.differences, "controls": self.controls,
               "reports": self.reports, "reproduction": self.reproduction, "negatives": self.negatives,
@@ -682,7 +685,7 @@ class Pipeline:
                 extra = []
                 for ident in it["ids"]:
                     oid = "obs:" + sha(canonical([aid, ident, repo, hit["url"]]))[:32]
-                    extra.append((oid, ident, f"commit_mention:{repo}", it["date"], it["date"], f"{hit['url']}#sha256={holder['cap'].sha256}"))
+                    extra.append((oid, ident, f"commit_mention:{repo}#{hit['url'].rsplit('/', 1)[-1][:12]}", it["date"], it["date"], f"{hit['url']}#sha256={holder['cap'].sha256}"))
                 _, oids = self.finish(aid, "observed", [], extra)
                 # One commit is one event, however many records it names: one claim, so a list cannot fill the room of other parties.
                 self.claim("relation", f"{repo} recorded a commit on {it['date']} that names {named(it['ids'])} ({hit['url']}). "
@@ -1120,6 +1123,38 @@ class Pipeline:
                           "reason": "carried question: " + step["reason"], "priority": 4})
         return tasks
 
+    def _bookkeeping(self, gap):
+        """A gap about the moment of an edit alone. It stays in the journal, and nothing is carried for it: no source can answer it."""
+        obs = self._gap_obs(gap)
+        return gap.type in {"temporal_change", "version_conflict"} and bool(obs) and all(o["field"] in M.BOOKKEEPING for o in obs)
+
+    def whole_history(self):
+        """A record that now says something else about its versions is read from its first version on, once.
+
+        The newest two versions show a change; only the row of versions shows since when a fixed version was named, or a
+        package was turned around. At most a few records per run, because each older version costs a request.
+        """
+        for rev in list(self.revisions.values()):
+            cve, room = rev["identifier"], self.cfg["budgets"].get("whole_histories", 0) - len(self.whole)
+            if rev.get("channel") != "cvelist-git" or cve in self.whole or room <= 0 or not {"cna_affected", "cna_default_status", "state"} & set(rev["changed"]):
+                continue
+            self.whole.append(cve)
+            if ("lookup", "cve-history", cve) not in self.done:
+                self.pending.append({"kind": "lookup", "route": "cve-history", "target": cve, "priority": 1, "reason": "what the record said about its versions from the start"})
+
+    def meaning(self):
+        """What each record said about its versions over time, read from the captured versions by the rules of the format."""
+        out = []
+        for cve in sorted({ident for ident, channel in self.obs if channel == "cvelist-git"}):
+            # The record as the CVE Program serves it now is often the newest version, and it is the same document.
+            seen = {v["version_at"]: v for channel in ("cve-services", "cvelist-git") for v in self.obs.get((cve, channel), []) if v.get("version_at") and v.get("capture")}
+            docs = [(v, json.loads((self.dir / "captures" / f"{v['capture']}.bin").read_bytes())) for v in seen.values()]
+            docs = [(v, d) for v, d in docs if (d.get("cveMetadata") or {}).get("cveId") == cve]       # a document that does not say which record it is tells nothing here
+            steps = M.history([read_version(v["version_at"], v["url"], v["capture"], d) for v, d in docs])
+            if len(steps) > 1:
+                out.append({"record": cve, "versions_read": len(docs), "captures": sorted({v["capture"] for v, _ in docs}), "steps": steps, "without_version": M.periods(steps)})
+        return out
+
     def _asked(self, q, earlier=()):
         """Steps of a question that were taken, with their recorded outcome. A step that failed or was not reached stays open."""
         out = {a["step"]: a for a in earlier}
@@ -1140,7 +1175,7 @@ class Pipeline:
         internal = {"gap_id", "state", "step"}
         executed_gaps = {t.get("gap") for t in self.trace if t.get("gap")}
         for g in current_gaps:
-            if g.type in {"source_access"}:
+            if g.type in {"source_access"} or self._bookkeeping(g):
                 continue
             old = self.carry.get(g.topic_key) or {}
             if g.topic_key in self.expired or old.get("state") == "expired":
@@ -1262,6 +1297,8 @@ class Pipeline:
             if "first-epss" in origins:
                 return []
             field = obs[0]["field"] if obs else ""
+            if field in M.BOOKKEEPING:
+                return []           # the moment of an edit; what was edited has a gap of its own
             for ident in records:
                 cve = ident if S.CVE.fullmatch(ident) else self.alias.get(ident)
                 ghsa = ident if S.GHSA.fullmatch(ident) else self.alias.get(ident)
@@ -1797,6 +1834,7 @@ class Pipeline:
             before = len(self.ledger.read()["state"]["observations"])
             executed, deferred = self.run_tasks(tasks)
             self.detect_revisions()
+            self.whole_history()
             self.compare()
             if self.round == 1 and self.arm == "ngbse":
                 left = self.carry_left()
@@ -2187,6 +2225,7 @@ class Pipeline:
                 "reproduction": self.reproduction,
                 "kev_pairs": [{k: (v if not isinstance(v, list) else v[:40]) for k, v in p.items()} for p in self.kev_pairs],
                 **({"publications": self.publications} if self.publications else {}),
+                **({"meaning": told} if (told := self.meaning()) else {}),
                 "tracked_identifiers": len(self.ids), "parties": len(self.parties), "claims": len(self.claims),
                 "trace": self.trace, "agenda": self.agenda, "model": self.model_log, "interrupted": self.interrupted,
                 "carried_explanations": [{"identifier": k.split("@")[0], "version_at": k.split("@")[1], "explanations": x}
@@ -2347,8 +2386,14 @@ def concerns(q, o):
         return o["record"] in q["records"] and o["field"] == q.get("field")
     party = RELATION_PARTY.match(q.get("claim") or "")
     if party:
-        return re.search(rf":{re.escape(party.group(1))}(#\d+)?$", o["field"]) is not None
+        return re.search(rf":{re.escape(party.group(1))}(#[0-9a-f]+)?$", o["field"]) is not None
     return o["record"] in q["records"]
+
+
+def read_version(at, url, capture, doc):
+    """One captured version of a CVE record in the form that sil_meaning reads."""
+    f = S.cve5_fields(doc)
+    return {"at": at, "url": url, "capture": capture, "state": f.get("state"), "affected": f.get("cna_affected"), "defaults": f.get("cna_default_status")}
 
 
 def follow_up_steps(q):

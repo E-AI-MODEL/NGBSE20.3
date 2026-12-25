@@ -16,6 +16,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from sil_meaning import SAYS
 from sil_sources import cve5_ssvc, stated_dates
 
 LEVEL_WORDS = {
@@ -128,8 +129,12 @@ def flatten_cve5(doc):
     cna = ((doc or {}).get("containers") or {}).get("cna") or {}
     out = {"state": meta.get("state"), "assigner": meta.get("assignerShortName"), "datePublished": meta.get("datePublished"),
            "cna.dateUpdated": (cna.get("providerMetadata") or {}).get("dateUpdated")}
-    for a in cna.get("affected") or []:
-        base = f"affected[{a.get('vendor', '?')}/{a.get('product') or a.get('packageName') or '?'}]"
+    entries = [a for a in cna.get("affected") or [] if isinstance(a, dict)]
+    names = [f"{a.get('vendor', '?')}/{a.get('product') or a.get('packageName') or '?'}" for a in entries]
+    # Two packages of one product are two entries. Under one name the last one hid the others, and a change in them was not seen.
+    full = [f"{n}, {a.get('packageName') or '?'}" if names.count(n) > 1 else n for n, a in zip(names, entries)]
+    for i, (a, name) in enumerate(zip(entries, full)):
+        base = f"affected[{name}{f' #{full[:i].count(name) + 1}' if full.count(name) > 1 else ''}]"
         out[base] = sorted(" ".join(f"{k} {v}" for k, v in sorted(ver.items()) if not isinstance(v, (list, dict)))
                            for ver in a.get("versions") or [] if isinstance(ver, dict))
         if a.get("defaultStatus"):
@@ -451,6 +456,11 @@ def cell(value, most=120):
     return re.sub(r"[|`\s]+", " ", str(value))[:most]
 
 
+def says(kind, versions):
+    """One statement about versions, with the versions that carry it."""
+    return SAYS[kind] + (f" ({cell(', '.join(versions))})" if versions else "")
+
+
 def render(r, run_dir=None):
     caps = Captures(run_dir) if run_dir else Captures("/nonexistent")
     c = r["categories"]
@@ -509,6 +519,15 @@ def render(r, run_dir=None):
         for x in (by_id[i] for i in p["followed"]):
             lines.append(f"| {cell(x['assigner'])} | {cell(x['address'] or x['lead'])} | {len(x['records'])}, looked at: {x['lead']} | {x['score']} | {when(x['first_at'])} |")
         lines.append("")
+    if r.get("meaning"):
+        lines += ["## What records said about their versions", "",
+                  "Read by the rules of the CVE Record Format: a version that is not listed has the default status. Only versions that say something else than the one before are shown.", ""]
+        for row in r["meaning"]:
+            lines += [f"### {row['record']}", "", "| Version of | State | What it says |", "|---|---|---|"]
+            for s in row["steps"]:
+                told = "; ".join(f"{cell(p['name'])}: " + " and ".join(says(*x) for x in p["says"]) for p in s["says"][:8]) or "no product"
+                lines.append(f"| {when(s['at'])} | {cell(s['state'])} | {told}{'; and more' if len(s['says']) > 8 else ''} |")
+            lines += [""] + [f"From {when(a)} {'to ' + when(b) if b else 'on'} at least one package counted as affected without a version to compare with." for a, b in row["without_version"]] + ([""] if row["without_version"] else [])
     lines += ["## Seen in an earlier run", ""]
     if not rep:
         lines += ["None." if ((r.get("carry") or {}).get("previous") or {}).get("previous_run") else "No earlier run was given, so repeats cannot be detected.", ""]
