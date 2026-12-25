@@ -9,7 +9,8 @@ Checks, per run:
   3. every advisory revision finding is recomputed from the two captured file versions, and each
      field in the pipeline's change list must appear in that recomputed difference; a possible origin in a
      CVE record must follow from the two captured versions of that record;
-  4. report.md is exactly what sil_readable renders from result.json and the captures.
+  4. publications are built again from the captured commits of the CVE list, with the same records and order;
+  5. report.md is exactly what sil_readable renders from result.json and the captures.
 Exit status 0 only if every check passes. Nothing is written.
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
 from ngbse.ledger import Ledger  # noqa: E402
+import sil_publications as B  # noqa: E402
 import sil_readable  # noqa: E402
 import sil_readable_v1  # noqa: E402
 import sil_readable_v2  # noqa: E402
@@ -40,6 +42,30 @@ def check_origins(f, name, caps, out):
         before, after = (set(cve5_references(doc)) for doc in docs)
         if not x["added"] or not set(x["added"]) <= after - before or any((doc.get("cveMetadata") or {}).get("cveId") != x["record"] for doc in docs):
             out["problems"].append(f"{name}: possible origin in {x['record']} not found in the captured versions")
+
+
+def check_publications(p, caps, out):
+    """Every publication is built again from the captured commits. Its records, author, address and order must be the same."""
+    rows = []
+    for digest in p["captures"]:
+        doc = caps.load_sha(digest)[1] or {}
+        commit = {"sha": doc.get("sha"), "date": ((doc.get("commit") or {}).get("committer") or {}).get("date"), "new": B.new_in((doc.get("commit") or {}).get("message"))}
+        rows += B.records_in(Answer(doc), commit)[0]
+    again = sorted(B.publications(rows), key=lambda x: x["id"])
+    if again != p["publications"] or p["followed"] != [x["id"] for x in B.order_to_follow(again)[:len(p["followed"])]] or len(rows) != p["read_records"]:
+        out["problems"].append("publications differ from what the captured commits hold")
+    return len(again)
+
+
+class Answer:
+    """A captured answer that was read back, in the form the reader expects."""
+    status = "observed"
+
+    def __init__(self, doc):
+        self.doc = doc
+
+    def json(self):
+        return self.doc
 
 
 def verify_run(run_dir):
@@ -86,6 +112,9 @@ def verify_run(run_dir):
 
     for f in result.get("carried_explanations") or []:
         check_origins(f, f["identifier"], caps, out)
+
+    if result.get("publications"):
+        out["publications"] = check_publications(result["publications"], caps, out)
 
     report = d / "report.md"
     renderer = RENDERERS.get(result.get("report_renderer", 1))
