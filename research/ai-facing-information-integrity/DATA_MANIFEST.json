@@ -269,6 +269,19 @@
       "origin_http_requests": 4,
       "pinned_metadata_requests": 3,
       "license": "CC BY 4.0 publisher-authored text, attributed; third-party material excluded from reuse; Common Pile historical metadata for qualification only"
+    },
+    {
+      "type": "current_publisher_routes_and_wagtail_field_content_with_external_reference",
+      "manifest": "fixtures/wagtail-and-navigation-run24.json",
+      "sha256": "8f6f164e9128a9c85ace1ed06a366b418ccc5a4284088440d457bb3fc024c08d",
+      "bytes": 146729,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run24-routes-wagtail.zip; 95 member digests verified; human anonymous CSRF redacted",
+      "field_count": 1,
+      "targeted_domains": 1,
+      "actual_model_responses": 0,
+      "origin_http_requests": 10,
+      "pinned_source_blobs": 15,
+      "license": "Wagtail authored guide CC0; Default Library authored text CC BY 4.0; Dutch government pinned EUPL-1.2; third-party assets excluded; external benchmark aggregate source cited"
     }
   ],
   "control_inputs": [

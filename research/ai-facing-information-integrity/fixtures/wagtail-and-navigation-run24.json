@@ -1,0 +1,495 @@
+{
+  "run": 24,
+  "mode": "actual scoped source observations and separately recomputed publisher aggregate",
+  "plans": {
+    "government": "6e9c15c5f708119e3266793b7aca6cea7d3a52e8",
+    "government_rights": "e6f0f13e35dfde7787109d97207093c091b529a8",
+    "navigation": "cf6b78cf208c989a855daaac015b519975fd1d2f",
+    "navigation_category": "9fcf778c13213e9f3fa6af8ec8fdc12975c05fec",
+    "wagtail": "b1b93547b0424122930ccb8833e5ea3ba813d4e2"
+  },
+  "results": {
+    "government": {
+      "receipts": {
+        "robots": {
+          "url": "https://developer.overheid.nl/robots.txt",
+          "status": 404,
+          "media": "text/html; charset=utf-8",
+          "start": "2026-12-25T10:07:26.823989185Z",
+          "end": "2026-12-25T10:07:30.855286076Z",
+          "accept": "text/plain",
+          "body_bytes": 31862,
+          "stored_body_sha256": "d6bf59c45966e83bcb53cbc7a5c59f2703ad244270075844ab044cc03c774acd",
+          "location": null,
+          "vary": "Accept-Encoding"
+        }
+      },
+      "pinned_files": [
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/LICENSE.md",
+          "filename": "git-LICENSE.md",
+          "git_blob": "39ed8becb226521b427ba0181103ea3d9ba983b6",
+          "bytes": 30035,
+          "sha256": "0d2cc80c40f6b0bb87add0075123abf29ac8e450e1726521d6e614cf269666f3",
+          "observed_utc": "2026-12-25T10:06:22.290781+00:00",
+          "started_utc": "2026-12-25T10:06:19.898147+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/README.md",
+          "filename": "git-README.md",
+          "git_blob": "f2be5bbb18d15b8656e86993904f15c0ca5a68b7",
+          "bytes": 9335,
+          "sha256": "f52902f8454863f68805f648b73385825c8dc13c57f3862ec6b8e84c0832097e",
+          "observed_utc": "2026-12-25T10:06:24.742071+00:00",
+          "started_utc": "2026-12-25T10:06:22.290809+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/docs/ai/standaarden/llms-txt.md",
+          "filename": "git-llms-txt.md",
+          "git_blob": "d2aff184d060d07ced6a5b767ad7118cc6c114e6",
+          "bytes": 3051,
+          "sha256": "9464257291062f0efbe051b0f92f8b2bec532beaa8c253d5d0ab64eb731255fa",
+          "observed_utc": "2026-12-25T10:06:27.602748+00:00",
+          "started_utc": "2026-12-25T10:06:24.742097+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/plugins/llms-txt.js",
+          "filename": "git-llms-txt.js",
+          "git_blob": "ef08f556bbc1f3d7760888b2dafebc8b1203e14f",
+          "bytes": 6776,
+          "sha256": "dc2222f64a77f373e21d00fc5a56daa1f85771fe3a5dfffc74705e9f002e0eda",
+          "observed_utc": "2026-12-25T10:06:29.435002+00:00",
+          "started_utc": "2026-12-25T10:06:27.602772+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/REUSE.toml",
+          "filename": "git-REUSE.toml",
+          "git_blob": "0dd8e899503edd27604d261fac4d3b25f255c706",
+          "bytes": 1147,
+          "sha256": "4af64c53e38b10c74f821ddc57f674e476b73ab78b5e0d9e07facb1c244b122d",
+          "observed_utc": "2026-12-25T10:07:16.375373+00:00",
+          "started_utc": "2026-12-25T10:07:14.307619+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/LICENSES/EUPL-1.2.txt",
+          "filename": "git-EUPL-1.2.txt",
+          "git_blob": "4153cd377537ff81e00f8a6453dc278600f4ef2b",
+          "bytes": 13827,
+          "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665",
+          "observed_utc": "2026-12-25T10:07:20.102374+00:00",
+          "started_utc": "2026-12-25T10:07:16.375399+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/developer-overheid-nl/don-site/619ba4e84a08ffbb79faf4e19752ff700f314e67/plugins/markdown-source-no-ui.js",
+          "filename": "git-markdown-source-no-ui.js",
+          "git_blob": "c5b780654b53cda5b8df743b15f7b4d73f01795e",
+          "bytes": 310,
+          "sha256": "4abb7ebc8d578d843af70191bbed2dbec11fd23d2d5840fc4b6b2dad3726267a",
+          "observed_utc": "2026-12-25T10:07:22.139069+00:00",
+          "started_utc": "2026-12-25T10:07:20.102418+00:00",
+          "status": 200
+        }
+      ],
+      "per_file_rights": "EUPL-1.2 via REUSE global path; proprietary fonts/images explicitly separate",
+      "article_origin_unobserved": true,
+      "stop_reason": "404 robots under prospectively strict explicit-200 gate; not a robots denial or evidence of missing article",
+      "ledger": {
+        "head": {
+          "count": 5,
+          "digest": "5a4008d878531ca6ab0df0223b35df8b2feae18459cb025a2e1fb7e0a8a8cf21"
+        },
+        "observations": 0,
+        "claims": 0
+      }
+    },
+    "navigation": {
+      "receipts": {
+        "robots": {
+          "url": "https://defaultlibrary.org/robots.txt",
+          "status": 200,
+          "media": "text/plain",
+          "start": "2026-12-25T10:08:17.518690+00:00",
+          "end": "2026-12-25T10:08:19.541803+00:00",
+          "accept": "text/plain",
+          "body_bytes": 356,
+          "stored_body_sha256": "31310e66b58f7773dabb44d9c1a61a3fb1f0d3ad9e2372834fd8bda6c48813b4",
+          "location": null,
+          "vary": null
+        },
+        "license": {
+          "url": "https://defaultlibrary.org/license/",
+          "status": 200,
+          "media": "text/html",
+          "start": "2026-12-25T10:08:24.542551+00:00",
+          "end": "2026-12-25T10:08:27.668841+00:00",
+          "accept": "text/html",
+          "body_bytes": 35050,
+          "stored_body_sha256": "60e56cf47fa6c45f3d1758c708734d855966da41d05850d872a9fd3770da8d30",
+          "location": null,
+          "vary": null
+        },
+        "index": {
+          "url": "https://defaultlibrary.org/llms.txt",
+          "status": 200,
+          "media": "text/plain",
+          "start": "2026-12-25T10:08:32.675201+00:00",
+          "end": "2026-12-25T10:08:35.400164+00:00",
+          "accept": "text/plain",
+          "body_bytes": 758,
+          "stored_body_sha256": "51ac83ee8be8c1894366f6c573cfbb5fa92c0f76c2648aaf394cb0e5c3350067",
+          "location": null,
+          "vary": null
+        },
+        "library": {
+          "url": "https://defaultlibrary.org/library/",
+          "status": 200,
+          "media": "text/html",
+          "start": "2026-12-25T10:08:40.402552+00:00",
+          "end": "2026-12-25T10:08:45.585582+00:00",
+          "accept": "text/html",
+          "body_bytes": 56688,
+          "stored_body_sha256": "b7a7dac79cbe04d702438456dd9832b3d6969295c5c672bcffeac7db09f41661",
+          "location": null,
+          "vary": null
+        },
+        "category": {
+          "url": "https://defaultlibrary.org/section/36-what-each-major-knows-iii/index.html",
+          "status": 307,
+          "media": null,
+          "start": "2026-12-25T10:09:26.440489+00:00",
+          "end": "2026-12-25T10:09:29.971766+00:00",
+          "accept": "text/html",
+          "body_bytes": 0,
+          "stored_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "location": "/section/36-what-each-major-knows-iii/",
+          "vary": null
+        }
+      },
+      "index_to_library_observed": true,
+      "library_to_category_observed": true,
+      "category_redirect_resolved": "https://defaultlibrary.org/section/36-what-each-major-knows-iii/",
+      "redirect_followed": false,
+      "target_article_retrieved": false,
+      "limit": "307 is route transition, not absence/content loss. Stop per no-redirect preregistration. No production agent activity.",
+      "ledger": {
+        "head": {
+          "count": 21,
+          "digest": "c1ed775ec724af068bb80e3d453b650049aaa1d996ff3dd4a1c4baf442d9b292"
+        },
+        "observations": 4,
+        "claims": 0
+      }
+    },
+    "wagtail": {
+      "receipts": {
+        "robots": {
+          "url": "https://guide.wagtail.org/robots.txt",
+          "status": 200,
+          "media": "text/plain; charset=\"utf-8\"",
+          "start": "2026-12-25T10:11:45.440935+00:00",
+          "end": "2026-12-25T10:11:47.566541+00:00",
+          "accept": "text/plain",
+          "body_bytes": 440,
+          "stored_body_sha256": "5afca2ad90a9542e13022f3729d17aa686b4c27a00c5b3f0b0e732aaa09d4ee2",
+          "location": null,
+          "vary": "accept-encoding"
+        },
+        "index": {
+          "url": "https://guide.wagtail.org/llms.txt",
+          "status": 200,
+          "media": "text/markdown;charset=utf-8",
+          "start": "2026-12-25T10:11:52.568847+00:00",
+          "end": "2026-12-25T10:11:54.491739+00:00",
+          "accept": "text/plain",
+          "body_bytes": 14079,
+          "stored_body_sha256": "226357d38d84afe63cc2543b26ed7497a65e0419896e0236e5207a1e729932f9",
+          "location": null,
+          "vary": "Accept-Language, accept-encoding"
+        },
+        "human": {
+          "url": "https://guide.wagtail.org/en/about/documentation-formats/",
+          "status": 200,
+          "media": "text/html; charset=utf-8",
+          "start": "2026-12-25T10:11:59.492528+00:00",
+          "end": "2026-12-25T10:12:01.669450+00:00",
+          "accept": "text/html",
+          "body_bytes": 62885,
+          "stored_body_sha256": "c2c47f4169ff94256c9e269d497e51cc0553f3f01752824c05744a9fe9f66898",
+          "location": null,
+          "vary": "Accept, Cookie, accept-encoding",
+          "headers_redaction": {
+            "original_header_sha256": "54737bf2da1734a11ee04fc250161ad897a293a992cf3d7bc9e9ee7d9ffc567c",
+            "removed_header_names": [
+              "Set-Cookie"
+            ],
+            "removed_count": 1,
+            "redacted_header_sha256": "0b901fadf14346ca9168a3776b896e82618faf8cbd81427d716bb1d25ac78c72"
+          },
+          "body_redaction": {
+            "original_body_sha256": "94a0b4529e0b11b1f262d6061f24569b707d930b2f2e3d457d167d1b1d84b6fd",
+            "original_bytes": 62885,
+            "redacted_body_sha256": "c2c47f4169ff94256c9e269d497e51cc0553f3f01752824c05744a9fe9f66898",
+            "redacted_bytes": 62885,
+            "removed_field": "anonymous csrfmiddlewaretoken hidden value",
+            "same_length": true,
+            "main_paragraph_and_list_projection_unchanged": true
+          }
+        },
+        "negotiated": {
+          "url": "https://guide.wagtail.org/en/about/documentation-formats/",
+          "status": 200,
+          "media": "text/markdown;charset=utf-8",
+          "start": "2026-12-25T10:12:06.680362+00:00",
+          "end": "2026-12-25T10:12:09.612520+00:00",
+          "accept": "text/markdown",
+          "body_bytes": 15738,
+          "stored_body_sha256": "0f794d7e40830fe940e9f70942d96c7a094ac2e732d5c6e457e8a8d4ca41d0c9",
+          "location": null,
+          "vary": "Accept, Cookie, accept-encoding",
+          "headers_redaction": {
+            "original_header_sha256": "731b74135e92613aac66c64452ec69e4ec8f5b0960a5d5a4427496cb2d0ac7ef",
+            "removed_header_names": [
+              "Set-Cookie"
+            ],
+            "removed_count": 1,
+            "redacted_header_sha256": "0e3840d782897883fc9631bdcf26d1fa8021e1faae731abdb062d0ceb289a77d"
+          }
+        }
+      },
+      "pinned_files": [
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/LICENSE",
+          "filename": "0-LICENSE",
+          "git_blob": "9220a0e6ee18c5d59380a0455e8341e351f76fab",
+          "bytes": 1533,
+          "sha256": "54a75e230e35138e9ad79f825f66f1fcde0aebcf15a265d82966e09a34a4a0c5",
+          "observed_utc": "2026-12-25T10:11:07.723658+00:00",
+          "started_utc": "2026-12-25T10:11:03.668648+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/README.md",
+          "filename": "1-README.md",
+          "git_blob": "3d639cc834196f0632bd40b89f4b1bb1e9b1f589",
+          "bytes": 2769,
+          "sha256": "cbda016a1d545e33022af297748100f434b54d538306e0657a19d384bb399225",
+          "observed_utc": "2026-12-25T10:11:09.576725+00:00",
+          "started_utc": "2026-12-25T10:11:07.723711+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/public/robots.txt",
+          "filename": "2-robots.txt",
+          "git_blob": "755c230edda105d72d01de6eb7fbcd3aa0b2f836",
+          "bytes": 440,
+          "sha256": "5afca2ad90a9542e13022f3729d17aa686b4c27a00c5b3f0b0e732aaa09d4ee2",
+          "observed_utc": "2026-12-25T10:11:14.909011+00:00",
+          "started_utc": "2026-12-25T10:11:09.576763+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/content/en/about/documentation-formats.md",
+          "filename": "3-documentation-formats.md",
+          "git_blob": "d052b0596fe6a7f5081198c212a598d568c766cb",
+          "bytes": 4044,
+          "sha256": "74cf5b2c10f95779dfe33f3e03d4d9882a05aedbbf124f7069c6de5394dfd0eb",
+          "observed_utc": "2026-12-25T10:11:17.421859+00:00",
+          "started_utc": "2026-12-25T10:11:14.909035+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/content/evals/agent-readiness-harbor/README.md",
+          "filename": "4-README.md",
+          "git_blob": "c109437f3d9736fd097ecbe77dc7f71afbd822b0",
+          "bytes": 5014,
+          "sha256": "d3f2b702342b2e7e93bf01461edba6d39da7d9bf746ceecd2bb2241e9fa74eaf",
+          "observed_utc": "2026-12-25T10:11:19.370628+00:00",
+          "started_utc": "2026-12-25T10:11:17.421886+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/content/evals/agent-readiness-harbor/results/20261113/README.md",
+          "filename": "5-README.md",
+          "git_blob": "1a86629b07e41499e079751ea55d2d2249daf578",
+          "bytes": 24293,
+          "sha256": "d83f482a09586742bd6c9b1a3f4a8dec5ad2a7de952b504164101f1d3c0e1e3e",
+          "observed_utc": "2026-12-25T10:11:22.630531+00:00",
+          "started_utc": "2026-12-25T10:11:19.370663+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/content/evals/agent-readiness-harbor/results/20261113/benchmark.csv",
+          "filename": "6-benchmark.csv",
+          "git_blob": "6e321578b2b1f4d6d562bbfddda91543f5702a7a",
+          "bytes": 13067,
+          "sha256": "3bddb667b669cd54e955778cb3c4fac03f87a4c8f6097224f6f2d3e83195af4f",
+          "observed_utc": "2026-12-25T10:11:24.922387+00:00",
+          "started_utc": "2026-12-25T10:11:22.630558+00:00",
+          "status": 200
+        },
+        {
+          "source": "https://raw.githubusercontent.com/wagtail/guide/09532ebac8a4b4201376d4b5c9568000d7e228f1/content/evals/agent-readiness-harbor/results/20261113/traces/inventory.json",
+          "filename": "7-inventory.json",
+          "git_blob": "675e7d6c365ed2c1cfb815f77307cb85b72085e7",
+          "bytes": 1697,
+          "sha256": "4462a094fa42b24df6c4270fda5becd25354a6bb0222de0f4743b7b0e7b2ba89",
+          "observed_utc": "2026-12-25T10:11:26.618355+00:00",
+          "started_utc": "2026-12-25T10:11:24.922411+00:00",
+          "status": 200
+        }
+      ],
+      "current_article_cc0": true,
+      "selected_field_flags": {
+        "Every page of the guide has a Markdown version": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "without the site’s navigation, layout, and styling": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "Content negotiation:": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "Page URL:": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "best place for an agent to start": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "We host a public Model Context Protocol (MCP) server": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "same capabilities to search and read the site’s contents efficiently over WebMCP": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "The API is read-only and public": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        },
+        "Agentic Resource Discovery Specification": {
+          "git": true,
+          "human": true,
+          "markdown": true
+        }
+      },
+      "current_human_and_markdown_declared_updated": "2026-12-22",
+      "pinned_source_declared_updated": "2026-11-06",
+      "current_markdown_byte_matches_pinned": false,
+      "documented_whole_guide_full_text_mentioned": {
+        "git": false,
+        "human": false,
+        "markdown": false
+      },
+      "site_map_bytes": 11518,
+      "markdown_bytes": 15738,
+      "site_map_fraction": 0.7318591943067734,
+      "site_map_link_lines": 53,
+      "direct_alternate_not_retrieved": "https://guide.wagtail.org/en/about/documentation-formats/markdown/",
+      "content_identity": "selected field preservation; distinct current document date vs pinned comparison; no deployment revision claim",
+      "benchmark": {
+        "job_rows": 66,
+        "expected": 6534,
+        "finished": 6534,
+        "graded": 6534,
+        "passed": 4589,
+        "arms": {
+          "native": {
+            "job_rows": 18,
+            "expected": 1782,
+            "finished": 1782,
+            "graded": 1782,
+            "passed": 1530
+          },
+          "baseline": {
+            "job_rows": 17,
+            "expected": 1683,
+            "finished": 1683,
+            "graded": 1683,
+            "passed": 250
+          },
+          "web": {
+            "job_rows": 12,
+            "expected": 1188,
+            "finished": 1188,
+            "graded": 1188,
+            "passed": 1041
+          },
+          "native+mcp": {
+            "job_rows": 19,
+            "expected": 1881,
+            "finished": 1881,
+            "graded": 1881,
+            "passed": 1768
+          }
+        },
+        "matched_native_mcp_pairs": 18,
+        "matched_expected_per_arm": 1782,
+        "matched_native_passed": 1530,
+        "matched_mcp_passed": 1672,
+        "matched_direction": {
+          "higher": 15,
+          "lower": 2,
+          "same": 1
+        },
+        "reported_attempt_inventory": 9219,
+        "reported_saved_trajectories": 9185,
+        "reported_missing_trajectories": 34,
+        "reported_events": 28572,
+        "limits": "Recomputed published aggregate CSV and checked inventory arithmetic, not replayed independent grading, underlying trajectories or causal conclusion. Arms differ across harness/model batches and dates. Not NGBSE trial counts."
+      },
+      "formal_finding_confirmed": false,
+      "ledger": {
+        "head": {
+          "count": 17,
+          "digest": "992fe31441d17a84b22c9ada793ffbb6f363a90dd6522bda46582030aa128058"
+        },
+        "observations": 4,
+        "claims": 0
+      }
+    }
+  },
+  "benchmark_posthoc_additional_csv_column_sums": {
+    "errors": 238,
+    "grading_errors": 0,
+    "unknown_judgments": 279,
+    "timing_coverage": 6523,
+    "cost_coverage": 6501
+  },
+  "controls": {
+    "independent_html_fields": 9,
+    "tampered_markdown_rejected": true,
+    "unregistered_redirect_follow_rejected": true
+  },
+  "owner_evidence": {
+    "sha256": "8f6f164e9128a9c85ace1ed06a366b418ccc5a4284088440d457bb3fc024c08d",
+    "bytes": 146729,
+    "members_verified": 95
+  },
+  "admission": {
+    "targeted_unit": "wagtail.org",
+    "content_representations": 1,
+    "verified_field_projections": 27,
+    "disclaimer": "Selected fields match the pinned publisher source; actual current publication date differs and deployed Git revision not established. Original human hidden CSRF text not persisted; sanitized selected content projection exact."
+  },
+  "formal_finding_confirmed": false
+}

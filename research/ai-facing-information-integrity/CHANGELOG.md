@@ -57,3 +57,6 @@ Run 22: actual legal-source HTML/XML original and revised comparison, three loca
 
 
 Run 23: four actual non-Git educational source receipts; distinct capture identity contract; historical open-rights lead coverage measured against a fixed prior external panel. Two new observations and two candidates. No change to admission counters.
+
+
+Run 24: scoped Wagtail current human/Markdown preservation and navigation overhead, one targeted domain/AI content representation admitted. Two independently observed access stops, external benchmark aggregate and government prior-art review; three observations and two candidates.

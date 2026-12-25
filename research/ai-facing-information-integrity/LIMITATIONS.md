@@ -39,3 +39,6 @@ Run 22: one deliberately selected statutory section; no current legal-effect or 
 
 
 Run 23: a single purposely chosen educational publisher; navigation-only root index is not equivalent to article content. A historical rights lead list covering 1/498 prior externally sampled hosts cannot be extrapolated to all web domains. No nonmatch is a licensing denial. General current collection remains closed; neither captured byte identity nor opaque HTTP validators establish publisher source version or actual AI use.
+
+
+Run 24: one current Wagtail article, no independent production trace acquisition or local new model tests. Wagtail aggregate benchmark may include model-judge bias, different dates and tool availability; 34 trajectories missing from reported inventory, no raw-trace validation. Current source scope differs from pinned last-modified date; only field agreement, not deployment identity. Redirect and robots 404 are protocol-specific acquisition stops, not missing document claims. No broad field admission.

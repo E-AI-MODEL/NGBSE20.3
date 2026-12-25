@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 23,
-  "active_run": {
-    "lease_id": "dot-run24-20261225T1000Z",
-    "parent_commit": "c26ba9b9bea82012c0a48bdd16a72e75ab7a32a8",
-    "started_at": "2026-12-25T10:05:44.517627+00:00",
-    "number": 24
-  },
+  "run_number": 24,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,11 +21,11 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 6,
-    "new_usable_representations": 8
+    "new_domains_processed": 7,
+    "new_usable_representations": 9
   },
   "confirmed_findings": 0,
-  "research_candidates": 36,
+  "research_candidates": 38,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -65,7 +60,8 @@
       "zod.dev",
       "ropensci.org",
       "deno.com",
-      "shadcn.com"
+      "shadcn.com",
+      "wagtail.org"
     ]
   },
   "completed": [
@@ -179,15 +175,20 @@
     "actual_licensed_non_git_ai_navigation_observation",
     "separate_non_git_capture_identity_contract",
     "historical_license_lead_coverage_check",
-    "run23_owner_readback"
+    "run23_owner_readback",
+    "actual_dutch_public_source_access_boundary",
+    "observed_index_category_redirect",
+    "actual_wagtail_content_negotiation",
+    "external_publisher_benchmark_aggregate_audit",
+    "run24_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T11:00:00+01:00",
+    "next_local": "2026-12-25T12:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T09:07:21.711350+00:00",
+  "last_updated_at": "2026-12-25T10:17:46.493843+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -197,8 +198,8 @@
     "private_archive_audit_passed": 6
   },
   "validation": {
-    "combined_total": 479,
-    "combined_passed": 473,
+    "combined_total": 483,
+    "combined_passed": 477,
     "combined_skipped": 6,
     "native_archive_journals_verified": 37,
     "private_archive_test_passed": 6,
@@ -343,7 +344,13 @@
     "run23_native_journals": 1,
     "run23_exact_http_receipts": 4,
     "run23_pinned_metadata_blobs": 3,
-    "run23_negative_controls_passed": 2
+    "run23_negative_controls_passed": 2,
+    "run24_bundle_members_verified": 95,
+    "run24_native_journals": 3,
+    "run24_origin_http_receipts": 10,
+    "run24_pinned_source_blobs": 15,
+    "run24_verified_field_projections": 27,
+    "run24_negative_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -459,6 +466,15 @@
       "publisher_revision": "3f0c4acdb926c227e3d39f500802815f8de261c3",
       "proof_ref": "fixtures/publisher-shadcn-run20.json",
       "verified_projections": 16
+    },
+    {
+      "unit": "wagtail.org",
+      "representations": 1,
+      "selection_sha256": "af6e762559ab4cc446bfce352ef2cd91a094e6928da8b817c5edce1ef621a8ec",
+      "bundle_sha256": "8f6f164e9128a9c85ace1ed06a366b418ccc5a4284088440d457bb3fc024c08d",
+      "publisher_revision": "09532ebac8a4b4201376d4b5c9568000d7e228f1",
+      "proof_ref": "fixtures/wagtail-and-navigation-run24.json",
+      "verified_projections": 27
     }
   ],
   "publisher_content_trace_model_runs": 41,
@@ -514,7 +530,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 34,
+    "total": 37,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -532,7 +548,8 @@
     "new_run20": 2,
     "new_run21": 2,
     "new_run22": 2,
-    "new_run23": 2
+    "new_run23": 2,
+    "new_run24": 3
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -705,5 +722,17 @@
     "prior_panel_distinct": 498,
     "exact_overlap": 1,
     "current_rights_admitted": 0
+  },
+  "wagtail_reference_inquiry": {
+    "proof_ref": "fixtures/wagtail-and-navigation-run24.json",
+    "targeted_domains": 1,
+    "usable_content_representations": 1,
+    "site_map_bytes": 11518,
+    "markdown_bytes": 15738,
+    "external_benchmark_expected": 6534,
+    "external_trace_inventory": 9219,
+    "external_trace_missing": 34,
+    "own_model_runs": 0,
+    "formal_finding_confirmed": false
   }
 }
