@@ -4,7 +4,12 @@
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
   "run_number": 25,
-  "active_run": null,
+  "active_run": {
+    "lease_id": "dot-run26-20261225T1200Z",
+    "parent_commit": "2d501cec6ce538cde9dcd64980ae1504c8a9e331",
+    "started_at": "2026-12-25T12:16:49.525928+00:00",
+    "number": 26
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -62,7 +67,36 @@
       "deno.com",
       "shadcn.com",
       "wagtail.org"
-    ]
+    ],
+    "lanes": {
+      "passive_archive_content": {
+        "eligible": true,
+        "scope": "original owner-provided pinned private archive only; verify original per-file manifest and hashes; aggregate publication only"
+      },
+      "current_publisher_content": {
+        "eligible": "per-source qualification",
+        "requires": [
+          "explicit source reuse rights",
+          "per-origin access and safe bounded transport",
+          "immediate per-capture integrity and durable replay"
+        ]
+      },
+      "broad_statistical_admission": {
+        "eligible": false,
+        "requires": [
+          "frozen representative frame",
+          "rights-qualified source observations for selected units",
+          "safe access",
+          "recoverable bytes and observation coverage"
+        ]
+      },
+      "controlled_effect": {
+        "eligible": "independent authorized controlled setting"
+      },
+      "finding_promotion": {
+        "eligible": "separate independent evidence review"
+      }
+    }
   },
   "completed": [
     "integrated_plan",

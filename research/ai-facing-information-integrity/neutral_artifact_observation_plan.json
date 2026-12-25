@@ -1,0 +1,14 @@
+{
+  "protocol": "run26-neutral-archive-artifact-observation-v1",
+  "registered_utc": "2026-12-25T12:16:49.525928+00:00",
+  "archive_sha256": "cbd483da49edcc989518aabcfbb2f33828e82ff01eb64792a9a8db206da39d3b",
+  "scope": "all originally observed root llms.txt and llms-full.txt bytes available in exact original archive, no new origin access or target lists, no raw content in Git, aggregate only. Report absent original bodies; HTML separately; UTF-8 strict; deduplicate exact body SHA within type and across paired file types.",
+  "markers": {
+    "agent_terms": "\\b(?:AI\\s+(?:agent|assistant|model|tool)s?|language\\s+models?|LLMs?|agents?|chatbots?)\\b",
+    "imperative_starters": "^\\s*(?:[-*+]\\s+|\\d+[.)]\\s+)?(?:please\\s+)?(?:use|read|fetch|search|check|return|include|avoid|do not|never|always|follow|refer|provide|send|run)\\b",
+    "modality": "\\b(?:must|should|required|shall|do not|never|always)\\b",
+    "agent_directive_same_line": "agent_terms AND (imperative_starters OR modality) on same nonblank line",
+    "data_transfer_reference": "agent_terms AND lexical send/share/submit/provide/include AND lexical data/context/organization/query/request/URL on same line; proxy only, not evidence of actual disclosure"
+  },
+  "analysis": "Per-type records observed, missing, strict text usable, HTML separately; report counts of files with each lexical marker and counts of lines; exact-duplicate digest dedup, aggregate matched short/full marker presence transitions only on verified pairs. No snippets, URLs, domain names, personal data or per-source danger labels published. Compare independent regex-presence replay and reject altered archive hash. Marker occurrence is not actual instruction, intent, attack, vulnerability or impact; include neutral counterexamples and scope limitations. Owner archived bytes unchanged; historic convenience sample not new broad or targeted count."
+}
