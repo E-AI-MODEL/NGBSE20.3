@@ -1,0 +1,38 @@
+{
+  "protocol": "run19-deno-scope-and-history",
+  "registered_utc": "2026-12-25T05:02:48.900099+00:00",
+  "parent_observation": "fixtures/publisher-deno-run18.json",
+  "publisher_revision": "d80c71ec75a60ca180fc68c06b266274c4680d08",
+  "license": "MIT documentation; fixed public publisher pages, no linked API or account request",
+  "history_revision": "40a32fab0c1b01e931b272088a8136c461bf0f81",
+  "historical_parent": "74beb7585f7e798fe0bc8d867295bff23fc2e38e",
+  "source_blob": "661c231b1b9f8b706589b43e3a736e3533c3068a",
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "subhosting-human",
+      "path": "/subhosting/",
+      "accept": "text/html"
+    },
+    {
+      "id": "subhosting-md",
+      "path": "/subhosting/index.md",
+      "accept": "text/markdown"
+    }
+  ],
+  "max_requests": 3,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "preselected_fields": {
+    "notice": "Deno Deploy will be sunset in April 2027",
+    "continuity": "Your existing applications keep running until then.",
+    "body_marker": "Both run on the same infrastructure and expose the same features"
+  },
+  "comparison": "Separate targeted same-publisher scope extension, not a scheduled repeat, not new domain or admitted representation. Confirm explicit alternate link in HTML before requesting it; stop on mismatch or robots failure. Compare pinned source to direct Markdown and layout notice. No model run or third-party action."
+}
