@@ -1,0 +1,22 @@
+{
+  "registered_utc": "2026-12-25T03:04:13.288245+00:00",
+  "protocol": "run16 frozen lexical ranker and paragraph rule, applied to new Vite publisher capture; not blind randomized population",
+  "cases": [
+    {
+      "unit": "vite.dev",
+      "index_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e",
+      "content_sha256": "9190e97a232e9d94800d13cefdc8a90f124c63b0a81b17bd3a8f1a63cb30bddd",
+      "content_route": "https://vite.dev/guide.md",
+      "query": "Can a template require a higher Node.js version than the stated Vite minimum?",
+      "expected": "However, some templates require a higher Node.js version to work, please upgrade if your package manager warns about it.",
+      "field": "template_requirement"
+    }
+  ],
+  "arms": [
+    "index-only",
+    "scope-aware",
+    "scope-aware-paragraph"
+  ],
+  "budget": "same 2 passage cap, one actual pinned Qwen response per arm; different ranked-file count and paragraph length reported; immediate abstention when missing; compare per-passage exact support and exact answer separately; no external model or action",
+  "freeze": "same exact methods run16; source selection is known; no outcome/model observed for Vite at registration"
+}
