@@ -85,6 +85,12 @@ def identifiers(text):
     return sorted(set(GHSA.findall(text)) | set(CVE.findall(text)))
 
 
+def stated_dates(text):
+    """Every full date in a text, also when a time follows it (2026-12-07T00:00:00Z). The pipeline and its verifier
+    both read dates here: when they read them differently, one alert rejected a whole run."""
+    return sorted(set(re.findall(r"(?<!\d)20\d\d-\d\d-\d\d(?!\d)", text)))
+
+
 # ---------------------------------------------------------------- fetcher
 
 @dataclass
@@ -1016,7 +1022,7 @@ class Routes:
                      "created_at": iso(it.get("created_at")), "updated_at": iso(it.get("updated_at")),
                      "closed_at": iso(it.get("closed_at")), "labels": sorted(l.get("name") for l in it.get("labels") or [] if isinstance(l, dict) and l.get("name")),
                      "ids": identifiers(text), "comments": it.get("comments"),
-                     "dates": sorted(set(re.findall(r"\b20\d\d-\d\d-\d\d\b", text)))[:60], "capture": cap.sha256,
+                     "dates": stated_dates(text), "capture": cap.sha256,
                      "title": (it.get("title") or "")[:300], "url": it.get("html_url")}
 
     # Optional paid search providers --------------------------------------

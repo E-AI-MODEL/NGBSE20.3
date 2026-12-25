@@ -15,6 +15,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from sil_sources import stated_dates
+
 LEVEL_WORDS = {
     "observed_information_difference": "observed difference between two recorded versions (not established loss)",
     "established_relevant_information_loss": "established relevant information loss",
@@ -320,7 +322,8 @@ def recompute(f, caps):
             issues.append({"url": m["url"], "status": "not_verifiable", "problem": err_i})
             continue
         text = (doc_i.get("title") or "") + "\n" + (doc_i.get("body") or "")
-        recomputed = {"shows_old": m["old_value"] in text, "shows_new": m["new_value"] in text, "state": doc_i.get("state")}
+        dates = stated_dates(text)
+        recomputed = {"shows_old": m["old_value"] in dates, "shows_new": m["new_value"] in dates, "state": doc_i.get("state")}
         same = all(recomputed[k] == m[k] for k in recomputed)
         issues.append({"url": m["url"], "status": "confirmed" if same else "mismatch", **recomputed})
     bad_issue = any(i["status"] != "confirmed" for i in issues)
