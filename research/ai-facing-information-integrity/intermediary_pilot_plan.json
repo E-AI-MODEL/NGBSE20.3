@@ -1,0 +1,32 @@
+{
+  "protocol": "run27-publisher-intermediary-neutral-pilot-v1",
+  "registered_utc": "2026-12-25T12:59:28.728431+00:00",
+  "repository": "reclear-io/llmref",
+  "pinned_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+  "index_blob": "7e1085ce605c53fc5bf9de550acfecb1bf6e7f0b",
+  "selection": "First 12 complete projects in observed initial index projection, first listed version only. No replacement for missing, misqualified, alias, withdrawn, non-licensed or inaccessible records. Not random or representative. No origin website requests.",
+  "units": [
+    "0",
+    "00",
+    "01-software-docs",
+    "01coder-agent-skills",
+    "0g-doc",
+    "0x-docs",
+    "0x-examples",
+    "0xa1",
+    "0xauto-okx-mcp-server",
+    "0xchat-app-main",
+    "1-bid-system",
+    "100-exercises-to-learn-rust"
+  ],
+  "version": "2026.07.02",
+  "gates": [
+    "Check pinned meta, license and opt-out; do not retrieve unavailable or withheld content.",
+    "Source rights must be explicit, independently match upstream documentation license where identifiable and verified; no NC/ND/unknown or inferred blanket license.",
+    "Only immutable Git blobs, validate exact Git SHA1 and SHA256, strict UTF-8 bounded <=1 MiB per body; untrusted text data only; no source URLs followed or instructions executed.",
+    "No private information retention or per-unit marker output; aggregate counts and safe evidence metadata, private reproducible source references, no raw bodies published."
+  ],
+  "analysis": "Exact run26 lexical definitions, separately summarize number of observed short and full text, missing, license exclusion, exact duplicate bodies; compare paired short/full only when both verified. Scope snapshots not current original site observations; broad, current targeted and model counts remain unchanged. Observe source_root and snapshot timestamps only as declared by intermediary. Compare source declaration and verified document provenance; no inference of producer or reader intent.",
+  "maximum_attempts": 42,
+  "candidate_question": "Does a documented intermediary retain a comparable original and generated snapshot, and do short versus full artifacts differ in instruction-like vocabulary or scope? Alternative: explicit metadata and license restriction explain coverage, and zero differences is a valid result."
+}
