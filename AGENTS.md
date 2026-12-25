@@ -75,6 +75,7 @@ To check a run directory yourself: `python experiments/sil-reproduction/sil_veri
 - Vocabulary searches are noisy. Hits without an advisory identifier are deferred as leads, by design.
 - IDs containing `:` (Red Hat RHSA) cannot be fetched through the static-path transport; they are recorded, not followed.
 - `sil_publications.py` reads what was new in the CVE list per commit and groups it by author and address (`publication_reads`, `publication_followups` in `sil-config.json`). The order is a choice within a small budget, not a claim about urgency; it was measured once under `docs/sil-early/PROTOCOL.md` and may not be adjusted to that outcome. Never say that SIL was earlier than NCSC on the ground of the replay: that takes `sil_early.py` over verified runs and at least 30 advisories.
+- `sil_meaning.py` reads what a CVE record says about versions by the rules of the CVE Record Format (`meaning` in `result.json`). Report a change of statement as recorded: it is no loss, and it says nothing about what a scanner or a team saw. What the rules do not settle is `unclear`, never guessed.
 - One commit or issue is one event and gives one relation claim, however many records it names; every record keeps its own observation.
 - NVD is paced to about 6.5 s per request, so runs with many CVE follow-ups take minutes.
 - The v3.0 PDF and JSON in `experiments/sil-reproduction/` are immutable originals. Never edit them.

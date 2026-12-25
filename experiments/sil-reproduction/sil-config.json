@@ -26,7 +26,8 @@
     "cna_listing": 20,
     "cna_followups": 4,
     "publication_reads": 12,
-    "publication_followups": 2
+    "publication_followups": 2,
+    "whole_histories": 2
   },
   "allowed_categories": [
     "github-advisory-repo",

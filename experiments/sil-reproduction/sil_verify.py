@@ -26,8 +26,10 @@ sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
 from ngbse.ledger import Ledger  # noqa: E402
+import sil_meaning as M  # noqa: E402
 import sil_publications as B  # noqa: E402
 import sil_readable  # noqa: E402
+import sil_sources as S  # noqa: E402
 import sil_readable_v1  # noqa: E402
 import sil_readable_v2  # noqa: E402
 from sil_sources import cve5_references  # noqa: E402
@@ -55,6 +57,18 @@ def check_publications(p, caps, out):
     if again != p["publications"] or p["followed"] != [x["id"] for x in B.order_to_follow(again)[:len(p["followed"])]] or len(rows) != p["read_records"]:
         out["problems"].append("publications differ from what the captured commits hold")
     return len(again)
+
+
+def check_meaning(rows, caps, out):
+    """What each record said about its versions, read again from the captured versions."""
+    for row in rows:
+        docs = [(sha, caps.load_sha(sha)[1] or {}) for sha in row["captures"]]
+        again = M.history([{"at": S.iso((d.get("cveMetadata") or {}).get("dateUpdated")), "capture": sha, "state": f.get("state"), "affected": f.get("cna_affected"), "defaults": f.get("cna_default_status")}
+                           for sha, d in docs for f in [S.cve5_fields(d)]])
+        told = [{k: v for k, v in s.items() if k != "url"} for s in row["steps"]]
+        if [{k: v for k, v in s.items() if k != "url"} for s in again] != told or M.periods(again) != row["without_version"] or any((d.get("cveMetadata") or {}).get("cveId") != row["record"] for _, d in docs):
+            out["problems"].append(f"{row['record']}: the statement about versions differs from what the captured versions hold")
+    return len(rows)
 
 
 class Answer:
@@ -115,6 +129,8 @@ def verify_run(run_dir):
 
     if result.get("publications"):
         out["publications"] = check_publications(result["publications"], caps, out)
+    if result.get("meaning"):
+        out["meaning"] = check_meaning(result["meaning"], caps, out)
 
     report = d / "report.md"
     renderer = RENDERERS.get(result.get("report_renderer", 1))
