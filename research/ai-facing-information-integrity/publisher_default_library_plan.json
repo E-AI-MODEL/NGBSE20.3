@@ -1,0 +1,39 @@
+{
+  "protocol": "run23-publisher-content-capture-identity-v1",
+  "registered_utc": "2026-12-25T09:00:40.750343+00:00",
+  "host": "defaultlibrary.org",
+  "unit": "defaultlibrary.org",
+  "publisher": "The Default Library",
+  "rights_reference": "https://defaultlibrary.org/license/",
+  "rights_requirement": "Publisher-authored text explicitly CC BY 4.0, attribution The Default Library plus source URL, no third-party images or quotations reused; no authentication, external links, personal content or dynamic actions. No assumption of source revision if not published.",
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "pace_seconds": 5,
+  "max_requests": 5,
+  "max_bytes": 1500000,
+  "retry": 0,
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "license",
+      "path": "/license/",
+      "accept": "text/html"
+    },
+    {
+      "id": "index",
+      "path": "/llms.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "human",
+      "path": "/piece/36-what-each-major-knows-iii/20-environmental-data-and-gis-reading-the-planet-from-orbit/",
+      "accept": "text/html"
+    }
+  ],
+  "conditional": "Only after direct same-origin unique advertised content Markdown link from human page or index explicitly matching the exact scoped article; freeze exact path in an amendment before fifth GET. Otherwise stop. If robots not explicit 200 permission, stop immediately. If license not explicit, stop before index/body. No redirects, retries, or guessed alternates.",
+  "selected_field": "The article teaches four map-quality questions: what was measured, pixel size, projection, error. Compare exact presence of all four in selected article and AI representation; index is navigation not expected full article. Search lead known; not a blind sample; no inference that underlying scientific claims are true.",
+  "identity": "Publisher-declared canonical URI and version metadata when present; distinct capture identity = URL + media type + observed UTC + exact body SHA256. No Git revision fabrication. Receipt validates raw byte identity, not publisher revision equivalence. General machine representations and explicitly AI-facing representations are separate; no counter admission unless versioned source identity and independent replay accepted. Keep broad closed."
+}
