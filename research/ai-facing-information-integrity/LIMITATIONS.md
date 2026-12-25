@@ -66,3 +66,6 @@ Run 31: two intentionally selected publisher units, not statistical broad sample
 
 
 Run 32: targeted three publisher candidates, actual content acquired only from licensed precise subset, partial current access separate from negative answers. One 2.3 MB full corpus withheld from owner archive due contact-like patterns. Model sample one fixed small model, three direct-context requests, no external tools, no model hidden rationale or production agent. Invalid schema and semantic error not collapsed into “confirmed loss”. Separate source and output uncertainty; normalization depends on document type and line definition.
+
+
+Run 33: external dataset search metadata available, robots conservative path overlaps stopped actual dataset retrieval; no independent CSV prevalence or raw body analysis. Two current publishers and four observed AI texts; only one exact licensed substantive root file admitted. Full ReHumanities raw not retained; exact record block and source hash, no whole-body readback. Maguyva contact-like raw not retained, positive scope markers independently checked from selected spans; negative markers and whole-body count not independently reproduced from raw archive. No actual agent retrieval/context/handoff/action/model output. Three source paths tested at one configured HTTPS vantage, no population inference.

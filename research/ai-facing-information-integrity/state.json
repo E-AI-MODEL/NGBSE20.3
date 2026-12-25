@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 32,
-  "active_run": {
-    "lease_id": "dot-run33-20261225T1900Z",
-    "parent_commit": "e13687f723fbc0b4aed61d43794df12965b5ccef",
-    "started_at": "2026-12-25T18:57:48.748492+00:00",
-    "number": 33
-  },
+  "run_number": 33,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,11 +21,11 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 11,
-    "new_usable_representations": 14
+    "new_domains_processed": 12,
+    "new_usable_representations": 15
   },
   "confirmed_findings": 0,
-  "research_candidates": 50,
+  "research_candidates": 52,
   "controlled_model_runs": 84,
   "trace_experiments": 84,
   "longitudinal": {
@@ -73,7 +68,8 @@
       "remult.github.io",
       "coreui.io",
       "usagescale.org",
-      "llmbestpractices.com"
+      "llmbestpractices.com",
+      "knowledge.leehumanities.com"
     ],
     "lanes": {
       "passive_archive_content": {
@@ -139,6 +135,13 @@
         "rights_proof_sha256": "9d306999455dc92822a2802b2bc5d65bb265a2a34bb19c1d3b80da5c0b0f5598",
         "representation_capture_ids": [
           "capture:59f7e77746bf3cc8ce917e0730f6e1e8ed92f7b6dbde52f041451c1021bfc545"
+        ]
+      },
+      "knowledge.leehumanities.com": {
+        "capture_manifest_sha256": "a8478ba059cb917a8062dce9bbdc0cc19b019371f493985dfca730402df6136c",
+        "rights_proof_sha256": "bbbb5f6dfa258faadec0f4ba3615eb10d737ad2568b5a5b93dd1c3e28ae90860",
+        "representation_capture_ids": [
+          "capture:f7580a5cc169e79d4fdb43b92bb055311e3487cd51ce440b6af3596b3074e14f"
         ]
       }
     }
@@ -279,15 +282,18 @@
     "usage_scale_longitudinal_baseline",
     "run32_current_publisher_exact_field_comparison",
     "usage_scale_registered_direct_context_qualification_trial",
-    "llm_best_practices_longitudinal_baseline"
+    "llm_best_practices_longitudinal_baseline",
+    "run33_current_publisher_exact_record_scope_comparison",
+    "run33_external_metadata_preflight_stop",
+    "re_humanities_longitudinal_baseline"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T20:00:00+01:00",
+    "next_local": "2026-12-25T21:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T18:17:17.749906+00:00",
+  "last_updated_at": "2026-12-25T19:06:38.518492+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -480,7 +486,11 @@
     "run32_http_receipts": 11,
     "run32_http_success_receipts": 9,
     "run32_tamper_controls": 2,
-    "run32_actual_model_responses": 3
+    "run32_actual_model_responses": 3,
+    "run33_private_readback_members": 43,
+    "run33_http_receipts": 11,
+    "run33_tamper_controls": 3,
+    "run33_metadata_rows_assessed": 0
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -662,6 +672,20 @@
       "representation_capture_ids": [
         "capture:59f7e77746bf3cc8ce917e0730f6e1e8ed92f7b6dbde52f041451c1021bfc545"
       ]
+    },
+    {
+      "unit": "knowledge.leehumanities.com",
+      "representations": 1,
+      "selection_sha256": "c50b3fc5b67f1d3051a5a7195749afbde21f8818b388f8c7d1e324390890091c",
+      "bundle_sha256": "c8d98aef4edae4b8a74410997d2859944e3068446b93f7b1c7f61b9ba93ea197",
+      "publisher_revision": null,
+      "proof_ref": "fixtures/current-publisher-and-external-stop-run33.json",
+      "verified_projections": 3,
+      "capture_manifest_sha256": "a8478ba059cb917a8062dce9bbdc0cc19b019371f493985dfca730402df6136c",
+      "rights_proof_sha256": "bbbb5f6dfa258faadec0f4ba3615eb10d737ad2568b5a5b93dd1c3e28ae90860",
+      "representation_capture_ids": [
+        "capture:f7580a5cc169e79d4fdb43b92bb055311e3487cd51ce440b6af3596b3074e14f"
+      ]
     }
   ],
   "publisher_content_trace_model_runs": 44,
@@ -736,6 +760,22 @@
       "plan_ref": "current_publisher_batch_run32_plan.json",
       "baseline_proof_ref": "fixtures/current-publisher-and-controlled-run32.json",
       "method": "Freeze four public routes (robots, entry, direct Markdown, short index) and current date/status, first-party authority, twelve-month and stale/verification markers; preserve exact receipts; full corpus with contact-like patterns is excluded. No new domain count, no repeat before 24h."
+    },
+    {
+      "unit": "knowledge.leehumanities.com",
+      "record_ids": [
+        "jipgu-generation",
+        "short-record-block"
+      ],
+      "status": "baseline_recorded",
+      "days_completed": 0,
+      "observations": 1,
+      "baseline_utc": "2026-12-25T19:00:40.198356+00:00",
+      "next_repeat_not_before_utc": "2026-12-26T19:00:40.198356+00:00",
+      "target_end_not_before_utc": "2027-01-24T19:00:40.198356+00:00",
+      "plan_ref": "current_publisher_batch_run33_plan.json",
+      "baseline_proof_ref": "fixtures/current-publisher-and-external-stop-run33.json",
+      "method": "Repeat robots/entry/human/short fixed public routes, selected record hash/version/authority and explicit empirical/internal pathway qualifications; mixed full excluded. No new domain count, no repeated attempt under 24h."
     }
   ],
   "connector_route_observations": {
@@ -751,7 +791,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 61,
+    "total": 63,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -778,7 +818,8 @@
     "new_run29": 3,
     "new_run30": 4,
     "new_run31": 4,
-    "new_run32": 4
+    "new_run32": 4,
+    "new_run33": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -1058,5 +1099,18 @@
     "withheld_ai_artifacts": 1,
     "actual_model_responses": 3,
     "longitudinal_panel": "llmbestpractices.com"
+  },
+  "current_publisher_batch_run33": {
+    "proof_ref": "fixtures/current-publisher-and-external-stop-run33.json",
+    "actual_http_receipts": 11,
+    "observed_candidate_domains": 2,
+    "new_targeted_domains": 1,
+    "new_usable_representations": 1,
+    "observed_ai_text_artifacts": 4,
+    "withheld_ai_artifacts": 3,
+    "actual_model_responses": 0,
+    "external_metadata_rank_positions_frozen": 500,
+    "external_metadata_rows_assessed": 0,
+    "longitudinal_panel": "knowledge.leehumanities.com"
   }
 }

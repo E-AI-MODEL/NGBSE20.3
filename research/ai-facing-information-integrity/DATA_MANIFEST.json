@@ -411,6 +411,25 @@
       "new_longitudinal_baselines": 1,
       "actual_model_responses": 3,
       "license": "LLM Best Practices CC BY 4.0; datamodels.jp source text declaration CC BY 4.0, complete current licence route unavailable; AI Usage Scale CC BY 4.0/CC0 prior exact readback. No raw withheld body retained."
+    },
+    {
+      "type": "two_current_publisher_scopes_and_external_metadata_stop",
+      "manifest": "fixtures/current-publisher-and-external-stop-run33.json",
+      "sha256": "c8d98aef4edae4b8a74410997d2859944e3068446b93f7b1c7f61b9ba93ea197",
+      "bytes": 58357,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run33.zip; 43 exact members; five retained complete bodies, six safe projections including selected licensed full corpus block; no raw contact-like content or dataset rows",
+      "field_count": 1,
+      "targeted_domains": 1,
+      "observed_current_publisher_units": 2,
+      "usable_ai_representations_scoped": 1,
+      "observed_ai_text_artifacts": 4,
+      "withheld_ai_artifacts": 3,
+      "origin_http_attempts": 11,
+      "origin_http_success_receipts": 11,
+      "new_longitudinal_baselines": 1,
+      "actual_model_responses": 0,
+      "external_metadata_rows": 0,
+      "license": "ReHumanities Knowledge CC BY 4.0 knowledge records; third-party publications exempt; Maguyva CC BY 4.0 public website texts, code samples MIT-0, separate software/hosted and third-party rights; raw Maguyva withheld. SERP Mentor claimed dataset CC BY 4.0 from publisher indexed page; own fixed policy preflight stopped before data request."
     }
   ],
   "control_inputs": [

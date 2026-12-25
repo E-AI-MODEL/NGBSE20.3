@@ -84,3 +84,6 @@ Run 31: twelve real current HTTPS responses, two new durable AI text representat
 
 
 Run 32: eleven real bounded current receipts; one new durable AI text from one admitted publisher; four observed AI texts; length-normalized counter-comparison; three actual controlled model responses; new repeat panel; no core changes.
+
+
+Run 33: one external metadata permission preflight, ten actual current publisher captures, four observed AI texts, one new exact substantive licensed root artifact; record-level and language-scope comparisons, safe evidence replay, new longitudinal baseline; no NGBSE core modifications.

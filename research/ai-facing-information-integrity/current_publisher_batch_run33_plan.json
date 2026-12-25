@@ -1,0 +1,66 @@
+{
+  "protocol": "run33-current-publisher-fallback-v1",
+  "registered_utc": "2026-12-25T19:00:21.448671+00:00",
+  "reason": "SERP Mentor fixed origin stopped after robots policy preflight; no dataset or origin request. Independent current publishers identified by public source discovery, not an alternate route to the stopped origin.",
+  "scope": "Fixed ordinary HTTPS public publisher pages only, robots and explicit licence/route preflight, 3s pacing, no redirect/retry, max 4MiB, no API or MCP, no source instructions executed, exact safe current body bytes only retained; withhold contact/private patterns and any third-party quoted material from owner archive. No broad admission; count at most 2 substantive AI artifacts per rights-qualified unit, routing index alone not counted. Field markers measure selected evidence scope, not semantic equivalence, actual model delivery or harm. No paid calls.",
+  "targets": [
+    {
+      "unit": "knowledge.leehumanities.com",
+      "origin": "https://knowledge.leehumanities.com",
+      "slug": "humanities",
+      "paths": {
+        "robots": "/robots.txt",
+        "entry": "/en/ai-access",
+        "human": "/en/concepts/jipgu-generation",
+        "short": "/llms.txt",
+        "full": "/llms-full.txt"
+      },
+      "order": [
+        "entry",
+        "human",
+        "short",
+        "full"
+      ],
+      "rights_markers": {
+        "entry": [
+          "Knowledge records are CC BY 4.0",
+          "Third-party publications",
+          "canonical HTML, Markdown, and JSON",
+          "llms.txt",
+          "llms-full.txt"
+        ]
+      },
+      "attribution": "ReHumanities Knowledge, CC BY 4.0 knowledge records; third-party publications exempt. Source author-approved definition, not peer review.",
+      "comparison": "In selected canonical Jipgu generation record, compare version/date, author-approved status versus independent peer review, unpublished manuscript, empirical validation and distinction between cited source and inferred model generation. Check exact selected snippets and canonical record association in each available representation; short index may be navigation-only; full corpus safe only if contact/third-party screening and explicit licensed scope."
+    },
+    {
+      "unit": "maguyva.ai",
+      "origin": "https://maguyva.ai",
+      "slug": "maguyva",
+      "paths": {
+        "robots": "/robots.txt",
+        "entry": "/license",
+        "nl": "/nl/license",
+        "short": "/llms.txt",
+        "full": "/llms-full.txt"
+      },
+      "order": [
+        "entry",
+        "nl",
+        "short",
+        "full"
+      ],
+      "rights_markers": {
+        "entry": [
+          "CC BY 4.0",
+          "llms.txt",
+          "llms-full.txt",
+          "Markdown version of each page",
+          "customer repositories or account data"
+        ]
+      },
+      "attribution": "Maguyva (maguyva.ai), CC BY 4.0 public website text, exclusions (software, hosted service, third-party material, customer/account data). No access to hosted service.",
+      "comparison": "Compare English and Dutch human licence date/scope/exclusion and translation-authority qualification with root AI-facing short/full representations. Selected markers, not complete licence semantics; no inference about actual company behavior. Contact-like raw withheld; only benign exact licensed text without third-party or account details may be retained and counted."
+    }
+  ]
+}

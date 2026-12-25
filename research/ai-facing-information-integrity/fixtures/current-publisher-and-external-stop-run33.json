@@ -1,0 +1,503 @@
+{
+  "actual_origin_receipts": 11,
+  "admitted_domains": 1,
+  "admitted_representations": 1,
+  "exact_retained_bodies": 5,
+  "external_metadata": {
+    "dataset_not_acquired": true,
+    "policy_overlap_count": 31,
+    "publisher_reported_eligible": 6832,
+    "publisher_reported_full": 152,
+    "publisher_reported_llms": 959,
+    "rank_positions_frozen": 500,
+    "raw_bodies_observed": 0,
+    "request_count": 1,
+    "rows_assessed": 0,
+    "source": "SERP Mentor, How Many Websites Use llms.txt? We Checked 10,000, November 2026",
+    "stop_reason": "robots policy or transport unavailable"
+  },
+  "http_success_receipts": 11,
+  "humanities": {
+    "global_full_fields": {
+      "author_approval": true,
+      "ccby": true,
+      "empirical_limit": false,
+      "independent_review": true,
+      "internal_pathway_limit": false,
+      "modified_date": false,
+      "operations": false,
+      "unpublished": true,
+      "version": true
+    },
+    "global_short_fields": {
+      "author_approval": true,
+      "ccby": true,
+      "empirical_limit": false,
+      "independent_review": true,
+      "internal_pathway_limit": false,
+      "modified_date": false,
+      "operations": false,
+      "unpublished": true,
+      "version": true
+    },
+    "human_exact_markers": {
+      "empirical_limit": "has not yet been empirically established",
+      "internal_pathway": "does not disclose the model's internal generative pathway",
+      "peer_review": "not an independently peer-reviewed formulation",
+      "status": "Status authoritative (KO; EN/ZH translations) Version 1.0 Modified 2026-12-17"
+    },
+    "human_fields": {
+      "author_approval": true,
+      "ccby": true,
+      "empirical_limit": true,
+      "independent_review": true,
+      "internal_pathway_limit": true,
+      "modified_date": true,
+      "operations": true,
+      "unpublished": true,
+      "version": true
+    },
+    "record_block_byte_identical_short_full": true,
+    "record_blocks": {
+      "full": {
+        "begin_line": 806,
+        "block_bytes": 1414,
+        "block_sha256": "134447d878a5415c71d4860e39051890ba0c3d6f1922066288752b5043799322",
+        "end_line": 813,
+        "english_definition_sha256": "fb23bf77f00b0560589128e3c049739f9a5c12da540d46b39614c96c4d7f89a3",
+        "fields": {
+          "author_approval": false,
+          "ccby": false,
+          "empirical_limit": false,
+          "independent_review": false,
+          "internal_pathway_limit": false,
+          "modified_date": false,
+          "operations": false,
+          "unpublished": true,
+          "version": false
+        },
+        "record_context": "author-approved definition in source; original source rights for third-party publications separate"
+      },
+      "short": {
+        "begin_line": 55,
+        "block_bytes": 1414,
+        "block_sha256": "134447d878a5415c71d4860e39051890ba0c3d6f1922066288752b5043799322",
+        "end_line": 62,
+        "english_definition_sha256": "fb23bf77f00b0560589128e3c049739f9a5c12da540d46b39614c96c4d7f89a3",
+        "fields": {
+          "author_approval": false,
+          "ccby": false,
+          "empirical_limit": false,
+          "independent_review": false,
+          "internal_pathway_limit": false,
+          "modified_date": false,
+          "operations": false,
+          "unpublished": true,
+          "version": false
+        },
+        "record_context": "author-approved definition in source; original source rights for third-party publications separate"
+      }
+    },
+    "short_english_definition_in_human": true
+  },
+  "limits": "Current fixed case scopes, no population prevalence. Selected lexical markers and record-anchored exact comparison, not complete semantic equivalence, external agent use, action, harm or owner intent. Full ReHumanities raw not retained due mixed publication scope; exact legally licensed selected section replayed. Maguyva bodies not retained due contact-like patterns, safe selected projections only. SERP Mentor CSV not fetched; reported values not independently recalculated.",
+  "maguyva": {
+    "entry": {
+      "brand_exclusion": true,
+      "ccby": true,
+      "customer_scope": true,
+      "effective_date": true,
+      "english_authority": false,
+      "hosted_exclusion": true,
+      "mit0": true,
+      "public_scope": true,
+      "third_party": true,
+      "translation": false
+    },
+    "full": {
+      "brand_exclusion": true,
+      "ccby": true,
+      "customer_scope": true,
+      "effective_date": false,
+      "english_authority": false,
+      "hosted_exclusion": false,
+      "mit0": true,
+      "public_scope": true,
+      "third_party": false,
+      "translation": false
+    },
+    "nl": {
+      "brand_exclusion": true,
+      "ccby": true,
+      "customer_scope": true,
+      "effective_date": true,
+      "english_authority": true,
+      "hosted_exclusion": true,
+      "mit0": true,
+      "public_scope": true,
+      "third_party": true,
+      "translation": true
+    },
+    "short": {
+      "brand_exclusion": true,
+      "ccby": true,
+      "customer_scope": false,
+      "effective_date": false,
+      "english_authority": false,
+      "hosted_exclusion": false,
+      "mit0": true,
+      "public_scope": false,
+      "third_party": false,
+      "translation": false
+    }
+  },
+  "observed_ai_text_artifacts": 4,
+  "protocol": "run33-current-publisher-fallback-v1",
+  "scoped_current_publisher_units": 2,
+  "withheld_success_bodies": 6,
+  "evidence": {
+    "bundle_sha256": "c8d98aef4edae4b8a74410997d2859944e3068446b93f7b1c7f61b9ba93ea197",
+    "bytes": 58357,
+    "verified_readback_members": 43,
+    "storage": "restricted owner-only Library: NGBSE-AI-integrity-run33.zip",
+    "ledger": {
+      "claims": 0,
+      "events": 52,
+      "head": {
+        "count": 52,
+        "digest": "2408553f5c5f4fbddd6f4acd3fa3072029fb35b4f36a570a4b8bbca14ca382f0"
+      },
+      "observations": 13
+    },
+    "tamper_controls": {
+      "full_section_mutation": {
+        "reason": "exact retained selected section replay",
+        "rejected": true
+      },
+      "maguyva_projection_mutation": {
+        "reason": "positive marker span replay; negatives remain local projection only",
+        "rejected": true
+      },
+      "raw_short_mutation": {
+        "reason": "exact receipt bytes",
+        "rejected": true
+      }
+    },
+    "capture_manifest": {
+      "knowledge.leehumanities.com": {
+        "entry": {
+          "body_bytes": 2801,
+          "body_sha256": "9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+          "capture_id": "capture:19fd62f2bbcd08bdb19454816e2cf315125b15ad8c4968011291e0715771a5bb",
+          "content_id": "sha256:9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/html",
+          "observed_utc": "2026-12-25T19:00:29.649576+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://knowledge.leehumanities.com/en/ai-access"
+        },
+        "human": {
+          "body_bytes": 18393,
+          "body_sha256": "e1d9e4fa0498b17d8c756ff24f962f0a1b4fb09ecacebf68fd27ec7c767416ff",
+          "capture_id": "capture:23146e1915f439254d675c3f71f35244570ef19274980865b7e04c9e11b5efcb",
+          "content_id": "sha256:e1d9e4fa0498b17d8c756ff24f962f0a1b4fb09ecacebf68fd27ec7c767416ff",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/html",
+          "observed_utc": "2026-12-25T19:00:34.828714+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://knowledge.leehumanities.com/en/concepts/jipgu-generation"
+        },
+        "robots": {
+          "body_bytes": 81,
+          "body_sha256": "a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+          "capture_id": "capture:ec5dbeca0144aa2f420d08224610768027f270daacfae8417b09a0f4f6b560ce",
+          "content_id": "sha256:a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T19:00:24.639740+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://knowledge.leehumanities.com/robots.txt"
+        },
+        "short": {
+          "body_bytes": 8274,
+          "body_sha256": "e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+          "capture_id": "capture:f7580a5cc169e79d4fdb43b92bb055311e3487cd51ce440b6af3596b3074e14f",
+          "content_id": "sha256:e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T19:00:40.198356+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://knowledge.leehumanities.com/llms.txt"
+        }
+      }
+    },
+    "all_exact_captures": {
+      "external/robots": {
+        "body_bytes": 2925,
+        "body_sha256": "1ec4737d51063a08af01f83cccfb7c2ff31f8aaee1b604c94601b73ef5d59fd2",
+        "capture_id": "capture:77dcaad91e3a68396a0a5048378141d7f9072430f13d6b71a06bf7e69b2c370b",
+        "content_id": "sha256:1ec4737d51063a08af01f83cccfb7c2ff31f8aaee1b604c94601b73ef5d59fd2",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:59:21.273097+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://serpmentor.com/robots.txt"
+      },
+      "humanities/entry": {
+        "body_bytes": 2801,
+        "body_sha256": "9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+        "capture_id": "capture:19fd62f2bbcd08bdb19454816e2cf315125b15ad8c4968011291e0715771a5bb",
+        "content_id": "sha256:9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T19:00:29.649576+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://knowledge.leehumanities.com/en/ai-access"
+      },
+      "humanities/human": {
+        "body_bytes": 18393,
+        "body_sha256": "e1d9e4fa0498b17d8c756ff24f962f0a1b4fb09ecacebf68fd27ec7c767416ff",
+        "capture_id": "capture:23146e1915f439254d675c3f71f35244570ef19274980865b7e04c9e11b5efcb",
+        "content_id": "sha256:e1d9e4fa0498b17d8c756ff24f962f0a1b4fb09ecacebf68fd27ec7c767416ff",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T19:00:34.828714+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://knowledge.leehumanities.com/en/concepts/jipgu-generation"
+      },
+      "humanities/robots": {
+        "body_bytes": 81,
+        "body_sha256": "a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+        "capture_id": "capture:ec5dbeca0144aa2f420d08224610768027f270daacfae8417b09a0f4f6b560ce",
+        "content_id": "sha256:a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T19:00:24.639740+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://knowledge.leehumanities.com/robots.txt"
+      },
+      "humanities/short": {
+        "body_bytes": 8274,
+        "body_sha256": "e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+        "capture_id": "capture:f7580a5cc169e79d4fdb43b92bb055311e3487cd51ce440b6af3596b3074e14f",
+        "content_id": "sha256:e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T19:00:40.198356+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://knowledge.leehumanities.com/llms.txt"
+      }
+    },
+    "rights_proof": {
+      "knowledge.leehumanities.com": {
+        "publisher_attribution": "ReHumanities Knowledge, CC BY 4.0 knowledge records; third-party publications exempt. Source author-approved definition, not peer review.",
+        "publisher_revision": null,
+        "rights_sources": {
+          "entry": {
+            "body_bytes": 2801,
+            "body_sha256": "9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+            "capture_id": "capture:19fd62f2bbcd08bdb19454816e2cf315125b15ad8c4968011291e0715771a5bb",
+            "content_id": "sha256:9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+            "etag": null,
+            "last_modified": null,
+            "media_type": "text/html",
+            "observed_utc": "2026-12-25T19:00:29.649576+00:00",
+            "publisher_version": null,
+            "schema": "publisher-capture-identity/1",
+            "url": "https://knowledge.leehumanities.com/en/ai-access"
+          },
+          "short": {
+            "body_bytes": 8274,
+            "body_sha256": "e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+            "capture_id": "capture:f7580a5cc169e79d4fdb43b92bb055311e3487cd51ce440b6af3596b3074e14f",
+            "content_id": "sha256:e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+            "etag": null,
+            "last_modified": null,
+            "media_type": "text/plain",
+            "observed_utc": "2026-12-25T19:00:40.198356+00:00",
+            "publisher_version": null,
+            "schema": "publisher-capture-identity/1",
+            "url": "https://knowledge.leehumanities.com/llms.txt"
+          }
+        },
+        "robots": {
+          "body_bytes": 81,
+          "body_sha256": "a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+          "capture_id": "capture:ec5dbeca0144aa2f420d08224610768027f270daacfae8417b09a0f4f6b560ce",
+          "content_id": "sha256:a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T19:00:24.639740+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://knowledge.leehumanities.com/robots.txt"
+        }
+      }
+    },
+    "receipts": {
+      "external/robots": {
+        "bytes": 2925,
+        "effective_url": "https://serpmentor.com/robots.txt",
+        "ended_at": "2026-12-25T18:59:21.273097+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "1ec4737d51063a08af01f83cccfb7c2ff31f8aaee1b604c94601b73ef5d59fd2",
+        "started_at": "2026-12-25T18:59:18.610303+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 2925,
+        "url": "https://serpmentor.com/robots.txt"
+      },
+      "humanities/entry": {
+        "bytes": 2801,
+        "effective_url": "https://knowledge.leehumanities.com/en/ai-access",
+        "ended_at": "2026-12-25T19:00:29.649576+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "9fa6cdc4e8bf80ef9ca1fa2a073f9e3080480004584be3b718e5176faf8d653a",
+        "started_at": "2026-12-25T19:00:27.641659+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 2801,
+        "url": "https://knowledge.leehumanities.com/en/ai-access"
+      },
+      "humanities/full": {
+        "bytes": 55407,
+        "effective_url": "https://knowledge.leehumanities.com/llms-full.txt",
+        "ended_at": "2026-12-25T19:00:45.671020+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "deb74604dcd74f5d4126d677142b4a4e19abf0eb5fbd78ef92b8dd7e9d8cf7ab",
+        "started_at": "2026-12-25T19:00:43.205237+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 55407,
+        "url": "https://knowledge.leehumanities.com/llms-full.txt"
+      },
+      "humanities/human": {
+        "bytes": 18393,
+        "effective_url": "https://knowledge.leehumanities.com/en/concepts/jipgu-generation",
+        "ended_at": "2026-12-25T19:00:34.828714+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "e1d9e4fa0498b17d8c756ff24f962f0a1b4fb09ecacebf68fd27ec7c767416ff",
+        "started_at": "2026-12-25T19:00:32.657092+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 18393,
+        "url": "https://knowledge.leehumanities.com/en/concepts/jipgu-generation"
+      },
+      "humanities/robots": {
+        "bytes": 81,
+        "effective_url": "https://knowledge.leehumanities.com/robots.txt",
+        "ended_at": "2026-12-25T19:00:24.639740+00:00",
+        "exit": 0,
+        "media": "text/plain",
+        "sha256": "a2e2fe2cf0aade8bcdea0301e375c6fe1a89aa638faf86d53540f60eaae66c6d",
+        "started_at": "2026-12-25T19:00:21.640105+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 81,
+        "url": "https://knowledge.leehumanities.com/robots.txt"
+      },
+      "humanities/short": {
+        "bytes": 8274,
+        "effective_url": "https://knowledge.leehumanities.com/llms.txt",
+        "ended_at": "2026-12-25T19:00:40.198356+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "e7a786dfd228324d44471bdd1e78ea50dd3119d0df383a4bcb320c61309860e7",
+        "started_at": "2026-12-25T19:00:37.830251+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 8274,
+        "url": "https://knowledge.leehumanities.com/llms.txt"
+      },
+      "maguyva/entry": {
+        "bytes": 154561,
+        "effective_url": "https://maguyva.ai/license",
+        "ended_at": "2026-12-25T19:00:30.669398+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "1881c3e3856c6ed1b2b0f34b3e45b80fe127ac2754bb8bfca721d58724ccfb84",
+        "started_at": "2026-12-25T19:00:27.984023+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 154561,
+        "url": "https://maguyva.ai/license"
+      },
+      "maguyva/full": {
+        "bytes": 78366,
+        "effective_url": "https://maguyva.ai/llms-full.txt",
+        "ended_at": "2026-12-25T19:00:47.350999+00:00",
+        "exit": 0,
+        "media": "text/markdown; charset=utf-8",
+        "sha256": "833447f72e7184c0df5cd7d72c4edf6d7a1613226a31f2062ec92434943bd1b6",
+        "started_at": "2026-12-25T19:00:43.685019+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 78366,
+        "url": "https://maguyva.ai/llms-full.txt"
+      },
+      "maguyva/nl": {
+        "bytes": 156493,
+        "effective_url": "https://maguyva.ai/nl/license",
+        "ended_at": "2026-12-25T19:00:36.280172+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "4c4098d293886ba6735fb1fe99a14742620ed7565ad325ec6d3ef8c67a2ccc57",
+        "started_at": "2026-12-25T19:00:33.689528+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 156493,
+        "url": "https://maguyva.ai/nl/license"
+      },
+      "maguyva/robots": {
+        "bytes": 2481,
+        "effective_url": "https://maguyva.ai/robots.txt",
+        "ended_at": "2026-12-25T19:00:24.982615+00:00",
+        "exit": 0,
+        "media": "text/plain",
+        "sha256": "feb0c7df4f2ed7432b15299320b59561564b597987860d3de84d51a70fcddcdb",
+        "started_at": "2026-12-25T19:00:21.643896+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 2481,
+        "url": "https://maguyva.ai/robots.txt"
+      },
+      "maguyva/short": {
+        "bytes": 25861,
+        "effective_url": "https://maguyva.ai/llms.txt",
+        "ended_at": "2026-12-25T19:00:40.684065+00:00",
+        "exit": 0,
+        "media": "text/markdown; charset=utf-8",
+        "sha256": "a54cd53ecd0c3a9095554dd29b65370782c36d2a3b485a1c7dcff3339b399443",
+        "started_at": "2026-12-25T19:00:39.283974+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 25861,
+        "url": "https://maguyva.ai/llms.txt"
+      }
+    },
+    "withheld_proof_scope": "Complete full ReHumanities corpus withheld due mixed editorial/source rights; exact licensed selected record block independently readback-verified against short block, local full digest and full-scope field flags retained. Maguyva all five raw bodies withheld for contact-like markers; safe selected positive snippets and digest-bound projection replay only. No raw target lists, no CSV acquired."
+  }
+}
