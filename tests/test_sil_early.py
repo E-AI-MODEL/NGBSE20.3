@@ -240,5 +240,15 @@ class Comparing(unittest.TestCase):
             E.when("2026-12-25T10:00:00")
 
 
+class RefusedSource(unittest.TestCase):
+    def test_a_refused_source_in_a_dossier_check_does_not_stop_the_report(self):
+        """Live on 25 December 2026: one of two captures had no hash, and the whole run ended without a report."""
+        import sil_readable as R
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe, result, _ = run(tmp, world=Published([]))
+            result["categories"]["nuanced_or_refuted_prior_findings"] = [{"case": "SIL-X", "register_claim": "A statement", "status": "not_confirmed", "captures": ["a" * 64, None]}]
+            self.assertIn("| SIL-X | A statement | not confirmed | `aaaaaaaaaaaaaaaa` |", R.render(result, pipe.dir))
+
+
 if __name__ == "__main__":
     unittest.main()

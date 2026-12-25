@@ -528,7 +528,7 @@ def render(r, run_dir=None):
     rows = c["confirmed_prior_findings"] + c["nuanced_or_refuted_prior_findings"]
     lines += ["| Case | Statement | Result | Captured bytes |", "|---|---|---|---|"] if rows else ["None in this run."]
     for x in rows:
-        ref = x.get("capture") or x.get("raw_sha256") or ", ".join(h[:16] for h in x.get("captures", [])) or ""
+        ref = x.get("capture") or x.get("raw_sha256") or ", ".join(h[:16] for h in x.get("captures", []) if h) or ""
         lines.append(f"| {x['case']} | {x['register_claim']} | {x['status'].replace('_', ' ')} | `{ref if ',' in ref else ref[:16]}` |")
     not_done = [q for q in c["open_questions"] if q.get("category") == "reproduction_not_completed"]
     for q in not_done:
