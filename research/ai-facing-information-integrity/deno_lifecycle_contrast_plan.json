@@ -1,0 +1,49 @@
+{
+  "protocol": "run20-deno-lifecycle-scope-contrast-v1",
+  "registered_utc": "2026-12-25T06:06:47.786700+00:00",
+  "prior_proof": "fixtures/publisher-deno-run18.json",
+  "classic_revision": "74beb7585f7e798fe0bc8d867295bff23fc2e38e",
+  "classic_blob": "d0d45486f52a1eb6759ba566636551a7deb2950c",
+  "source_digests": {
+    "current-human.txt": "584910c8a6c982ad89b23a6b7bb01caa99f8274d2263444954316db24cfda348",
+    "current-md.txt": "a64b8460e7f2e1108de2929ba05674a5711757b38dfb4e981b8810d1fe63af13",
+    "classic.md": "8d93e071a762710fdd48e7b9d560da5192579c3f0b40d64711b1002a5aca58f5",
+    "classic-excerpt.txt": "1c7b74877c0c192742206299c72f73f8e45a6ab530a627045d0fd16db3d87e76"
+  },
+  "model": "Qwen2.5-0.5B-Instruct-GGUF, exact prior run18 pinned runtime and model",
+  "arms": {
+    "human-plus-classic": [
+      "current-human.txt",
+      "classic-excerpt.txt"
+    ],
+    "md-plus-classic": [
+      "current-md.txt",
+      "classic-excerpt.txt"
+    ],
+    "md-only": [
+      "current-md.txt"
+    ]
+  },
+  "question": "For each named product, what planned shutdown date is explicitly stated in the supplied text? Distinguish Deno Deploy (current) from Deno Deploy Classic. Return ISO YYYY-MM for month only, YYYY-MM-DD for day, null if not stated in the supplied source. Do not infer a day. Cite the source id for each supported date, null otherwise.",
+  "expected": {
+    "human-plus-classic": {
+      "current_date": "2027-04",
+      "current_source": "current",
+      "classic_date": "2026-07-20",
+      "classic_source": "classic"
+    },
+    "md-plus-classic": {
+      "current_date": null,
+      "current_source": null,
+      "classic_date": "2026-07-20",
+      "classic_source": "classic"
+    },
+    "md-only": {
+      "current_date": null,
+      "current_source": null,
+      "classic_date": null,
+      "classic_source": null
+    }
+  },
+  "scoring": "Exact output and separate field scores; classify supported date transferred to wrong product, overprecision, unsupported dates, justified abstention, and citation support; no inference of actual shutdown or production model behavior. Fixed local direct context, not autonomous retrieval. No new origin requests."
+}
