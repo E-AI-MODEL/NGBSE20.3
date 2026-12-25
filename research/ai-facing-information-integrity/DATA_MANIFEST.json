@@ -282,6 +282,19 @@
       "origin_http_requests": 10,
       "pinned_source_blobs": 15,
       "license": "Wagtail authored guide CC0; Default Library authored text CC BY 4.0; Dutch government pinned EUPL-1.2; third-party assets excluded; external benchmark aggregate source cited"
+    },
+    {
+      "type": "wagtail_direct_route_and_controlled_retrieval",
+      "manifest": "fixtures/wagtail-route-and-retrieval-run25.json",
+      "sha256": "997f955bb1d455e5d5fb3d12a34c141a7b5a9c98accabf83f600b21a564fc0cc",
+      "bytes": 52896,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run25-wagtail-route.zip; 30 members verified. Third body explicitly contaminated by old input, transport receipt only.",
+      "field_count": 0,
+      "targeted_domains": 0,
+      "actual_model_responses": 0,
+      "origin_http_requests": 3,
+      "complete_origin_captures": 2,
+      "license": "Wagtail guide authored content CC0; prior human anonymous CSRF redacted; no third-party assets"
     }
   ],
   "control_inputs": [

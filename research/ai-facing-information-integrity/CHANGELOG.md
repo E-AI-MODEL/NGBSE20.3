@@ -60,3 +60,6 @@ Run 23: four actual non-Git educational source receipts; distinct capture identi
 
 
 Run 24: scoped Wagtail current human/Markdown preservation and navigation overhead, one targeted domain/AI content representation admitted. Two independently observed access stops, external benchmark aggregate and government prior-art review; three observations and two candidates.
+
+
+Run 25: verified direct Wagtail Markdown route and fixed retrieval contrast; storage collision recorded and invalidated affected current body; two verified observations, no extra counts.

@@ -1,0 +1,581 @@
+{
+  "run": 25,
+  "plan_commit": "3ccfb1948c4421fea7d3100e3af443cfe04d341d",
+  "results": {
+    "posthoc_navigation_marker_rank": [
+      {
+        "rank": 8,
+        "line": 89,
+        "score": 2
+      }
+    ],
+    "receipts": {
+      "robots": {
+        "url": "https://guide.wagtail.org/robots.txt",
+        "status": 200,
+        "media": "text/plain; charset=\"utf-8\"",
+        "start": "2026-12-25T11:04:12.834115+00:00",
+        "end": "2026-12-25T11:04:15.458647+00:00",
+        "accept": "text/plain",
+        "body_bytes": 440,
+        "stored_body_sha256": "5afca2ad90a9542e13022f3729d17aa686b4c27a00c5b3f0b0e732aaa09d4ee2",
+        "location": null,
+        "vary": "accept-encoding"
+      },
+      "direct": {
+        "url": "https://guide.wagtail.org/en/about/documentation-formats/markdown/",
+        "status": 200,
+        "media": "text/markdown;charset=utf-8",
+        "start": "2026-12-25T11:04:20.459865+00:00",
+        "end": "2026-12-25T11:04:23.401999+00:00",
+        "accept": "text/markdown",
+        "body_bytes": 15738,
+        "stored_body_sha256": "0f794d7e40830fe940e9f70942d96c7a094ac2e732d5c6e457e8a8d4ca41d0c9",
+        "location": null,
+        "vary": "Cookie, accept-encoding",
+        "headers_redaction": {
+          "original_header_sha256": "3821717dc37a172954aae44dea9f9134dc48edab145f2897b7bb055d66f6ea92",
+          "redacted_header_sha256": "552cf4e2bae82b6c42a0ad1d3888c8a79ba8e8ed3e2f7e4571272ffdfe361d50",
+          "reason": "discard response cookie values"
+        }
+      }
+    },
+    "representations": {
+      "direct": {
+        "bytes": 15738,
+        "sha256": "0f794d7e40830fe940e9f70942d96c7a094ac2e732d5c6e457e8a8d4ca41d0c9",
+        "media": "text/markdown;charset=utf-8",
+        "site_map": 1,
+        "fields": {
+          "Every page of the guide has a Markdown version": true,
+          "without the site’s navigation, layout, and styling": true,
+          "Content negotiation:": true,
+          "Page URL:": true,
+          "best place for an agent to start": true,
+          "We host a public Model Context Protocol (MCP) server": true,
+          "same capabilities to search and read the site’s contents efficiently over WebMCP": true,
+          "The API is read-only and public": true,
+          "Agentic Resource Discovery Specification": true
+        },
+        "declared_date": [
+          "\"2026-12-22\""
+        ],
+        "same_as_previous_negotiated": true
+      }
+    },
+    "current_negotiated_transport_only": {
+      "result": "200 https://guide.wagtail.org/en/about/documentation-formats/ 15738",
+      "exit": "0",
+      "start": "2026-12-25T11:04:28.403052+00:00",
+      "end": "2026-12-25T11:04:30.679907+00:00",
+      "body_status": "lost after local storage error; no comparison",
+      "media": "text/markdown;charset=utf-8",
+      "redacted_headers_sha256": "315d1d1cba72d863195ce1293b619951c09c1315c5cb833093c36166ffae2596"
+    },
+    "direct_previous_negotiated_exact_equal": true,
+    "prior_core_bytes": 4220,
+    "prior_full_bytes": 15738,
+    "retrieval": [
+      {
+        "id": "md",
+        "kind": "article",
+        "arm": "full",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 28,
+            "score": 6,
+            "sha256": "33d8e09bf2c71cdf57ea9b8157d2f4d976d6487132b6734bcbd8b2e7baeb00e0"
+          }
+        ]
+      },
+      {
+        "id": "md",
+        "kind": "article",
+        "arm": "full",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 2,
+        "lines": [
+          {
+            "line": 28,
+            "score": 6,
+            "sha256": "33d8e09bf2c71cdf57ea9b8157d2f4d976d6487132b6734bcbd8b2e7baeb00e0"
+          },
+          {
+            "line": 75,
+            "score": 4,
+            "sha256": "7a3ea7612e5ee499d4983758ee6e30f89e483a996a9fc3fee025b44b8b025373"
+          },
+          {
+            "line": 79,
+            "score": 4,
+            "sha256": "456df484394337506c070a84dccbab8f677512ebf0723028287fa7430e297fff"
+          }
+        ]
+      },
+      {
+        "id": "md",
+        "kind": "article",
+        "arm": "core",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 28,
+            "score": 6,
+            "sha256": "33d8e09bf2c71cdf57ea9b8157d2f4d976d6487132b6734bcbd8b2e7baeb00e0"
+          }
+        ]
+      },
+      {
+        "id": "md",
+        "kind": "article",
+        "arm": "core",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 28,
+            "score": 6,
+            "sha256": "33d8e09bf2c71cdf57ea9b8157d2f4d976d6487132b6734bcbd8b2e7baeb00e0"
+          },
+          {
+            "line": 18,
+            "score": 3,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 26,
+            "score": 3,
+            "sha256": "9e4a2e8db01acfe0e1a23cd3b7e12515aa827580dbaef7ebfe77c89c0a9bf27e"
+          }
+        ]
+      },
+      {
+        "id": "index",
+        "kind": "article",
+        "arm": "full",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 33,
+            "score": 5,
+            "sha256": "947d2aa8edbc7089e8085fd574231689e223dfec1ca940616869a78d9ac8636a"
+          }
+        ]
+      },
+      {
+        "id": "index",
+        "kind": "article",
+        "arm": "full",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 33,
+            "score": 5,
+            "sha256": "947d2aa8edbc7089e8085fd574231689e223dfec1ca940616869a78d9ac8636a"
+          },
+          {
+            "line": 3,
+            "score": 2,
+            "sha256": "6184f0a58d00d882e9fcc6459826c11c95ae605e88b62893b94e7f31fe935915"
+          },
+          {
+            "line": 37,
+            "score": 2,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          }
+        ]
+      },
+      {
+        "id": "index",
+        "kind": "article",
+        "arm": "core",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 33,
+            "score": 5,
+            "sha256": "947d2aa8edbc7089e8085fd574231689e223dfec1ca940616869a78d9ac8636a"
+          }
+        ]
+      },
+      {
+        "id": "index",
+        "kind": "article",
+        "arm": "core",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 33,
+            "score": 5,
+            "sha256": "947d2aa8edbc7089e8085fd574231689e223dfec1ca940616869a78d9ac8636a"
+          },
+          {
+            "line": 3,
+            "score": 2,
+            "sha256": "6184f0a58d00d882e9fcc6459826c11c95ae605e88b62893b94e7f31fe935915"
+          },
+          {
+            "line": 37,
+            "score": 2,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "kind": "article",
+        "arm": "full",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 60,
+            "score": 5,
+            "sha256": "96302125b029cd124737530ef318974fa9e141b9f2dbe719138e279ee279c709"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "kind": "article",
+        "arm": "full",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 1,
+        "lines": [
+          {
+            "line": 60,
+            "score": 5,
+            "sha256": "96302125b029cd124737530ef318974fa9e141b9f2dbe719138e279ee279c709"
+          },
+          {
+            "line": 100,
+            "score": 3,
+            "sha256": "1374ad13fafb52f8c76265481ee630bf12cb7c0b80caa098750d47396a7d49f0"
+          },
+          {
+            "line": 14,
+            "score": 2,
+            "sha256": "e37062189546b0c873c3feee94e3beb6fb943aa0a52482e60c5698e6aaa79952"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "kind": "article",
+        "arm": "core",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 60,
+            "score": 5,
+            "sha256": "96302125b029cd124737530ef318974fa9e141b9f2dbe719138e279ee279c709"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "kind": "article",
+        "arm": "core",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 60,
+            "score": 5,
+            "sha256": "96302125b029cd124737530ef318974fa9e141b9f2dbe719138e279ee279c709"
+          },
+          {
+            "line": 14,
+            "score": 2,
+            "sha256": "e37062189546b0c873c3feee94e3beb6fb943aa0a52482e60c5698e6aaa79952"
+          },
+          {
+            "line": 58,
+            "score": 2,
+            "sha256": "5bd25c64fa4df50c0ff18c4be49a17e629e444cc0c2ef82e99b7e5d57422152f"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "kind": "article",
+        "arm": "full",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 37,
+            "score": 7,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "kind": "article",
+        "arm": "full",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 1,
+        "lines": [
+          {
+            "line": 37,
+            "score": 7,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          },
+          {
+            "line": 92,
+            "score": 4,
+            "sha256": "bee4322ae23d217360c4a1ff4b479a4deb39de59409a0c19c7a670fed262b457"
+          },
+          {
+            "line": 18,
+            "score": 3,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "kind": "article",
+        "arm": "core",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 37,
+            "score": 7,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "kind": "article",
+        "arm": "core",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 37,
+            "score": 7,
+            "sha256": "eb2ef6534106c9ce2e7aef81f7f7e51ce72121ea64ea147d8982114da28dbfff"
+          },
+          {
+            "line": 18,
+            "score": 3,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 39,
+            "score": 3,
+            "sha256": "04d409808960440a33d398f1e3c4c9caab7099ca88973b6a46d6b425ac1680e4"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "kind": "article",
+        "arm": "full",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 7,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "kind": "article",
+        "arm": "full",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 7,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 16,
+            "score": 2,
+            "sha256": "a976fe137b45a4b45664e20dfa5f63b19c206bc5aaa2fda74b16cf66649c2451"
+          },
+          {
+            "line": 26,
+            "score": 2,
+            "sha256": "9e4a2e8db01acfe0e1a23cd3b7e12515aa827580dbaef7ebfe77c89c0a9bf27e"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "kind": "article",
+        "arm": "core",
+        "k": 1,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 7,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "kind": "article",
+        "arm": "core",
+        "k": 3,
+        "support": true,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 7,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 16,
+            "score": 2,
+            "sha256": "a976fe137b45a4b45664e20dfa5f63b19c206bc5aaa2fda74b16cf66649c2451"
+          },
+          {
+            "line": 26,
+            "score": 2,
+            "sha256": "9e4a2e8db01acfe0e1a23cd3b7e12515aa827580dbaef7ebfe77c89c0a9bf27e"
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "kind": "navigation",
+        "arm": "full",
+        "k": 1,
+        "support": false,
+        "appendix_passages": 1,
+        "lines": [
+          {
+            "line": 93,
+            "score": 3,
+            "sha256": "bacc6adeaaf6658272b9ff5c3c0cf5d4b04cad0752cfeca00da89aca0e5a2c1d"
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "kind": "navigation",
+        "arm": "full",
+        "k": 3,
+        "support": false,
+        "appendix_passages": 2,
+        "lines": [
+          {
+            "line": 93,
+            "score": 3,
+            "sha256": "bacc6adeaaf6658272b9ff5c3c0cf5d4b04cad0752cfeca00da89aca0e5a2c1d"
+          },
+          {
+            "line": 18,
+            "score": 2,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 75,
+            "score": 2,
+            "sha256": "7a3ea7612e5ee499d4983758ee6e30f89e483a996a9fc3fee025b44b8b025373"
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "kind": "navigation",
+        "arm": "core",
+        "k": 1,
+        "support": false,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 2,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "kind": "navigation",
+        "arm": "core",
+        "k": 3,
+        "support": false,
+        "appendix_passages": 0,
+        "lines": [
+          {
+            "line": 18,
+            "score": 2,
+            "sha256": "ef4e1ee3a195b8dc4ad6dbfbedf3adf3bb921b49aeee287e0ab79d980cbf3284"
+          },
+          {
+            "line": 2,
+            "score": 1,
+            "sha256": "3c0bd9a9f95d765dec991832e556efd7e21646eef915a75fef88d01ef638febe"
+          },
+          {
+            "line": 6,
+            "score": 1,
+            "sha256": "97c395576f8dab25d5c45ab20bda03ddbddbb303ca5df2c3d4104f54284fbbfb"
+          }
+        ]
+      }
+    ],
+    "limits": "Local deterministic retrieval only, one publisher and selected questions, same prior capture and fixed ranker, no production agent or model output. Navigation control is present only in appendix; direct route and negotiated comparison is current, not a 24h longitudinal result.",
+    "ledger": {
+      "head": {
+        "count": 10,
+        "digest": "c085e48c30cb48652f1c0e5ecaee7f943faaed0c57dfedf45a209f9da12fb582"
+      },
+      "observations": 2,
+      "claims": 0
+    }
+  },
+  "owner_evidence": {
+    "sha256": "997f955bb1d455e5d5fb3d12a34c141a7b5a9c98accabf83f600b21a564fc0cc",
+    "bytes": 52896,
+    "members_verified": 30
+  },
+  "negative_controls": [
+    "same-length altered prior bytes rejected",
+    "contaminated third body rejected"
+  ],
+  "storage_incident": "Current negotiated capture overwritten during copying of previous evidence after actual GET; raw body not recoverable. Retain HTTP receipt and explicitly contaminated old body only in private evidence archive. No content assertion; no retry.",
+  "formal_finding_confirmed": false
+}

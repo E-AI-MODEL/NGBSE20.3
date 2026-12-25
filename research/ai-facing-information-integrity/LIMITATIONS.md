@@ -42,3 +42,6 @@ Run 23: a single purposely chosen educational publisher; navigation-only root in
 
 
 Run 24: one current Wagtail article, no independent production trace acquisition or local new model tests. Wagtail aggregate benchmark may include model-judge bias, different dates and tool availability; 34 trajectories missing from reported inventory, no raw-trace validation. Current source scope differs from pinned last-modified date; only field agreement, not deployment identity. Redirect and robots 404 are protocol-specific acquisition stops, not missing document claims. No broad field admission.
+
+
+Run 25: one negotiated body invalidated by local copy error; transport only. Five selected article questions retain support under simple lexical retrieval despite sitemap overhead; navigation control misses its marker under this ranker. Not an agent outcome or general retrieval benchmark; no model response. No broad gate activation.

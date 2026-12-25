@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 24,
-  "active_run": {
-    "lease_id": "dot-run25-20261225T1100Z",
-    "parent_commit": "3decb2a766afe8024f85626f04294e3ddf7370e6",
-    "started_at": "2026-12-25T11:03:35.106428+00:00",
-    "number": 25
-  },
+  "run_number": 25,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -185,15 +180,18 @@
     "observed_index_category_redirect",
     "actual_wagtail_content_negotiation",
     "external_publisher_benchmark_aggregate_audit",
-    "run24_owner_readback"
+    "run24_owner_readback",
+    "actual_wagtail_direct_markdown_route",
+    "wagtail_appendix_retrieval_contrast",
+    "run25_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T12:00:00+01:00",
+    "next_local": "2026-12-25T13:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T10:17:46.493843+00:00",
+  "last_updated_at": "2026-12-25T11:06:36.439112+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -355,7 +353,11 @@
     "run24_origin_http_receipts": 10,
     "run24_pinned_source_blobs": 15,
     "run24_verified_field_projections": 27,
-    "run24_negative_controls_passed": 2
+    "run24_negative_controls_passed": 2,
+    "run25_bundle_members_verified": 30,
+    "run25_origin_http_requests": 3,
+    "run25_complete_captures": 2,
+    "run25_negative_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -535,7 +537,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 37,
+    "total": 39,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -554,7 +556,8 @@
     "new_run21": 2,
     "new_run22": 2,
     "new_run23": 2,
-    "new_run24": 3
+    "new_run24": 3,
+    "new_run25": 2
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -737,6 +740,16 @@
     "external_benchmark_expected": 6534,
     "external_trace_inventory": 9219,
     "external_trace_missing": 34,
+    "own_model_runs": 0,
+    "formal_finding_confirmed": false
+  },
+  "wagtail_route_followup": {
+    "proof_ref": "fixtures/wagtail-route-and-retrieval-run25.json",
+    "prior_negotiated_exact_match": true,
+    "current_negotiated_body_unavailable": true,
+    "article_support_per_arm_and_k": 5,
+    "navigation_support_top3": false,
+    "navigation_posthoc_rank": 8,
     "own_model_runs": 0,
     "formal_finding_confirmed": false
   }
