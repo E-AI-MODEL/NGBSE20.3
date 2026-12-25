@@ -1,0 +1,12 @@
+{
+  "registered_utc": "2026-12-25T10:08:58.847847+00:00",
+  "prior_plan": "publisher_default_library_navigation_plan.json",
+  "reason": "Current root index links /library/, actual library page unique anchor h3 exactly What Each Major Knows III; no direct scoped article link in library. Resolve observed relative URL, no guessed path.",
+  "source_url": "https://defaultlibrary.org/library/",
+  "source_body_sha256": "b7a7dac79cbe04d702438456dd9832b3d6969295c5c672bcffeac7db09f41661",
+  "request": {
+    "id": "category",
+    "path": "/section/36-what-each-major-knows-iii/index.html",
+    "accept": "text/html"
+  }
+}
