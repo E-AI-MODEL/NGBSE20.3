@@ -486,6 +486,24 @@ class KevAndCnaRouteTests(unittest.TestCase):
         self.assertIn("opened after the revision, yet shows the former value", report)
         self.assertNotIn("shows the neither", report)
 
+    def test_a_due_date_with_a_time_does_not_reject_the_run(self):
+        """An alert that wrote 2026-12-20T00:00:00Z was read by the verifier and not by the pipeline: the whole run failed."""
+        import sil_verify
+        from sil_fixture_world import K_REV, install_kev_and_cna
+        many = " ".join(f"20{y}-{m:02d}-01" for y in range(10, 16) for m in range(1, 13))        # 72 earlier dates in one alert
+        for name, body in (("time", "dueDate: 2026-12-20T00:00:00Z"), ("many", many + " due 2026-12-20"), ("longer number", "build 2026-12-201")):
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                world = World()
+                install_kev_and_cna(world)
+                world.issues_extra["/repos/acme/kev-alerts/issues/7"]["body"] = f"{K_REV} {body}"
+                pipe, result, _ = run(tmp, "dates", world=world, model=False)
+                checked = sil_verify.verify_run(pipe.dir)
+                self.assertTrue(checked["ok"], checked["problems"])
+                cats = result["categories"]
+                f = next(f for c in ("new_current_findings", "candidate_findings") for f in cats[c] if f.get("identifier") == K_REV)
+                alert = next(m for m in f["downstream_issues"] if m["repo"] == "acme/kev-alerts")
+                self.assertEqual((alert["shows_old"], alert["shows_new"]), (name != "longer number", False))
+
     def test_cna_chain_to_nvd(self):
         from sil_fixture_world import PSF_CVE
         f = self.findings[PSF_CVE]
