@@ -1,0 +1,16 @@
+{
+  "protocol": "run30-intermediary-disjoint-rights-qualified-v1",
+  "registered_utc": "2026-12-25T16:04:54.394216+00:00",
+  "repository": "reclear-io/llmref",
+  "pinned_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+  "index_blob": "7e1085ce605c53fc5bf9de550acfecb1bf6e7f0b",
+  "index_lines": "1-950",
+  "selection": "50 projects at ordinal 13 through 62 inclusive, first listed version only, fixed disjoint from run27, no replacement; not a representative domain sample. Check metadata, opt-out, explicit independently proven upstream documentation reuse rights at snapshot time, scope and artifact bounds before content; stop at refusal or rate limit. At most 100 metadata/rights operations, at most 12 qualified paired content reads. No origin website requests.",
+  "analysis": "Existing run26 deterministic lexical marker counts over qualified immutable exact short/full bodies; only aggregate counts, no domain level marker tables or raw personal information; check explicit licenses at time, Git SHA1 and SHA256, strict UTF8 and <=1 MiB each. Preserve failed/excluded reasons, distinct pair counts; no inference of actual model use, maliciousness or impact.",
+  "max_scope_units": 50,
+  "max_pairs": 6,
+  "no_replacement": true,
+  "selection_sha256": "409c9c6c2b255b0250b544911bdf80e1f1ccce840fa3afb52a5d16e62e63b980",
+  "selection_count": 50,
+  "gates": "Check both pinned and current opt-out lists before reading candidate body; if current withdrawal status inaccessible withhold historical body. Current license alone insufficient. No follow-through to non-GitHub links or execution. No public per-source output."
+}
