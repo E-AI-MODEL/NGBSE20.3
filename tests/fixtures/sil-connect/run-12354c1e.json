@@ -1,0 +1,706 @@
+{
+"schema": "sil-explorer/report/v3",
+"engine": {
+"name": "NGBSE20.3",
+"repository": "E-AI-MODEL/NGBSE20.3",
+"commit": "f018f5c0bcf28e656e61e01760b480711bdd5931",
+"rules": "sil-explorer/finding/v3"
+},
+"status": "final",
+"outcome": "partial",
+"checked_at": "2026-12-25T01:39:00.798000+00:00",
+"title": "GHSA-67vr-v53m-26h2",
+"scope": {
+"mode": "identifier",
+"identifiers": [
+"GHSA-67vr-v53m-26h2"
+],
+"focus": [],
+"keywords": [],
+"examined_records": [
+"CVE-2026-134923",
+"GHSA-67vr-v53m-26h2"
+],
+"window_days": 30,
+"fields": [],
+"publishers": [],
+"directed": false,
+"records": [
+"CVE-2026-134923",
+"GHSA-67vr-v53m-26h2"
+],
+"matched": 0
+},
+"conclusion": {
+"outcome": "changed",
+"relation": "same_record",
+"loss": "not_claimed",
+"sentence": "CVE Program changed “affected products and versions” of CVE-2026-134923.",
+"limit": "The source does not state why it made this change. Not everything was checked: Ubuntu (unreachable).",
+"relation_text": "Two versions of the same record at CVE Program.",
+"relation_url": null,
+"reach": "Checked: GHSA-67vr-v53m-26h2.",
+"trails": [
+"c:1a6a8ffbc95e",
+"c:853ccd31260e",
+"c:a48d6bd21166"
+]
+},
+"key_facts": [
+{
+"key": "severity",
+"label": "Severity",
+"value": "High",
+"source": "GitHub Advisory (API)",
+"url": "https://github.com/advisories/GHSA-67vr-v53m-26h2",
+"sources_agree": true
+},
+{
+"key": "cwe",
+"label": "Weakness (CWE)",
+"value": "CWE-863",
+"source": "GitHub Advisory (API)",
+"url": "https://github.com/advisories/GHSA-67vr-v53m-26h2",
+"sources_agree": true
+},
+{
+"key": "status",
+"label": "Status",
+"value": "Active",
+"source": "GitHub Advisory (API)",
+"url": "https://github.com/advisories/GHSA-67vr-v53m-26h2",
+"sources_agree": true
+}
+],
+"review": {
+"state": "completed",
+"blindspots": [
+{
+"id": "SIL-12354c1e5dbc425e-001",
+"record": "CVE-2026-134923",
+"level": "observed_information_difference",
+"self_review": true,
+"independent_validation": false,
+"level_reasons": [
+"A dated source-side change of an existing record; information change, not loss."
+],
+"alternative_explanations": [
+"Legitimate correction or reassessment by the publisher (expected behaviour, not loss)",
+"Format or schema migration that changes representation without changing meaning",
+"Bulk metadata refresh (e.g. EPSS or reference updates) rather than a substantive reassessment"
+],
+"counter_checks": [
+"6 downstream representation(s) consistent with the revised value (positive controls)",
+"downstream mention search returned 3 part(y/ies)",
+"NVD change history checked after the CNA revision: no NVD CPE change recorded after the CNA revision as of 2026-12-25T01:39:00.798000+00:00"
+],
+"evidence_limits": [
+"Commit time is when the repository recorded the change, not when the publisher decided it.",
+"The reason for the revision is not established unless a documented change record was found.",
+"No local decision, executed action or verified security outcome was observed.",
+"Publisher representations are recorded as served; authenticity is not verified."
+],
+"chain_functions": [
+"N06"
+]
+},
+{
+"id": "SIL-12354c1e5dbc425e-002",
+"record": "GHSA-67vr-v53m-26h2",
+"level": "observed_information_difference",
+"self_review": true,
+"independent_validation": false,
+"level_reasons": [
+"A dated source-side change of an existing record; information change, not loss."
+],
+"alternative_explanations": [
+"Legitimate correction or reassessment by the publisher (expected behaviour, not loss)",
+"Format or schema migration that changes representation without changing meaning",
+"Bulk metadata refresh (e.g. EPSS or reference updates) rather than a substantive reassessment"
+],
+"counter_checks": [
+"6 downstream representation(s) consistent with the revised value (positive controls)",
+"downstream mention search returned 3 part(y/ies)"
+],
+"evidence_limits": [
+"Commit time is when the repository recorded the change, not when the publisher decided it.",
+"The reason for the revision is not established unless a documented change record was found.",
+"No local decision, executed action or verified security outcome was observed.",
+"Publisher representations are recorded as served; authenticity is not verified."
+],
+"chain_functions": [
+"N06"
+]
+}
+],
+"follow_up_tasks": [
+{
+"text": "Why was “affected products and versions” of CVE-2026-134923 changed? The source gives no reason.",
+"record": "CVE-2026-134923",
+"subject": "versions"
+},
+{
+"text": "Why were “references” and “reference count” of GHSA-67vr-v53m-26h2 changed? The source gives no reason.",
+"record": "GHSA-67vr-v53m-26h2",
+"subject": null
+},
+{
+"text": "Does getsentry/publish take its data on CVE-2026-143945 from this source? That is not proven.",
+"record": "CVE-2026-143945",
+"subject": null
+}
+],
+"gatekeeper": [
+{
+"round": 2,
+"gap_type": "temporal_change",
+"decision": "tasked",
+"gaps": 2,
+"tasks": 16
+},
+{
+"round": 3,
+"gap_type": "version_conflict",
+"decision": "tasked",
+"gaps": 2,
+"tasks": 16
+},
+{
+"round": 3,
+"gap_type": "temporal_change",
+"decision": "tasked",
+"gaps": 4,
+"tasks": 32
+},
+{
+"round": 3,
+"gap_type": "claim_evidence",
+"decision": "review_question (no executable task for this claim type)",
+"gaps": 2,
+"tasks": 0
+}
+]
+},
+"chains": [
+{
+"id": "k:6401a479989e",
+"record": "GHSA-67vr-v53m-26h2",
+"subject": "origin",
+"label": "References",
+"title": "redhat added a reference to the CVE record of CVE-2026-134923 on 24 December 2026. The advisory GHSA-67vr-v53m-26h2 showed the same one later.",
+"phenomena": [
+"propagation"
+],
+"missing": "This is the ordinary route: the maker of the CVE record added it there itself.",
+"stations": [
+{
+"function": "N05",
+"step": "Registration",
+"publisher": "redhat, in the CVE record",
+"record": "CVE-2026-134923",
+"state": "changed",
+"value": "Added https://access.redhat.com/errata/RHSA-2026:122884, https://access.redhat.com/errata/RHSA-2026:122885, https://access.redhat.com/errata/RHSA-2026:122888, https://access.redhat.com/errata/RHSA-2026:122889, https://access.redhat.com/errata/RHSA-2026:122892, https://access.redhat.com/errata/RHSA-…",
+"version_at": "2026-12-24T23:45:59.666000+00:00",
+"url": "https://github.com/CVEProject/cvelistV5/commit/f5c1450cac12a552ad73511dec733453cb83487a",
+"observation": "obs:d1909629d203d6ad1fdd71922ac37e0d",
+"sha256": "5a2a6ce50ce01db44d24181bd0aa19a208b4c2d8c7863212fb9d19341925e551"
+},
+{
+"function": "N06",
+"step": "Publication",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"state": "followed",
+"value": "Added https://access.redhat.com/errata/RHSA-2026:122884, https://access.redhat.com/errata/RHSA-2026:122885, https://access.redhat.com/errata/RHSA-2026:122888, https://access.redhat.com/errata/RHSA-2026:122889, https://access.redhat.com/errata/RHSA-2026:122892, https://access.redhat.com/errata/RHSA-…",
+"version_at": "2026-12-25T00:30:24+00:00",
+"url": "https://github.com/github/advisory-database/blob/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json",
+"observation": "obs:f2e023a7627d87df9fb354fcaedc03d4",
+"sha256": "023decd8287e67b99881dd1e2da372dc7ace227ae62edaf6a504c1cb9527efed"
+}
+],
+"comparison_ids": [
+"c:b365fe899025"
+]
+}
+],
+"coverage": [
+{
+"publisher": "GitHub Advisory Database",
+"state": "examined",
+"versions": 3,
+"detail": "3 versions checked"
+},
+{
+"publisher": "OSV.dev",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "GitHub issues",
+"state": "examined",
+"versions": 0,
+"detail": "0 issues read"
+},
+{
+"publisher": "CVE Program",
+"state": "examined",
+"versions": 3,
+"detail": "3 versions checked"
+},
+{
+"publisher": "NVD",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "EUVD",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "Microsoft MSRC",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "Red Hat",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "Ubuntu",
+"state": "not_examined",
+"versions": 0,
+"detail": "Unreachable"
+},
+{
+"publisher": "SUSE",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "Exploit-DB",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "Metasploit",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "CISA ICS",
+"state": "not_found",
+"versions": 0,
+"detail": "No linked advisory in the captured records"
+}
+],
+"counts": {
+"requests": 25,
+"observations": 87,
+"comparisons": 11,
+"different": 3,
+"equal": 8,
+"rounds": 3
+},
+"evidence": [
+{
+"ref": "ev:01cab35f746d",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "severity",
+"value": "Important",
+"value_full": "Important",
+"value_sha256": "ddca9a57e6760d266f27063c26072c168671f416b9b11762895fce04be4d98b5",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:0db19a3a9339",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "description",
+"value": "sha256:46f833983c6d99579e656d35745bdfd561f3c14882ef877f7948c063409eb19a",
+"value_full": "A flaw was found in the Self Node Remediation Operator. A user permitted to create a SelfNodeRemediation resource can identify a node outside their authority through the resource name or node-name annotation. When the operator accepts an unowned resource without authorizing that target, it can initiate node remediation and deletion or eviction of workloads across namespaces. This enables denial of service against nodes running the remediation agent and other tenants' workloads. A flaw was found in the Red Hat Workload Availability remediation operators (self-node-remediation, storage-based-remediation, fence-agents-remediation, machine-deletion-remediation). A user permitted to create these operators' custom resources can identify a node outside their authority through the resource name or annotations. When the operator accepts an unowned resource without authorizing that target, it can initiate node remediation and deletion or eviction of workloads across namespaces, enabling denial of service against nodes and other tenants' workloads.",
+"value_sha256": "46f833983c6d99579e656d35745bdfd561f3c14882ef877f7948c063409eb19a",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:14ffd61be011",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "references_count",
+"value": "22",
+"value_full": "22",
+"value_sha256": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:17333c0364cc",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "withdrawn_at",
+"value": "null",
+"value_full": "null",
+"value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+"recovery": "complete",
+"version_at": "2026-12-25T00:31:29+00:00",
+"source_url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+},
+{
+"ref": "ev:26f446c76e27",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "notes",
+"value": "sha256:64df5ce1649fa911af2d42127a21239f444382848ffb3489b5d503e5ecccb19b",
+"value_full": "This flaw tracks the OLMv0 role-aggregation exposure for the Red Hat Workload Availability (RHWA) remediation operators: self-node-remediation, storage-based-remediation, fence-agents-remediation, and machine-deletion-remediation. A user permitted to create these operators' custom resources, a capability OLMv0 aggregates into the built-in edit/admin ClusterRoles, can identify a node outside their authority and trigger node remediation and workload disruption across namespaces. Exposure depends on custom-resource access, operator reconciliation and an operational remediation agent on the target node.",
+"value_sha256": "64df5ce1649fa911af2d42127a21239f444382848ffb3489b5d503e5ecccb19b",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:2b7e5dfc6399",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "cwes",
+"value": "CWE-863",
+"value_full": "CWE-863",
+"value_sha256": "f30122238805c18994b0d15db3f2ad33c9214a420cce0456e32b84fada5966ce",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:3535ce9784f1",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:41330e69501a",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:4268b2f2a570",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "severity",
+"value": "high",
+"value_full": "high",
+"value_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+"recovery": "complete",
+"version_at": "2026-12-25T00:31:29+00:00",
+"source_url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+},
+{
+"ref": "ev:57018ae9f984",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cwes",
+"value": "CWE-863",
+"value_full": "CWE-863",
+"value_sha256": "f30122238805c18994b0d15db3f2ad33c9214a420cce0456e32b84fada5966ce",
+"recovery": "complete",
+"version_at": "2026-12-25T00:31:29+00:00",
+"source_url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+},
+{
+"ref": "ev:63ec69485b8c",
+"publisher": "EUVD",
+"record": "CVE-2026-134923",
+"field": "vendor_affected",
+"value": "sha256:1781cdb8eb01601935f25ccc020fe23d61b2029a5e579e1bc60be508a3a720e5",
+"value_full": "[{\"id\":\"083badbb-9f3d-33e1-807f-31475348bc6c\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.6\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798096227\"},{\"id\":\"3c622e68-1c45-320e-9b61-aef6d3b7fe51\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.11\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798095903\"},{\"id\":\"4f727116-97aa-391e-a375-717171257ea1\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.5\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798095380\"},{\"id\":\"63b14b24-5c5d-312c-a1f6-d8b34e11a724\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.3\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798073691\"},{\"id\":\"97e2bc2e-808b-3af5-ad52-4c168e3a2d90\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.12\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798095689\"},{\"id\":\"a7cabfe2-47dd-3a78-85ef-274218aaaa78\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.7\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798078137\"},{\"id\":\"aa7dd05e-5725-375e-8a54-cf4cfd376554\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 5.8\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1797778582\"},{\"id\":\"ae1fae4d-7114-3ca1-8cf8-fb05610dc38f\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.6\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798095855\"},{\"id\":\"b7c56fe2-0cb4-36f3-a436-7abc0d2d222a\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 5.8\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1797778540\"},{\"id\":\"e945dddf-2b02-3dbe-a0ef-96616bf61024\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.8\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798073058\"},{\"id\":\"eaac603d-ae3e-34da-a83d-5405e87566ee\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 5.8\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1797778473\"},{\"id\":\"f0e24eeb-0af7-398d-8bf4-058c5c397143\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.7\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798096223\"},{\"id\":\"f3a9ec6a-3857-38cc-86c2-91da439f7e6c\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 5.8\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1797778474\"},{\"id\":\"fb066fa8-6ad3-30ad-886d-85e9de23423f\",\"product\":{\"name\":\"Red Hat OpenShift Workload Availability 0.13\",\"vendor\":{\"name\":\"Red Hat\"}},\"product_version\":\"patch: 1798072017\"}]",
+"value_sha256": "1781cdb8eb01601935f25ccc020fe23d61b2029a5e579e1bc60be508a3a720e5",
+"recovery": "complete",
+"version_at": "2026-12-24T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+},
+{
+"ref": "ev:64ac0ebf3020",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "references",
+"value": "[\"ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2026-134923\",\"WEB https://access.redhat.com/security/cve/CVE-2026-134923\",\"WEB https://access.redhat.com/security/vulnerabilities/RHSB-2026-022\",\"WEB https://bugzilla.redhat.com/show_bug.cgi?id=2581667\"]",
+"value_full": "[\"ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2026-134923\",\"WEB https://access.redhat.com/security/cve/CVE-2026-134923\",\"WEB https://access.redhat.com/security/vulnerabilities/RHSB-2026-022\",\"WEB https://bugzilla.redhat.com/show_bug.cgi?id=2581667\"]",
+"value_sha256": "f844708849518fe4ddb8c3dd818eacc55a73b8568ddbbbe954932c83483d597f",
+"recovery": "complete",
+"version_at": "2026-12-13T03:30:23+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/17164833e91485af2f4a604145bfaa199fdeac07/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:65791c6d99b3",
+"publisher": "CVE Program (Archive)",
+"record": "CVE-2026-134923",
+"field": "cna_affected",
+"value": "sha256:92776bb17fefad2b1ce64e9e4bebb1ea4dc51a5cb302e72a9d311b46dbd1d17b",
+"value_full": "[[\"Red Hat\",\"Fence Agents Remediation Operator\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[]],[\"Red Hat\",\"Machine Deletion Remediation Operator\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778582\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778474\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/self-node-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778473\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/storage-based-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778540\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Self Node Remediation Operator\",\"workload-availability/self-node-remediation-rhel8-operator\",[]],[\"Red Hat\",\"Self Node Remediation Operator\",\"workload-availability/self-node-remediation-rhel9-operator\",[]],[\"Red Hat\",\"Storage-Based Remediation\",\"workload-availability/storage-based-remediation-rhel9-operator\",[]]]",
+"value_sha256": "92776bb17fefad2b1ce64e9e4bebb1ea4dc51a5cb302e72a9d311b46dbd1d17b",
+"recovery": "complete",
+"version_at": "2026-12-21T06:02:29.893000+00:00",
+"source_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/bd4318e40de7a5cc333560ce51456826691d700b/cves/2026/134xxx/CVE-2026-134923.json"
+},
+{
+"ref": "ev:658c4e1b6d6c",
+"publisher": "CVE Program (Archive)",
+"record": "CVE-2026-134923",
+"field": "cna_affected",
+"value": "sha256:df3fecd792e13514e8777a4fcb1c75db4f07630dd72acf1c2949c9dc9ee8aab7",
+"value_full": "[[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.11\",\"workload-availability/self-node-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798095903\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.12\",\"workload-availability/self-node-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798095689\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.13\",\"workload-availability/self-node-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798072017\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.3\",\"workload-availability/storage-based-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798073691\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.5\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798095380\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.6\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798096227\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.6\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798095855\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.7\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798096223\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.7\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798078137\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 0.8\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1798073058\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/fence-agents-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778582\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/machine-deletion-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778474\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/self-node-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778473\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Red Hat OpenShift Workload Availability 5.8\",\"workload-availability/storage-based-remediation-rhel9-operator\",[\"{\\\"lessThan\\\":\\\"*\\\",\\\"status\\\":\\\"unaffected\\\",\\\"version\\\":\\\"1797778540\\\",\\\"versionType\\\":\\\"rpm\\\"}\"]],[\"Red Hat\",\"Self Node Remediation Operator\",\"workload-availability/self-node-remediation-rhel8-operator\",[]]]",
+"value_sha256": "df3fecd792e13514e8777a4fcb1c75db4f07630dd72acf1c2949c9dc9ee8aab7",
+"recovery": "complete",
+"version_at": "2026-12-24T23:45:59.666000+00:00",
+"source_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/f5c1450cac12a552ad73511dec733453cb83487a/cves/2026/134xxx/CVE-2026-134923.json"
+},
+{
+"ref": "ev:6e0ca88d4034",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "references_count",
+"value": "4",
+"value_full": "4",
+"value_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+"recovery": "complete",
+"version_at": "2026-12-13T03:30:23+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/17164833e91485af2f4a604145bfaa199fdeac07/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:7cb254506a7c",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "vendor_status",
+"value": "sha256:5fd247a43c85bfccde35897e81dbd9900d42359c1e662a3b598a4cd3bee5647c",
+"value_full": "[{\"cpe\":\"cpe:/a:redhat:workload_availability_far:0\",\"fix_state\":\"Affected\",\"package_name\":\"workload-availability/fence-agents-remediation-rhel9-operator\",\"product_name\":\"Fence Agents Remediation Operator\"},{\"cpe\":\"cpe:/a:redhat:workload_availability_mdr:0\",\"fix_state\":\"Affected\",\"package_name\":\"workload-availability/machine-deletion-remediation-rhel9-operator\",\"product_name\":\"Machine Deletion Remediation Operator\"},{\"cpe\":\"cpe:/a:redhat:workload_availability_snr:0\",\"fix_state\":\"Not affected\",\"package_name\":\"workload-availability/self-node-remediation-rhel8-operator\",\"product_name\":\"Self Node Remediation Operator\"},{\"cpe\":\"cpe:/a:redhat:workload_availability_snr:0\",\"fix_state\":\"Affected\",\"package_name\":\"workload-availability/self-node-remediation-rhel9-operator\",\"product_name\":\"Self Node Remediation Operator\"},{\"cpe\":\"cpe:/a:redhat:workload_availability_sbr:0\",\"fix_state\":\"Affected\",\"package_name\":\"workload-availability/storage-based-remediation-rhel9-operator\",\"product_name\":\"Storage-Based Remediation\"}]",
+"value_sha256": "5fd247a43c85bfccde35897e81dbd9900d42359c1e662a3b598a4cd3bee5647c",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:8667bc4d20d3",
+"publisher": "EUVD",
+"record": "CVE-2026-134923",
+"field": "description",
+"value": "sha256:ae6a9a292c521165971a2fef289ca6cc760da4c780ea12133bb1c541bb895e7d",
+"value_full": "A flaw was found in the Red Hat Workload Availability remediation operators (self-node-remediation, storage-based-remediation, fence-agents-remediation, machine-deletion-remediation). A user permitted to create these operators' custom resources can identify a node outside their authority through the resource name or annotations. When the operator accepts an unowned resource without authorizing that target, it can initiate node remediation and deletion or eviction of workloads across namespaces, enabling denial of service against nodes and other tenants' workloads.",
+"value_sha256": "ae6a9a292c521165971a2fef289ca6cc760da4c780ea12133bb1c541bb895e7d",
+"recovery": "complete",
+"version_at": "2026-12-24T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+},
+{
+"ref": "ev:8a570baab6cb",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "severity",
+"value": "high",
+"value_full": "high",
+"value_sha256": "6ef7c9b15ecdd69083724b84cfdc2100351963488b51b4ea2fcbddf493fbec94",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:b1632b949c4e",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-25T00:31:29+00:00",
+"source_url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+},
+{
+"ref": "ev:b3cc9066fffd",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cve_id",
+"value": "CVE-2026-134923",
+"value_full": "CVE-2026-134923",
+"value_sha256": "13005bdf352fb3b7581e01f86e01240427e41050faae6467408e53f066fa7c9a",
+"recovery": "complete",
+"version_at": "2026-12-25T00:31:29+00:00",
+"source_url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+},
+{
+"ref": "ev:bd9d2db551fd",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "required_action",
+"value": "sha256:883cc73cd36a359870806b4df82731ab419042e8820e78971905558f80fe76b7",
+"value_full": "{\"lang\":\"en:us\",\"value\":\"See the security bulletin or the following KCS articles for detailed mitigation procedures.\\nMitigating on clusters that use the Self Node Remediation Operator\\nhttps://access.redhat.com/kb/7151060\\nMitigating on clusters that use the Fence Agents Remediation Operator\\nhttps://access.redhat.com/kb/7151091\\nMitigating on clusters that use the Machine Deletion Remediation Operator\\nhttps://access.redhat.com/kb/7151092\\nMitigating on clusters that use the Storage-Based Remediation Operator\\nhttps://access.redhat.com/kb/7151093\"}",
+"value_sha256": "883cc73cd36a359870806b4df82731ab419042e8820e78971905558f80fe76b7",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:c3580648c0eb",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "withdrawn_at",
+"value": "null",
+"value_full": "null",
+"value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:cdd1cb4de26c",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cwes",
+"value": "CWE-863",
+"value_full": "CWE-863",
+"value_sha256": "f30122238805c18994b0d15db3f2ad33c9214a420cce0456e32b84fada5966ce",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:d4d70f44d88f",
+"publisher": "EUVD",
+"record": "CVE-2026-134923",
+"field": "severity_score",
+"value": "7.1",
+"value_full": "7.1",
+"value_sha256": "772444a00dc21159ebfb1b6487a9a00977d12a9da5bdcb06a872f0faa9cc0a95",
+"recovery": "complete",
+"version_at": "2026-12-24T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+},
+{
+"ref": "ev:d5122f510c13",
+"publisher": "EUVD",
+"record": "CVE-2026-134923",
+"field": "references",
+"value": "sha256:a876a56b9197d607c1094303e960cf1a8317b9a9bbf0478ba84343d9905490bb",
+"value_full": "https://access.redhat.com/errata/RHSA-2026:119820\nhttps://access.redhat.com/errata/RHSA-2026:119821\nhttps://access.redhat.com/errata/RHSA-2026:119822\nhttps://access.redhat.com/errata/RHSA-2026:119823\nhttps://access.redhat.com/errata/RHSA-2026:122884\nhttps://access.redhat.com/errata/RHSA-2026:122885\nhttps://access.redhat.com/errata/RHSA-2026:122888\nhttps://access.redhat.com/errata/RHSA-2026:122889\nhttps://access.redhat.com/errata/RHSA-2026:122892\nhttps://access.redhat.com/errata/RHSA-2026:122893\nhttps://access.redhat.com/errata/RHSA-2026:122894\nhttps://access.redhat.com/errata/RHSA-2026:122895\nhttps://access.redhat.com/errata/RHSA-2026:122896\nhttps://access.redhat.com/errata/RHSA-2026:122897\nhttps://access.redhat.com/kb/7151060\nhttps://access.redhat.com/kb/7151091\nhttps://access.redhat.com/kb/7151092\nhttps://access.redhat.com/kb/7151093\nhttps://access.redhat.com/security/cve/CVE-2026-134923\nhttps://access.redhat.com/security/vulnerabilities/RHSB-2026-022\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2581667",
+"value_sha256": "a876a56b9197d607c1094303e960cf1a8317b9a9bbf0478ba84343d9905490bb",
+"recovery": "complete",
+"version_at": "2026-12-24T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+},
+{
+"ref": "ev:da1f3aa99232",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "cve_id",
+"value": "CVE-2026-134923",
+"value_full": "CVE-2026-134923",
+"value_sha256": "13005bdf352fb3b7581e01f86e01240427e41050faae6467408e53f066fa7c9a",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:e6ae96862857",
+"publisher": "Red Hat",
+"record": "CVE-2026-134923",
+"field": "vendor_affected",
+"value": "sha256:f9a5d62ea0d848ff18ecd78af848fa32c7b6e7ccaaedfe50c64c7eaeb174cc0e",
+"value_full": "[{\"advisory\":\"RHSA-2026:119822\",\"cpe\":\"cpe:/a:redhat:workload_availability_far:5.8::el9\",\"package\":\"workload-availability/fence-agents-remediation-rhel9-operator:1797778582\",\"product_name\":\"Red Hat OpenShift Workload Availability 5.8\",\"release_date\":\"2026-12-21T00:00:00Z\"},{\"advisory\":\"RHSA-2026:119821\",\"cpe\":\"cpe:/a:redhat:workload_availability_mdr:5.8::el9\",\"package\":\"workload-availability/machine-deletion-remediation-rhel9-operator:1797778474\",\"product_name\":\"Red Hat OpenShift Workload Availability 5.8\",\"release_date\":\"2026-12-21T00:00:00Z\"},{\"advisory\":\"RHSA-2026:119820\",\"cpe\":\"cpe:/a:redhat:workload_availability_sbr:5.8::el9\",\"package\":\"workload-availability/storage-based-remediation-rhel9-operator:1797778540\",\"product_name\":\"Red Hat OpenShift Workload Availability 5.8\",\"release_date\":\"2026-12-21T00:00:00Z\"},{\"advisory\":\"RHSA-2026:119823\",\"cpe\":\"cpe:/a:redhat:workload_availability_snr:5.8::el9\",\"package\":\"workload-availability/self-node-remediation-rhel9-operator:1797778473\",\"product_name\":\"Red Hat OpenShift Workload Availability 5.8\",\"release_date\":\"2026-12-21T00:00:00Z\"}]",
+"value_sha256": "f9a5d62ea0d848ff18ecd78af848fa32c7b6e7ccaaedfe50c64c7eaeb174cc0e",
+"recovery": "complete",
+"version_at": "2026-12-12T17:00:00+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+},
+{
+"ref": "ev:f2e023a7627d",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-67vr-v53m-26h2",
+"field": "references",
+"value": "sha256:24ef5f911c5e322c4039b5010f145be5663c89e9e7a1379f42523ffac17705ec",
+"value_full": "[\"ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2026-134923\",\"WEB https://access.redhat.com/errata/RHSA-2026:119820\",\"WEB https://access.redhat.com/errata/RHSA-2026:119821\",\"WEB https://access.redhat.com/errata/RHSA-2026:119822\",\"WEB https://access.redhat.com/errata/RHSA-2026:119823\",\"WEB https://access.redhat.com/errata/RHSA-2026:122884\",\"WEB https://access.redhat.com/errata/RHSA-2026:122885\",\"WEB https://access.redhat.com/errata/RHSA-2026:122888\",\"WEB https://access.redhat.com/errata/RHSA-2026:122889\",\"WEB https://access.redhat.com/errata/RHSA-2026:122892\",\"WEB https://access.redhat.com/errata/RHSA-2026:122893\",\"WEB https://access.redhat.com/errata/RHSA-2026:122894\",\"WEB https://access.redhat.com/errata/RHSA-2026:122895\",\"WEB https://access.redhat.com/errata/RHSA-2026:122896\",\"WEB https://access.redhat.com/errata/RHSA-2026:122897\",\"WEB https://access.redhat.com/kb/7151060\",\"WEB https://access.redhat.com/kb/7151091\",\"WEB https://access.redhat.com/kb/7151092\",\"WEB https://access.redhat.com/kb/7151093\",\"WEB https://access.redhat.com/security/cve/CVE-2026-134923\",\"WEB https://access.redhat.com/security/vulnerabilities/RHSB-2026-022\",\"WEB https://bugzilla.redhat.com/show_bug.cgi?id=2581667\"]",
+"value_sha256": "24ef5f911c5e322c4039b5010f145be5663c89e9e7a1379f42523ffac17705ec",
+"recovery": "complete",
+"version_at": "2026-12-25T00:30:24+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+},
+{
+"ref": "ev:f6633e85639e",
+"publisher": "NVD",
+"record": "CVE-2026-134923",
+"field": "nvd_cvss31_secondary_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-25T00:21:04.250000+00:00",
+"source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-134923"
+},
+{
+"ref": "ev:f77d415ab975",
+"publisher": "CVE Program",
+"record": "CVE-2026-134923",
+"field": "cna_cvssv3_1_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-24T23:45:59.666000+00:00",
+"source_url": "https://cveawg.mitre.org/api/cve/CVE-2026-134923"
+},
+{
+"ref": "ev:fc74aee5e0b1",
+"publisher": "EUVD",
+"record": "CVE-2026-134923",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H",
+"value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+"recovery": "complete",
+"version_at": "2026-12-24T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+}
+],
+"nuggets": [],
+"reduced_from": {
+"sha256": "51867b19289bb060c510ac4057c21e2f24d79ea8cb0125ebcd5ca3c501c65f08",
+"bytes": 295522,
+"left_out": [
+"affected_versions",
+"claims",
+"external_sources",
+"finding",
+"integrity",
+"limitations",
+"nugget_scan",
+"open_questions",
+"publication_timeline",
+"source_calls",
+"nuggets about e-mail addresses"
+]
+}
+}

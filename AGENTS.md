@@ -34,6 +34,7 @@ The pipeline needs keyless HTTPS to `api.github.com`, `raw.githubusercontent.com
     python experiments/sil-reproduction/sil_pipeline.py run --out out/sil-runs --arm notes --reference <same reference_utc>
     python experiments/sil-reproduction/sil_pipeline.py compare out/sil-runs/<stamp>-ngbse out/sil-runs/<stamp>-notes
 
+- `sil_connect.py <exports> --out DIR` reads finished Explorer exports again, offline, and writes `follow-ups.json`; `run --follow-ups FILE` starts from its open tasks. Its rows are a reading of recorded values, never new evidence. See `docs/sil-connect/RAPPORT.md` (Dutch).
 - Budgets, window and allowed source categories live in `sil-config.json`. Do not raise the window above 30 days, and do not widen it to find more.
 - Optional keys come from the environment only: `GITHUB_TOKEN`, `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, `EXA_API_KEY`, `FIRECRAWL_API_KEY`. A missing key is reported as `not_configured`. Never write proposals, search results or findings yourself to replace a step that did not run.
 - If a run is interrupted, use `resume <run-dir>`. Never delete or edit `journal.sqlite`; start a new run instead.

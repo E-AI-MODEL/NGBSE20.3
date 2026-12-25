@@ -8,6 +8,7 @@ Identifiers that may drive follow-up work are extracted only with strict regexes
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -357,6 +358,9 @@ def nvd_fields(cve):
     return f
 
 
+CNA_SUBSTANCE = ("cna_affected", "cna_default_status", "state", "cna_cvssv3_1_vector", "cna_cvssv3_0_vector", "cna_cvssv4_0_vector")
+
+
 def cve5_fields(doc):
     meta = doc.get("cveMetadata") or {}
     cna = (doc.get("containers") or {}).get("cna") or {}
@@ -371,12 +375,67 @@ def cve5_fields(doc):
             affected.append([a.get("vendor"), a.get("product"), a.get("packageName"),
                              sorted(canonical(v) for v in a.get("versions") or [])])
     f["cna_affected"] = sorted(affected, key=canonical)
+    # The default status decides what an entry without versions means: "affected" and "unaffected" are opposites.
+    defaults = sorted(([a.get("vendor"), a.get("product"), a.get("packageName"), a["defaultStatus"]]
+                       for a in cna.get("affected") or [] if isinstance(a, dict) and a.get("defaultStatus")), key=canonical)
+    if defaults:
+        f["cna_default_status"] = defaults
     f["cna_updated_at"] = iso((cna.get("providerMetadata") or {}).get("dateUpdated"))
     adp = [(x.get("providerMetadata") or {}).get("shortName") + "@" + str(iso((x.get("providerMetadata") or {}).get("dateUpdated")))
            for x in (doc.get("containers") or {}).get("adp") or [] if isinstance(x, dict) and (x.get("providerMetadata") or {}).get("shortName")]
     f["adp_containers"] = sorted(adp)
+    if ssvc := cve5_ssvc(doc):
+        f["adp_ssvc"] = ssvc
     f["published_at"] = iso(meta.get("datePublished"))
     return f
+
+
+def cve5_ssvc(doc):
+    """SSVC decision points per container. The time of the assessment is left out: it is no decision point."""
+    out = []
+    for part in (doc.get("containers") or {}).get("adp") or []:
+        for m in (part.get("metrics") or [] if isinstance(part, dict) else []):
+            other = m.get("other") if isinstance(m, dict) else None
+            content = other.get("content") if isinstance(other, dict) and other.get("type") == "ssvc" else None
+            points = [[str(k), str(v)] for o in (content.get("options") or [] if isinstance(content, dict) else [])
+                      if isinstance(o, dict) for k, v in o.items()]
+            if points:
+                out.append([(part.get("providerMetadata") or {}).get("shortName"), sorted(points)])
+    return sorted(out, key=canonical)
+
+
+STATE_TOKEN = re.compile(r"(?<![A-Za-z0-9_+/=-])[A-Za-z0-9_+/-]{40,20000}={0,2}(?![A-Za-z0-9_+/=-])")
+
+
+def machine_states(text, limit=5):
+    """JSON objects that a program kept in a text as Base64. They are decoded as data and never run or followed.
+
+    Anything that is not strict Base64, UTF-8 and a JSON object is left alone, so keys, pictures and hashes do not match.
+    """
+    out = []
+    for m in STATE_TOKEN.finditer(text or ""):
+        token = m[0].rstrip("=")
+        try:
+            raw = base64.b64decode(token.replace("-", "+").replace("_", "/") + "=" * (-len(token) % 4), validate=True)
+            doc = json.loads(raw.decode("utf-8"))
+        except (ValueError, RecursionError):
+            continue
+        if isinstance(doc, dict) and doc:
+            before = text[max(0, m.start() - 120):m.start()]
+            label = re.search(r"([A-Za-z0-9][A-Za-z0-9_.-]{2,80}):$", before)
+            out.append({"label": label[1] if label else None, "state": doc})
+        if len(out) == limit:
+            break
+    return out
+
+
+def account(user, app=None):
+    """What GitHub itself records about an account. A name alone never decides whether it is a person or a program."""
+    user = user if isinstance(user, dict) else {}
+    if not user.get("login"):
+        return None
+    slug = app.get("slug") if isinstance(app, dict) else None
+    return {"login": str(user["login"])[:100], "type": str(user.get("type") or "unknown")[:30], "app": str(slug)[:100] if slug else None}
 
 
 def cve5_references(doc):
@@ -821,10 +880,11 @@ class Routes:
             return None, [], []
         cap, commits = self._git_commits("CVEProject/cvelistV5", path, per_page=10, until_iso=until)
         reps = []
-        for c in commits[:max_versions]:
+
+        def read(c):
             raw = self.f.get("raw.githubusercontent.com", f"/CVEProject/cvelistV5/{c['sha']}/{path}", accept={"text/plain", "application/json"})
             if raw.status != "observed":
-                continue
+                return None
             d = raw.json()
             containers = cve5_references(d)
             reps.append(Representation(cve, "cve-program", "cvelist-git", f"https://github.com/CVEProject/cvelistV5/blob/{c['sha']}/{path}",
@@ -833,6 +893,18 @@ class Routes:
                                        published_at=iso((d.get("cveMetadata") or {}).get("datePublished")), event_at=c["date"],
                                        meta={"commit": c["sha"], "commit_date": c["date"], "commit_message": c["message"], "path": path,
                                              "references": sorted(containers), "reference_containers": containers}))
+            return reps[-1]
+
+        for c in commits[:max_versions]:
+            read(c)
+        # Later additions of others push the publisher's own first correction out of the newest two versions.
+        # The first version is read as well; only if it differs in substance are the ones in between read, to date the change.
+        rest = commits[max_versions:]
+        if until is None and reps and rest and len(commits) < 10:
+            oldest, first = reps[-1], read(rest[-1])
+            if first and any(first.fields.get(k) != oldest.fields.get(k) for k in CNA_SUBSTANCE):
+                for c in rest[:-1]:
+                    read(c)
         return cap, commits, reps
 
     def cve_at_commit(self, cve, sha_):
@@ -1022,8 +1094,23 @@ class Routes:
                      "created_at": iso(it.get("created_at")), "updated_at": iso(it.get("updated_at")),
                      "closed_at": iso(it.get("closed_at")), "labels": sorted(l.get("name") for l in it.get("labels") or [] if isinstance(l, dict) and l.get("name")),
                      "ids": identifiers(text), "comments": it.get("comments"),
+                     "author": account(it.get("user"), it.get("performed_via_github_app")), "states": machine_states(it.get("body")),
                      "dates": stated_dates(text), "capture": cap.sha256,
                      "title": (it.get("title") or "")[:300], "url": it.get("html_url")}
+
+    def issue_comments(self, repo, number, limit=30):
+        """Who answered in an issue, through which app, and what machine-readable state they left. The text itself is not kept."""
+        if not REPO.fullmatch(repo) or not str(number).isdigit():
+            return None, []
+        cap = self.f.get("api.github.com", f"/repos/{repo}/issues/{int(number)}/comments", [("per_page", limit)])
+        rows = cap.json() if cap.status == "observed" else []
+        if not isinstance(rows, list):
+            raise ValueError("Unexpected comment list")
+        return cap, [{"at": iso(r.get("created_at")), "author": account(r.get("user"), r.get("performed_via_github_app")),
+                      "ids": identifiers(r.get("body") or ""), "states": machine_states(r.get("body")),
+                      # The number of an issue or a pull request in the same repository; the text does not say which of the two.
+                      "refs": sorted({int(a or b) for a, b in re.findall(rf"github\.com/{re.escape(repo)}/(?:pull|issues)/(\d{{1,9}})\b|(?<![\w/&#])#(\d{{1,9}})\b", r.get("body") or "")} - {int(number)})[:10]}
+                     for r in rows if isinstance(r, dict) and iso(r.get("created_at"))]
 
     # Optional paid search providers --------------------------------------
     def exa(self, query, limit, start_date):

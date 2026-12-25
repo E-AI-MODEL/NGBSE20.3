@@ -1,0 +1,39 @@
+diff --git a/backend/sil_explorer/agent_record.py b/backend/sil_explorer/agent_record.py
+index 6e5d5fd..6242ad2 100644
+--- a/backend/sil_explorer/agent_record.py
++++ b/backend/sil_explorer/agent_record.py
+@@ -28,7 +28,8 @@ PAGES = {"redhat": "https://access.redhat.com/security/cve/{0}", "ubuntu": "http
+ # Programs that look for or repair vulnerabilities with a language model. Matched as a whole name in credits and program names.
+ # Claude, Devin and Jules are first names too: alone in a credit, after "with" or before a product word they are a program.
+ AGENTS = re.compile(r"\b(Big Sleep|CodeMender|XBOW|AISLE|ZeroPath|Aardvark|Codex(?: Security)?|Claude (?:Code|Opus|Sonnet|Haiku|Mythos|Fable)|GitHub Copilot|ChatGPT|GPT-\d[\w.-]*|Gemini \d[\w.]*|Buttercup|Atlantis CRS"
+-                    r"|(?:(?<=^)|(?<=with )|(?<=using )|(?<=via ))(?:Claude|Devin|Jules|Gemini|Copilot)(?=$|[ ]?[(,;.]| AI\b))")
++                    r"|(?:(?<=^)|(?<=with )|(?<=using )|(?<=via ))(?:Claude|Devin|Jules|Gemini|Copilot)(?=$|[ ]?[(,;.]| AI\b)"
++                    r"|(?:(?<=with )|(?<=using )|(?<=via ))(?:Claude|Devin|Jules|Gemini|Copilot)(?= and\b))")
+ SHOWN = 40
+ # What NVD's history calls a step, and where it stands in the trace.
+ EVENTS = (("New CVE Received", "start"), ("Initial Analysis", "control"), ("Reanalysis", "control"), ("Modified Analysis", "control"))
+diff --git a/backend/sil_explorer/inquiry.py b/backend/sil_explorer/inquiry.py
+index 7d3d4aa..317484b 100644
+--- a/backend/sil_explorer/inquiry.py
++++ b/backend/sil_explorer/inquiry.py
+@@ -40,7 +40,7 @@ def priority(item):
+ 
+ def target_of(reference):
+     """Where an added reference points, coarse enough to recognise one batch: host and first two path parts."""
+-    m = re.match(r"(?:[A-Z]+ )?https://([^/\s]+)((?:/[^/\s]+){0,2})", reference)
++    m = re.match(r"(?:[A-Z]+ )?https?://([^/\s]+)((?:/[^/\s]+){0,2})", reference)
+     return m[1] + m[2] if m else None
+ 
+ 
+diff --git a/src/lib/github-proxy.ts b/src/lib/github-proxy.ts
+index d526929..abf961e 100644
+--- a/src/lib/github-proxy.ts
++++ b/src/lib/github-proxy.ts
+@@ -28,6 +28,7 @@ const RULES: Rule[] = [
+   // The list of issues also holds GitHub's record of the app that opened a pull request.
+   { match: /^\/repos\/([^/]+\/[^/]+)\/issues$/, keys: ["state", "sort", "direction", "per_page"], checkRepo: true },
+   { match: /^\/repos\/([^/]+\/[^/]+)\/issues\/\d{1,9}$/, keys: [], checkRepo: true },
++  { match: /^\/repos\/([^/]+\/[^/]+)\/issues\/\d{1,9}\/comments$/, keys: ["per_page"], checkRepo: true },
+   { match: /^\/search\/(issues|commits|repositories)$/, keys: ["q", "per_page", "sort"], search: true },
+ ];
+ 

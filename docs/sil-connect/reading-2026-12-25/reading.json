@@ -1,0 +1,726 @@
+{
+ "schema": "sil-connect/v1",
+ "read": {
+  "reports": [
+   "GHSA-67vr-v53m-26h2",
+   "CVE-2026-143945",
+   "CVE-2026-143945"
+  ],
+  "traces": 1,
+  "refused": []
+ },
+ "rows": [
+  {
+   "id": "a867a725b7a5448a",
+   "kind": "conclusion_against_values",
+   "status": "shown",
+   "record": "CVE-2026-143945",
+   "text": "The export says that the sources agree on the severity, while its own values are GitHub Advisory: critical, OSV.dev: critical, Red Hat: Important, Ubuntu: medium.",
+   "basis": [
+    {
+     "evidence": "ev:e09348e8f645",
+     "publisher": "GitHub Advisory (API)",
+     "field": "severity",
+     "version_at": "2026-12-18T19:42:53+00:00",
+     "value_sha256": "bfba7033571d606f3c2ff0415b3a26ddbfbf1f1884e5c391333a5470efbfe4a3",
+     "url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+    },
+    {
+     "evidence": "ev:98f9d95718af",
+     "publisher": "OSV.dev",
+     "field": "severity",
+     "version_at": "2026-12-23T14:25:40.385423+00:00",
+     "value_sha256": "bfba7033571d606f3c2ff0415b3a26ddbfbf1f1884e5c391333a5470efbfe4a3",
+     "url": "https://api.osv.dev/v1/vulns/GHSA-x786-6gw9-p85p"
+    },
+    {
+     "evidence": "ev:d36fde174064",
+     "publisher": "Red Hat",
+     "field": "severity",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "ddca9a57e6760d266f27063c26072c168671f416b9b11762895fce04be4d98b5",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    },
+    {
+     "evidence": "ev:ca81f86283a7",
+     "publisher": "Ubuntu",
+     "field": "severity",
+     "version_at": "2026-12-24T21:44:50.203159+00:00",
+     "value_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+     "url": "https://ubuntu.com/security/cves/CVE-2026-143945.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The values are in the export already; the summary has to read them."
+  },
+  {
+   "id": "d2f051a50f23e329",
+   "kind": "conclusion_against_values",
+   "status": "shown",
+   "record": "CVE-2026-143945",
+   "text": "The trace says that no agent is named, while its own values name Claude (Credit, reporter). A name in a credit is an attribution by the source; which action it took is not established.",
+   "basis": [
+    {
+     "observation": "obs:0403e8e1a5eedd0f7e5c05268a6a704d",
+     "value": "Tyler Nighswander in collaboration with Claude and Anthropic Research"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The value is in the export already. What was done can only come from the party that gives the credit."
+  },
+  {
+   "id": "cbda2794a01beb46",
+   "kind": "security_signal_missed",
+   "status": "shown",
+   "record": "CVE-2026-143945",
+   "text": "A program at YusukeIt0/dot-link (GitHub issue #651) kept security=false for node v26.15.1, while CVE Program, GitHub Advisory, OSV.dev give v26.15.1 as the first version without CVE-2026-143945. What anyone did with that is not established.",
+   "basis": [
+    {
+     "publisher": "YusukeIt0/dot-link (GitHub issue #651)",
+     "url": "https://github.com/YusukeIt0/dot-link/issues/651",
+     "sha256": "4f438d8708bd874cad04a6fd5528d1cfd2346b6cb43f5b9c0c013cd07f695e97",
+     "state": "d6c60bfe8fa8499f"
+    }
+   ],
+   "task": "9a582c7d46bf7708",
+   "why_no_task": null
+  },
+  {
+   "id": "8c1f8bd90b1e87a9",
+   "kind": "statement_against_status",
+   "status": "shown",
+   "record": "CVE-2026-143945",
+   "text": "Red Hat calls these release lines not affected in its text, while its product table says otherwise: nodejs20 in Red Hat Hardened Images is “Will not fix”; nodejs20-lts in Red Hat Hardened Images is “Affected”.",
+   "basis": [
+    {
+     "evidence": "ev:0a065ee4f35d",
+     "publisher": "Red Hat",
+     "field": "notes",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "03f050d818af7839c31a50277c1c5232318edcc4880d3c1692e60515ac777e2d",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    },
+    {
+     "evidence": "ev:b1d50c38665a",
+     "publisher": "Red Hat",
+     "field": "vendor_status",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "f01587647ba7e504fa7a12177722cd376ebeae7f75c46f1f80635ec98b82f26f",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": "Only the publisher can say which one holds. The API gives no history of this table."
+  },
+  {
+   "id": "179210f82b9a33a1",
+   "kind": "advisories_missing",
+   "status": "candidate",
+   "record": "CVE-2026-134923",
+   "text": "Red Hat lists 4 of the 14 vendor advisories that the copies together name. Missing: RHSA-2026:122884, RHSA-2026:122885, RHSA-2026:122888, RHSA-2026:122889, RHSA-2026:122892, RHSA-2026:122893, RHSA-2026:122894, RHSA-2026:122895, RHSA-2026:122896, RHSA-2026:122897. It can still be waiting for a refresh.",
+   "basis": [
+    {
+     "evidence": "ev:e6ae96862857",
+     "publisher": "Red Hat",
+     "field": "vendor_affected",
+     "version_at": "2026-12-12T17:00:00+00:00",
+     "value_sha256": "f9a5d62ea0d848ff18ecd78af848fa32c7b6e7ccaaedfe50c64c7eaeb174cc0e",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+    },
+    {
+     "evidence": "ev:d5122f510c13",
+     "publisher": "EUVD",
+     "field": "references",
+     "version_at": "2026-12-24T00:00:00+00:00",
+     "value_sha256": "a876a56b9197d607c1094303e960cf1a8317b9a9bbf0478ba84343d9905490bb",
+     "url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+    },
+    {
+     "evidence": "ev:f2e023a7627d",
+     "publisher": "GitHub Advisory (Archive)",
+     "field": "references",
+     "version_at": "2026-12-25T00:30:24+00:00",
+     "value_sha256": "24ef5f911c5e322c4039b5010f145be5663c89e9e7a1379f42523ffac17705ec",
+     "url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": "No known route reads the vendor's own record again; run the same question later."
+  },
+  {
+   "id": "580f8cb6656d1ed2",
+   "kind": "primary_text_not_read",
+   "status": "candidate",
+   "record": "CVE-2026-134923",
+   "text": "The records point to https://access.redhat.com/security/vulnerabilities/RHSB-2026-022. No run read it, so whether its release lines and mitigations all reached the structured copies is unknown.",
+   "basis": [
+    {
+     "evidence": "ev:f2e023a7627d",
+     "publisher": "GitHub Advisory (Archive)",
+     "field": "references",
+     "version_at": "2026-12-25T00:30:24+00:00",
+     "value_sha256": "24ef5f911c5e322c4039b5010f145be5663c89e9e7a1379f42523ffac17705ec",
+     "url": "https://raw.githubusercontent.com/github/advisory-database/f68fdceb10cd5496a33a7b032a8588f957e6b95a/advisories/unreviewed/2026/11/GHSA-67vr-v53m-26h2/GHSA-67vr-v53m-26h2.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The engine reads documents of reviewed hosts only; the owner decides whether this host may be added."
+  },
+  {
+   "id": "be8d720ab0928ed6",
+   "kind": "primary_text_not_read",
+   "status": "candidate",
+   "record": "CVE-2026-143945",
+   "text": "The records point to https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability. No run read it, so whether its release lines and mitigations all reached the structured copies is unknown.",
+   "basis": [
+    {
+     "evidence": "ev:d670a1b09fac",
+     "publisher": "EUVD",
+     "field": "references",
+     "version_at": "2026-12-18T00:00:00+00:00",
+     "value_sha256": "20ff1bb885007a8b5dca5e51b7e4b49acee6613ee748d0294af2daa8ff64619b",
+     "url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The engine reads documents of reviewed hosts only; the owner decides whether this host may be added."
+  },
+  {
+   "id": "1ab9d5257045adcb",
+   "kind": "question_without_step",
+   "status": "candidate",
+   "record": null,
+   "text": "Round 2 of CVE-2026-143945: 9 questions of the kind claim_evidence got no step.",
+   "basis": [
+    {
+     "decision": "review_question (no executable task for this claim type)"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The export does not name the issue behind each question, so the step belongs to the engine itself."
+  },
+  {
+   "id": "20703f58eca5bf44",
+   "kind": "question_without_step",
+   "status": "candidate",
+   "record": null,
+   "text": "Round 2 of CVE-2026-143945: 4 questions of the kind claim_evidence got no step.",
+   "basis": [
+    {
+     "decision": "review_question (no executable task for this claim type)"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The export does not name the issue behind each question, so the step belongs to the engine itself."
+  },
+  {
+   "id": "637e742046036e9c",
+   "kind": "question_without_step",
+   "status": "candidate",
+   "record": null,
+   "text": "Round 3 of GHSA-67vr-v53m-26h2: 2 questions of the kind claim_evidence got no step.",
+   "basis": [
+    {
+     "decision": "review_question (no executable task for this claim type)"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The export does not name the issue behind each question, so the step belongs to the engine itself."
+  },
+  {
+   "id": "848496eb2ded4c2e",
+   "kind": "question_without_step",
+   "status": "candidate",
+   "record": null,
+   "text": "Round 3 of CVE-2026-143945: 20 questions of the kind claim_evidence got no step.",
+   "basis": [
+    {
+     "decision": "review_question (no executable task for this claim type)"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The export does not name the issue behind each question, so the step belongs to the engine itself."
+  },
+  {
+   "id": "a7610e1ba919b149",
+   "kind": "severity_without_reason",
+   "status": "candidate",
+   "record": "CVE-2026-143945",
+   "text": "Ubuntu gives “medium” without a score or a reason. It can be a first estimate or an own scale.",
+   "basis": [
+    {
+     "evidence": "ev:ca81f86283a7",
+     "publisher": "Ubuntu",
+     "field": "severity",
+     "version_at": "2026-12-24T21:44:50.203159+00:00",
+     "value_sha256": "c082456a7766e23a18db084cd34b6ff510baef506548b897cc80e9b7d3e121c8",
+     "url": "https://ubuntu.com/security/cves/CVE-2026-143945.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": "The publisher's page gives no reason that a known route can read; ask again when it changes."
+  },
+  {
+   "id": "f11697b04558551a",
+   "kind": "status_outside_text",
+   "status": "candidate",
+   "record": "CVE-2026-143945",
+   "text": "Red Hat keeps an open status for a line that its text does not mention: nodejs25 in Red Hat Hardened Images is “Will not fix”. An earlier version of the CVE range can explain it.",
+   "basis": [
+    {
+     "evidence": "ev:0a065ee4f35d",
+     "publisher": "Red Hat",
+     "field": "notes",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "03f050d818af7839c31a50277c1c5232318edcc4880d3c1692e60515ac777e2d",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    },
+    {
+     "evidence": "ev:b1d50c38665a",
+     "publisher": "Red Hat",
+     "field": "vendor_status",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "f01587647ba7e504fa7a12177722cd376ebeae7f75c46f1f80635ec98b82f26f",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    }
+   ],
+   "task": "1fc11cb3eb01233f",
+   "why_no_task": null
+  },
+  {
+   "id": "9c23fd80a696138e",
+   "kind": "versions_not_compared",
+   "status": "candidate",
+   "record": "CVE-2026-143945",
+   "text": "The list of this CVE record holds 6 versions; the exports hold the affected range of 1. An earlier correction of the range would not show.",
+   "basis": [
+    {
+     "url": "https://github.com/CVEProject/cvelistV5/commits/main/cves/2026/143xxx/CVE-2026-143945.json",
+     "sha256": "a8847448ffcbc47b66cb6e800a6c440ecf0658997f0aa73a2b2d8d57a0bc65fa"
+    }
+   ],
+   "task": "1fc11cb3eb01233f",
+   "why_no_task": null
+  },
+  {
+   "id": "837a81ffa6974a21",
+   "kind": "own_assessment",
+   "status": "explained",
+   "record": "CVE-2026-143945",
+   "text": "Red Hat scores AC:H where EUVD, GitHub Advisory, OSV.dev, SUSE give AC:L. Its own statement gives the reason.",
+   "basis": [
+    {
+     "evidence": "ev:627dbf69bb58",
+     "publisher": "Red Hat",
+     "field": "cvss_v3_vector",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "a89c3f98bc7cbf372ae13b9f6d985ef445ead25e6e63e1011d33a70256968249",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    },
+    {
+     "evidence": "ev:ddc169711cef",
+     "publisher": "EUVD",
+     "field": "cvss_v3_vector",
+     "version_at": "2026-12-18T00:00:00+00:00",
+     "value_sha256": "4be5aff33007ffaca3e255a81bed6389d15da6e2497a51eeeed97fa717076e79",
+     "url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+    },
+    {
+     "evidence": "ev:0a065ee4f35d",
+     "publisher": "Red Hat",
+     "field": "notes",
+     "version_at": "2026-12-17T18:44:42+00:00",
+     "value_sha256": "03f050d818af7839c31a50277c1c5232318edcc4880d3c1692e60515ac777e2d",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": null
+  },
+  {
+   "id": "12687c1f0cee1e92",
+   "kind": "range_carried",
+   "status": "agrees",
+   "record": "CVE-2026-143945",
+   "text": "CVE Program, EUVD, GitHub Advisory, OSV.dev give the same affected range, each in its own format.",
+   "basis": [
+    {
+     "evidence": "ev:70ca5d9fc5d1",
+     "publisher": "CVE Program",
+     "field": "cna_affected",
+     "version_at": "2026-12-18T01:24:52.219000+00:00",
+     "value_sha256": "a18d362e9305a7740953530ed3e47ff56f61944d929a91b97f6ce4c1aa38110a",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143945"
+    },
+    {
+     "evidence": "ev:8bfdee6f6f6b",
+     "publisher": "GitHub Advisory (API)",
+     "field": "affected",
+     "version_at": "2026-12-18T19:42:53+00:00",
+     "value_sha256": "06d63b6314f54aa46a5551a3f675d500a7947e228a9177fc9ba2fd07e9c3f69d",
+     "url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+    },
+    {
+     "evidence": "ev:397527cf3409",
+     "publisher": "OSV.dev",
+     "field": "affected_events",
+     "version_at": "2026-12-23T14:25:40.385423+00:00",
+     "value_sha256": "d5ca532a7151aeb153749a0587ba74721ae87af2eddb980482887fb0677890be",
+     "url": "https://api.osv.dev/v1/vulns/GHSA-x786-6gw9-p85p"
+    },
+    {
+     "evidence": "ev:24cd68331389",
+     "publisher": "EUVD",
+     "field": "vendor_affected",
+     "version_at": "2026-12-18T00:00:00+00:00",
+     "value_sha256": "93af505f6cef7f3c87bf806d8154185c1e56869c968590923560faa4363e92cf",
+     "url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+    }
+   ],
+   "task": null,
+   "why_no_task": null
+  },
+  {
+   "id": "b1d8331b2f9c3a4f",
+   "kind": "severity_carried",
+   "status": "agrees",
+   "record": "CVE-2026-134923",
+   "text": "EUVD, GitHub Advisory, Red Hat give the same CVSS base metrics.",
+   "basis": [
+    {
+     "evidence": "ev:fc74aee5e0b1",
+     "publisher": "EUVD",
+     "field": "cvss_v3_vector",
+     "version_at": "2026-12-24T00:00:00+00:00",
+     "value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+     "url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-134923&page=0&size=10"
+    },
+    {
+     "evidence": "ev:b1632b949c4e",
+     "publisher": "GitHub Advisory (API)",
+     "field": "cvss_v3_vector",
+     "version_at": "2026-12-25T00:31:29+00:00",
+     "value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+     "url": "https://api.github.com/advisories/GHSA-67vr-v53m-26h2"
+    },
+    {
+     "evidence": "ev:41330e69501a",
+     "publisher": "Red Hat",
+     "field": "cvss_v3_vector",
+     "version_at": "2026-12-12T17:00:00+00:00",
+     "value_sha256": "66064c9244cbcc5ee85f6867b65b9591ea8c01f7ed00ad97105e5bbb707d1767",
+     "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-134923.json"
+    }
+   ],
+   "task": null,
+   "why_no_task": null
+  }
+ ],
+ "events": [
+  {
+   "actor": null,
+   "actor_kind": "unknown",
+   "action": "kept a machine-readable state",
+   "used": null,
+   "processing": null,
+   "stored_state": "dot-link-pinned-runtime-review-state",
+   "decision": [
+    "node: security=false"
+   ],
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "publisher": "YusukeIt0/dot-link (GitHub issue #651)",
+    "url": "https://github.com/YusukeIt0/dot-link/issues/651",
+    "sha256": "4f438d8708bd874cad04a6fd5528d1cfd2346b6cb43f5b9c0c013cd07f695e97",
+    "state": "d6c60bfe8fa8499f"
+   }
+  },
+  {
+   "actor": "@ulisesgascon/openjs-cna-tools 1.0.0-alpha.7",
+   "actor_kind": "program",
+   "action": "openjs last changed the main part of the CVE record, with @ulisesgascon/openjs-cna-tools 1.0.0-alpha.7",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:2a26840928710919cd38cd8fe5575499",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "Claude",
+   "actor_kind": "ai_model",
+   "action": "Credit, reporter",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:0403e8e1a5eedd0f7e5c05268a6a704d",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "Tyler Nighswander",
+   "actor_kind": "unknown",
+   "action": "Credit, reporter",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:0403e8e1a5eedd0f7e5c05268a6a704d",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "Anthropic Research",
+   "actor_kind": "organisation",
+   "action": "Credit, reporter",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:0403e8e1a5eedd0f7e5c05268a6a704d",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "RafaelGSS",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation developer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:e46c46bf4b7eee4ab353b5b347e37259",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "anonrig",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:3a95fed1f85002bec8f54ce7e360d9db",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "legendecas",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:c23c9e03e9e7d490467d3da3f76335b6",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "marco-ippolito",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:d8549c6a74a0750efba4b0d78d43ac96",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "mcollina",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:d45163ace5d232e4076704ef89fa74c3",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "richardlau",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:1883541c8fc13d71a26efda97a3527bb",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "ruyadorno",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation reviewer",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:ac622e6f9d3c4710094a1f097f5306ae",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "UlisesGascon",
+   "actor_kind": "unknown",
+   "action": "Credit, remediation verifier",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:e00341b89b2f7979975735f764435c9b",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "aduh95",
+   "actor_kind": "unknown",
+   "action": "Credit, coordinator",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:30f56d8b77de78672faa0f000f74b239",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-17T18:54:09.018000+00:00"
+   }
+  },
+  {
+   "actor": "ADPogram 0.0.1",
+   "actor_kind": "program",
+   "action": "CVE last changed its own part, “CVE Program Container”, of the CVE record, with ADPogram 0.0.1",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:a4bfb2c4ebdd8eb74fce71e402debf36",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+    "at": "2026-12-18T01:24:52.219000+00:00"
+   }
+  },
+  {
+   "actor": "cvelistV5 Github Action",
+   "actor_kind": "workflow",
+   "action": "The CVE list on GitHub holds 6 versions of this record",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:40df2f0ead4a65fe76dc431695198bc7",
+    "url": "https://github.com/CVEProject/cvelistV5/commits/main/cves/2026/143xxx/CVE-2026-143945.json",
+    "at": "2026-12-18T01:30:33+00:00"
+   }
+  },
+  {
+   "actor": "cve-database.git:bin/generate-csaf-vex.pl 1",
+   "actor_kind": "program",
+   "action": "SUSE published its own record, with cve-database.git:bin/generate-csaf-vex.pl 1",
+   "used": null,
+   "processing": null,
+   "stored_state": null,
+   "decision": null,
+   "result": null,
+   "next_actor": null,
+   "source": {
+    "observation": "obs:55a6326d366b54b86b0208c0696375bc",
+    "url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json",
+    "at": "2026-12-19T17:30:02+00:00"
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "9a582c7d46bf7708",
+   "kind": "thread",
+   "route": null,
+   "target": "YusukeIt0/dot-link#651",
+   "reason": "who read this state, and what was done with it",
+   "tier": 0,
+   "answers": 1,
+   "status": "open",
+   "tries": 0
+  },
+  {
+   "id": "1fc11cb3eb01233f",
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-143945",
+   "reason": "did an earlier CVE range include this line",
+   "tier": 1,
+   "answers": 2,
+   "status": "open",
+   "tries": 0
+  }
+ ],
+ "stop": [],
+ "limits": [
+  "A reading of exports, not new evidence. It says nothing about sources that were not in them.",
+  "No loss, decision or action is established here."
+ ],
+ "sha256": "83e1f66dd76b323990d7a4d96956886f4eec7d684ff1f7b88d03e806849ff4ce"
+}

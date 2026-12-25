@@ -1,0 +1,27 @@
+{
+ "schema": "sil-connect/v1/follow-ups",
+ "tasks": [
+  {
+   "id": "9a582c7d46bf7708",
+   "kind": "thread",
+   "route": null,
+   "target": "YusukeIt0/dot-link#651",
+   "reason": "who read this state, and what was done with it",
+   "tier": 0,
+   "answers": 1,
+   "status": "open",
+   "tries": 0
+  },
+  {
+   "id": "1fc11cb3eb01233f",
+   "kind": "lookup",
+   "route": "cve-history",
+   "target": "CVE-2026-143945",
+   "reason": "did an earlier CVE range include this line",
+   "tier": 1,
+   "answers": 2,
+   "status": "open",
+   "tries": 0
+  }
+ ]
+}

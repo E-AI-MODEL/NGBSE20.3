@@ -429,6 +429,7 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
+          set -o pipefail  # without it, tee hides that the verifier refused a run
           REF=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)
           echo "reference=$REF commit=$GITHUB_SHA"
           PREV=none
@@ -450,6 +451,52 @@ jobs:
         with:
           name: sil-pilot
           path: sil-pilot
+          retention-days: 90
+  sil-follow-ups:
+    # Runs the open tasks that sil_connect.py derived from the exports of 25 December 2026. Public sources only.
+    # After the pilot: side by side, GitHub refuses the requests of the second one.
+    needs: sil-pilot
+    if: >-
+      !cancelled() && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-pipeline-connect'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the exports again and follow the open tasks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python experiments/sil-reproduction/sil_connect.py tests/fixtures/sil-connect/*.json --out reading
+          python experiments/sil-reproduction/sil_pipeline.py run --out sil-follow-ups --previous none --follow-ups reading/follow-ups.json --only-follow-ups --rounds 2
+          python experiments/sil-reproduction/sil_verify.py sil-follow-ups/*/
+      - name: Print the outcome
+        if: always()
+        run: |
+          python - <<'EOF'
+          import glob, json
+          for f in glob.glob("sil-follow-ups/*/journal.sqlite"):
+              import sys; sys.path[:0] = ["."]
+              from ngbse.ledger import Ledger
+              s = Ledger(f).read()["state"]
+              for o in s["observations"].values():
+                  if o["field"].split(":")[0] in {"cna_affected", "cna_default_status", "adp_ssvc", "comment_author", "comment_ref", "comment_state"}:
+                      print(o["version_at"], o["record"], o["field"], o["value"][:400])
+          EOF
+          for d in sil-follow-ups/*/; do cat "$d/report.md"; done
+          tar -czf sil-follow-ups.tgz sil-follow-ups reading; sha256sum sil-follow-ups.tgz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sil-follow-ups
+          path: sil-follow-ups.tgz
           retention-days: 90
   osint-metadata-comparison:
     if: github.event_name == 'pull_request' && github.head_ref == 'development/osint-capability-expansion'

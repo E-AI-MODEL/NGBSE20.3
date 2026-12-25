@@ -56,19 +56,23 @@ NULL_MEANINGFUL = {"withdrawn_at"}
 REVISION_CHANNELS = {"advisory-db-git", "kev-git", "cvelist-git"}
 PUBLISHERS = {"advisory-db-git": "GitHub Advisory Database", "kev-git": "CISA KEV catalog",
               "cvelist-git": "CVE Program record (CNA)"}
+# A first SSVC assessment is the ordinary next step for a new record; only a different one is a change.
+FIRST_IS_NO_CHANGE = {"adp_ssvc"}
 NON_SUBSTANTIVE = {"published_at", "github_reviewed_at", "adp_containers", "cna_updated_at"}
 KEV_CHANGE_CLASS = {"forensic_triage": "semantic", "due_date": "semantic", "required_action": "semantic", "ransomware_use": "semantic", "listed": "semantic",
                     "date_added": "semantic", "notes": "content", "short_description": "content", "vulnerability_name": "content",
                     "vendor_project": "content", "product": "content", "cwes": "semantic"}
-CHANGE_CLASS = {"cna_affected": "semantic", "state": "semantic", "assigner": "linkage", "cna_cvssv3_1_vector": "semantic",
+CHANGE_CLASS = {"cna_affected": "semantic", "cna_default_status": "semantic", "adp_ssvc": "semantic", "state": "semantic", "assigner": "linkage", "cna_cvssv3_1_vector": "semantic",
                 "cna_cvssv3_0_vector": "semantic", "cna_cvssv4_0_vector": "semantic", "severity": "semantic", "cvss_v3_vector": "semantic", "cvss_v4_vector": "semantic", "cwes": "semantic",
                 "withdrawn_at": "semantic", "affected_events": "semantic", "affected_db_specific": "semantic", "cve_id": "linkage",
                 "aliases": "linkage", "references": "linkage", "references_count": "linkage", "nvd_published_at": "linkage",
                 "summary": "content", "details_sha": "content"}
 TERM = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+/\"-]{1,98}[A-Za-z0-9\"]")
 CARRY_EXPIRY_RUNS = 3
+FOLLOW_UP_ROUTES = {"cve", "cve-history", "nvd", "nvd-history", "osv"}
 FAILED = {"rate_limited", "unreachable", "blocked", "error", "budget_exhausted"}
 ANSWERED = {"observed", "no_result", "partial"}  # outcomes after which the same step is not taken again
+RELATION_ISSUE = re.compile(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) issue #(\d{1,9}) ")
 RELATION_PARTY = re.compile(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) ")
 
 
@@ -662,6 +666,9 @@ class Pipeline:
             if provider == "github-commits":
                 if not repo or repo in self.cfg["publisher_repos"] or not it.get("ids") or not it.get("date"):
                     continue
+                if not self.can_act():  # one search can give more hits than the budget has room for; that may not end the run
+                    self.negatives.append({"kind": "budget_deferred", "target": hit["url"], "detail": "Commit that names a record; no action left to record it"})
+                    continue
                 discovery.review(self.ledger, cid, status="shortlisted",
                                  reason="Dated commit in a repository outside the publisher that names a tracked identifier")
                 src = self._register(cid, f"github:{repo}", repo)
@@ -741,6 +748,7 @@ class Pipeline:
                         oid = "obs:" + sha(canonical([aid, ident, field, value]))[:32]
                         extra.append((oid, ident, f"{field}:{repo}#{number}", str(value), issue["updated_at"],
                                       f"{cap.url}#sha256={cap.sha256}"))
+            extra += self._thread_facts(aid, subjects[0], f"{repo}#{number}", issue["updated_at"], cap, issue, "issue")
         _, oids = self.finish(aid, cap.status if cap else "error", [], extra)
         self.trace.append({"round": self.round, "task": "read_issue", "target": url, "gap": gap_id, "attempt": aid,
                            "status": cap.status if cap else "error", "purpose": purpose})
@@ -748,7 +756,7 @@ class Pipeline:
             return
         self.reports[url] = {"repo": repo, "number": int(number), "created_at": issue["created_at"], "state": issue["state"],
                              "dates": issue.get("dates", []), "capture": issue.get("capture"), "updated_at": issue["updated_at"],
-                             "labels": issue["labels"], "ids": issue["ids"], "title": issue["title"], "purpose": purpose,
+                             "labels": issue["labels"], "ids": issue["ids"], "comments": issue.get("comments") or 0, "title": issue["title"], "purpose": purpose,
                              "observations": oids, "round": self.round}
         for ident in issue["ids"]:
             self.track(ident, f"named in {url}")
@@ -756,6 +764,38 @@ class Pipeline:
                 rel = [o for o in oids if o]
                 self.claim("relation", f"{repo} issue #{number} (created {issue['created_at']}) names {ident}. Whether {repo} "
                            f"consumes data about {ident} from a specific publisher is not established.", rel[:3])
+
+    def _thread_facts(self, aid, ident, where, at, cap, row, place):
+        """Account and machine-kept state of one message, as recorded. What kind of actor it is, is read from this later."""
+        facts = [(f"{place}_author:{where}", canonical(row["author"]))] if row.get("author") else []
+        facts += [(f"{place}_state:{where}", S.compact(st)) for st in row.get("states") or []]
+        return [("obs:" + sha(canonical([aid, ident, field, at, n, value]))[:32], ident, field, value, at, f"{cap.url}#sha256={cap.sha256}")
+                for n, (field, value) in enumerate(facts)]
+
+    def read_thread(self, repo, number, *, gap_id=None, reason=""):
+        """Follows an issue that names a record: who answered, and which update it led to. Never evidence of a decision."""
+        key = ("thread", f"{repo}#{number}")
+        if key in self.done or not self.can_act():
+            return None
+        self.done.add(key)
+        url = f"https://github.com/{repo}/issues/{number}"
+        report = self.reports.get(url) or {}
+        ident = next(iter(report.get("ids") or []), f"issue:{repo}#{number}")
+        src = self.source(url, repo, f"github:{repo}")
+        aid = self.reserve(src, f"github-api:comments:{repo}#{number}", self.seed_for(gap_id, f"Who acted in {repo}#{number}, and on what: {reason}", src) if gap_id else None)
+        cap, rows, extra = None, [], []
+        try:
+            cap, rows = self.routes.issue_comments(repo, number)
+            for n, row in enumerate(rows):
+                extra += self._thread_facts(aid, ident, f"{repo}#{number}/{n + 1}", row["at"], cap, row, "comment")
+                extra += [("obs:" + sha(canonical([aid, n, ref]))[:32], ident, f"comment_ref:{repo}#{number}/{n + 1}", str(ref), row["at"],
+                           f"{cap.url}#sha256={cap.sha256}") for ref in row["refs"]]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            cap, extra = cap or S.Capture("error", url, self.clock().isoformat()), []
+        status, ids = self.finish(aid, cap.status if cap else "error", [], extra)
+        self.trace.append({"round": self.round, "task": "read_thread", "target": url, "gap": gap_id, "attempt": aid, "status": status,
+                           "observations": len(ids), "capture": cap.sha256 if cap else None, "reason": reason})
+        return status
 
     # ------------------------------------------------------------------ analysis
     def latest(self, ident, channel):
@@ -767,37 +807,47 @@ class Pipeline:
             if channel not in REVISION_CHANNELS or len(versions) < 2:
                 continue
             ordered = sorted(versions, key=lambda v: v["version_at"])
-            new, old = ordered[-1], ordered[-2]
-            changed = {f: [old["fields"].get(f, ["absent"])[0], new["fields"][f][0]]
-                       for f in new["fields"] if f not in NON_SUBSTANTIVE and old["fields"].get(f, ["absent"])[0] != new["fields"][f][0]}
-            removed = {f: [old["fields"][f][0], "absent"] for f in old["fields"] if f not in new["fields"] and f not in NON_SUBSTANTIVE}
-            changed.update(removed)
-            key = f"{ident}@{new['version_at']}"
-            if key in self.revisions or any(n.get("key") == key for n in self.negatives):
-                continue
-            dates = F.Dates(published_at=new.get("published_at"), change_at=(new.get("meta") or {}).get("commit_date") if changed else None,
-                            version_at=new["version_at"], retrieved_at=None)
-            fresh = F.classify(dates, self.window)
-            if not changed:
-                self.negatives.append({"key": key, "kind": "metadata_only_update", "identifier": ident,
-                                       "detail": "Two dated versions differ only in non-substantive metadata", "freshness": fresh})
-                continue
-            obs_ids = [new["fields"][f][1] for f in changed if f in new["fields"]] + [old["fields"][f][1] for f in changed if f in old["fields"]]
-            added_refs = sorted(set((new.get("meta") or {}).get("references") or []) - set((old.get("meta") or {}).get("references") or []))
-            classes = sorted({(KEV_CHANGE_CLASS if channel == "kev-git" else CHANGE_CLASS).get(f, "other") for f in changed})
-            if channel == "advisory-db-git":
-                self._linked_records(ident, added_refs, (new.get("meta") or {}).get("commit_date"), obs_ids)
-            self.revisions[key] = {"identifier": ident, "channel": channel, "changed": changed, "change_classes": classes, "added_references": added_refs[:20], "change_at": (new.get("meta") or {}).get("commit_date"),
-                                   "version_at": new["version_at"], "previous_version_at": old["version_at"],
-                                   "commit": (new.get("meta") or {}).get("commit"), "commit_message": (new.get("meta") or {}).get("commit_message"),
-                                   "previous_commit": (old.get("meta") or {}).get("commit"), "published_at": new.get("published_at"),
-                                   "observations": obs_ids, "freshness": fresh, "round": self.round,
-                                   "url": new["url"]}
+            self._revision(ident, channel, ordered[-2], ordered[-1])
+            if channel == "cvelist-git":  # an earlier correction by the publisher itself, below the two newest versions
+                for old, new in zip(ordered[:-2], ordered[1:-1]):
+                    if any(old["fields"].get(f, ["absent"])[0] != new["fields"].get(f, ["absent"])[0] for f in S.CNA_SUBSTANCE):
+                        self._revision(ident, channel, old, new)
+
+    def _revision(self, ident, channel, old, new):
+        changed = {f: [old["fields"].get(f, ["absent"])[0], new["fields"][f][0]]
+                   for f in new["fields"] if f not in NON_SUBSTANTIVE and old["fields"].get(f, ["absent"])[0] != new["fields"][f][0]
+                   and not (f in FIRST_IS_NO_CHANGE and f not in old["fields"])}
+        removed = {f: [old["fields"][f][0], "absent"] for f in old["fields"] if f not in new["fields"] and f not in NON_SUBSTANTIVE}
+        changed.update(removed)
+        key = f"{ident}@{new['version_at']}"
+        if key in self.revisions or any(n.get("key") == key for n in self.negatives):
+            return
+        dates = F.Dates(published_at=new.get("published_at"), change_at=(new.get("meta") or {}).get("commit_date") if changed else None,
+                        version_at=new["version_at"], retrieved_at=None)
+        fresh = F.classify(dates, self.window)
+        if not changed:
+            self.negatives.append({"key": key, "kind": "metadata_only_update", "identifier": ident,
+                                   "detail": "Two dated versions differ only in non-substantive metadata", "freshness": fresh})
+            return
+        obs_ids = [new["fields"][f][1] for f in changed if f in new["fields"]] + [old["fields"][f][1] for f in changed if f in old["fields"]]
+        added_refs = sorted(set((new.get("meta") or {}).get("references") or []) - set((old.get("meta") or {}).get("references") or []))
+        classes = sorted({(KEV_CHANGE_CLASS if channel == "kev-git" else CHANGE_CLASS).get(f, "other") for f in changed})
+        if channel == "advisory-db-git":
+            self._linked_records(ident, added_refs, (new.get("meta") or {}).get("commit_date"), obs_ids)
+        self.revisions[key] = {"identifier": ident, "channel": channel, "changed": changed, "change_classes": classes, "added_references": added_refs[:20], "change_at": (new.get("meta") or {}).get("commit_date"),
+                               "version_at": new["version_at"], "previous_version_at": old["version_at"],
+                               "commit": (new.get("meta") or {}).get("commit"), "commit_message": (new.get("meta") or {}).get("commit_message"),
+                               "previous_commit": (old.get("meta") or {}).get("commit"), "published_at": new.get("published_at"),
+                               "observations": obs_ids, "freshness": fresh, "round": self.round,
+                               "url": new["url"]}
 
     def _linked_records(self, ident, added_refs, date, obs_ids):
         """References added by a revision can name records in other databases: a relation documented
         by the publisher's own record (not inferred from product names). Followed up via OSV when possible."""
         for url in added_refs:
+            if not re.match(r"https://[^/\s]+(?:/|$)", str(url)):  # source content: an http link, for one, once ended the whole run
+                self.negatives.append({"kind": "reference_not_followed", "identifier": ident, "detail": "An added reference has no https address"})
+                continue
             linked = sorted((set(S.OSV_ID.findall(url)) | set(S.GHSA.findall(url)) | set(S.CVE.findall(url))) - {ident, self.alias.get(ident)})
             m = re.match(r"https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/", url)
             party = m.group(1) if m else (re.match(r"https://([^/]+)/", url + "/").group(1))
@@ -1159,6 +1209,7 @@ class Pipeline:
         for cid, p in plan["candidates"].items():
             by_gap.setdefault(p["gap_id"], cid)
         tasks, decisions = [], []
+        self.asked_threads = set()
         for gap in current:
             cid = by_gap.get(gap.id)
             basis = [x for x in (gap.id, cid) if x]
@@ -1166,6 +1217,9 @@ class Pipeline:
             decisions.append({"gap": gap.id, "type": gap.type, "candidate": cid, "tasks": len(found),
                               "decision": "tasked" if found else self._why_not(gap, s)})
             tasks.extend(found)
+        threads = [t for t in tasks if t["kind"] == "thread"]
+        if threads:  # one per round goes first, the issue about the fewest records; in a broad run they would otherwise wait for ever
+            min(threads, key=lambda t: (t["order"], t["target"]))["priority"] = 0
         return plan, current, tasks, decisions
 
     def _why_not(self, gap, s):
@@ -1175,6 +1229,15 @@ class Pipeline:
                                                  for r in gap.basis if r in s["observations"]):
             return "expected_variation (EPSS is recomputed daily); kept as question"
         if gap.type == "claim_evidence":
+            text = s["claims"].get(next((r for r in gap.basis if r in s["claims"]), None), {}).get("statement", "")
+            m = RELATION_ISSUE.match(text)
+            if m:
+                url = f"https://github.com/{m[1]}/issues/{m[2]}"
+                if ("thread", f"{m[1]}#{m[2]}") in self.done or url in self.asked_threads:
+                    return "same_source (the issue behind this claim is read once)"
+                if not (self.reports.get(url) or {}).get("comments"):
+                    return "review_question (the issue has no answers to read)"
+                return "budget_deferred (limit for issue threads)"
             return "review_question (no executable task for this claim type)"
         return "review_question"
 
@@ -1227,11 +1290,28 @@ class Pipeline:
                 m = re.match(r"\[relation\] ([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) ", text)
                 changed = {r["identifier"] for r in self.revisions.values()} | {d["identifier"] for d in self.differences.values()}
                 changed |= {self.alias.get(x) for x in list(changed)}
+                thread = RELATION_ISSUE.match(text)
+                if thread:
+                    out += self._thread_task(thread[1], thread[2], gap, basis)
                 if m and ids and ids[0] in changed:
                     out.append({"kind": "search", "provider": "github-commits", "query": f"repo:{m.group(1)} {ids[0]}",
                                 "gap_id": gap.id, "basis": basis, "since": False,
                                 "reason": "does the party's history show data ingestion of this identifier", "priority": 3})
         return out
+
+    def _thread_task(self, repo, number, gap, basis):
+        """An issue that names a record can show who handled it, also when the record itself never changed.
+
+        One list with many records gives many claims from one page: it is asked once, and after issues about few records.
+        """
+        url = f"https://github.com/{repo}/issues/{number}"
+        room = self.cfg["budgets"].get("thread_reads", 3) - sum(1 for k in self.done if k[0] == "thread")
+        report = self.reports.get(url)
+        if url in self.asked_threads or ("thread", f"{repo}#{number}") in self.done or not report or not report.get("comments") or room <= 0:
+            return []
+        self.asked_threads.add(url)
+        return [{"kind": "thread", "target": f"{repo}#{number}", "repo": repo, "number": number, "gap_id": gap.id, "basis": basis,
+                 "reason": "who handled this record downstream, and through which program", "priority": 3, "order": len(report.get("ids") or [])}]
 
     # ------------------------------------------------------------ KEV and CNA routes
     def kev_history(self):
@@ -1446,6 +1526,8 @@ class Pipeline:
     def execute(self, task):
         if task["kind"] == "archive":
             return self.archive_metadata(task.get("reason", ""))
+        if task["kind"] == "thread":
+            return self.read_thread(task["repo"], task["number"], gap_id=task.get("gap_id"), reason=task.get("reason", ""))
         if task["kind"] == "kev":
             return self.kev_history()
         if task["kind"] == "kev-copies":
@@ -1550,6 +1632,21 @@ class Pipeline:
         return tasks
 
     # ------------------------------------------------------------------ rounds
+    def follow_ups(self):
+        """Open tasks of an earlier analysis (sil_connect.py). The file is data: only known routes and checked targets are run."""
+        out = []
+        for t in self.cfg.get("follow_ups") or []:
+            kind, target = (t.get("kind"), str(t.get("target") or "")) if isinstance(t, dict) else (None, "")
+            why = "follow-up from an earlier export: " + str((t or {}).get("reason") if isinstance(t, dict) else "")[:200]
+            thread = re.fullmatch(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#(\d{1,9})", target)
+            if kind == "thread" and thread and S.REPO.fullmatch(thread[1]):
+                out.append({"kind": "thread", "target": target, "repo": thread[1], "number": thread[2], "priority": 0, "reason": why})
+            elif kind == "lookup" and t.get("route") in FOLLOW_UP_ROUTES and (S.CVE.fullmatch(target) or t["route"] == "osv" and S.GHSA.fullmatch(target)):
+                out.append({"kind": "lookup", "route": t["route"], "target": target, "priority": 0, "reason": why})
+            else:
+                self.negatives.append({"kind": "follow_up_refused", "detail": f"{str(kind)[:20]} {target[:80]} is not a known route with a valid target"})
+        return out[:12]
+
     def initial_tasks(self):
         tasks = [{"kind": "search", "provider": "github-advisory-repo",
                   "query": f"repo:github/advisory-database modified advisory files since {self.window.priority_start.date().isoformat()}",
@@ -1618,7 +1715,7 @@ class Pipeline:
                 break
             self.round += 1
             if self.round == 1:
-                tasks = self.initial_tasks()
+                tasks = ([] if self.cfg.get("only_follow_ups") else self.initial_tasks()) + self.follow_ups()
                 current = []
             elif self.arm == "notes":
                 tasks, current = self.notes_tasks(), []
@@ -2314,6 +2411,8 @@ def main(argv=None):
     r.add_argument("--arm", choices=["ngbse", "notes"], default="ngbse")
     r.add_argument("--reference", help="frozen UTC reference time (default: now)")
     r.add_argument("--rounds", type=int)
+    r.add_argument("--follow-ups", help="follow-ups.json of sil_connect.py: its open tasks start this run")
+    r.add_argument("--only-follow-ups", action="store_true", help="leave out the usual sweep; later rounds follow from the gaps as always")
     res = sub.add_parser("resume", help="resume an interrupted run directory")
     res.add_argument("run_dir")
     res.add_argument("--config", default=str(HERE / "sil-config.json"))
@@ -2346,6 +2445,9 @@ def main(argv=None):
         stamp = (ref or datetime.now(timezone.utc)).strftime("%Y%m%dT%H%M%SZ")
         if a.rounds:
             cfg["budgets"]["max_rounds"] = a.rounds
+        if a.follow_ups:
+            cfg["only_follow_ups"] = a.only_follow_ups
+            cfg["follow_ups"] = [t for t in json.loads(Path(a.follow_ups).read_text(encoding="utf-8")).get("tasks", []) if t.get("status") == "open"]
         pipe = Pipeline(cfg, out / f"{stamp}-{a.arm}", reference=ref, arm=a.arm, previous=previous)
     result = pipe.run()
     print(json.dumps({"run_dir": str(pipe.dir), "stop_reason": result["stop_reason"], "counts": result["counts"],

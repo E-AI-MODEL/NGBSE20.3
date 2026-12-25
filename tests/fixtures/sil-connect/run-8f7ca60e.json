@@ -1,0 +1,685 @@
+{
+"schema": "sil-explorer/report/v3",
+"engine": {
+"name": "NGBSE20.3",
+"repository": "E-AI-MODEL/NGBSE20.3",
+"commit": "f018f5c0bcf28e656e61e01760b480711bdd5931",
+"rules": "sil-explorer/finding/v3"
+},
+"status": "final",
+"outcome": "partial",
+"checked_at": "2026-12-25T02:02:57.993999+00:00",
+"title": "CVE-2026-143945",
+"scope": {
+"mode": "identifier",
+"identifiers": [
+"CVE-2026-143945"
+],
+"focus": [],
+"keywords": [],
+"examined_records": [
+"CVE-2026-143945",
+"GHSA-x786-6gw9-p85p"
+],
+"window_days": 30,
+"fields": [],
+"publishers": [],
+"directed": false,
+"records": [
+"CVE-2026-143945",
+"GHSA-x786-6gw9-p85p"
+],
+"matched": 0
+},
+"conclusion": {
+"outcome": "same_value",
+"relation": "documented",
+"loss": "not_claimed",
+"sentence": "GitHub Advisory and OSV.dev show the same value for the severity of GHSA-x786-6gw9-p85p: critical.",
+"limit": "This holds for the versions checked. Not everything was checked: Ubuntu (unreachable).",
+"relation_text": "OSV.dev imports advisories from GitHub.",
+"relation_url": "https://google.github.io/osv.dev/data/#current-data-sources",
+"reach": "Checked: CVE-2026-143945.",
+"trails": [
+"c:604f0ebb607b",
+"c:87fcc5d37c0c",
+"c:89cb828e06ba"
+]
+},
+"key_facts": [
+{
+"key": "severity",
+"label": "Severity",
+"value": "Critical",
+"source": "GitHub Advisory (Archive)",
+"url": "https://github.com/github/advisory-database/blob/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json",
+"sources_agree": true
+},
+{
+"key": "cwe",
+"label": "Weakness (CWE)",
+"value": "CWE-416",
+"source": "GitHub Advisory (API)",
+"url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+"sources_agree": true
+},
+{
+"key": "status",
+"label": "Status",
+"value": "Active",
+"source": "GitHub Advisory (API)",
+"url": "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+"sources_agree": true
+}
+],
+"review": {
+"state": "completed",
+"blindspots": [],
+"follow_up_tasks": [
+{
+"text": "Does pankajmouriya/tsd.report take its data on CVE-2026-127507 from this source? That is not proven.",
+"record": "CVE-2026-127507",
+"subject": null
+},
+{
+"text": "Do johnny4young/janusly and YusukeIt0/dot-link take their data on CVE-2026-143945 from this source? That is not proven.",
+"record": "CVE-2026-143945",
+"subject": null
+}
+],
+"gatekeeper": [
+{
+"round": 2,
+"gap_type": "temporal_change",
+"decision": "tasked",
+"gaps": 1,
+"tasks": 8
+},
+{
+"round": 2,
+"gap_type": "claim_evidence",
+"decision": "review_question (no executable task for this claim type)",
+"gaps": 9,
+"tasks": 0
+},
+{
+"round": 2,
+"gap_type": "expected_temporal",
+"decision": "tasked",
+"gaps": 1,
+"tasks": 1
+},
+{
+"round": 3,
+"gap_type": "temporal_change",
+"decision": "tasked",
+"gaps": 1,
+"tasks": 8
+},
+{
+"round": 3,
+"gap_type": "claim_evidence",
+"decision": "review_question (no executable task for this claim type)",
+"gaps": 20,
+"tasks": 0
+}
+]
+},
+"chains": [],
+"coverage": [
+{
+"publisher": "CISA KEV",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "GitHub Advisory Database",
+"state": "examined",
+"versions": 2,
+"detail": "2 versions checked"
+},
+{
+"publisher": "CVE Program",
+"state": "examined",
+"versions": 3,
+"detail": "3 versions checked"
+},
+{
+"publisher": "NVD",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "OSV.dev",
+"state": "examined",
+"versions": 2,
+"detail": "2 versions checked"
+},
+{
+"publisher": "GitHub issues",
+"state": "examined",
+"versions": 7,
+"detail": "7 issues read"
+},
+{
+"publisher": "EUVD",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "Microsoft MSRC",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "Red Hat",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "Ubuntu",
+"state": "not_examined",
+"versions": 0,
+"detail": "Unreachable"
+},
+{
+"publisher": "SUSE",
+"state": "examined",
+"versions": 1,
+"detail": "1 version checked"
+},
+{
+"publisher": "Exploit-DB",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "Metasploit",
+"state": "not_found",
+"versions": 0,
+"detail": "Nothing found at this source"
+},
+{
+"publisher": "CISA ICS",
+"state": "not_found",
+"versions": 0,
+"detail": "No linked advisory in the captured records"
+}
+],
+"counts": {
+"requests": 37,
+"observations": 244,
+"comparisons": 11,
+"different": 0,
+"equal": 10,
+"rounds": 3
+},
+"evidence": [
+{
+"ref": "ev:02edc38bbeb8",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "withdrawn_at",
+"value": "null",
+"value_full": "null",
+"value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:03c96a2f8e64",
+"publisher": "SUSE",
+"record": "CVE-2026-143945",
+"field": "notes",
+"value": "sha256:490b331b204afc3aa91318de014199b4181a629784493197c670843b1587152a",
+"value_full": "[{\"category\":\"general\",\"text\":\"A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.\",\"title\":\"CVE description\"}]",
+"value_sha256": "490b331b204afc3aa91318de014199b4181a629784493197c670843b1587152a",
+"recovery": "complete",
+"version_at": "2026-12-23T17:31:08+00:00",
+"source_url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json"
+},
+{
+"ref": "ev:0a065ee4f35d",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "notes",
+"value": "sha256:03f050d818af7839c31a50277c1c5232318edcc4880d3c1692e60515ac777e2d",
+"value_full": "This flaw is rated Important with a Red Hat CVSS v3.1 base score of 8.1 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H). A remote, unauthenticated attacker who can submit JSON to a Node.js 26 service can trigger a use-after-free during JSON.parse() error handling. Denial of service via process crash is reliably reachable. Arbitrary code execution was demonstrated upstream, but that path depends on conditions beyond the attacker's control, including target-binary-specific exploit adaptation and overcoming platform memory protections such as ASLR and NX, so Attack Complexity is High and the overall rating is Important rather than Critical. Only Node.js 26.x prior to 26.15.1 is affected; Node.js 20, 22, and 24 ship older V8 builds that do not contain the vulnerable code.",
+"value_sha256": "03f050d818af7839c31a50277c1c5232318edcc4880d3c1692e60515ac777e2d",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:24cd68331389",
+"publisher": "EUVD",
+"record": "CVE-2026-143945",
+"field": "vendor_affected",
+"value": "[{\"id\":\"faa64e32-a643-3af3-8dd2-3265ac625023\",\"product\":{\"name\":\"Node\",\"vendor\":{\"name\":\"nodejs\"}},\"product_version\":\"26.0.0 <26.15.1\"}]",
+"value_full": "[{\"id\":\"faa64e32-a643-3af3-8dd2-3265ac625023\",\"product\":{\"name\":\"Node\",\"vendor\":{\"name\":\"nodejs\"}},\"product_version\":\"26.0.0 <26.15.1\"}]",
+"value_sha256": "93af505f6cef7f3c87bf806d8154185c1e56869c968590923560faa4363e92cf",
+"recovery": "complete",
+"version_at": "2026-12-18T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+},
+{
+"ref": "ev:37b812e75367",
+"publisher": "OSV.dev",
+"record": "CVE-2026-143945",
+"field": "cwes",
+"value": "CWE-416",
+"value_full": "CWE-416",
+"value_sha256": "702fa1c6f3dfbf82c10ab576cb91f542ea84421a66f2f5448028ea772e80beb6",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/CVE-2026-143945"
+},
+{
+"ref": "ev:382a0d9b1bf2",
+"publisher": "OSV.dev",
+"record": "CVE-2026-143945",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_full": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_sha256": "4be5aff33007ffaca3e255a81bed6389d15da6e2497a51eeeed97fa717076e79",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/CVE-2026-143945"
+},
+{
+"ref": "ev:397527cf3409",
+"publisher": "OSV.dev",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "affected_events",
+"value": "[[\"npm\",\"node\",[\"{\\\"fixed\\\":\\\"26.15.1\\\"}\",\"{\\\"introduced\\\":\\\"26.0.0\\\"}\"]]]",
+"value_full": "[[\"npm\",\"node\",[\"{\\\"fixed\\\":\\\"26.15.1\\\"}\",\"{\\\"introduced\\\":\\\"26.0.0\\\"}\"]]]",
+"value_sha256": "d5ca532a7151aeb153749a0587ba74721ae87af2eddb980482887fb0677890be",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/GHSA-x786-6gw9-p85p"
+},
+{
+"ref": "ev:41adb762bd1f",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_full": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_sha256": "4be5aff33007ffaca3e255a81bed6389d15da6e2497a51eeeed97fa717076e79",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:4aceec68d370",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "withdrawn_at",
+"value": "null",
+"value_full": "null",
+"value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:51+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json"
+},
+{
+"ref": "ev:59c7ce900d59",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "required_action",
+"value": "{\"lang\":\"en:us\",\"value\":\"Restrict network access to Node.js services that parse untrusted JSON so only trusted clients can reach them. An HTTP reverse proxy in front of the application can block the demonstrated remote code execution path, but process crashes remain possible.\"}",
+"value_full": "{\"lang\":\"en:us\",\"value\":\"Restrict network access to Node.js services that parse untrusted JSON so only trusted clients can reach them. An HTTP reverse proxy in front of the application can block the demonstrated remote code execution path, but process crashes remain possible.\"}",
+"value_sha256": "6dbc7eb4e76f592bc8c22f086cf39d414dfcafcf152d12808d96f18182bec298",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:624d2244e855",
+"publisher": "OSV.dev",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cve_id",
+"value": "CVE-2026-143945",
+"value_full": "CVE-2026-143945",
+"value_sha256": "012871de82d25a9b7c8312df3f1795fc23ec19681db6caca178af295599888ab",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/GHSA-x786-6gw9-p85p"
+},
+{
+"ref": "ev:627dbf69bb58",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_full": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_sha256": "a89c3f98bc7cbf372ae13b9f6d985ef445ead25e6e63e1011d33a70256968249",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:64bb35749eca",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cwes",
+"value": "CWE-416",
+"value_full": "CWE-416",
+"value_sha256": "702fa1c6f3dfbf82c10ab576cb91f542ea84421a66f2f5448028ea772e80beb6",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:70ca5d9fc5d1",
+"publisher": "CVE Program",
+"record": "CVE-2026-143945",
+"field": "cna_affected",
+"value": "[[\"nodejs\",\"node\",null,[\"{\\\"lessThan\\\":\\\"26.15.1\\\",\\\"status\\\":\\\"affected\\\",\\\"version\\\":\\\"26.0.0\\\",\\\"versionType\\\":\\\"semver\\\"}\"]]]",
+"value_full": "[[\"nodejs\",\"node\",null,[\"{\\\"lessThan\\\":\\\"26.15.1\\\",\\\"status\\\":\\\"affected\\\",\\\"version\\\":\\\"26.0.0\\\",\\\"versionType\\\":\\\"semver\\\"}\"]]]",
+"value_sha256": "a18d362e9305a7740953530ed3e47ff56f61944d929a91b97f6ce4c1aa38110a",
+"recovery": "complete",
+"version_at": "2026-12-18T01:24:52.219000+00:00",
+"source_url": "https://cveawg.mitre.org/api/cve/CVE-2026-143945"
+},
+{
+"ref": "ev:77c731c9aca8",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "cwes",
+"value": "CWE-416",
+"value_full": "CWE-416",
+"value_sha256": "702fa1c6f3dfbf82c10ab576cb91f542ea84421a66f2f5448028ea772e80beb6",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:7dc0846068ae",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_full": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_sha256": "4be5aff33007ffaca3e255a81bed6389d15da6e2497a51eeeed97fa717076e79",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:51+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json"
+},
+{
+"ref": "ev:7ea303d70f48",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cve_id",
+"value": "CVE-2026-143945",
+"value_full": "CVE-2026-143945",
+"value_sha256": "012871de82d25a9b7c8312df3f1795fc23ec19681db6caca178af295599888ab",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:89aed497a58d",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "vendor_affected",
+"value": "sha256:44daa030ad90d2a90bbb7628423b3b98f8ad4b3472957035e02bcd85a5c6259e",
+"value_full": "[{\"advisory\":\"RHSA-2026:120563\",\"cpe\":\"cpe:/o:redhat:enterprise_linux:10.3\",\"package\":\"nodejs26-1:26.15.1-1.el10_3\",\"product_name\":\"Red Hat Enterprise Linux 10\",\"release_date\":\"2026-12-21T00:00:00Z\"},{\"advisory\":\"RHSA-2026:121964\",\"cpe\":\"cpe:/a:redhat:enterprise_linux:8\",\"package\":\"nodejs:26-8100020261222134633.6d880403\",\"product_name\":\"Red Hat Enterprise Linux 8\",\"release_date\":\"2026-12-22T00:00:00Z\"},{\"advisory\":\"RHSA-2026:121963\",\"cpe\":\"cpe:/a:redhat:enterprise_linux:9\",\"package\":\"nodejs:26-9090020261222130920.rhel9\",\"product_name\":\"Red Hat Enterprise Linux 9\",\"release_date\":\"2026-12-23T00:00:00Z\"},{\"advisory\":\"RHSA-2026:118747\",\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"package\":\"nodejs26-main-14.6.202.34-1.26.15.1.0.1.hum1\",\"product_name\":\"Red Hat Hardened Images\",\"release_date\":\"2026-12-18T00:00:00Z\"},{\"advisory\":\"RHSA-2026:118747\",\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"package\":\"nodejs26-main-26.15.1-0.1.hum1\",\"product_name\":\"Red Hat Hardened Images\",\"release_date\":\"2026-12-18T00:00:00Z\"}]",
+"value_sha256": "44daa030ad90d2a90bbb7628423b3b98f8ad4b3472957035e02bcd85a5c6259e",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:8b4d4c9a5923",
+"publisher": "EUVD",
+"record": "CVE-2026-143945",
+"field": "severity_score",
+"value": "9.8",
+"value_full": "9.8",
+"value_sha256": "fd263f51d2398f2219b7f31c9c964dc7eff00b31bab1a7b7e59426fd52500de0",
+"recovery": "complete",
+"version_at": "2026-12-18T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+},
+{
+"ref": "ev:8bfdee6f6f6b",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "affected",
+"value": "[[\"npm\",\"node\",\">= 26.0.0, < 26.15.1\",\"26.15.1\"]]",
+"value_full": "[[\"npm\",\"node\",\">= 26.0.0, < 26.15.1\",\"26.15.1\"]]",
+"value_sha256": "06d63b6314f54aa46a5551a3f675d500a7947e228a9177fc9ba2fd07e9c3f69d",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:98f9d95718af",
+"publisher": "OSV.dev",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "severity",
+"value": "critical",
+"value_full": "critical",
+"value_sha256": "bfba7033571d606f3c2ff0415b3a26ddbfbf1f1884e5c391333a5470efbfe4a3",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/GHSA-x786-6gw9-p85p"
+},
+{
+"ref": "ev:9c0e7c0c0958",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "description",
+"value": "sha256:995742f3440c1fa63fe3e6e1f7baf3a846c2553fd70f35bfd0160d3c6d4d8afe",
+"value_full": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x. A flaw was found in Node.js. A use-after-free in the V8 JSON parser allows a remote, unauthenticated attacker to corrupt process memory by sending malformed, deeply nested JSON documents to an application that parses them with JSON.parse() or a framework JSON body parser. Catching the resulting SyntaxError does not prevent the corruption. This can crash the process and, as demonstrated upstream, lead to arbitrary code execution. This issue affects Node.js 26.x before 26.15.1.",
+"value_sha256": "995742f3440c1fa63fe3e6e1f7baf3a846c2553fd70f35bfd0160d3c6d4d8afe",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:9f186aca8d21",
+"publisher": "SUSE",
+"record": "CVE-2026-143945",
+"field": "required_action",
+"value": "sha256:40d82af6cf453b6291c65e1c031d9b5c05aab79404e41ee5d8453103da7e3879",
+"value_full": "[{\"category\":\"vendor_fix\",\"details\":\"To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \\\"zypper patch\\\".\\n\",\"product_ids\":[\"SUSE Liberty Linux 10:nodejs26-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-devel-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-docs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-full-i18n-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-libs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-npm-1:11.21.3-1.26.15.1.1.el10_3\",\"SUSE Liberty Linux 8:nodejs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-devel-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-docs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-full-i18n-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-libs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-nodemon-3.1.14-1.module+el8.10.0+25284+1af1431f\",\"SUSE Liberty Linux 8:nodejs-packaging-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:nodejs-packaging-bundler-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:npm-1:11.21.3-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:v8-14.6-devel-3:14.6.202.34-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"openSUSE Tumbleweed:nodejs26-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-devel-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-docs-26.15.1-1.1\",\"openSUSE Tumbleweed:npm26-26.15.1-1.1\"]}]",
+"value_sha256": "40d82af6cf453b6291c65e1c031d9b5c05aab79404e41ee5d8453103da7e3879",
+"recovery": "complete",
+"version_at": "2026-12-23T17:31:08+00:00",
+"source_url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json"
+},
+{
+"ref": "ev:ae98383efac6",
+"publisher": "SUSE",
+"record": "CVE-2026-143945",
+"field": "vendor_status",
+"value": "sha256:9ad3839b9c4c2663dfcade4e43a7dbb42874632de8deda2147df59c95127a0a0",
+"value_full": "{\"known_not_affected\":[\"SUSE Linux Enterprise High Performance Computing 12 SP5:nodejs18\",\"SUSE Linux Enterprise High Performance Computing 12 SP5:nodejs18-devel\",\"SUSE Linux Enterprise High Performance Computing 12 SP5:nodejs18-docs\",\"SUSE Linux Enterprise High Performance Computing 12 SP5:npm18\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs10\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs10-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs10-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs8\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs8-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:nodejs8-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:npm10\",\"SUSE Linux Enterprise High Performance Computing 15 SP1:npm8\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs10\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs10-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs10-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs12\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs12-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs12-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs14\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs14-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs14-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs8\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs8-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:nodejs8-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:npm10\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:npm12\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:npm14\",\"SUSE Linux Enterprise High Performance Computing 15 SP2:npm8\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs12\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs12-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs12-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs14\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs14-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs14-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs16\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs16-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:nodejs16-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:npm12\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:npm14\",\"SUSE Linux Enterprise High Performance Computing 15 SP3:npm16\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs16\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs16-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs16-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs18\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs18-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:nodejs18-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:npm16\",\"SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:npm18\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs16\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs16-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs16-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs18\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs18-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:nodejs18-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:npm16\",\"SUSE Linux Enterprise High Performance Computing 15 SP4:npm18\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs18\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs18-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs18-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs20\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs20-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:nodejs20-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:npm18\",\"SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:npm20\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs18\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs18-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs18-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs20\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs20-devel\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:nodejs20-docs\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:npm18\",\"SUSE Linux Enterprise High Performance Computing 15 SP5:npm20\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs22\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs22-devel\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs22-docs\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs24\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs24-devel\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:nodejs24-docs\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:npm22\",\"SUSE Linux Enterprise Module for Web and Scripting 15 SP7:npm24\",\"SUSE Linux Enterprise Server 12 SP5-LTSS:nodejs18\",\"SUSE Linux Enterprise Server 12 SP5-LTSS:nodejs18-devel\",\"SUSE Linux Enterprise Server 12 SP5-LTSS:nodejs18-docs\",\"SUSE Linux Enterprise Server 12 SP5-LTSS:npm18\",\"SUSE Linux Enterprise Server 12 SP5:nodejs18\",\"SUSE Linux Enterprise Server 12 SP5:nodejs18-devel\",\"SUSE Linux Enterprise Server 12 SP5:nodejs18-docs\",\"SUSE Linux Enterprise Server 12 SP5:npm18\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs10\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs10-devel\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs10-docs\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs8\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs8-devel\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:nodejs8-docs\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:npm10\",\"SUSE Linux Enterprise Server 15 SP1-LTSS:npm8\",\"SUSE Linux Enterprise Server 15 SP1:nodejs10\",\"SUSE Linux Enterprise Server 15 SP1:nodejs10-devel\",\"SUSE Linux Enterprise Server 15 SP1:nodejs10-docs\",\"SUSE Linux Enterprise Server 15 SP1:nodejs8\",\"SUSE Linux Enterprise Server 15 SP1:nodejs8-devel\",\"SUSE Linux Enterprise Server 15 SP1:nodejs8-docs\",\"SUSE Linux Enterprise Server 15 SP1:npm10\",\"SUSE Linux Enterprise Server 15 SP1:npm8\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs10\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs10-devel\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs10-docs\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs12\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs12-devel\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs12-docs\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs14\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs14-devel\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs14-docs\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs8\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs8-devel\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:nodejs8-docs\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:npm10\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:npm12\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:npm14\",\"SUSE Linux Enterprise Server 15 SP2-LTSS:npm8\",\"SUSE Linux Enterprise Server 15 SP2:nodejs10\",\"SUSE Linux Enterprise Server 15 SP2:nodejs10-devel\",\"SUSE Linux Enterprise Server 15 SP2:nodejs10-docs\",\"SUSE Linux Enterprise Server 15 SP2:nodejs12\",\"SUSE Linux Enterprise Server 15 SP2:nodejs12-devel\",\"SUSE Linux Enterprise Server 15 SP2:nodejs12-docs\",\"SUSE Linux Enterprise Server 15 SP2:nodejs14\",\"SUSE Linux Enterprise Server 15 SP2:nodejs14-devel\",\"SUSE Linux Enterprise Server 15 SP2:nodejs14-docs\",\"SUSE Linux Enterprise Server 15 SP2:nodejs8\",\"SUSE Linux Enterprise Server 15 SP2:nodejs8-devel\",\"SUSE Linux Enterprise Server 15 SP2:nodejs8-docs\",\"SUSE Linux Enterprise Server 15 SP2:npm10\",\"SUSE Linux Enterprise Server 15 SP2:npm12\",\"SUSE Linux Enterprise Server 15 SP2:npm14\",\"SUSE Linux Enterprise Server 15 SP2:npm8\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs12\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs12-devel\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs12-docs\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs14\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs14-devel\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs14-docs\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs16\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs16-devel\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:nodejs16-docs\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:npm12\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:npm14\",\"SUSE Linux Enterprise Server 15 SP3-LTSS:npm16\",\"SUSE Linux Enterprise Server 15 SP3:nodejs12\",\"SUSE Linux Enterprise Server 15 SP3:nodejs12-devel\",\"SUSE Linux Enterprise Server 15 SP3:nodejs12-docs\",\"SUSE Linux Enterprise Server 15 SP3:nodejs14\",\"SUSE Linux Enterprise Server 15 SP3:nodejs14-devel\",\"SUSE Linux Enterprise Server 15 SP3:nodejs14-docs\",\"SUSE Linux Enterprise Server 15 SP3:nodejs16\",\"SUSE Linux Enterprise Server 15 SP3:nodejs16-devel\",\"SUSE Linux Enterprise Server 15 SP3:nodejs16-docs\",\"SUSE Linux Enterprise Server 15 SP3:npm12\",\"SUSE Linux Enterprise Server 15 SP3:npm14\",\"SUSE Linux Enterprise Server 15 SP3:npm16\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs16\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs16-devel\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs16-docs\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs18\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs18-devel\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:nodejs18-docs\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:npm16\",\"SUSE Linux Enterprise Server 15 SP4-LTSS:npm18\",\"SUSE Linux Enterprise Server 15 SP4:nodejs16\",\"SUSE Linux Enterprise Server 15 SP4:nodejs16-devel\",\"SUSE Linux Enterprise Server 15 SP4:nodejs16-docs\",\"SUSE Linux Enterprise Server 15 SP4:nodejs18\",\"SUSE Linux Enterprise Server 15 SP4:nodejs18-devel\",\"SUSE Linux Enterprise Server 15 SP4:nodejs18-docs\",\"SUSE Linux Enterprise Server 15 SP4:npm16\",\"SUSE Linux Enterprise Server 15 SP4:npm18\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs18\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs18-devel\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs18-docs\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs20\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs20-devel\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:nodejs20-docs\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:npm18\",\"SUSE Linux Enterprise Server 15 SP5-LTSS:npm20\",\"SUSE Linux Enterprise Server 15 SP5:nodejs18\",\"SUSE Linux Enterprise Server 15 SP5:nodejs18-devel\",\"SUSE Linux Enterprise Server 15 SP5:nodejs18-docs\",\"SUSE Linux Enterprise Server 15 SP5:nodejs20\",\"SUSE Linux Enterprise Server 15 SP5:nodejs20-devel\",\"SUSE Linux Enterprise Server 15 SP5:nodejs20-docs\",\"SUSE Linux Enterprise Server 15 SP5:npm18\",\"SUSE Linux Enterprise Server 15 SP5:npm20\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs20\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs20-devel\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs20-docs\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs22\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs22-devel\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:nodejs22-docs\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:npm20\",\"SUSE Linux Enterprise Server 15 SP6-LTSS:npm22\",\"SUSE Linux Enterprise Server 15 SP6:nodejs20\",\"SUSE Linux Enterprise Server 15 SP6:nodejs20-devel\",\"SUSE Linux Enterprise Server 15 SP6:nodejs20-docs\",\"SUSE Linux Enterprise Server 15 SP6:nodejs22\",\"SUSE Linux Enterprise Server 15 SP6:nodejs22-devel\",\"SUSE Linux Enterprise Server 15 SP6:nodejs22-docs\",\"SUSE Linux Enterprise Server 15 SP6:npm20\",\"SUSE Linux Enterprise Server 15 SP6:npm22\",\"SUSE Linux Enterprise Server 15 SP7:nodejs22\",\"SUSE Linux Enterprise Server 15 SP7:nodejs22-devel\",\"SUSE Linux Enterprise Server 15 SP7:nodejs22-docs\",\"SUSE Linux Enterprise Server 15 SP7:nodejs24\",\"SUSE Linux Enterprise Server 15 SP7:nodejs24-devel\",\"SUSE Linux Enterprise Server 15 SP7:nodejs24-docs\",\"SUSE Linux Enterprise Server 15 SP7:npm22\",\"SUSE Linux Enterprise Server 15 SP7:npm24\",\"SUSE Linux Enterprise Server 16.0:corepack22\",\"SUSE Linux Enterprise Server 16.0:corepack24\",\"SUSE Linux Enterprise Server 16.0:nodejs22\",\"SUSE Linux Enterprise Server 16.0:nodejs22-devel\",\"SUSE Linux Enterprise Server 16.0:nodejs22-docs\",\"SUSE Linux Enterprise Server 16.0:nodejs24\",\"SUSE Linux Enterprise Server 16.0:nodejs24-devel\",\"SUSE Linux Enterprise Server 16.0:nodejs24-docs\",\"SUSE Linux Enterprise Server 16.0:npm22\",\"SUSE Linux Enterprise Server 16.0:npm24\",\"SUSE Linux Enterprise Server 16.1:corepack24\",\"SUSE Linux Enterprise Server 16.1:nodejs24\",\"SUSE Linux Enterprise Server 16.1:nodejs24-devel\",\"SUSE Linux Enterprise Server 16.1:nodejs24-docs\",\"SUSE Linux Enterprise Server 16.1:npm24\",\"SUSE Linux Enterprise Server LTSS Extended Security 12 SP5:nodejs18\",\"SUSE Linux Enterprise Server LTSS Extended Security 12 SP5:nodejs18-devel\",\"SUSE Linux Enterprise Server LTSS Extended Security 12 SP5:nodejs18-docs\",\"SUSE Linux Enterprise Server LTSS Extended Security 12 SP5:npm18\",\"SUSE Linux Enterprise Server Teradata 15 SP4:nodejs16\",\"SUSE Linux Enterprise Server Teradata 15 SP4:nodejs18\",\"SUSE Linux Enterprise Server for NVIDIA 16.1:corepack24\",\"SUSE Linux Enterprise Server for NVIDIA 16.1:nodejs24\",\"SUSE Linux Enterprise Server for NVIDIA 16.1:nodejs24-devel\",\"SUSE Linux Enterprise Server for NVIDIA 16.1:nodejs24-docs\",\"SUSE Linux Enterprise Server for NVIDIA 16.1:npm24\",\"SUSE Linux Enterprise Server for SAP Applications 12 SP5:nodejs18\",\"SUSE Linux Enterprise Server for SAP Applications 12 SP5:nodejs18-devel\",\"SUSE Linux Enterprise Server for SAP Applications 12 SP5:nodejs18-docs\",\"SUSE Linux Enterprise Server for SAP Applications 12 SP5:npm18\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs10\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs10-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs10-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs8\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs8-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:nodejs8-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:npm10\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP1:npm8\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs10\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs10-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs10-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs12\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs12-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs12-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs14\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs14-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs14-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs8\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs8-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:nodejs8-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:npm10\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:npm12\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:npm14\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP2:npm8\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs12\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs12-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs12-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs14\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs14-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs14-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs16\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs16-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:nodejs16-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:npm12\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:npm14\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP3:npm16\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs16\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs16-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs16-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs18\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs18-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:nodejs18-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:npm16\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP4:npm18\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs18\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs18-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs18-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs20\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs20-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:nodejs20-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:npm18\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP5:npm20\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs20\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs20-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs20-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs22\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs22-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:nodejs22-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:npm20\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP6:npm22\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs22\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs22-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs22-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs24\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs24-devel\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:nodejs24-docs\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:npm22\",\"SUSE Linux Enterprise Server for SAP Applications 15 SP7:npm24\",\"SUSE Linux Enterprise Server for SAP applications 16.0:corepack22\",\"SUSE Linux Enterprise Server for SAP applications 16.0:corepack24\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs22\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs22-devel\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs22-docs\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs24\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs24-devel\",\"SUSE Linux Enterprise Server for SAP applications 16.0:nodejs24-docs\",\"SUSE Linux Enterprise Server for SAP applications 16.0:npm22\",\"SUSE Linux Enterprise Server for SAP applications 16.0:npm24\",\"SUSE Linux Enterprise Server for SAP applications 16.1:corepack24\",\"SUSE Linux Enterprise Server for SAP applications 16.1:nodejs24\",\"SUSE Linux Enterprise Server for SAP applications 16.1:nodejs24-devel\",\"SUSE Linux Enterprise Server for SAP applications 16.1:nodejs24-docs\",\"SUSE Linux Enterprise Server for SAP applications 16.1:npm24\",\"openSUSE Leap 16.0:nodejs22\",\"openSUSE Leap 16.0:nodejs24\",\"openSUSE Leap 16.1:nodejs24\"],\"recommended\":[\"SUSE Liberty Linux 10:nodejs26-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-devel-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-docs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-full-i18n-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-libs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-npm-1:11.21.3-1.26.15.1.1.el10_3\",\"SUSE Liberty Linux 8:nodejs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-devel-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-docs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-full-i18n-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-libs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-nodemon-3.1.14-1.module+el8.10.0+25284+1af1431f\",\"SUSE Liberty Linux 8:nodejs-packaging-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:nodejs-packaging-bundler-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:npm-1:11.21.3-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:v8-14.6-devel-3:14.6.202.34-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"openSUSE Tumbleweed:nodejs26-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-devel-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-docs-26.15.1-1.1\",\"openSUSE Tumbleweed:npm26-26.15.1-1.1\"]}",
+"value_sha256": "9ad3839b9c4c2663dfcade4e43a7dbb42874632de8deda2147df59c95127a0a0",
+"recovery": "complete",
+"version_at": "2026-12-23T17:31:08+00:00",
+"source_url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json"
+},
+{
+"ref": "ev:b1d50c38665a",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "vendor_status",
+"value": "sha256:f01587647ba7e504fa7a12177722cd376ebeae7f75c46f1f80635ec98b82f26f",
+"value_full": "[{\"cpe\":\"cpe:/o:redhat:enterprise_linux:10\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs22\",\"product_name\":\"Red Hat Enterprise Linux 10\"},{\"cpe\":\"cpe:/o:redhat:enterprise_linux:10\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs24\",\"product_name\":\"Red Hat Enterprise Linux 10\"},{\"cpe\":\"cpe:/o:redhat:enterprise_linux:8\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs:22/nodejs\",\"product_name\":\"Red Hat Enterprise Linux 8\"},{\"cpe\":\"cpe:/o:redhat:enterprise_linux:8\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs:24/nodejs\",\"product_name\":\"Red Hat Enterprise Linux 8\"},{\"cpe\":\"cpe:/o:redhat:enterprise_linux:9\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs:22/nodejs\",\"product_name\":\"Red Hat Enterprise Linux 9\"},{\"cpe\":\"cpe:/o:redhat:enterprise_linux:9\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs:24/nodejs\",\"product_name\":\"Red Hat Enterprise Linux 9\"},{\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"fix_state\":\"Will not fix\",\"package_name\":\"nodejs20\",\"product_name\":\"Red Hat Hardened Images\"},{\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"fix_state\":\"Affected\",\"package_name\":\"nodejs20-lts\",\"product_name\":\"Red Hat Hardened Images\"},{\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs22\",\"product_name\":\"Red Hat Hardened Images\"},{\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"fix_state\":\"Not affected\",\"package_name\":\"nodejs24\",\"product_name\":\"Red Hat Hardened Images\"},{\"cpe\":\"cpe:/a:redhat:hummingbird:1\",\"fix_state\":\"Will not fix\",\"package_name\":\"nodejs25\",\"product_name\":\"Red Hat Hardened Images\"}]",
+"value_sha256": "f01587647ba7e504fa7a12177722cd376ebeae7f75c46f1f80635ec98b82f26f",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:b4632820dc73",
+"publisher": "SUSE",
+"record": "CVE-2026-143945",
+"field": "scores",
+"value": "sha256:597312503c4ab2846e0c8d12a327df729e3cac20f3d9346081bea31c91df53b9",
+"value_full": "[{\"cvss_v3\":{\"baseScore\":9.8,\"baseSeverity\":\"CRITICAL\",\"vectorString\":\"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\"version\":\"3.1\"},\"products\":[\"SUSE Liberty Linux 10:nodejs26-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-devel-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-docs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-full-i18n-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-libs-1:26.15.1-1.el10_3\",\"SUSE Liberty Linux 10:nodejs26-npm-1:11.21.3-1.26.15.1.1.el10_3\",\"SUSE Liberty Linux 8:nodejs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-devel-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-docs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-full-i18n-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-libs-1:26.15.1-2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:nodejs-nodemon-3.1.14-1.module+el8.10.0+25284+1af1431f\",\"SUSE Liberty Linux 8:nodejs-packaging-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:nodejs-packaging-bundler-2021.06-6.module+el8.10.0+24938+e5420dc3\",\"SUSE Liberty Linux 8:npm-1:11.21.3-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"SUSE Liberty Linux 8:v8-14.6-devel-3:14.6.202.34-1.26.15.1.2.module+el8.10.0+25664+febabb00\",\"openSUSE Tumbleweed:nodejs26-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-devel-26.15.1-1.1\",\"openSUSE Tumbleweed:nodejs26-docs-26.15.1-1.1\",\"openSUSE Tumbleweed:npm26-26.15.1-1.1\"]}]",
+"value_sha256": "597312503c4ab2846e0c8d12a327df729e3cac20f3d9346081bea31c91df53b9",
+"recovery": "complete",
+"version_at": "2026-12-23T17:31:08+00:00",
+"source_url": "https://ftp.suse.com/pub/projects/security/csaf-vex/2026/cve-2026-143945.json"
+},
+{
+"ref": "ev:c77bdd0e9d04",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cwes",
+"value": "CWE-416",
+"value_full": "CWE-416",
+"value_sha256": "702fa1c6f3dfbf82c10ab576cb91f542ea84421a66f2f5448028ea772e80beb6",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:51+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json"
+},
+{
+"ref": "ev:c8619104a52b",
+"publisher": "EUVD",
+"record": "CVE-2026-143945",
+"field": "description",
+"value": "sha256:30e9476c78c82b294a8ec28c0836f47120fcacf4a7d89e228e408a014d22a42c",
+"value_full": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+"value_sha256": "30e9476c78c82b294a8ec28c0836f47120fcacf4a7d89e228e408a014d22a42c",
+"recovery": "complete",
+"version_at": "2026-12-18T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+},
+{
+"ref": "ev:d36fde174064",
+"publisher": "Red Hat",
+"record": "CVE-2026-143945",
+"field": "severity",
+"value": "Important",
+"value_full": "Important",
+"value_sha256": "ddca9a57e6760d266f27063c26072c168671f416b9b11762895fce04be4d98b5",
+"recovery": "complete",
+"version_at": "2026-12-17T18:44:42+00:00",
+"source_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-143945.json"
+},
+{
+"ref": "ev:d670a1b09fac",
+"publisher": "EUVD",
+"record": "CVE-2026-143945",
+"field": "references",
+"value": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability\nhttps://cna.openjsf.org/security-advisories.html",
+"value_full": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability\nhttps://cna.openjsf.org/security-advisories.html",
+"value_sha256": "20ff1bb885007a8b5dca5e51b7e4b49acee6613ee748d0294af2daa8ff64619b",
+"recovery": "complete",
+"version_at": "2026-12-18T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+},
+{
+"ref": "ev:d80c48a9de35",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "cve_id",
+"value": "CVE-2026-143945",
+"value_full": "CVE-2026-143945",
+"value_sha256": "012871de82d25a9b7c8312df3f1795fc23ec19681db6caca178af295599888ab",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:51+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json"
+},
+{
+"ref": "ev:ddc169711cef",
+"publisher": "EUVD",
+"record": "CVE-2026-143945",
+"field": "cvss_v3_vector",
+"value": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_full": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+"value_sha256": "4be5aff33007ffaca3e255a81bed6389d15da6e2497a51eeeed97fa717076e79",
+"recovery": "complete",
+"version_at": "2026-12-18T00:00:00+00:00",
+"source_url": "https://euvdservices.enisa.europa.eu/api/search?text=CVE-2026-143945&page=0&size=10"
+},
+{
+"ref": "ev:e09348e8f645",
+"publisher": "GitHub Advisory (API)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "severity",
+"value": "critical",
+"value_full": "critical",
+"value_sha256": "bfba7033571d606f3c2ff0415b3a26ddbfbf1f1884e5c391333a5470efbfe4a3",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:53+00:00",
+"source_url": "https://api.github.com/advisories?cve_id=CVE-2026-143945&per_page=3"
+},
+{
+"ref": "ev:ed2ecf8b2524",
+"publisher": "GitHub Advisory (Archive)",
+"record": "GHSA-x786-6gw9-p85p",
+"field": "severity",
+"value": "critical",
+"value_full": "critical",
+"value_sha256": "bfba7033571d606f3c2ff0415b3a26ddbfbf1f1884e5c391333a5470efbfe4a3",
+"recovery": "complete",
+"version_at": "2026-12-18T19:42:51+00:00",
+"source_url": "https://raw.githubusercontent.com/github/advisory-database/37d13c1cd06f513756d673145fef4f5a516a3830/advisories/github-reviewed/2026/12/GHSA-x786-6gw9-p85p/GHSA-x786-6gw9-p85p.json"
+},
+{
+"ref": "ev:f0b7ca76fefd",
+"publisher": "OSV.dev",
+"record": "CVE-2026-143945",
+"field": "withdrawn_at",
+"value": "null",
+"value_full": "null",
+"value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+"recovery": "complete",
+"version_at": "2026-12-23T14:25:40.385423+00:00",
+"source_url": "https://api.osv.dev/v1/vulns/CVE-2026-143945"
+}
+],
+"nuggets": [
+{
+"kind": "nugget_encoded",
+"status": "unverified",
+"what": "a long piece of encoded text",
+"places": [
+{
+"publisher": "YusukeIt0/dot-link (GitHub issue #651)",
+"record": "",
+"url": "https://github.com/YusukeIt0/dot-link/issues/651",
+"sha256": "0e87766ea20f2365d36295d9f66fd3136cb30e25fd8862849ad5214f87cb8e11"
+},
+{
+"publisher": "YusukeIt0/dot-link (GitHub issue #651)",
+"record": "",
+"url": "https://github.com/YusukeIt0/dot-link/issues/651",
+"sha256": "4f438d8708bd874cad04a6fd5528d1cfd2346b6cb43f5b9c0c013cd07f695e97"
+}
+],
+"next": "Decode it as text in an isolated place, without running the outcome.",
+"passage": "<!-- dot-link-pinned-runtime-review-state:eyJub2RlIjp7InBpbm5lZCI6InYyNi4xNS4wIiwibGF0ZXN0IjoidjI2LjE1LjEiLCJvdXRkYXRlZCI6dHJ1ZSwic2VjdXJpdHkiOmZhbHNlLCJhZHZpc29yaWVzIjpbXSwiZmluZGluZ3MiOltdLCJlb2xXYXJuaW5nIjpmYWxzZSwiZW9sRW5kIjoiMjAyOS0wNC0zMCJ9LCJzcGFya2xlIjp7InBpbm5lZCI6IjIuMTEuMCIsImxhdGVzdCI6IjIuMTEuMCIsIm91dGRhdGVkIjpmYWxzZSwic2VjdXJpdHkiOmZhbHNlLCJhZHZpc29yaWVzIjpbXSwiZmluZGluZ3MiOltdfSwidHVubmVsIjp7InBpbm5lZCI6InYwLjAuMjMiLCJsYXRlc3QiOiJ2MC4wLjIzIiwib3V0ZGF0ZWQiOmZhbHNlLCJzZWN1cml0eSI6ZmFsc2UsImFkdmlzb3JpZXMiOltdLCJmaW5kaW5ncyI6W119LCJ3aGlzcGVyIjp7InBpbm5lZCI6InYxLjkuNiIsImxhdGVzdCI6InYxLjkuNiIsIm91dGRhdGVkIjpmYWxzZSwic2VjdXJpdHkiOmZhbHNlLCJhZHZpc29yaWVzIjpbXSwiZmluZGluZ3MiOltdfX0 -->\n"
+}
+],
+"reduced_from": {
+"sha256": "cd91357cf0967562c8542da7a216b390c236ec3ca212fe47b0bf51cfad8e668e",
+"bytes": 377684,
+"left_out": [
+"affected_versions",
+"claims",
+"external_sources",
+"finding",
+"integrity",
+"limitations",
+"nugget_scan",
+"open_questions",
+"publication_timeline",
+"source_calls",
+"nuggets about e-mail addresses"
+]
+}
+}
