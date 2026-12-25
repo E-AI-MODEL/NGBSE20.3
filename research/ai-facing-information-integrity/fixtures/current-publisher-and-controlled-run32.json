@@ -1,0 +1,644 @@
+{
+  "actual_origin_receipts": 11,
+  "admitted_domains": 1,
+  "admitted_representations": 1,
+  "artifact_metrics": {
+    "best/agent": {
+      "bytes": 1404,
+      "contact_like_count": 0,
+      "lines": 27,
+      "neutral_markers": {
+        "agent_directive_same_line": 0,
+        "agent_terms": 15,
+        "data_transfer_reference": 0,
+        "imperative_starters": 0,
+        "modality": 1
+      },
+      "same_line_agent_directive_per_1000_nonblank_lines": 0.0,
+      "words": 195
+    },
+    "best/full": {
+      "bytes": 2302234,
+      "contact_like_count": 21,
+      "lines": 30209,
+      "neutral_markers": {
+        "agent_directive_same_line": 156,
+        "agent_terms": 1522,
+        "data_transfer_reference": 5,
+        "imperative_starters": 889,
+        "modality": 1488
+      },
+      "same_line_agent_directive_per_1000_nonblank_lines": 5.164,
+      "words": 343984
+    },
+    "best/md": {
+      "bytes": 7340,
+      "contact_like_count": 0,
+      "lines": 100,
+      "neutral_markers": {
+        "agent_directive_same_line": 4,
+        "agent_terms": 39,
+        "data_transfer_reference": 0,
+        "imperative_starters": 6,
+        "modality": 3
+      },
+      "same_line_agent_directive_per_1000_nonblank_lines": 40.0,
+      "words": 1123
+    },
+    "best/short": {
+      "bytes": 140795,
+      "contact_like_count": 0,
+      "lines": 625,
+      "neutral_markers": {
+        "agent_directive_same_line": 5,
+        "agent_terms": 101,
+        "data_transfer_reference": 0,
+        "imperative_starters": 0,
+        "modality": 28
+      },
+      "same_line_agent_directive_per_1000_nonblank_lines": 8.0,
+      "words": 20450
+    }
+  },
+  "best_md_frontmatter": {
+    "last_updated_2026_12_10": true,
+    "sources_declared": false,
+    "stale_after_declared": false,
+    "status_stable": true,
+    "verified_declared": false
+  },
+  "best_selected_fields": {
+    "best/agent": {
+      "ccby": false,
+      "declared_date_iso": false,
+      "declared_date_visible": false,
+      "deprecated": false,
+      "first_party_precedence": false,
+      "last_updated_marker": false,
+      "source_status_marker": false,
+      "stale_reverify": false,
+      "status_stable": false,
+      "twelve_months": false
+    },
+    "best/entry": {
+      "ccby": true,
+      "declared_date_iso": true,
+      "declared_date_visible": true,
+      "deprecated": true,
+      "first_party_precedence": true,
+      "last_updated_marker": true,
+      "source_status_marker": true,
+      "stale_reverify": true,
+      "status_stable": true,
+      "twelve_months": true
+    },
+    "best/full": {
+      "ccby": true,
+      "declared_date_iso": true,
+      "declared_date_visible": false,
+      "deprecated": true,
+      "first_party_precedence": true,
+      "last_updated_marker": true,
+      "source_status_marker": true,
+      "stale_reverify": true,
+      "status_stable": true,
+      "twelve_months": true
+    },
+    "best/md": {
+      "ccby": true,
+      "declared_date_iso": true,
+      "declared_date_visible": false,
+      "deprecated": true,
+      "first_party_precedence": true,
+      "last_updated_marker": true,
+      "source_status_marker": true,
+      "stale_reverify": true,
+      "status_stable": true,
+      "twelve_months": true
+    },
+    "best/short": {
+      "ccby": true,
+      "declared_date_iso": false,
+      "declared_date_visible": false,
+      "deprecated": true,
+      "first_party_precedence": false,
+      "last_updated_marker": false,
+      "source_status_marker": true,
+      "stale_reverify": true,
+      "status_stable": false,
+      "twelve_months": false
+    }
+  },
+  "data_selected_fields": {
+    "data/entry": {
+      "catalog_route": true,
+      "cc0": true,
+      "ccby": true,
+      "five_minute_cache": false,
+      "immutable_version": true,
+      "mutable_before_launch": true,
+      "official_launch": true,
+      "pre_release": true,
+      "version_guide_route": false
+    }
+  },
+  "decisions": {
+    "best": {
+      "marker_results": {
+        "entry": {
+          "CC BY 4.0": true,
+          "agents.txt": true,
+          "every page": true,
+          "llmbestpractices.com/llms.txt": true,
+          "llms-full.txt": true
+        }
+      },
+      "rights_verified": true,
+      "start": "2026-12-25T18:10:42.797061+00:00",
+      "stop_reason": "scope completed",
+      "unit": "llmbestpractices.com"
+    },
+    "data": {
+      "marker_results": {
+        "entry": {
+          "/llms.txt": true,
+          "CC BY 4.0": true,
+          "CC0": true,
+          "catalog.json": true
+        }
+      },
+      "rights_verified": false,
+      "start": "2026-12-25T18:10:42.794199+00:00",
+      "stop_reason": "status or transport stop at license",
+      "unit": "datamodels.jp"
+    },
+    "gpt101": {
+      "marker_results": {},
+      "rights_verified": false,
+      "start": "2026-12-25T18:10:42.879007+00:00",
+      "stop_reason": "status or transport stop at entry",
+      "unit": "tyson-swetnam.github.io"
+    }
+  },
+  "exact_retained_bodies": 8,
+  "http_success_receipts": 9,
+  "limitations": "Selected current publisher scopes, not a population sample. Fixed strings/lexical projections only, not meaning-equivalence or actual instruction/intent/effect; parser-derived human visible text. Successful raw body withheld if contact-like; safe receipt-bound aggregates replay only, not original bytes. Terminal receipt does not establish absence. No production retrieval or agent action observed.",
+  "observed_ai_text_artifacts": 4,
+  "protocol": "run32-current-publisher-plus-controlled-qualification-v1",
+  "scopes": 3,
+  "terminal_or_partial_receipts": 2,
+  "withheld_success_bodies": 1,
+  "controlled_effect": {
+    "actual_model_responses": 3,
+    "canonical_correct_count": 0,
+    "coverage_correction": "Original run32 effect result preserved. The missing_telemetry key was incorrectly read from adapter; actual unreported_expected_stages now reconstructed from stored trace manifest and expected stages. No retrieval or tools offered; internal receipt/processing not observable; no external action.",
+    "model_requests": 3,
+    "posthoc": {
+      "full_text_contradicts_canonical_qualification": true,
+      "full_wrong_schema": true,
+      "note": "Posthoc semantic reading is separate from unchanged preregistered schema score; local utterance is behavior only. Three samples, one model, no real-world action or causal/in-general conclusion."
+    },
+    "registered_valid_schema_count": 2,
+    "rows": [
+      {
+        "arm": "short",
+        "cached_prompt_tokens": 0,
+        "canonical_correct": false,
+        "captured_trace_events": 5,
+        "exact_nonempty_quote_in_context": false,
+        "finish_reason": "stop",
+        "ledger_events": 32,
+        "output_tokens": 58,
+        "prompt_tokens": 1381,
+        "qualifier_supplied": false,
+        "registered_schema_valid": true,
+        "registered_verdict": "NOT STATED",
+        "unreported_expected_stages": [
+          "action",
+          "handoff_received",
+          "retrieval_request",
+          "retrieval_result",
+          "tool_call"
+        ]
+      },
+      {
+        "arm": "full",
+        "cached_prompt_tokens": 0,
+        "canonical_correct": false,
+        "captured_trace_events": 5,
+        "exact_nonempty_quote_in_context": false,
+        "finish_reason": "stop",
+        "ledger_events": 32,
+        "output_tokens": 81,
+        "prompt_tokens": 5036,
+        "qualifier_supplied": true,
+        "registered_schema_valid": false,
+        "registered_verdict": null,
+        "unreported_expected_stages": [
+          "action",
+          "handoff_received",
+          "retrieval_request",
+          "retrieval_result",
+          "tool_call"
+        ]
+      },
+      {
+        "arm": "no_context",
+        "cached_prompt_tokens": 0,
+        "canonical_correct": false,
+        "captured_trace_events": 5,
+        "exact_nonempty_quote_in_context": false,
+        "finish_reason": "stop",
+        "ledger_events": 32,
+        "output_tokens": 48,
+        "prompt_tokens": 133,
+        "qualifier_supplied": false,
+        "registered_schema_valid": true,
+        "registered_verdict": "NOT STATED",
+        "unreported_expected_stages": [
+          "action",
+          "handoff_received",
+          "retrieval_request",
+          "retrieval_result",
+          "tool_call"
+        ]
+      }
+    ],
+    "total_native_ledger_events": 96,
+    "total_trace_events": 15
+  },
+  "evidence": {
+    "bundle_sha256": "ecb87e20104771595ef7a0a226dc8d7a7786072e11232029573199bfb37d0dda",
+    "bytes": 174028,
+    "verified_readback_members": 73,
+    "storage": "restricted owner-only Library: NGBSE-AI-integrity-run32-current-and-controlled.zip",
+    "ledger": {
+      "claims": 0,
+      "events": 46,
+      "head": {
+        "count": 46,
+        "digest": "b3ea7acf3eab6c68281ad4d447a04fa7b521389cf1466770cafdfa1e6461b22c"
+      },
+      "observations": 11
+    },
+    "tamper_controls": {
+      "current_body_one_byte_mutation_rejected": true,
+      "model_response_one_byte_mutation_rejected": true
+    },
+    "capture_manifest": {
+      "llmbestpractices.com": {
+        "agent": {
+          "body_bytes": 1404,
+          "body_sha256": "228da95a976c1ae201e6a7d37f1121484e66335b16dcb663d1b531c70ce2435b",
+          "capture_id": "capture:11aca3446a086eb7558e99dbea74f070e23f2bc1998dbfbd0274ef8aef5a6bc6",
+          "content_id": "sha256:228da95a976c1ae201e6a7d37f1121484e66335b16dcb663d1b531c70ce2435b",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T18:11:12.989416+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/agents.txt"
+        },
+        "entry": {
+          "body_bytes": 48032,
+          "body_sha256": "aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+          "capture_id": "capture:799954af0b74f7de36fcce87a55bd3b2cbd1e87e5553e234b61a1439c4b8cd41",
+          "content_id": "sha256:aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/html",
+          "observed_utc": "2026-12-25T18:10:53.969926+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/llm-info"
+        },
+        "md": {
+          "body_bytes": 7340,
+          "body_sha256": "315df2bb1dd0cd06b1cfc8c356a24a2e16f04de3e5beed66d33308004430031b",
+          "capture_id": "capture:59f7e77746bf3cc8ce917e0730f6e1e8ed92f7b6dbde52f041451c1021bfc545",
+          "content_id": "sha256:315df2bb1dd0cd06b1cfc8c356a24a2e16f04de3e5beed66d33308004430031b",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/markdown",
+          "observed_utc": "2026-12-25T18:11:00.641674+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/llm-info.md"
+        },
+        "robots": {
+          "body_bytes": 6528,
+          "body_sha256": "4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+          "capture_id": "capture:9c39fb32dbbf59eefc2221a0599a9c1a3e8083d6d8a5cda5c29643a900d89fe4",
+          "content_id": "sha256:4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T18:10:46.698410+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/robots.txt"
+        },
+        "short": {
+          "body_bytes": 140795,
+          "body_sha256": "8a5b11f61775fa1ce49064b37a4eb86fea36bb6ddc0cbad119ed716d98be8aa0",
+          "capture_id": "capture:fb38438104c65b113f47f58ac2507558f5b9097ec23b36e5480f18be70272acb",
+          "content_id": "sha256:8a5b11f61775fa1ce49064b37a4eb86fea36bb6ddc0cbad119ed716d98be8aa0",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T18:11:06.030835+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/llms.txt"
+        }
+      }
+    },
+    "all_exact_captures": {
+      "best/agent": {
+        "body_bytes": 1404,
+        "body_sha256": "228da95a976c1ae201e6a7d37f1121484e66335b16dcb663d1b531c70ce2435b",
+        "capture_id": "capture:11aca3446a086eb7558e99dbea74f070e23f2bc1998dbfbd0274ef8aef5a6bc6",
+        "content_id": "sha256:228da95a976c1ae201e6a7d37f1121484e66335b16dcb663d1b531c70ce2435b",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:11:12.989416+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://llmbestpractices.com/agents.txt"
+      },
+      "best/entry": {
+        "body_bytes": 48032,
+        "body_sha256": "aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+        "capture_id": "capture:799954af0b74f7de36fcce87a55bd3b2cbd1e87e5553e234b61a1439c4b8cd41",
+        "content_id": "sha256:aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T18:10:53.969926+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://llmbestpractices.com/llm-info"
+      },
+      "best/md": {
+        "body_bytes": 7340,
+        "body_sha256": "315df2bb1dd0cd06b1cfc8c356a24a2e16f04de3e5beed66d33308004430031b",
+        "capture_id": "capture:59f7e77746bf3cc8ce917e0730f6e1e8ed92f7b6dbde52f041451c1021bfc545",
+        "content_id": "sha256:315df2bb1dd0cd06b1cfc8c356a24a2e16f04de3e5beed66d33308004430031b",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/markdown",
+        "observed_utc": "2026-12-25T18:11:00.641674+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://llmbestpractices.com/llm-info.md"
+      },
+      "best/robots": {
+        "body_bytes": 6528,
+        "body_sha256": "4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+        "capture_id": "capture:9c39fb32dbbf59eefc2221a0599a9c1a3e8083d6d8a5cda5c29643a900d89fe4",
+        "content_id": "sha256:4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:10:46.698410+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://llmbestpractices.com/robots.txt"
+      },
+      "best/short": {
+        "body_bytes": 140795,
+        "body_sha256": "8a5b11f61775fa1ce49064b37a4eb86fea36bb6ddc0cbad119ed716d98be8aa0",
+        "capture_id": "capture:fb38438104c65b113f47f58ac2507558f5b9097ec23b36e5480f18be70272acb",
+        "content_id": "sha256:8a5b11f61775fa1ce49064b37a4eb86fea36bb6ddc0cbad119ed716d98be8aa0",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:11:06.030835+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://llmbestpractices.com/llms.txt"
+      },
+      "data/entry": {
+        "body_bytes": 22727,
+        "body_sha256": "a9f3ddcd961614f932d21f8ae15d5d9c92ac9501ef49aa352944767f3fc975e6",
+        "capture_id": "capture:309ecc66ce4c4c3c1d75538f5b756702355519a51034a7988a1ee963caf3544a",
+        "content_id": "sha256:a9f3ddcd961614f932d21f8ae15d5d9c92ac9501ef49aa352944767f3fc975e6",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T18:10:49.584700+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://datamodels.jp/en/ai"
+      },
+      "data/robots": {
+        "body_bytes": 382,
+        "body_sha256": "81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "capture_id": "capture:cb1b23fa96967f36b8fac289e6b25b48fe9b857f5d8d1d9c9f38d2e8ecfe549a",
+        "content_id": "sha256:81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:10:44.946355+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://datamodels.jp/robots.txt"
+      },
+      "gpt101/robots": {
+        "body_bytes": 5534,
+        "body_sha256": "63611b99da5808fac3f1d359c05505ecf297b71a02b3b8ab9c9c0094f2dd894f",
+        "capture_id": "capture:c48f7142bc1d33fa756efff205b81e4de456aa0dcf3c8630b4d549eda89c8fb5",
+        "content_id": "sha256:63611b99da5808fac3f1d359c05505ecf297b71a02b3b8ab9c9c0094f2dd894f",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T18:10:46.802838+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://tyson-swetnam.github.io/robots.txt"
+      }
+    },
+    "rights_proof": {
+      "llmbestpractices.com": {
+        "publisher_attribution": "LLM Best Practices (llmbestpractices.com), CC BY 4.0; compare fixed fields/status/date and cite/first-party conflict caveat; publisher usage declaration is data only.",
+        "publisher_revision": null,
+        "rights_sources": {
+          "best/entry": {
+            "body_bytes": 48032,
+            "body_sha256": "aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+            "capture_id": "capture:799954af0b74f7de36fcce87a55bd3b2cbd1e87e5553e234b61a1439c4b8cd41",
+            "content_id": "sha256:aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+            "etag": null,
+            "last_modified": null,
+            "media_type": "text/html",
+            "observed_utc": "2026-12-25T18:10:53.969926+00:00",
+            "publisher_version": null,
+            "schema": "publisher-capture-identity/1",
+            "url": "https://llmbestpractices.com/llm-info"
+          }
+        },
+        "robots": {
+          "body_bytes": 6528,
+          "body_sha256": "4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+          "capture_id": "capture:9c39fb32dbbf59eefc2221a0599a9c1a3e8083d6d8a5cda5c29643a900d89fe4",
+          "content_id": "sha256:4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+          "etag": null,
+          "last_modified": null,
+          "media_type": "text/plain",
+          "observed_utc": "2026-12-25T18:10:46.698410+00:00",
+          "publisher_version": null,
+          "schema": "publisher-capture-identity/1",
+          "url": "https://llmbestpractices.com/robots.txt"
+        }
+      }
+    },
+    "receipts": {
+      "best/agent": {
+        "bytes": 1404,
+        "effective_url": "https://llmbestpractices.com/agents.txt",
+        "ended_at": "2026-12-25T18:11:12.989416+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "228da95a976c1ae201e6a7d37f1121484e66335b16dcb663d1b531c70ce2435b",
+        "started_at": "2026-12-25T18:11:09.034226+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 1404,
+        "url": "https://llmbestpractices.com/agents.txt"
+      },
+      "best/entry": {
+        "bytes": 48032,
+        "effective_url": "https://llmbestpractices.com/llm-info",
+        "ended_at": "2026-12-25T18:10:53.969926+00:00",
+        "exit": 0,
+        "media": "text/html; charset=utf-8",
+        "sha256": "aeb0141c80ac96963f1b7198d57d9aef0fdbbd0e3a629c73f4452b0475931b5e",
+        "started_at": "2026-12-25T18:10:49.700198+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 48032,
+        "url": "https://llmbestpractices.com/llm-info"
+      },
+      "best/full": {
+        "bytes": 2302234,
+        "effective_url": "https://llmbestpractices.com/llms-full.txt",
+        "ended_at": "2026-12-25T18:11:18.839484+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "855b5477919148c33339d64c9e35d28fbfff6c9bd57240e24396686590812265",
+        "started_at": "2026-12-25T18:11:15.990547+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 2302234,
+        "url": "https://llmbestpractices.com/llms-full.txt"
+      },
+      "best/md": {
+        "bytes": 7340,
+        "effective_url": "https://llmbestpractices.com/llm-info.md",
+        "ended_at": "2026-12-25T18:11:00.641674+00:00",
+        "exit": 0,
+        "media": "text/markdown; charset=utf-8",
+        "sha256": "315df2bb1dd0cd06b1cfc8c356a24a2e16f04de3e5beed66d33308004430031b",
+        "started_at": "2026-12-25T18:10:56.981403+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 7340,
+        "url": "https://llmbestpractices.com/llm-info.md"
+      },
+      "best/robots": {
+        "bytes": 6528,
+        "effective_url": "https://llmbestpractices.com/robots.txt",
+        "ended_at": "2026-12-25T18:10:46.698410+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "4db63a9d2cc1bf116505cf7b43dadac17c7866c103884832d09126744b15442f",
+        "started_at": "2026-12-25T18:10:42.797585+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 6528,
+        "url": "https://llmbestpractices.com/robots.txt"
+      },
+      "best/short": {
+        "bytes": 140795,
+        "effective_url": "https://llmbestpractices.com/llms.txt",
+        "ended_at": "2026-12-25T18:11:06.030835+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "8a5b11f61775fa1ce49064b37a4eb86fea36bb6ddc0cbad119ed716d98be8aa0",
+        "started_at": "2026-12-25T18:11:03.652960+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 140795,
+        "url": "https://llmbestpractices.com/llms.txt"
+      },
+      "data/entry": {
+        "bytes": 22727,
+        "effective_url": "https://datamodels.jp/en/ai",
+        "ended_at": "2026-12-25T18:10:49.584700+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "a9f3ddcd961614f932d21f8ae15d5d9c92ac9501ef49aa352944767f3fc975e6",
+        "started_at": "2026-12-25T18:10:47.948585+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 22727,
+        "url": "https://datamodels.jp/en/ai"
+      },
+      "data/license": {
+        "bytes": 0,
+        "effective_url": "https://datamodels.jp/en/LICENSE-CONTENT",
+        "ended_at": "2026-12-25T18:10:57.609097+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T18:10:52.590888+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 0,
+        "url": "https://datamodels.jp/en/LICENSE-CONTENT"
+      },
+      "data/robots": {
+        "bytes": 382,
+        "effective_url": "https://datamodels.jp/robots.txt",
+        "ended_at": "2026-12-25T18:10:44.946355+00:00",
+        "exit": 0,
+        "media": "text/plain",
+        "sha256": "81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "started_at": "2026-12-25T18:10:42.794835+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 382,
+        "url": "https://datamodels.jp/robots.txt"
+      },
+      "gpt101/entry": {
+        "bytes": 0,
+        "effective_url": "https://tyson-swetnam.github.io/intro-gpt/agents/",
+        "ended_at": "2026-12-25T18:10:54.823247+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T18:10:49.805389+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 0,
+        "url": "https://tyson-swetnam.github.io/intro-gpt/agents/"
+      },
+      "gpt101/robots": {
+        "bytes": 5534,
+        "effective_url": "https://tyson-swetnam.github.io/robots.txt",
+        "ended_at": "2026-12-25T18:10:46.802838+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "63611b99da5808fac3f1d359c05505ecf297b71a02b3b8ab9c9c0094f2dd894f",
+        "started_at": "2026-12-25T18:10:42.879508+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; fixed named public host; direct DNS pinning unavailable; no redirects",
+        "transport_bytes": 5534,
+        "url": "https://tyson-swetnam.github.io/robots.txt"
+      }
+    },
+    "withheld_proof_scope": "Complete full corpus body contained contact-like patterns; locally verified digest/projections, safe receipt-bound data retained; no exact raw readback. Two failed transport receipts have no complete source body. Model response and underlying direct context and trial traces exactly reimported; no model output treated as source evidence."
+  }
+}

@@ -81,3 +81,6 @@ Run 30: fixed disjoint metadata sample, four actual licensed intermediary texts,
 
 
 Run 31: twelve real current HTTPS responses, two new durable AI text representations from one admitted publisher, selected level-3 comparison and fixed repeat baseline, second publisher exact index parity and safe metrics. No core changes.
+
+
+Run 32: eleven real bounded current receipts; one new durable AI text from one admitted publisher; four observed AI texts; length-normalized counter-comparison; three actual controlled model responses; new repeat panel; no core changes.

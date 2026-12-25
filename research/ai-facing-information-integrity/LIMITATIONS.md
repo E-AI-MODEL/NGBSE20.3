@@ -63,3 +63,6 @@ Run 30: 50 archived intermediary project snapshots (not random domains); only tw
 
 
 Run 31: two intentionally selected publisher units, not statistical broad sample. DotApp raw contact-like content not in owner archive, so usable count withheld; exact local receipts and safe projections retained. Lexical counts incomparable without length/context; no demonstrated real behavior. Human visible projection is parser-derived, not browser execution. No inference of legal effect from classification scheme.
+
+
+Run 32: targeted three publisher candidates, actual content acquired only from licensed precise subset, partial current access separate from negative answers. One 2.3 MB full corpus withheld from owner archive due contact-like patterns. Model sample one fixed small model, three direct-context requests, no external tools, no model hidden rationale or production agent. Invalid schema and semantic error not collapsed into “confirmed loss”. Separate source and output uncertainty; normalization depends on document type and line definition.

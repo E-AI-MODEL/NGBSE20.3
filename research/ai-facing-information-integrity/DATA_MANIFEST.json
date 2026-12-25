@@ -393,6 +393,24 @@
       "new_longitudinal_baselines": 1,
       "actual_model_responses": 0,
       "license": "AI Usage Scale CC BY 4.0 text / CC0 levels; DotApp explicit MIT declaration, four contact-like bodies withheld"
+    },
+    {
+      "type": "three_current_publisher_scopes_and_separate_benign_local_trials",
+      "manifest": "fixtures/current-publisher-and-controlled-run32.json",
+      "sha256": "ecb87e20104771595ef7a0a226dc8d7a7786072e11232029573199bfb37d0dda",
+      "bytes": 174028,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run32-current-and-controlled.zip; 73 verified members; eight exact current bodies plus three exact prior licensed source bodies and three trial pairs; withheld full corpus projection and failed receipts only",
+      "field_count": 1,
+      "targeted_domains": 1,
+      "observed_current_publisher_units": 3,
+      "usable_ai_representations_scoped": 1,
+      "observed_ai_text_artifacts": 4,
+      "withheld_ai_artifacts": 1,
+      "origin_http_attempts": 11,
+      "origin_http_success_receipts": 9,
+      "new_longitudinal_baselines": 1,
+      "actual_model_responses": 3,
+      "license": "LLM Best Practices CC BY 4.0; datamodels.jp source text declaration CC BY 4.0, complete current licence route unavailable; AI Usage Scale CC BY 4.0/CC0 prior exact readback. No raw withheld body retained."
     }
   ],
   "control_inputs": [
