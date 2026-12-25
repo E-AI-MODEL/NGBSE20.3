@@ -1,0 +1,11 @@
+{
+  "protocol": "publisher-content-pilot-v4-weatherOz-amendment1",
+  "parent_plan_sha256": "4e45cf85a0945ac74d9ca5664c7ee79d17caded54f904c9b3371c385153708e3",
+  "registered_utc": "2026-12-25T00:59:04.789045+00:00",
+  "observed_index_sha256": "c57419c4cefe4a934080f0295ed586afa94376e6542931bbe62f6dfe2d93a38f",
+  "observed_human_changelog_sha256": "f7689c6ff9a9c7fbb9f92b46456cf031170c732d9386d89a1f5a444e9eda6001",
+  "change": "The initial condition of an exact Markdown link in the AI index was not met. The current human changelog documents a Markdown version of every page, and official pkgdown build_llm_docs documents a corresponding .md for each .html. The already frozen exact route /weatherOz/news/index.md may therefore be requested once as an independent publisher-documented route, not a link followed from the AI index. No new URL family, extra request, retry, redirect, access bypass or change to selected facts. This is a separate exploratory retrieval path amended before that request; index-only coverage result remains unchanged. If status denial/error stop.",
+  "source_documentation": "https://pkgdown.r-lib.org/reference/build_llm_docs.html",
+  "selected_route": "https://docs.ropensci.org/weatherOz/news/index.md",
+  "prior_index_link_present": false
+}
