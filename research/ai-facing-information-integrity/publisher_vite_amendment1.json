@@ -1,0 +1,11 @@
+{
+  "registered_utc": "2026-12-25T03:03:10.762630+00:00",
+  "reason": "Exact planned /guide/index.md not present: observed publisher index explicitly links same origin /guide.md for Getting Started. Initial three requests preserved; replace fourth, not add a fifth. Robots 404 explicit unavailable under RFC 9309 section 2.3.1.3, not permission; scoped public MIT docs exploratory only, no targeted admission on this run. No retry or redirect.",
+  "plan_sha256": "fec59135bb43dcbff9f1bfcaeacfdd61f6f8c097d4f40656b1fd8a842042e6ea",
+  "observed_index_sha256": "0aa6f17eaa748d9c920d0930d33ffdd2e2cb7a81337ae56c8254e7df3e14810e",
+  "observed_human_sha256": "e6066e019cb5d31bbc92e5b62e24724abd3265f523cfb18f3cfb5f877fced138",
+  "robots_status": 404,
+  "path": "/guide.md",
+  "max_additional_requests": 1,
+  "question_unchanged": true
+}
