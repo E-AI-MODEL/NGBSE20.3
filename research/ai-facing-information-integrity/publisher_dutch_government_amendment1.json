@@ -1,0 +1,9 @@
+{
+  "registered_utc": "2026-12-25T10:06:45.134543+00:00",
+  "reason": "Pinned LICENSE explicitly directs to REUSE.toml for per-file rights; verify actual article and generator scope before origin request. No changed origin paths or fields.",
+  "files": {
+    "REUSE.toml": "0dd8e899503edd27604d261fac4d3b25f255c706",
+    "LICENSES/EUPL-1.2.txt": "4153cd377537ff81e00f8a6453dc278600f4ef2b",
+    "plugins/markdown-source-no-ui.js": "c5b780654b53cda5b8df743b15f7b4d73f01795e"
+  }
+}
