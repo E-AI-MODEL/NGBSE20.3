@@ -682,7 +682,7 @@ class Pipeline:
                 extra = []
                 for ident in it["ids"]:
                     oid = "obs:" + sha(canonical([aid, ident, repo, hit["url"]]))[:32]
-                    extra.append((oid, ident, f"commit_mention:{repo}", it["date"], it["date"], hit["url"]))
+                    extra.append((oid, ident, f"commit_mention:{repo}", it["date"], it["date"], f"{hit['url']}#sha256={holder['cap'].sha256}"))
                 _, oids = self.finish(aid, "observed", [], extra)
                 # One commit is one event, however many records it names: one claim, so a list cannot fill the room of other parties.
                 self.claim("relation", f"{repo} recorded a commit on {it['date']} that names {named(it['ids'])} ({hit['url']}). "
