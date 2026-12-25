@@ -243,6 +243,15 @@ class Engine(unittest.TestCase):
             self.assertEqual(sum(n["kind"] == "reference_not_followed" for n in pipe.negatives), 2)
             self.assertIn("example.org", pipe.parties)
 
+    def test_more_commit_hits_than_room_end_no_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pipe = P.Pipeline(config(max_actions=1), Path(tmp) / "r", transport=World(), sleep=lambda s: None)
+            pipe.round = 1
+            pipe.reserve(pipe.source("https://example.org/x", "x", "x"), "the only action")
+            url = "https://github.com/some/tool/commit/" + "a" * 40
+            pipe.process_hits("github-commits", {"hits": [{"url": url}]}, {"items": [{"url": url, "repo": "some/tool", "ids": [C1], "date": "2026-12-19T00:00:00+00:00"}]}, purpose="follow-up")
+            self.assertEqual([n["kind"] for n in pipe.negatives], ["budget_deferred"])
+
     def test_default_status_and_ssvc_are_kept(self):
         doc = cve5(C1, "2026-12-10T10:00:00.000Z", [])
         doc["containers"]["cna"]["affected"] = [{"vendor": "v", "product": "p", "packageName": n, "defaultStatus": st} for n, st in (("el8", "unaffected"), ("el9", "affected"))]

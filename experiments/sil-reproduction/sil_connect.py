@@ -428,7 +428,7 @@ class Reading:
             if old:
                 t["tries"] = min(int(old.get("tries") or 0) + 1, MAX_TRIES)
                 if t["tries"] >= MAX_TRIES:
-                    t["status"], t["stopped"] = "stopped", f"asked {MAX_TRIES} times and the question is still open"
+                    t["status"], t["stopped"] = "stopped", f"still open after {MAX_TRIES} readings"
             if t["status"] == "open" and sum(1 for x in tasks if x["status"] == "open") >= TASK_LIMIT:
                 t["status"], t["stopped"] = "deferred", f"at most {TASK_LIMIT} tasks per run"
             tasks.append(t)

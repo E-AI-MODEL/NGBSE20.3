@@ -453,9 +453,11 @@ jobs:
           retention-days: 90
   sil-follow-ups:
     # Runs the open tasks that sil_connect.py derived from the exports of 25 December 2026. Public sources only.
+    # After the pilot: side by side, GitHub refuses the requests of the second one.
+    needs: sil-pilot
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-pipeline-connect')
+      !cancelled() && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.head_ref == 'experiment/sil-pipeline-connect'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

@@ -666,6 +666,9 @@ class Pipeline:
             if provider == "github-commits":
                 if not repo or repo in self.cfg["publisher_repos"] or not it.get("ids") or not it.get("date"):
                     continue
+                if not self.can_act():  # one search can give more hits than the budget has room for; that may not end the run
+                    self.negatives.append({"kind": "budget_deferred", "target": hit["url"], "detail": "Commit that names a record; no action left to record it"})
+                    continue
                 discovery.review(self.ledger, cid, status="shortlisted",
                                  reason="Dated commit in a repository outside the publisher that names a tracked identifier")
                 src = self._register(cid, f"github:{repo}", repo)
