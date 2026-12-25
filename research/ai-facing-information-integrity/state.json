@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 28,
-  "active_run": {
-    "lease_id": "dot-run29-20261225T1500Z",
-    "parent_commit": "9d61967419bd7865282bc84a2f3c65e9b415a719",
-    "started_at": "2026-12-25T15:05:36.326755+00:00",
-    "number": 29
-  },
+  "run_number": 29,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -30,14 +25,14 @@
     "new_usable_representations": 11
   },
   "confirmed_findings": 0,
-  "research_candidates": 42,
+  "research_candidates": 44,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
-    "status": "baseline_recorded",
-    "days_completed": 0,
+    "status": "day_1_complete",
+    "days_completed": 1,
     "baseline_utc": "2026-12-24T13:15:47.674Z",
-    "next_repeat_not_before_utc": "2026-12-25T13:15:47.674Z",
+    "next_repeat_not_before_utc": "2026-12-26T15:09:10.156322+00:00",
     "target_end_not_before_utc": "2027-01-23T13:15:47.674Z",
     "unit": "data-landscape.com",
     "record_ids": [
@@ -46,11 +41,13 @@
     ],
     "plan_ref": "publisher_pilot_plan.json",
     "baseline_proof_ref": "fixtures/publisher-content-run5.json",
-    "observations": 1,
+    "observations": 2,
     "method": "Same selected field projections, licensed publisher comparison daily; no new domain/representation counters for repeats.",
-    "last_attempt_utc": "2026-12-25T14:05:33.988383+00:00",
-    "last_attempt_status": "partial_repeat_not_completed",
-    "last_attempt_proof_ref": "fixtures/current-publisher-batch-run28.json"
+    "last_attempt_utc": "2026-12-25T15:09:10.156322+00:00",
+    "last_attempt_status": "complete_selected_field_repeat",
+    "last_attempt_proof_ref": "fixtures/current-publisher-batch-run29.json",
+    "last_complete_repeat_utc": "2026-12-25T15:09:10.156322+00:00",
+    "complete_repeat_proof_ref": "fixtures/current-publisher-batch-run29.json"
   },
   "gate": {
     "broad_collection": false,
@@ -251,15 +248,18 @@
     "verified_intermediary_registry_metadata_and_one_licensed_pair",
     "prospective_robots_unavailable_policy_review",
     "two_current_exact_capture_identity_publisher_admissions",
-    "first_fixed_panel_attempt_partial"
+    "first_fixed_panel_attempt_partial",
+    "first_complete_fixed_panel_repeat",
+    "actual_two_publisher_entry_policy_observations",
+    "run29_owner_readback"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T14:00:00+01:00",
+    "next_local": "2026-12-25T17:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T14:11:41.309428+00:00",
+  "last_updated_at": "2026-12-25T15:15:04.109728+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -435,7 +435,12 @@
     "run27_intermediary_body_blobs": 2,
     "run28_private_readback_members": 39,
     "run28_current_site_capture_bodies": 7,
-    "run28_capture_gate_tests": 12
+    "run28_capture_gate_tests": 12,
+    "run29_owner_readback_members": 37,
+    "run29_http_attempts": 15,
+    "run29_http_success_receipts": 11,
+    "run29_complete_repeats": 1,
+    "run29_tamper_controls_passed": 2
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -611,7 +616,10 @@
       "target_end_not_before_utc": "2027-01-23T14:05:29.533Z",
       "plan_ref": "publisher_svelte_plan.json",
       "baseline_proof_ref": "fixtures/publisher-content-run6.json",
-      "method": "same section: human initial, expanded, medium; Markdown failed and not counted; recheck rights and robots, no new domain counters for repeats"
+      "method": "same section: human initial, expanded, medium; Markdown failed and not counted; recheck rights and robots, no new domain counters for repeats",
+      "last_attempt_utc": "2026-12-25T15:08:02.808188+00:00",
+      "last_attempt_status": "partial_repeat_not_completed",
+      "last_attempt_proof_ref": "fixtures/current-publisher-batch-run29.json"
     },
     {
       "unit": "deno.com",
@@ -643,7 +651,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 46,
+    "total": 49,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -666,7 +674,8 @@
     "new_run25": 2,
     "new_run26": 1,
     "new_run27": 2,
-    "new_run28": 4
+    "new_run28": 4,
+    "new_run29": 3
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -906,5 +915,14 @@
     "new_targeted_units": 2,
     "partial_repeat_units": 1,
     "bundle_sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067"
+  },
+  "current_publisher_batch_run29": {
+    "proof_ref": "fixtures/current-publisher-batch-run29.json",
+    "new_targeted_units": 0,
+    "complete_fixed_repeats": 1,
+    "partial_fixed_repeats": 1,
+    "origin_http_attempts": 15,
+    "timeouts": 4,
+    "bundle_sha256": "a0b39d4949856efb256af7f6eb1ae7105fdf1a5eb47067415bf2acd2c0fa11cc"
   }
 }

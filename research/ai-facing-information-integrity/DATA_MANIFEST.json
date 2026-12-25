@@ -344,6 +344,24 @@
       "interrupted_route_receipts_missing": 2,
       "actual_model_responses": 0,
       "license": "MIT (Remult associated documentation); CC BY 3.0 (CoreUI documentation); no PRO software or personal data in public repo"
+    },
+    {
+      "type": "fixed_repeat_and_partial_current_publisher_entries",
+      "manifest": "fixtures/current-publisher-batch-run29.json",
+      "sha256": "a0b39d4949856efb256af7f6eb1ae7105fdf1a5eb47067415bf2acd2c0fa11cc",
+      "bytes": 68426,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run29-repeat.zip; 37 verified members; two contact-like raw bodies withheld, exact pinned same bytes and safe projections",
+      "targeted_domains": 0,
+      "field_count": 0,
+      "usable_ai_representations_scoped": 0,
+      "observed_repeat_ai_text_artifacts": 2,
+      "complete_repeat_count": 1,
+      "partial_repeat_count": 1,
+      "origin_http_attempts": 15,
+      "origin_http_success_receipts": 11,
+      "transport_timeouts": 4,
+      "actual_model_responses": 0,
+      "license": "MIT associated documentation (data-landscape/Svelte); CC BY 4.0 (two source entry texts)"
     }
   ],
   "control_inputs": [

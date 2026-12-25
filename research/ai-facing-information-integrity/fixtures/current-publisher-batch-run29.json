@@ -1,0 +1,403 @@
+{
+  "attempts": 15,
+  "confirmed_findings": 0,
+  "current_candidates": {
+    "aio": {
+      "actual_ai_artifact_observed": false,
+      "entry_and_artifacts": "not requested",
+      "robots": "transport timeout",
+      "unit": "aioq.org"
+    },
+    "data": {
+      "actual_ai_artifact_observed": false,
+      "catalog": "not requested",
+      "entry_advertises_exact_index_and_catalog": true,
+      "index": "transport timeout",
+      "licence_declaration": "CC BY 4.0 text; CC0 model files",
+      "publisher_version_immutability_claim_has_explicit_pre_release_exception": true,
+      "unit": "datamodels.jp"
+    },
+    "reliability": {
+      "actual_ai_artifact_observed": false,
+      "full_and_manifest": "not requested",
+      "index": "transport timeout",
+      "licence_declaration": "CC BY 4.0 content",
+      "publisher_claims_per_claim_provenance_and_confidence": true,
+      "publisher_declares_manifest_generated_16_surfaces": true,
+      "unit": "agentreliability.dev"
+    }
+  },
+  "limitations": "No new publisher AI text obtained. Source policy declarations are not implementation or agent-behavior proof. Current six exact hashes match only the prior pinned upstream source; baseline visible projections also match. No inference of continuous equality or production effect.",
+  "new_model_runs": 0,
+  "new_targeted_domains": 0,
+  "new_usable_ai_representations": 0,
+  "partial_repeat": {
+    "complete_repeat_increment": 0,
+    "human": "transport timeout, no result",
+    "medium": "not requested after first transport failure",
+    "robots_matches_pinned_baseline": true,
+    "status": "partial_repeat_not_completed",
+    "unit": "svelte.dev"
+  },
+  "protocol": "run29-current-publisher-batch-and-fixed-panel-v1",
+  "repeat": {
+    "baseline_reference": "fixtures/publisher-content-run5.json",
+    "complete_repeat_increment": 1,
+    "current_end_utc": "2026-12-25T15:09:10.156322+00:00",
+    "exact_current_bodies_matching_prior_pinned_source": 6,
+    "full_explicit_fields": [
+      "status",
+      "firstReleased",
+      "judgement",
+      "judgementReason"
+    ],
+    "previous_live_measurement_scope": "selected rendered fields, not whole-body identity",
+    "raw_contact_like_bodies_withheld": [
+      "canonical",
+      "full"
+    ],
+    "same_field_projections_per_record": 3,
+    "same_selected_records": 2,
+    "short_unlabelled_fields": [
+      "status",
+      "firstReleased"
+    ],
+    "status": "complete_selected_field_repeat",
+    "unit": "data-landscape.com",
+    "withheld_pinned_source_reference": "https://github.com/entropy-data/data-landscape/tree/7aaed8acbd853eab1bfe21659a1802a78611a97a"
+  },
+  "repeat_ai_text_artifacts_observed": 2,
+  "successful_http_receipts": 11,
+  "transport_timeouts": 4,
+  "evidence": {
+    "bundle_sha256": "a0b39d4949856efb256af7f6eb1ae7105fdf1a5eb47067415bf2acd2c0fa11cc",
+    "bytes": 68426,
+    "verified_readback_members": 37,
+    "restricted_storage": "owner-only Library; NGBSE-AI-integrity-run29-repeat.zip, safe licensed bodies, per-request receipts and selected field projections; two raw contact-like bodies withheld; exact source-pinned matches",
+    "ledger": {
+      "claims": 0,
+      "head": {
+        "count": 58,
+        "digest": "c15e9fd682cfdcb773e78ac2f9a1e63aff8b182d62490a3acfbc69a87679c43a"
+      },
+      "observations": 11
+    },
+    "capture_manifest": {
+      "data/entry": {
+        "body_bytes": 22727,
+        "body_sha256": "c0ab67091fe9241dd9ed9dd1e713804b50690ba7506fb1dd59ad37f9f60a264a",
+        "capture_id": "capture:cd1f3520a5f6fd505031c9e19740ef4ce82e452819910fc9b6912b87fe855ea3",
+        "content_id": "sha256:c0ab67091fe9241dd9ed9dd1e713804b50690ba7506fb1dd59ad37f9f60a264a",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T15:08:01.439672+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://datamodels.jp/en/ai"
+      },
+      "data/robots": {
+        "body_bytes": 382,
+        "body_sha256": "81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "capture_id": "capture:01e53a0f2759e94013b82d76c5ba2a8182eddded1442f56001b7ec6912916de4",
+        "content_id": "sha256:81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T15:07:30.702668+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://datamodels.jp/robots.txt"
+      },
+      "land/a2a": {
+        "body_bytes": 14411,
+        "body_sha256": "33e7278480c7a4aeff2894c01e3e2574bf6633df7c4def836630b3e32a521227",
+        "capture_id": "capture:a63d77ca87ec86d5d82ce1be140ed55c90dafc3153dfc23220bd917db4d4f455",
+        "content_id": "sha256:33e7278480c7a4aeff2894c01e3e2574bf6633df7c4def836630b3e32a521227",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T15:09:10.156322+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.data-landscape.com/standards/a2a/"
+      },
+      "land/mcp": {
+        "body_bytes": 14108,
+        "body_sha256": "256b95fc791b55c69823078d089042afaaa4f4530130967dc02da4e93aedb3e2",
+        "capture_id": "capture:eed8bd195457f438eaf84208a0dcc1aed8841c84688d765a70f7d0fc1cacf839",
+        "content_id": "sha256:256b95fc791b55c69823078d089042afaaa4f4530130967dc02da4e93aedb3e2",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T15:08:59.163906+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.data-landscape.com/standards/mcp/"
+      },
+      "land/robots": {
+        "body_bytes": 274,
+        "body_sha256": "edfcf13161b0ac89f4f87b250c5d79e0c099a68f64fa0e5265af5fc245afaaf1",
+        "capture_id": "capture:1fba35b814fa573b64dd93167d211aad9a04a9075dcf9cdeaefd5e145e75d903",
+        "content_id": "sha256:edfcf13161b0ac89f4f87b250c5d79e0c099a68f64fa0e5265af5fc245afaaf1",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T15:07:30.721757+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.data-landscape.com/robots.txt"
+      },
+      "land/short": {
+        "body_bytes": 33973,
+        "body_sha256": "8c467dc59032699b7e3ef6af71cfe6957b7af68459904c32336ca08ac965f5a2",
+        "capture_id": "capture:6c39badd5f53dc9673140486f4fb01596bd8a699a96e976b20fd6645b52660cb",
+        "content_id": "sha256:8c467dc59032699b7e3ef6af71cfe6957b7af68459904c32336ca08ac965f5a2",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T15:08:19.093766+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.data-landscape.com/llms.txt"
+      },
+      "reliability/entry": {
+        "body_bytes": 26467,
+        "body_sha256": "a26f2f1c99aa8f816c42fcb0689723f9d91fdc45d91d25f6a045594a2a28539c",
+        "capture_id": "capture:bca48bdfab418392e9cd38a62e2287e5fad8d9bf2b74cf242a75fbba05a2c1aa",
+        "content_id": "sha256:a26f2f1c99aa8f816c42fcb0689723f9d91fdc45d91d25f6a045594a2a28539c",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T15:08:01.523870+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.agentreliability.dev/agents"
+      },
+      "reliability/robots": {
+        "body_bytes": 701,
+        "body_sha256": "90e1839aca3af2caa563c7f08ddb45b479e2806b90d84322d7eb5b56ab7f7569",
+        "capture_id": "capture:598fbd7f32a479753befa012b5b29184e6788df01e9d22096d45bf8d6cf9bdfb",
+        "content_id": "sha256:90e1839aca3af2caa563c7f08ddb45b479e2806b90d84322d7eb5b56ab7f7569",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T15:07:30.732465+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.agentreliability.dev/robots.txt"
+      },
+      "svelte/robots": {
+        "body_bytes": 79,
+        "body_sha256": "cc8e1794801f17766ca1390aeadc1b8a0a72982fb1c58a65cc748045631c15fe",
+        "capture_id": "capture:178b13c32e73b14273fc5d13e641ee548a49cb51a64b3890eb027e8fa945ef05",
+        "content_id": "sha256:cc8e1794801f17766ca1390aeadc1b8a0a72982fb1c58a65cc748045631c15fe",
+        "etag": null,
+        "last_modified": null,
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T15:07:30.582191+00:00",
+        "publisher_version": null,
+        "schema": "publisher-capture-identity/1",
+        "url": "https://svelte.dev/robots.txt"
+      }
+    },
+    "receipts": {
+      "aio/robots": {
+        "bytes": 0,
+        "effective_url": "https://aioq.org/robots.txt",
+        "ended_at": "2026-12-25T15:07:32.135488+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T15:07:27.114075+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 0,
+        "url": "https://aioq.org/robots.txt"
+      },
+      "data/entry": {
+        "bytes": 22727,
+        "effective_url": "https://datamodels.jp/en/ai",
+        "ended_at": "2026-12-25T15:08:01.439672+00:00",
+        "exit": 0,
+        "media": "text/html",
+        "sha256": "c0ab67091fe9241dd9ed9dd1e713804b50690ba7506fb1dd59ad37f9f60a264a",
+        "started_at": "2026-12-25T15:07:57.785371+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 22727,
+        "url": "https://datamodels.jp/en/ai"
+      },
+      "data/robots": {
+        "bytes": 382,
+        "effective_url": "https://datamodels.jp/robots.txt",
+        "ended_at": "2026-12-25T15:07:30.702668+00:00",
+        "exit": 0,
+        "media": "text/plain",
+        "sha256": "81c26db79a91b9c07e849319d88f01bf8b589e0c428d0a93e079633a4ba464be",
+        "started_at": "2026-12-25T15:07:27.105476+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 382,
+        "url": "https://datamodels.jp/robots.txt"
+      },
+      "data/short": {
+        "bytes": 0,
+        "effective_url": "https://datamodels.jp/llms.txt",
+        "ended_at": "2026-12-25T15:08:21.659632+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T15:08:16.625562+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 0,
+        "url": "https://datamodels.jp/llms.txt"
+      },
+      "land/a2a": {
+        "bytes": 14411,
+        "effective_url": "https://www.data-landscape.com/standards/a2a/",
+        "ended_at": "2026-12-25T15:09:10.156322+00:00",
+        "exit": 0,
+        "media": "text/html; charset=utf-8",
+        "sha256": "33e7278480c7a4aeff2894c01e3e2574bf6633df7c4def836630b3e32a521227",
+        "started_at": "2026-12-25T15:09:07.017562+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 14411,
+        "url": "https://www.data-landscape.com/standards/a2a/"
+      },
+      "land/canonical": {
+        "bytes": 148760,
+        "effective_url": "https://www.data-landscape.com/standards.json",
+        "ended_at": "2026-12-25T15:08:00.164692+00:00",
+        "exit": 0,
+        "media": "application/json; charset=utf-8",
+        "sha256": "5471f0ca43d7d5e4206f381be52c82fc7894bebebba58a6918630d7c1320cf2a",
+        "started_at": "2026-12-25T15:07:57.768904+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 148760,
+        "url": "https://www.data-landscape.com/standards.json"
+      },
+      "land/full": {
+        "bytes": 113414,
+        "effective_url": "https://www.data-landscape.com/llms-full.txt",
+        "ended_at": "2026-12-25T15:08:41.301005+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "cdcd7952f7ba053bd1d1d484c3d7563ca079325a539ad3690b75ca0e00551e25",
+        "started_at": "2026-12-25T15:08:37.724978+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 113414,
+        "url": "https://www.data-landscape.com/llms-full.txt"
+      },
+      "land/mcp": {
+        "bytes": 14108,
+        "effective_url": "https://www.data-landscape.com/standards/mcp/",
+        "ended_at": "2026-12-25T15:08:59.163906+00:00",
+        "exit": 0,
+        "media": "text/html; charset=utf-8",
+        "sha256": "256b95fc791b55c69823078d089042afaaa4f4530130967dc02da4e93aedb3e2",
+        "started_at": "2026-12-25T15:08:57.070008+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 14108,
+        "url": "https://www.data-landscape.com/standards/mcp/"
+      },
+      "land/robots": {
+        "bytes": 274,
+        "effective_url": "https://www.data-landscape.com/robots.txt",
+        "ended_at": "2026-12-25T15:07:30.721757+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "edfcf13161b0ac89f4f87b250c5d79e0c099a68f64fa0e5265af5fc245afaaf1",
+        "started_at": "2026-12-25T15:07:27.104246+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 274,
+        "url": "https://www.data-landscape.com/robots.txt"
+      },
+      "land/short": {
+        "bytes": 33973,
+        "effective_url": "https://www.data-landscape.com/llms.txt",
+        "ended_at": "2026-12-25T15:08:19.093766+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "8c467dc59032699b7e3ef6af71cfe6957b7af68459904c32336ca08ac965f5a2",
+        "started_at": "2026-12-25T15:08:16.617096+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 33973,
+        "url": "https://www.data-landscape.com/llms.txt"
+      },
+      "reliability/entry": {
+        "bytes": 26467,
+        "effective_url": "https://www.agentreliability.dev/agents",
+        "ended_at": "2026-12-25T15:08:01.523870+00:00",
+        "exit": 0,
+        "media": "text/html; charset=utf-8",
+        "sha256": "a26f2f1c99aa8f816c42fcb0689723f9d91fdc45d91d25f6a045594a2a28539c",
+        "started_at": "2026-12-25T15:07:57.786269+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 26467,
+        "url": "https://www.agentreliability.dev/agents"
+      },
+      "reliability/robots": {
+        "bytes": 701,
+        "effective_url": "https://www.agentreliability.dev/robots.txt",
+        "ended_at": "2026-12-25T15:07:30.732465+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "90e1839aca3af2caa563c7f08ddb45b479e2806b90d84322d7eb5b56ab7f7569",
+        "started_at": "2026-12-25T15:07:27.087721+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 701,
+        "url": "https://www.agentreliability.dev/robots.txt"
+      },
+      "reliability/short": {
+        "bytes": 0,
+        "effective_url": "https://www.agentreliability.dev/llms.txt",
+        "ended_at": "2026-12-25T15:08:21.699143+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T15:08:16.674471+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 0,
+        "url": "https://www.agentreliability.dev/llms.txt"
+      },
+      "svelte/human": {
+        "bytes": 0,
+        "effective_url": "https://svelte.dev/docs/svelte/svelte-js-files",
+        "ended_at": "2026-12-25T15:08:02.808188+00:00",
+        "exit": 28,
+        "media": "",
+        "sha256": null,
+        "started_at": "2026-12-25T15:07:57.786345+00:00",
+        "status": 0,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 0,
+        "url": "https://svelte.dev/docs/svelte/svelte-js-files"
+      },
+      "svelte/robots": {
+        "bytes": 79,
+        "effective_url": "https://svelte.dev/robots.txt",
+        "ended_at": "2026-12-25T15:07:30.582191+00:00",
+        "exit": 0,
+        "media": "text/plain; charset=utf-8",
+        "sha256": "cc8e1794801f17766ca1390aeadc1b8a0a72982fb1c58a65cc748045631c15fe",
+        "started_at": "2026-12-25T15:07:27.087509+00:00",
+        "status": 200,
+        "transport": "configured HTTPS egress; direct DNS unavailable; fixed public named host; no redirect",
+        "transport_bytes": 79,
+        "url": "https://svelte.dev/robots.txt"
+      }
+    },
+    "contact_like_body_handling": "Two live bodies (canonical JSON and full text) contain contact-like strings. Actual full bytes were verified locally against original pinned source digests and selected fields; restricted archive excludes these raw bodies and preserves only safe selected projections and exact receipts. A reviewer can reconstruct pinned same bytes from the documented MIT source. No body retained publicly, no source-wide personal information published."
+  }
+}

@@ -54,3 +54,6 @@ Run 27: intermediary index prefix is not a domain sample; 10 redistribution-deni
 
 
 Run 28: two convenience-selected publishers and two substantive documents, not statistical broad sample. The Remult small body contains example-domain email-like strings only; public repo contains no raw bodies. CoreUI component commercial-license instruction is legitimate plausible guidance and not proof of manipulation, downstream effect or stale cache. Fixed longitudinal canonical fields matched but complete repeat failed; quarantined queued result not used. No new model response or action.
+
+
+Run 29: first repeat is a negative observation in two selected records across two separated observation times and exact matching pinned source hashes; not proof of no intervening change. Contact-like raw canonical/full bytes withheld, safe fields and receipts retained. Four origin timeouts are transport observations, not missing artifacts or denied access. Two current human declarations are not actual agent behavior. No new domain count, no broad population inference, no causal or formal finding.

@@ -72,3 +72,6 @@ Run 27: neutral intermediary snapshot evidence, license-history exclusion and ex
 
 
 Run 28: two independent actual current publishers, four observed AI text artifacts and two substantive admitted through explicit exact-capture and rights receipt; two new hypotheses; incomplete repeat and acquisition stop deviation documented.
+
+
+Run 29: first fixed panel full repeat; 15 actual HTTP receipts, 11 success/four timeout; two current publisher declarations; three verified observations and two candidates. Per-origin stop correction verified in real runs, no new model or broad/targeted-domain admission.

@@ -35,3 +35,6 @@ Original report line 134 describes the paired `llms-full.txt` median 431,130 and
 
 
 **AR-12 — Run 28 queued request after stop condition.** Fixed panel short request timed out; previously queued shell command initiated full request and obtained a receipt before interruption. Preserve transport-only metadata and quarantine full body from comparisons. Human MCP route and separate Remult full route interrupted without complete receipts. Do not retry within run. Change execution to single source-specific step with explicit status gate before the next request; retain partial canonical proof and zero completed repeats.
+
+
+AR-12 corrective control actual Run 29: four real source transport failures; each terminal receipt stopped further same-source requests, no queued operation after failure. The first fixed data-landscape panel completed with six receipts and no retries. Svelte and three new publisher candidates remain incomplete rather than misclassified as absent. Generalized broad acquisition rights/transport and storage still open.
