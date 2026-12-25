@@ -69,3 +69,6 @@ Run 26: neutral passive archive content observation, explicit independent gates,
 
 
 Run 27: neutral intermediary snapshot evidence, license-history exclusion and exact full-fingerprint comparison; current public publisher robots-only negative route. Prospective narrow robots status policy recorded without changing the research core or broad gate.
+
+
+Run 28: two independent actual current publishers, four observed AI text artifacts and two substantive admitted through explicit exact-capture and rights receipt; two new hypotheses; incomplete repeat and acquisition stop deviation documented.

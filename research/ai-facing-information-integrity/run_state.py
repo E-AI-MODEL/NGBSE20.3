@@ -68,15 +68,29 @@ def finish(state, *, lease_id, ended_at, counters, validation, retrospective=Non
         receipts=out.setdefault("targeted_content_receipts",[])
         total=0
         for row in batch:
-            if not isinstance(row,dict) or set(row)!=expected:
+            capture_fields={"capture_manifest_sha256","rights_proof_sha256","representation_capture_ids"}
+            if not isinstance(row,dict) or set(row) not in (expected,expected|capture_fields):
                 raise ValueError("Incomplete targeted content receipt")
+            capture_mode=set(row)==expected|capture_fields
             unit=row["unit"]
             if unit not in admitted or type(row["representations"]) is not int or not 1<=row["representations"]<=2:
                 raise ValueError("Targeted unit or representation count not admitted")
             if type(row["verified_projections"]) is not int or row["verified_projections"]<row["representations"]:
                 raise ValueError("Targeted proof projections missing")
-            if any(not isinstance(row[k],str) or not re.fullmatch(r"[a-f0-9]{64}",row[k]) for k in ("selection_sha256","bundle_sha256")) or not isinstance(row["publisher_revision"],str) or not SHA.fullmatch(row["publisher_revision"]) or not isinstance(row["proof_ref"],str) or not row["proof_ref"]:
+            if any(not isinstance(row[k],str) or not re.fullmatch(r"[a-f0-9]{64}",row[k]) for k in ("selection_sha256","bundle_sha256")) or not isinstance(row["proof_ref"],str) or not row["proof_ref"]:
                 raise ValueError("Targeted provenance missing")
+            if capture_mode:
+                # A verified current capture is not a Git publisher/deployment revision.
+                # Explicit independently qualified receipt binds rights and exact bytes.
+                approved=state["gate"].get("targeted_capture_admissions",{}).get(unit)
+                bound={k:row[k] for k in capture_fields}
+                ids=row["representation_capture_ids"]
+                if row["publisher_revision"] is not None or not isinstance(approved,dict) or approved!=bound:
+                    raise ValueError("Current capture provenance not separately admitted")
+                if any(not isinstance(row[k],str) or not re.fullmatch(r"[a-f0-9]{64}",row[k]) for k in ("capture_manifest_sha256","rights_proof_sha256")) or not isinstance(ids,list) or len(ids)!=row["representations"] or any(not isinstance(v,str) or not re.fullmatch(r"capture:[a-f0-9]{64}",v) for v in ids) or len(set(ids))!=len(ids):
+                    raise ValueError("Invalid exact current capture identity")
+            elif not isinstance(row["publisher_revision"],str) or not SHA.fullmatch(row["publisher_revision"]):
+                raise ValueError("Targeted publisher Git provenance missing")
             if any(r["unit"]==unit or r["selection_sha256"]==row["selection_sha256"] for r in receipts):
                 raise ValueError("Previously counted targeted unit; repeats are longitudinal only")
             receipts.append(deepcopy(row));total+=row["representations"]

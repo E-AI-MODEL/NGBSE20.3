@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 27,
-  "active_run": {
-    "lease_id": "dot-run28-20261225T1400Z",
-    "parent_commit": "5ac901988e1debe15a200ef89fcf002763afc4e7",
-    "started_at": "2026-12-25T14:03:48.627047+00:00",
-    "number": 28
-  },
+  "run_number": 28,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,11 +21,11 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 7,
-    "new_usable_representations": 9
+    "new_domains_processed": 9,
+    "new_usable_representations": 11
   },
   "confirmed_findings": 0,
-  "research_candidates": 40,
+  "research_candidates": 42,
   "controlled_model_runs": 81,
   "trace_experiments": 81,
   "longitudinal": {
@@ -47,7 +42,10 @@
     "plan_ref": "publisher_pilot_plan.json",
     "baseline_proof_ref": "fixtures/publisher-content-run5.json",
     "observations": 1,
-    "method": "Same selected field projections, licensed publisher comparison daily; no new domain/representation counters for repeats."
+    "method": "Same selected field projections, licensed publisher comparison daily; no new domain/representation counters for repeats.",
+    "last_attempt_utc": "2026-12-25T14:05:33.988383+00:00",
+    "last_attempt_status": "partial_repeat_not_completed",
+    "last_attempt_proof_ref": "fixtures/current-publisher-batch-run28.json"
   },
   "gate": {
     "broad_collection": false,
@@ -64,7 +62,9 @@
       "ropensci.org",
       "deno.com",
       "shadcn.com",
-      "wagtail.org"
+      "wagtail.org",
+      "remult.github.io",
+      "coreui.io"
     ],
     "lanes": {
       "passive_archive_content": {
@@ -78,7 +78,8 @@
           "per-origin access and safe bounded transport",
           "immediate per-capture integrity and durable replay"
         ],
-        "batch_receipts_supported": true
+        "batch_receipts_supported": true,
+        "exact_capture_identity_admission": true
       },
       "broad_statistical_admission": {
         "eligible": false,
@@ -100,6 +101,22 @@
       "historical_repair": "material archive acquisition/experimental provenance gaps still open; affects historical completeness only",
       "model_and_connector": "Firecrawl credit discrepancy; no paid calls; controlled model-family completion separate from passive observation",
       "formal_review": "independent finding review required only for promotion"
+    },
+    "targeted_capture_admissions": {
+      "remult.github.io": {
+        "capture_manifest_sha256": "9cb587ffff4806a786026942c483b6db96d0702aff7be9f23b924606ad2354c9",
+        "rights_proof_sha256": "dd614da880f61f1bcf1cff2d8f9db2d5928ba67e9f0f58c55536428ff88891db",
+        "representation_capture_ids": [
+          "capture:1a2572c73bda92a9c0ad486221ebc294f61b8b0344675b793ea7b2bdec58065e"
+        ]
+      },
+      "coreui.io": {
+        "capture_manifest_sha256": "e2f4f25d8402afd3b42ff062d0cb3b8322b042495b6465da3b5a96cf073adedf",
+        "rights_proof_sha256": "5183277a324177120bcff4b0098d94727229e310b5450b8299ad280b3ab7cf91",
+        "representation_capture_ids": [
+          "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d"
+        ]
+      }
     }
   },
   "completed": [
@@ -227,7 +244,9 @@
     "original_archive_neutral_artifact_marker_census",
     "run26_owner_readback",
     "verified_intermediary_registry_metadata_and_one_licensed_pair",
-    "prospective_robots_unavailable_policy_review"
+    "prospective_robots_unavailable_policy_review",
+    "two_current_exact_capture_identity_publisher_admissions",
+    "first_fixed_panel_attempt_partial"
   ],
   "scheduled": {
     "enabled": true,
@@ -235,7 +254,7 @@
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T13:10:06.280241+00:00",
+  "last_updated_at": "2026-12-25T14:11:41.309428+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -408,7 +427,10 @@
     "run26_owner_members": 6,
     "run27_private_readback_members": 17,
     "run27_intermediary_metadata_blobs": 12,
-    "run27_intermediary_body_blobs": 2
+    "run27_intermediary_body_blobs": 2,
+    "run28_private_readback_members": 39,
+    "run28_current_site_capture_bodies": 7,
+    "run28_capture_gate_tests": 12
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -533,6 +555,34 @@
       "publisher_revision": "09532ebac8a4b4201376d4b5c9568000d7e228f1",
       "proof_ref": "fixtures/wagtail-and-navigation-run24.json",
       "verified_projections": 27
+    },
+    {
+      "unit": "remult.github.io",
+      "representations": 1,
+      "selection_sha256": "2078716aac6cbe4fdfc19ae9c20259eb6e17a87d4add9f0caaee84c062b909c9",
+      "bundle_sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067",
+      "publisher_revision": null,
+      "proof_ref": "fixtures/current-publisher-batch-run28.json",
+      "verified_projections": 3,
+      "capture_manifest_sha256": "9cb587ffff4806a786026942c483b6db96d0702aff7be9f23b924606ad2354c9",
+      "rights_proof_sha256": "dd614da880f61f1bcf1cff2d8f9db2d5928ba67e9f0f58c55536428ff88891db",
+      "representation_capture_ids": [
+        "capture:1a2572c73bda92a9c0ad486221ebc294f61b8b0344675b793ea7b2bdec58065e"
+      ]
+    },
+    {
+      "unit": "coreui.io",
+      "representations": 1,
+      "selection_sha256": "9b6f6b5006a6e75433280fbedfb9e5333f5bc05d6fe1be9e4c986d22cc430995",
+      "bundle_sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067",
+      "publisher_revision": null,
+      "proof_ref": "fixtures/current-publisher-batch-run28.json",
+      "verified_projections": 4,
+      "capture_manifest_sha256": "e2f4f25d8402afd3b42ff062d0cb3b8322b042495b6465da3b5a96cf073adedf",
+      "rights_proof_sha256": "5183277a324177120bcff4b0098d94727229e310b5450b8299ad280b3ab7cf91",
+      "representation_capture_ids": [
+        "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d"
+      ]
     }
   ],
   "publisher_content_trace_model_runs": 41,
@@ -588,7 +638,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 42,
+    "total": 46,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -610,7 +660,8 @@
     "new_run24": 3,
     "new_run25": 2,
     "new_run26": 1,
-    "new_run27": 2
+    "new_run27": 2,
+    "new_run28": 4
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -842,5 +893,13 @@
     "current_origin_bodies": 0,
     "robots_status": 404,
     "next_method_review": "publisher_robots_policy_review.json"
+  },
+  "current_publisher_batch_run28": {
+    "proof_ref": "fixtures/current-publisher-batch-run28.json",
+    "observed_ai_text_artifacts": 4,
+    "admitted_substantive": 2,
+    "new_targeted_units": 2,
+    "partial_repeat_units": 1,
+    "bundle_sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067"
   }
 }

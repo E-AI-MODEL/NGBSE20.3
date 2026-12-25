@@ -100,3 +100,7 @@ Full existing suite: 479 executed: 473 passed, 6 skipped (100.444 s); 63 owner-s
 
 ## Run 27
 483 tests executed: 477 passed, six skipped (92.266 s); 12 exact metadata blobs, two exact licensed artifact blobs, three earlier/current license checks and one separate publisher license; 17 private owner-readback members; exact aggregate and proof replay, body tamper rejected; one native journal (17 events; 3 observations, no claims). Current publisher robots-only HTTP404 receipt. Owner replay exact aggregate and per-source proof; previous and current license bytes verified against their Git blobs. Two full native suite executions before preregistration commits were green (477 passed/6 skipped). No formal findings promoted.
+
+
+## Run 28
+483 existing tests executed: 477 passed, six skipped (88.045 s); 12 focused lane tests passed, including four new exact capture identity checks. 39 restricted owner-readback members; seven actual current source body identities with exact replay; four AI-facing texts, two substantive counted; eight native observations in a 43-event journal, zero claims. One-byte mutation rejected. Initial journal transaction rejected unsupported interruption status and retained; new journal maps interruption explicitly to error. The full suite was executed after state gate adaptation; final focused lane tests separately rerun. Actual owner bundle reproduced both capture manifest and rights proofs exactly. No raw interrupted body used. Field admission based on actual scoped content identity, not assumed deployed revision.

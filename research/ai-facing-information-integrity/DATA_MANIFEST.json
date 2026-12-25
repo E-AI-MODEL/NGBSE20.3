@@ -327,6 +327,23 @@
       "origin_http_requests": 1,
       "origin_http_content_observed": 0,
       "license": "MIT scope verified for one pair; unknown/ambiguous scopes excluded; aggregate only published"
+    },
+    {
+      "type": "current_publisher_exact_capture_batch_and_partial_repeat",
+      "manifest": "fixtures/current-publisher-batch-run28.json",
+      "sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067",
+      "bytes": 217712,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run28-current-batch.zip, 39 readback members, current licensed raw bodies, no sensitive raw repeat data",
+      "targeted_domains": 2,
+      "field_count": 2,
+      "usable_ai_representations_scoped": 2,
+      "observed_ai_text_artifacts": 4,
+      "complete_repeat_count": 0,
+      "partial_repeat_count": 1,
+      "origin_http_completed_receipts": 13,
+      "interrupted_route_receipts_missing": 2,
+      "actual_model_responses": 0,
+      "license": "MIT (Remult associated documentation); CC BY 3.0 (CoreUI documentation); no PRO software or personal data in public repo"
     }
   ],
   "control_inputs": [

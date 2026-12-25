@@ -31,4 +31,24 @@ class Lanes(unittest.TestCase):
         with self.assertRaises(ValueError):done(state(),counters=c(new_targeted_domains=2,new_targeted_representations=2,new_representations=2),targeted_content_batch=[rx("example.org","1")])
     def test_confirmed_requires_independent_review(self):
         with self.assertRaises(ValueError):done(state(),counters=c(confirmed_findings=1),passive_observation=px())
+
+class CurrentCaptureLanes(unittest.TestCase):
+    def row(self):
+        r=rx("example.org","1")
+        r.update({"publisher_revision":None,"capture_manifest_sha256":"d"*64,"rights_proof_sha256":"e"*64,"representation_capture_ids":["capture:"+"f"*64]})
+        return r
+    def qualified(self,r):
+        s=state();s["gate"]["targeted_capture_admissions"]={r["unit"]:{k:r[k] for k in ("capture_manifest_sha256","rights_proof_sha256","representation_capture_ids")}};return s
+    def test_exact_capture_without_invented_revision(self):
+        r=self.row();s=self.qualified(r);o,_=done(s,counters=c(new_targeted_domains=1,new_targeted_representations=1,new_representations=1),targeted_content_batch=[r]);self.assertEqual(o["targeted"]["new_domains_processed"],1)
+    def test_missing_qualification(self):
+        r=self.row()
+        with self.assertRaises(ValueError):done(state(),counters=c(new_targeted_domains=1,new_targeted_representations=1,new_representations=1),targeted_content_batch=[r])
+    def test_wrong_capture_or_fake_publisher_revision(self):
+        r=self.row();s=self.qualified(r);r["publisher_revision"]="a"*40
+        with self.assertRaises(ValueError):done(s,counters=c(new_targeted_domains=1,new_targeted_representations=1,new_representations=1),targeted_content_batch=[r])
+    def test_substituted_capture_rejected(self):
+        r=self.row();s=self.qualified(r);r["representation_capture_ids"]=["capture:"+"0"*64]
+        with self.assertRaises(ValueError):done(s,counters=c(new_targeted_domains=1,new_targeted_representations=1,new_representations=1),targeted_content_batch=[r])
+
 if __name__=="__main__":unittest.main()

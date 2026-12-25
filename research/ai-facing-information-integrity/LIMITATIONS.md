@@ -51,3 +51,6 @@ Run 26: original convenience sample and lexical cooccurrence; no estimate of act
 
 
 Run 27: intermediary index prefix is not a domain sample; 10 redistribution-denied metadata records and one historical license transition uncertainty cannot be interpreted as missing documents. One qualified content pair only. No current Remult representation captured, no origin access after robots 404; not proof of publisher refusal. No model or action; two new intermediary artifacts counted separately from current sample.
+
+
+Run 28: two convenience-selected publishers and two substantive documents, not statistical broad sample. The Remult small body contains example-domain email-like strings only; public repo contains no raw bodies. CoreUI component commercial-license instruction is legitimate plausible guidance and not proof of manipulation, downstream effect or stale cache. Fixed longitudinal canonical fields matched but complete repeat failed; quarantined queued result not used. No new model response or action.

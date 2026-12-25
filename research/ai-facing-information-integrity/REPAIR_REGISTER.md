@@ -32,3 +32,6 @@ Original report line 134 describes the paired `llms-full.txt` median 431,130 and
 
 
 **AR-11 — run 25 local storage collision.** Three GETs actually returned HTTP200. Copying prior inputs accidentally overwrote the current negotiated body after retrieval. Original current bytes not recoverable. Third receipt retained as transport-only; contaminated file explicitly renamed, never used as current evidence. Current direct route independently verified against prior archive, retrieval inputs tied to prior exact digests. No repeat request or substituted content. Two negative controls reject altered prior bytes and contaminated body named as current. Require immediate digests and exclusive paths for future capture acquisition; distinct input/output directories.
+
+
+**AR-12 — Run 28 queued request after stop condition.** Fixed panel short request timed out; previously queued shell command initiated full request and obtained a receipt before interruption. Preserve transport-only metadata and quarantine full body from comparisons. Human MCP route and separate Remult full route interrupted without complete receipts. Do not retry within run. Change execution to single source-specific step with explicit status gate before the next request; retain partial canonical proof and zero completed repeats.

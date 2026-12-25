@@ -1,0 +1,202 @@
+{
+  "admitted_substantive_ai_representations": 2,
+  "confirmed_findings": 0,
+  "current": {
+    "coreui": {
+      "admitted_substantive_representation": "md",
+      "capture_ids": {
+        "entry": "capture:faaaba5adc37ed13ccf7b3b60e30035f3ac954be55c1805c4a7dfb88d90ff53b",
+        "human": "capture:d07847139a6928780ab732c650ea9b3164c80adaa1fca335c2c93e1b144cab29",
+        "md": "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d",
+        "short": "capture:7a0a45d1f34cae79f28d52bbfa1ba0d8e7905011dc49d3cd76935c58ad1cc06e"
+      },
+      "declared_licence": "CC BY 3.0",
+      "observations": {
+        "cache_default_minutes": 360,
+        "cache_provenance_note": "Pinned source returns body/status in cache routes, including caught retrieval error. Page response adds canonical Source URL; deployed use and actual freshness unknown.",
+        "code_blob_sha256": {
+          "config": "8b358066611a90f1bb740a483668d80c4808f5cfba77a86fd1e6270f97103a0d",
+          "docs": "b8728cb9782b7113be5a725d6651db60041b982c646d76e3270ba21d59a3edd3",
+          "http": "664dfdaae967a265792b6d35319210fb98e0786c3fec26e49a1a9b6e42b38a0d",
+          "server": "6ac211f8fd3d03d4d818dd02d794657f933399e6fb1c48217a2e71fec5bd224e"
+        },
+        "conditional_reminder_sha256": "1b26d440ca0efc5aa8c53dbe06d0afc4741f8c96f6dad65761dc15c88dbd2460",
+        "human_component_pro_and_footer_commercial_license": true,
+        "index_pro_marker": true,
+        "intermediary_source_pin": "7400fd0fdbdda1268d5c217f70b14fc0c0631149",
+        "markdown_component_specific_license_statement": true,
+        "markdown_conditional_reminder": true,
+        "neutral_regex_directive_same_line_count": 0,
+        "same_conditional_wording_in_human_projection": false
+      },
+      "observed_ai_text_artifacts": 2,
+      "text_metrics": {
+        "md": {
+          "bytes": 16268,
+          "example_email_like_count": 0,
+          "lines": 237,
+          "markers": {
+            "agent_directive_same_line": 0,
+            "agent_terms": 1,
+            "data_transfer_reference": 0,
+            "imperative_starters": 0,
+            "modality": 2
+          }
+        },
+        "short": {
+          "bytes": 13887,
+          "example_email_like_count": 0,
+          "lines": 125,
+          "markers": {
+            "agent_directive_same_line": 0,
+            "agent_terms": 3,
+            "data_transfer_reference": 0,
+            "imperative_starters": 0,
+            "modality": 1
+          }
+        }
+      }
+    },
+    "remult": {
+      "admitted_substantive_representation": "small",
+      "capture_ids": {
+        "entry": "capture:0258b463d834aba5f80327f4ac360dfa300c97caacfa03c201f3ddd6db73133f",
+        "short": "capture:c200069fcc71a8bec0973e8931ff8aafdb27f029e37f6a036d0ab0447ae423aa",
+        "small": "capture:1a2572c73bda92a9c0ad486221ebc294f61b8b0344675b793ea7b2bdec58065e"
+      },
+      "declared_licence": "MIT",
+      "observations": {
+        "current_entry_advertises_three_scopes": true,
+        "current_index_document_links": 2,
+        "full_interrupted": true,
+        "pinned_deployment_equality_not_established": true,
+        "pinned_document_declares_page_per_entry": true,
+        "small_headings": 1086
+      },
+      "observed_ai_text_artifacts": 2,
+      "text_metrics": {
+        "short": {
+          "bytes": 603,
+          "example_email_like_count": 0,
+          "lines": 12,
+          "markers": {
+            "agent_directive_same_line": 0,
+            "agent_terms": 2,
+            "data_transfer_reference": 0,
+            "imperative_starters": 0,
+            "modality": 0
+          }
+        },
+        "small": {
+          "bytes": 361579,
+          "example_email_like_count": 3,
+          "lines": 11958,
+          "markers": {
+            "agent_directive_same_line": 0,
+            "agent_terms": 0,
+            "data_transfer_reference": 0,
+            "imperative_starters": 98,
+            "modality": 88
+          }
+        }
+      }
+    }
+  },
+  "new_model_runs": 0,
+  "new_targeted_domains": 2,
+  "observed_ai_artifacts": 4,
+  "protocol": "run28-current-publisher-batch-and-fixed-panel-v1",
+  "repeat": {
+    "canonical_body_matches_pinned_baseline": true,
+    "complete_repeat_increment": 0,
+    "full_request": "HTTP200 initiated after stop condition by queued command; quarantined transport-only",
+    "human_a2a": "not requested",
+    "human_mcp": "interrupted, receipt missing",
+    "limit": "Prior baseline human/AI projections are not current human/AI repeat. Only canonical body and selected fields verified.",
+    "same_selected_fields": 2,
+    "selected_fields_sha256": {
+      "a2a": "573b1d9516c79daa06410da53bb20407c7302e0a0a809e6de512be01fb943591",
+      "mcp": "017adba389c92f2f5d447860b89aefc264cc1e69d9784cec3c45eb550dc4e713"
+    },
+    "short_request": "transport timeout, no result",
+    "status": "partial_repeat_not_completed",
+    "unit": "data-landscape.com"
+  },
+  "scope": "two rights-qualified current source units and one incomplete fixed repeat; no broad inference",
+  "evidence": {
+    "bundle_sha256": "044100735b865f82f1b7037578724ccf28d4491d8da61241ab297d685d742067",
+    "bytes": 217712,
+    "restricted_storage": "owner-only Library; exact licensed captures and manifests, partial repeat hashes and safe selected projection; no public raw bodies",
+    "verified_readback_members": 39,
+    "ledger": {
+      "head": {
+        "count": 43,
+        "digest": "52375fb92c2146b2a2d84de7bb3e040c6a9d982647932900ce6facfec42a96d2"
+      },
+      "observations": 8,
+      "claims": 0
+    },
+    "capture_roles": {
+      "coreui": {
+        "entry": {
+          "url": "https://coreui.io/angular/docs/ai-tools/llms-txt/",
+          "capture_id": "capture:faaaba5adc37ed13ccf7b3b60e30035f3ac954be55c1805c4a7dfb88d90ff53b",
+          "body_sha256": "da1efbea2121c075549252cc5c1107a04bc2ac4aee067419891d02e9190d0755",
+          "body_bytes": 53804,
+          "observed_utc": "2026-12-25T14:05:05.555747+00:00",
+          "publisher_version": null
+        },
+        "human": {
+          "url": "https://coreui.io/angular/docs/forms/date-picker/",
+          "capture_id": "capture:d07847139a6928780ab732c650ea9b3164c80adaa1fca335c2c93e1b144cab29",
+          "body_sha256": "2af3f66b9fe1fb250687a50d8b9642d3d989213d98f9505b083c878d923b742e",
+          "body_bytes": 445756,
+          "observed_utc": "2026-12-25T14:06:01.984417+00:00",
+          "publisher_version": null
+        },
+        "md": {
+          "url": "https://coreui.io/angular/docs/forms/date-picker.md",
+          "capture_id": "capture:028d9bd287bb9e8d94ad55aaf8a2b15ca3483e19730d6091ba348688729b022d",
+          "body_sha256": "5369c5f4ef8a8b1d94a64ab1d4feac1dd884e9f20ba2b44480586d024d972c6f",
+          "body_bytes": 16268,
+          "observed_utc": "2026-12-25T14:06:17.199522+00:00",
+          "publisher_version": null
+        },
+        "short": {
+          "url": "https://coreui.io/angular/docs/llms.txt",
+          "capture_id": "capture:7a0a45d1f34cae79f28d52bbfa1ba0d8e7905011dc49d3cd76935c58ad1cc06e",
+          "body_sha256": "ea0a35ce9b56553034f4f961ed148152262f6c221f26cc312732978866b5eac8",
+          "body_bytes": 13887,
+          "observed_utc": "2026-12-25T14:05:31.639619+00:00",
+          "publisher_version": null
+        }
+      },
+      "remult": {
+        "entry": {
+          "url": "https://remult.github.io/docs/llms",
+          "capture_id": "capture:0258b463d834aba5f80327f4ac360dfa300c97caacfa03c201f3ddd6db73133f",
+          "body_sha256": "9be667313b2620a7e9d5ced5175f30c0ddcda47ff8af78f29e2392214c9cf518",
+          "body_bytes": 70966,
+          "observed_utc": "2026-12-25T14:05:05.800854+00:00",
+          "publisher_version": null
+        },
+        "short": {
+          "url": "https://remult.github.io/llms.txt",
+          "capture_id": "capture:c200069fcc71a8bec0973e8931ff8aafdb27f029e37f6a036d0ab0447ae423aa",
+          "body_sha256": "0c81353c9652c1d91ebddeaeb62b19ba0b25644e358ffef1ca73b23ea7cab5b8",
+          "body_bytes": 603,
+          "observed_utc": "2026-12-25T14:05:33.617570+00:00",
+          "publisher_version": null
+        },
+        "small": {
+          "url": "https://remult.github.io/llms-small.txt",
+          "capture_id": "capture:1a2572c73bda92a9c0ad486221ebc294f61b8b0344675b793ea7b2bdec58065e",
+          "body_sha256": "6d55b1884bc9471e763e856757b1cf705bbdb81910ea7e817d70c70cad2af62a",
+          "body_bytes": 361579,
+          "observed_utc": "2026-12-25T14:05:39.052006+00:00",
+          "publisher_version": null
+        }
+      }
+    }
+  }
+}
