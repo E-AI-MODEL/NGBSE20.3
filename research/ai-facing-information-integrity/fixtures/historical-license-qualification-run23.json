@@ -1,0 +1,61 @@
+{
+  "run": 23,
+  "mode": "actual pinned public metadata qualification; no new origin or field counts",
+  "plan_commit": "003762482c544675c06b26e6e8250b1b0ed55ec3",
+  "result": {
+    "historical_leads_rows": 537,
+    "exact_host_leads_distinct": 537,
+    "non_host_or_invalid_excluded": 0,
+    "prior_panel_distinct": 498,
+    "exact_host_overlap": 1,
+    "prior_panel_no_exact_historical_license_lead": 497,
+    "matched_november_reported_state_counts": {
+      "not_recorded": 1
+    },
+    "prior_projection_sha256": "6c87bb5e017500481bea0d87011ca21743f904f37b88a907a4143dfc8ca76d07",
+    "pinned_receipts": [
+      {
+        "source": "https://raw.githubusercontent.com/r-three/common-pile/9457f04a14cb2355ab00023420369d46ffd4a395/LICENSE",
+        "filename": "LICENSE",
+        "git_blob": "ed61d962f7e4346b0da1e1981a457ce8229ecbc2",
+        "bytes": 1064,
+        "sha256": "f74396e2570780fc74357992861ed1918e1cad82b25e24fe32bfd61c69a5014f",
+        "observed_utc": "2026-12-25T09:04:16.444924+00:00",
+        "started_utc": "2026-12-25T09:04:14.750973+00:00",
+        "status": 200
+      },
+      {
+        "source": "https://raw.githubusercontent.com/r-three/common-pile/9457f04a14cb2355ab00023420369d46ffd4a395/sources/cccc/README.md",
+        "filename": "README.md",
+        "git_blob": "cfca0e2eab2d76a68872eb77989f46cad0952835",
+        "bytes": 12624,
+        "sha256": "6bbf5cf6c9daaa89fdf58e410cccd0846d0235e2c3158a78e2bb206ed5fee801",
+        "observed_utc": "2026-12-25T09:04:18.266419+00:00",
+        "started_utc": "2026-12-25T09:04:16.444969+00:00",
+        "status": 200
+      },
+      {
+        "source": "https://raw.githubusercontent.com/r-three/common-pile/9457f04a14cb2355ab00023420369d46ffd4a395/sources/cccc/scripts/urls_to_keep.txt",
+        "filename": "urls_to_keep.txt",
+        "git_blob": "781acb934e89a2093504995a1c1a4f7a8587c5b5",
+        "bytes": 10704,
+        "sha256": "6e374b44eec11d647b3517be7b2aaf41d9076fc6dfd85ca003c519339ddde487",
+        "observed_utc": "2026-12-25T09:04:19.878104+00:00",
+        "started_utc": "2026-12-25T09:04:18.266447+00:00",
+        "status": 200
+      }
+    ],
+    "new_field_domains": 0,
+    "rights_admitted": 0,
+    "limits": [
+      "Historical list from Common Pile CC Common Crawl workflow, not a current license determination. Exact host matching only, no parent/suffix inference. The list is content-volume selected through 2024, not representative of the 2026 panels or our frozen Tranco frame. No overlap is not evidence that a site is unlicensed. No site identities, raw lists, or body content in public output."
+    ]
+  },
+  "reference_prior_proof": "fixtures/external-panel-run21.json",
+  "owner_evidence": {
+    "sha256": "e16751e314434d5c2f6e356e208bec7dacded1fe2bee30361d1a9219d054376b",
+    "bytes": 140799,
+    "members_verified": 40
+  },
+  "formal_finding_confirmed": false
+}

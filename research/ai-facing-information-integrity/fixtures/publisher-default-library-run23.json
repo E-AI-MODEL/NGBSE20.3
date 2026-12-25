@@ -1,0 +1,144 @@
+{
+  "run": 23,
+  "mode": "actual current publisher source; observed AI navigation index only; non-count",
+  "plan_commit": "17b3a4ab97bd6b09a4d278d4696319ae877c59c4",
+  "result": {
+    "receipts": {
+      "robots": {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://defaultlibrary.org/robots.txt",
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T09:01:19.887708375Z",
+        "body_bytes": 356,
+        "body_sha256": "31310e66b58f7773dabb44d9c1a61a3fb1f0d3ad9e2372834fd8bda6c48813b4",
+        "publisher_version": null,
+        "etag": "\"94bb802970828ef320c9c001db80698e\"",
+        "last_modified": null,
+        "capture_id": "capture:746685f361d7f451988eafb29cb6983e45eb160e46513a9a5ba79bf6e5dab760",
+        "content_id": "sha256:31310e66b58f7773dabb44d9c1a61a3fb1f0d3ad9e2372834fd8bda6c48813b4"
+      },
+      "license": {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://defaultlibrary.org/license/",
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T09:01:32.787469840Z",
+        "body_bytes": 35050,
+        "body_sha256": "60e56cf47fa6c45f3d1758c708734d855966da41d05850d872a9fd3770da8d30",
+        "publisher_version": null,
+        "etag": null,
+        "last_modified": null,
+        "capture_id": "capture:9997c07580d53bbbc40c13e759a4325b8da62c19c5d743d5f7ec929e332450e9",
+        "content_id": "sha256:60e56cf47fa6c45f3d1758c708734d855966da41d05850d872a9fd3770da8d30"
+      },
+      "index": {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://defaultlibrary.org/llms.txt",
+        "media_type": "text/plain",
+        "observed_utc": "2026-12-25T09:01:49.954988331Z",
+        "body_bytes": 758,
+        "body_sha256": "51ac83ee8be8c1894366f6c573cfbb5fa92c0f76c2648aaf394cb0e5c3350067",
+        "publisher_version": null,
+        "etag": "\"a52e990349768fb19a448bea706b35b0\"",
+        "last_modified": null,
+        "capture_id": "capture:2b26a982b206068e6dd57351c5560496494e2566aa669d763873db0222f55293",
+        "content_id": "sha256:51ac83ee8be8c1894366f6c573cfbb5fa92c0f76c2648aaf394cb0e5c3350067"
+      },
+      "human": {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://defaultlibrary.org/piece/36-what-each-major-knows-iii/20-environmental-data-and-gis-reading-the-planet-from-orbit/",
+        "media_type": "text/html",
+        "observed_utc": "2026-12-25T09:02:00.642837190Z",
+        "body_bytes": 91846,
+        "body_sha256": "7300b3420fb79dd7be5b7779c2947670d30fdb6db79ae6252a78a120b6ec5a45",
+        "publisher_version": null,
+        "etag": null,
+        "last_modified": null,
+        "capture_id": "capture:23bf9844b391e1e2b996ec550c299d6c6d4aa53032e656798a7cc01234cb22d8",
+        "content_id": "sha256:7300b3420fb79dd7be5b7779c2947670d30fdb6db79ae6252a78a120b6ec5a45"
+      }
+    },
+    "rights": {
+      "licence": "CC BY 4.0 publisher-authored text only",
+      "attribution": "The Default Library, https://defaultlibrary.org/piece/36-what-each-major-knows-iii/20-environmental-data-and-gis-reading-the-planet-from-orbit/",
+      "third_party_images_quotations_excluded": true
+    },
+    "source_type": "publisher-declared AI navigation index plus canonical human article",
+    "index_links_count": 7,
+    "article_directly_linked": false,
+    "advertised_article_alternate": false,
+    "article_field_flags": {
+      "what was measured": true,
+      "at what pixel size": true,
+      "in which projection": true,
+      "with what error": true
+    },
+    "index_field_flags": {
+      "what was measured": false,
+      "at what pixel size": false,
+      "in which projection": false,
+      "with what error": false
+    },
+    "human_paragraph_sha256": "821d302133a76cb18762aef49638746955c3688dd7a9fa466517d7be84821e96",
+    "article_version": null,
+    "index_has_opaque_etag": true,
+    "fifth_request_condition_met": false,
+    "observed_ai_navigation_artifacts": 1,
+    "admitted_content_representations": 0,
+    "loss_claimed": false,
+    "limit": "Index is navigation, not a complete content representation; further linked categories or article Markdown were not fetched. Capture identity is not a publisher revision. No independent review or model/provider usage.",
+    "ledger": {
+      "head": {
+        "count": 18,
+        "digest": "75527ec003ffb2a066324a6c84d12037cff69c1512487853c93108a808523121"
+      },
+      "observations": 4,
+      "claims": 0
+    }
+  },
+  "identity_controls": {
+    "actual_two_prior_legal_captures": [
+      {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84/data.xml",
+        "media_type": "application/xml",
+        "observed_utc": "2026-12-25T07:57:37.094993+00:00",
+        "body_bytes": 9658,
+        "body_sha256": "a25657dd5bc55989c91f4d5dadc1a209506c2cdd1e2a46ae57a882af73da666b",
+        "publisher_version": {
+          "document_status": "revised",
+          "metadata_modified": "2026-12-21"
+        },
+        "etag": null,
+        "last_modified": null,
+        "capture_id": "capture:ae52db5bae027fb5a39e28043f13b27a87b867214f2586ddd256f341699c64df",
+        "content_id": "sha256:a25657dd5bc55989c91f4d5dadc1a209506c2cdd1e2a46ae57a882af73da666b"
+      },
+      {
+        "schema": "publisher-capture-identity/1",
+        "url": "https://www.legislation.gov.uk/ukpga/2025/26/section/84/enacted/data.xml",
+        "media_type": "application/xml",
+        "observed_utc": "2026-12-25T07:58:08.468938+00:00",
+        "body_bytes": 8280,
+        "body_sha256": "e920c2d49464938940f77ee4c44d8b537c9c1f0e12b5991acc4dc1a3df5c6dd7",
+        "publisher_version": {
+          "document_status": "final",
+          "metadata_modified": "2025-11-03"
+        },
+        "etag": null,
+        "last_modified": null,
+        "capture_id": "capture:b3a9f4429a7f1b5cc85bbd984c08865cfacdb57662686417b1ebcd30b6e7e623",
+        "content_id": "sha256:e920c2d49464938940f77ee4c44d8b537c9c1f0e12b5991acc4dc1a3df5c6dd7"
+      }
+    ],
+    "same_bytes_hypothetical_repeat_content_identity_equal": true,
+    "same_bytes_hypothetical_repeat_capture_identity_distinct": true,
+    "same_length_tamper_rejected": true,
+    "independent_parser_field_count": 4
+  },
+  "owner_evidence": {
+    "sha256": "e16751e314434d5c2f6e356e208bec7dacded1fe2bee30361d1a9219d054376b",
+    "bytes": 140799,
+    "members_verified": 40
+  },
+  "formal_finding_confirmed": false
+}

@@ -256,6 +256,19 @@
       "trace_events": 18,
       "origin_http_requests": 5,
       "license": "OGL v3.0, Crown and database right, The National Archives; attribution in bundle and proof"
+    },
+    {
+      "type": "publisher_navigation_exploratory_and_historical_rights_leads",
+      "manifest": "fixtures/publisher-default-library-run23.json",
+      "rights_qualification_manifest": "fixtures/historical-license-qualification-run23.json",
+      "sha256": "e16751e314434d5c2f6e356e208bec7dacded1fe2bee30361d1a9219d054376b",
+      "bytes": 140799,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run23-publisher-rights.zip; 40 member digests verified",
+      "field_count": 0,
+      "actual_model_responses": 0,
+      "origin_http_requests": 4,
+      "pinned_metadata_requests": 3,
+      "license": "CC BY 4.0 publisher-authored text, attributed; third-party material excluded from reuse; Common Pile historical metadata for qualification only"
     }
   ],
   "control_inputs": [

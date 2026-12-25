@@ -54,3 +54,6 @@ Run 21: three real licensed external CSVs, fixed 500-rank scope, 498 distinct un
 
 
 Run 22: actual legal-source HTML/XML original and revised comparison, three local recorded-date trials. Two new research observations and candidates; exploratory source counts separate.
+
+
+Run 23: four actual non-Git educational source receipts; distinct capture identity contract; historical open-rights lead coverage measured against a fixed prior external panel. Two new observations and two candidates. No change to admission counters.

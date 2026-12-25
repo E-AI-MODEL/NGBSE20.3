@@ -36,3 +36,6 @@ Run 21: exact data dates and different panel selection/heuristics prevent interp
 
 
 Run 22: one deliberately selected statutory section; no current legal-effect or legal-advice claim. No new AI-specific artifact admitted from general-purpose XML. Cannot generalize source metadata differences or Qwen output to other sources/models. Existing Git-only targeted admission requires a version-identity extension for non-Git publishers; no retrospective count inflation.
+
+
+Run 23: a single purposely chosen educational publisher; navigation-only root index is not equivalent to article content. A historical rights lead list covering 1/498 prior externally sampled hosts cannot be extrapolated to all web domains. No nonmatch is a licensing denial. General current collection remains closed; neither captured byte identity nor opaque HTTP validators establish publisher source version or actual AI use.
