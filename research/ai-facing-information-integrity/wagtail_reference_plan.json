@@ -1,0 +1,46 @@
+{
+  "protocol": "run24-external-publisher-agent-evaluation-and-representation-v1",
+  "registered_utc": "2026-12-25T10:10:34.354067+00:00",
+  "repo": "wagtail/guide",
+  "revision": "09532ebac8a4b4201376d4b5c9568000d7e228f1",
+  "files": {
+    "LICENSE": "9220a0e6ee18c5d59380a0455e8341e351f76fab",
+    "README.md": "3d639cc834196f0632bd40b89f4b1bb1e9b1f589",
+    "public/robots.txt": "755c230edda105d72d01de6eb7fbcd3aa0b2f836",
+    "content/en/about/documentation-formats.md": "d052b0596fe6a7f5081198c212a598d568c766cb",
+    "content/evals/agent-readiness-harbor/README.md": "c109437f3d9736fd097ecbe77dc7f71afbd822b0",
+    "content/evals/agent-readiness-harbor/results/20261113/README.md": "1a86629b07e41499e079751ea55d2d2249daf578",
+    "content/evals/agent-readiness-harbor/results/20261113/benchmark.csv": "6e321578b2b1f4d6d562bbfddda91543f5702a7a",
+    "content/evals/agent-readiness-harbor/results/20261113/traces/inventory.json": "675e7d6c365ed2c1cfb815f77307cb85b72085e7"
+  },
+  "benchmark_scope": "Reaudit published aggregate CSV and inventory only; characterize row unit, conditions, reported task/agent/model scope, documented observed retrieval and limitations. No raw prompts, secrets, individual traces or new agent tests; no treating external results as own runs. Do not execute external code. No novel scientific claim.",
+  "origin_host": "guide.wagtail.org",
+  "unit": "wagtail.org",
+  "rights": "Verify pinned BSD license applies to guide article text and author statement (documented open source); stop before origin if unclear. No third-party media or examples executed.",
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "pace_seconds": 5,
+  "max_origin_requests": 4,
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "index",
+      "path": "/llms.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "human",
+      "path": "/en/about/documentation-formats/",
+      "accept": "text/html"
+    },
+    {
+      "id": "negotiated",
+      "path": "/en/about/documentation-formats/",
+      "accept": "text/markdown"
+    }
+  ],
+  "acquisition": "Require explicit live robots 200 permission; same-origin fixed GETs only, no redirect, no retries, 1.5MB cap. Fourth request only when pinned guide documents content negotiation and current human/declared source links support it. Article content quality: fields explicit availability of several AI-facing channels, individual Markdown vs whole-guide, documented distinction retrieval methods; exact selected fields comparison, no assumption served bytes correspond to source commit. If content pair and provenance qualify, only one new targeted publisher, one usable content representation. No broad gate change."
+}
