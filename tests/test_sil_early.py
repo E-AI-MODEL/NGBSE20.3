@@ -200,11 +200,12 @@ class NoContradiction(unittest.TestCase):
         from ngbse.ledger import Ledger
         with tempfile.TemporaryDirectory() as tmp:
             led = Ledger.create(Path(tmp) / "j.sqlite")
-            led.append("run", "run_started", {"question": "q", "scope": "s", "max_calls": 4, "mode": "fixture"})
+            led.append("run", "run_started", {"question": "q", "scope": "s", "max_calls": 4, "mode": "live"})
             led.append("src:1", "source_registered", {"publisher": "p", "reference": "https://a.example/1", "origin": "o", "kind": "external"})
             for n, value in enumerate(("low", "high")):
                 led.append(f"attempt:{n}", "attempt_started", {"source_id": "src:1", "query": f"q{n}", "seed_id": None})
                 led.append(f"obs:{n}", "observation_recorded", {"attempt_id": f"attempt:{n}", "record": C1, "field": "severity", "value": value, "version_at": "2026-12-19T10:00:00+00:00", "locator": "https://a.example/1"})
+                led.append(f"attempt:{n}:finish", "attempt_finished", {"attempt_id": f"attempt:{n}", "status": "observed"})
             self.assertIn("version_conflict", {g.type for g in detect(led.read())})
 
 
