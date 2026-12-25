@@ -1,0 +1,51 @@
+{
+  "protocol": "run24-nl-government-ai-docs-v1",
+  "registered_utc": "2026-12-25T10:05:44.517627+00:00",
+  "publisher": "developer.overheid.nl",
+  "host": "developer.overheid.nl",
+  "unit": "developer.overheid.nl",
+  "repo": "developer-overheid-nl/don-site",
+  "revision": "619ba4e84a08ffbb79faf4e19752ff700f314e67",
+  "source_files": {
+    "LICENSE.md": "39ed8becb226521b427ba0181103ea3d9ba983b6",
+    "README.md": "f2be5bbb18d15b8656e86993904f15c0ca5a68b7",
+    "docs/ai/standaarden/llms-txt.md": "d2aff184d060d07ced6a5b767ad7118cc6c114e6",
+    "plugins/llms-txt.js": "ef08f556bbc1f3d7760888b2dafebc8b1203e14f"
+  },
+  "rights": "Verify pinned EUPL and publisher documentation inclusion in repo; public publisher contribution page states EUPL, only publisher-authored article prose, no third-party images/examples executed. Record attribution and license. No current origin content if rights not established.",
+  "user_agent": "NGBSE-Research/1.0 (+https://github.com/E-AI-MODEL/NGBSE20.3)",
+  "pace_seconds": 5,
+  "max_requests": 4,
+  "max_bytes": 1500000,
+  "retry": 0,
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "index",
+      "path": "/llms.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "human",
+      "path": "/kennisbank/ai/standaarden/llms-txt",
+      "accept": "text/html"
+    },
+    {
+      "id": "markdown",
+      "path": "/kennisbank/ai/standaarden/llms-txt.md",
+      "accept": "text/markdown"
+    }
+  ],
+  "acquisition": "Robots first explicit HTTP200 permission for all paths; no redirects, retries, or guessed alternates; fourth path only if current index exact URL and human or documented publisher source indicates Markdown route; stop on refused access. No external link traversal.",
+  "fields": {
+    "proposal_not_standard": "publisher says proposal and not established standard",
+    "optional_scope": "Optional permits omission if limited space",
+    "full_copy_stale": "full copy can age",
+    "build_generation": "generate at build not manually"
+  },
+  "scope": "One Dutch public-sector developer knowledgebase article selected prospectively from publisher search lead. Compare selected field presence across current human and direct AI Markdown plus pinned Git. Index navigation separately; no loss inferred from absent index fields. Only if actual Markdown current bytes or selected content exact with pinned source and readback plus rights may admit one content representation and one new targeted publisher unit. No broad gate change."
+}
