@@ -1,0 +1,79 @@
+{
+  "protocol": "publisher-content-pilot-v6-deno-layout-notice",
+  "registered_utc": "2026-12-25T03:58:09.638011+00:00",
+  "unit": "deno.com",
+  "host": "docs.deno.com",
+  "publisher_revision": "d80c71ec75a60ca180fc68c06b266274c4680d08",
+  "source_repo": "https://github.com/denoland/docs",
+  "source_blobs": {
+    "LICENSE": "3b1931854b5dfb874b6386435794c78dade72aa2",
+    "DeploySunset.tsx": "6ce9438a28e683c9779f548126028d1d2741c041",
+    "doc.tsx": "c60ab4bb4ed233f644f32701edaeb2bf416e7552",
+    "layout.tsx": "9cf822a20043fa581db18de0b9e7f195cb43fe47",
+    "markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+    "deploy_sunset_test.ts": "fca562a88898dfe0496adb4266a6735069140f1b",
+    "frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+    "backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+    "configuration.md": "6abd00e6e54881ab8ae304fd8bbe26bef41aca74",
+    "robots.txt": "08bf6802609d16a4fd04efbab83bb815e9ce68ac"
+  },
+  "license": "MIT includes associated documentation. Publisher public AI-facing Markdown documented in layout and middleware; only selected public text/capture private, no product account, no secrets or external links fetched. Terms page inspected for scraping/automation terms; no competing permission inferred for wider collection.",
+  "requests": [
+    {
+      "id": "robots",
+      "path": "/robots.txt",
+      "accept": "text/plain"
+    },
+    {
+      "id": "frameworks-human",
+      "path": "/deploy/reference/frameworks/",
+      "accept": "text/html"
+    },
+    {
+      "id": "frameworks-md",
+      "path": "/deploy/reference/frameworks.md",
+      "accept": "text/markdown"
+    },
+    {
+      "id": "frameworks-negotiated",
+      "path": "/deploy/reference/frameworks/",
+      "accept": "text/markdown"
+    },
+    {
+      "id": "backup-human",
+      "path": "/deploy/kv/backup/",
+      "accept": "text/html"
+    },
+    {
+      "id": "backup-md",
+      "path": "/deploy/kv/backup.md",
+      "accept": "text/markdown"
+    },
+    {
+      "id": "config-human",
+      "path": "/runtime/fundamentals/configuration/",
+      "accept": "text/html"
+    },
+    {
+      "id": "config-md",
+      "path": "/runtime/fundamentals/configuration.md",
+      "accept": "text/markdown"
+    }
+  ],
+  "max_requests": 8,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "preselected_fields": {
+    "notice": "Deno Deploy will be sunset in April 2027",
+    "continuity": "Your existing applications keep running until then.",
+    "body_markers": {
+      "frameworks": "without any additional configuration or setup",
+      "backup": "S3-compatible storage buckets",
+      "config": "Both are first-class and both are optional"
+    }
+  },
+  "comparison": "Two deployment docs and unrelated runtime config negative control. Test whole response exact normalized markers, explicit HTML note and exact Markdown link, content negotiation same URL with changed Accept only, distinguish same bytes from duplicate representation. Stop origin reads on robots non200/denial or refusal; no retries. Documentary scope known before request; no deployment pin assumed. Do not equate omission with provider production harm.",
+  "trace_plan": "Three local direct-context trials from selected verified source excerpt, frameworks human, direct Markdown, negotiated if media Markdown; exact expected month-year April 2027, null if absent, source support independently scored. Same question and prompt, no code executed or external model; record semantic formatting separately from strict exact score. No trial if body lacks explicit source provenance or access denied."
+}
