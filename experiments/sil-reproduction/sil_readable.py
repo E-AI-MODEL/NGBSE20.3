@@ -12,6 +12,7 @@ RENDERER_VERSION = 3  # recorded in result.json; sil_verify re-renders with the 
 
 import hashlib
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -445,6 +446,11 @@ def summarize_negatives(items):
     return rows
 
 
+def cell(value, most=120):
+    """Text of others inside a table: one line, no table marks."""
+    return re.sub(r"[|`\s]+", " ", str(value))[:most]
+
+
 def render(r, run_dir=None):
     caps = Captures(run_dir) if run_dir else Captures("/nonexistent")
     c = r["categories"]
@@ -491,6 +497,18 @@ def render(r, run_dir=None):
             lines.append(f"| `{p['from'][:10]}` → `{p['to'][:10]}` | {when(p.get('to_date'))} | {p['count_before']} → {p['count_after']} | "
                          f"{len(p['added'])} | {len(p['removed'])} | {len(p['changed'])} | {len(p['whitespace_only'])} |")
         lines.append("")
+    if p := r.get("publications"):
+        lines += ["## Published in the CVE list during the window", "",
+                  (f"The list of new records could not be read in full ({p['list_problem'].replace('_', ' ')}). The counts below are not an absence. " if p.get("list_problem") else "")
+                  + (f"{p['refused_commits']} commit(s) were asked for and did not answer. " if p.get("refused_commits") else "")
+                  + f"{p['listed_records']} new record(s) in {p['listed_commits']} commit(s){', or more' if p['list_cut_off'] else ''}. Read: {p['read_records']} record(s) from {p['read_commits']} commit(s), "
+                  f"in {len(p['publications'])} publication(s). What was not read is not judged.", "",
+                  "Looked at further, by facts that the author states: its own product, critical over the network without a login, number of records, date. That is an order, not a claim about urgency.", "",
+                  "| Author | Publication | Records | Highest score given | First commit |", "|---|---|---|---|---|"]
+        by_id = {x["id"]: x for x in p["publications"]}
+        for x in (by_id[i] for i in p["followed"]):
+            lines.append(f"| {cell(x['assigner'])} | {cell(x['address'] or x['lead'])} | {len(x['records'])}, looked at: {x['lead']} | {x['score']} | {when(x['first_at'])} |")
+        lines.append("")
     lines += ["## Seen in an earlier run", ""]
     if not rep:
         lines += ["None." if ((r.get("carry") or {}).get("previous") or {}).get("previous_run") else "No earlier run was given, so repeats cannot be detected.", ""]
@@ -512,7 +530,7 @@ def render(r, run_dir=None):
     rows = c["confirmed_prior_findings"] + c["nuanced_or_refuted_prior_findings"]
     lines += ["| Case | Statement | Result | Captured bytes |", "|---|---|---|---|"] if rows else ["None in this run."]
     for x in rows:
-        ref = x.get("capture") or x.get("raw_sha256") or ", ".join(h[:16] for h in x.get("captures", [])) or ""
+        ref = x.get("capture") or x.get("raw_sha256") or ", ".join(h[:16] for h in x.get("captures", []) if h) or ""
         lines.append(f"| {x['case']} | {x['register_claim']} | {x['status'].replace('_', ' ')} | `{ref if ',' in ref else ref[:16]}` |")
     not_done = [q for q in c["open_questions"] if q.get("category") == "reproduction_not_completed"]
     for q in not_done:

@@ -43,6 +43,7 @@ from ngbse.discovery_contract import source_candidate_id  # noqa: E402
 from ngbse import research, seeds, ballm, discovery, documents, model_runtime  # noqa: E402
 from ngbse import gaps as gap_engine  # noqa: E402
 from ngbse.public_transport import Download
+import sil_publications as B
 import sil_sources as S  # noqa: E402
 import sil_freshness as F  # noqa: E402
 import sil_review as R  # noqa: E402
@@ -69,6 +70,7 @@ CHANGE_CLASS = {"cna_affected": "semantic", "cna_default_status": "semantic", "a
                 "summary": "content", "details_sha": "content"}
 TERM = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+/\"-]{1,98}[A-Za-z0-9\"]")
 CARRY_EXPIRY_RUNS = 3
+LINKED = 50          # observations linked to one claim
 FOLLOW_UP_ROUTES = {"cve", "cve-history", "nvd", "nvd-history", "osv"}
 FAILED = {"rate_limited", "unreachable", "blocked", "error", "budget_exhausted"}
 ANSWERED = {"observed", "no_result", "partial"}  # outcomes after which the same step is not taken again
@@ -91,7 +93,7 @@ def load_config(path):
         raise ValueError("Budgets outside the ledger's accepted range")
     unknown = set(cfg["allowed_categories"]) - (SEARCH_PROVIDERS | {"advisory-history", "osv", "nvd", "nvd-history",
                                                                    "cve-record", "epss", "web-document",
-                                                                   "cisa-kev", "cve-history", "nvd-cna", "ncsc-csaf", "redhat-vex", "pypi-release", "deps-release", "redhat-archive"})
+                                                                   "cisa-kev", "cve-history", "nvd-cna", "ncsc-csaf", "redhat-vex", "pypi-release", "deps-release", "redhat-archive", "cve-publications"})
     if unknown:
         raise ValueError(f"Unknown source categories: {sorted(unknown)}")
     cases = cfg.get("public_csaf_cases", [])
@@ -212,6 +214,7 @@ class Pipeline:
         self.differences = {}
         self.controls = []
         self.reports = {}
+        self.publications = None # what was new in the CVE list, when that step ran
         self.kev_pairs = []      # consecutive KEV mirror versions compared in this run
         self.reproduction = []
         self.negatives = []
@@ -258,6 +261,7 @@ class Pipeline:
         self.expired, self.explanations = st.get("expired", {}), st.get("explanations", {})
         self.reported_before = st.get("reported_before", {})
         self.kev_pairs = st.get("kev_pairs", [])
+        self.publications = st.get("publications")
         if st.get("carry_meta"):
             self.carry_meta = st["carry_meta"]
         self.trace, self.agenda = st["trace"], st["agenda"]
@@ -306,7 +310,7 @@ class Pipeline:
               "ids": self.ids, "alias": self.alias, "carry": self.carry, "trace": self.trace,
               "expired": self.expired, "explanations": self.explanations,
               "reported_before": self.reported_before, "carry_meta": getattr(self, "carry_meta", None),
-              "kev_pairs": self.kev_pairs,
+              "kev_pairs": self.kev_pairs, "publications": self.publications,
               "agenda": self.agenda, "parties": self.parties, "claims": self.claims,
               "revisions": self.revisions, "differences": self.differences, "controls": self.controls,
               "reports": self.reports, "reproduction": self.reproduction, "negatives": self.negatives,
@@ -533,10 +537,12 @@ class Pipeline:
                 cap, reps = self.routes.epss(cve_, date_)
             else:
                 cap, events = self.routes.nvd_history(ident)
+                at_moment = {}
                 for i, ev in enumerate(events):
                     if ev.get("created"):
+                        n = at_moment[ev["created"]] = at_moment.get(ev["created"], 0) + 1      # several events of one moment are no contradiction
                         oid = "obs:" + sha(canonical([aid, "nvd-history", i, ev]))[:32]
-                        extra.append((oid, ident, f"nvd_change:{ev['created']}", S.compact(f"{ev['event']}|{','.join(ev['types'])}|{ev['source']}"),
+                        extra.append((oid, ident, f"nvd_change:{ev['created']}" + (f"#{n}" if n > 1 else ""), S.compact(f"{ev['event']}|{','.join(ev['types'])}|{ev['source']}"),
                                       ev["created"], f"{cap.url}#sha256={cap.sha256};index={i}"))
                 if extra:
                     self.obs.setdefault((ident, "nvd-history"), []).append(
@@ -676,11 +682,11 @@ class Pipeline:
                 extra = []
                 for ident in it["ids"]:
                     oid = "obs:" + sha(canonical([aid, ident, repo, hit["url"]]))[:32]
-                    extra.append((oid, ident, f"commit_mention:{repo}", it["date"], it["date"], hit["url"]))
+                    extra.append((oid, ident, f"commit_mention:{repo}", it["date"], it["date"], f"{hit['url']}#sha256={holder['cap'].sha256}"))
                 _, oids = self.finish(aid, "observed", [], extra)
-                for ident, oid in zip(it["ids"], oids):
-                    self.claim("relation", f"{repo} recorded a commit on {it['date']} that names {ident} ({hit['url']}). "
-                               "A data dependency on a specific publisher is not established by a mention.", [oid])
+                # One commit is one event, however many records it names: one claim, so a list cannot fill the room of other parties.
+                self.claim("relation", f"{repo} recorded a commit on {it['date']} that names {named(it['ids'])} ({hit['url']}). "
+                           "A data dependency on a specific publisher is not established by a mention.", oids[:LINKED])
                 continue
             read_cap = (self.cfg["budgets"].get("downstream_issue_reads", 4) if purpose == "downstream"
                         else self.cfg["budgets"]["issue_reads_per_search"])
@@ -760,10 +766,9 @@ class Pipeline:
                              "observations": oids, "round": self.round}
         for ident in issue["ids"]:
             self.track(ident, f"named in {url}")
-            if purpose != "reason":
-                rel = [o for o in oids if o]
-                self.claim("relation", f"{repo} issue #{number} (created {issue['created_at']}) names {ident}. Whether {repo} "
-                           f"consumes data about {ident} from a specific publisher is not established.", rel[:3])
+        if issue["ids"] and purpose != "reason":
+            self.claim("relation", f"{repo} issue #{number} (created {issue['created_at']}) names {named(issue['ids'])}. Whether {repo} "
+                       "takes its data from a specific publisher is not established.", [o for o in oids if o][:LINKED])
 
     def _thread_facts(self, aid, ident, where, at, cap, row, place):
         """Account and machine-kept state of one message, as recorded. What kind of actor it is, is read from this later."""
@@ -788,8 +793,8 @@ class Pipeline:
             cap, rows = self.routes.issue_comments(repo, number)
             for n, row in enumerate(rows):
                 extra += self._thread_facts(aid, ident, f"{repo}#{number}/{n + 1}", row["at"], cap, row, "comment")
-                extra += [("obs:" + sha(canonical([aid, n, ref]))[:32], ident, f"comment_ref:{repo}#{number}/{n + 1}", str(ref), row["at"],
-                           f"{cap.url}#sha256={cap.sha256}") for ref in row["refs"]]
+                extra += [("obs:" + sha(canonical([aid, n, ref]))[:32], ident, f"comment_ref:{repo}#{number}/{n + 1}" + (f":{k + 1}" if k else ""), str(ref), row["at"],
+                           f"{cap.url}#sha256={cap.sha256}") for k, ref in enumerate(row["refs"])]
         except (ValueError, KeyError, TypeError, AttributeError):
             cap, extra = cap or S.Capture("error", url, self.clock().isoformat()), []
         status, ids = self.finish(aid, cap.status if cap else "error", [], extra)
@@ -1293,8 +1298,9 @@ class Pipeline:
                 thread = RELATION_ISSUE.match(text)
                 if thread:
                     out += self._thread_task(thread[1], thread[2], gap, basis)
-                if m and ids and ids[0] in changed:
-                    out.append({"kind": "search", "provider": "github-commits", "query": f"repo:{m.group(1)} {ids[0]}",
+                hit = next((i for i in ids if i in changed), None)
+                if m and hit:
+                    out.append({"kind": "search", "provider": "github-commits", "query": f"repo:{m.group(1)} {hit}",
                                 "gap_id": gap.id, "basis": basis, "since": False,
                                 "reason": "does the party's history show data ingestion of this identifier", "priority": 3})
         return out
@@ -1377,6 +1383,63 @@ class Pipeline:
                                "status": status, "observations": len(ids), "capture": cap.sha256, "detail": cap.detail,
                                "reason": "copy of the KEV catalog compared field by field"})
         return "observed"
+
+    def cve_publications(self):
+        """What was new in the CVE list during the window, read per commit and kept as publications with a stable name.
+
+        The moment of reading stands in the journal and the capture manifest. That stamp is what a later comparison with
+        another publisher rests on; the dates inside a record say when its author published, not when this run saw it.
+        """
+        key = ("publications", "new")
+        if key in self.done or not self.can_act():
+            return None
+        self.done.add(key)
+        b = self.cfg["budgets"]
+        sid = self.source(f"https://github.com/{B.REPO}/commits", "CVE Program record (CVEProject/cvelistV5 git)", "cve-program")
+        caps, commits, cut = [], [], False
+        try:
+            caps, commits, cut = B.listing(self.fetcher, self.window.start.replace(microsecond=0).isoformat(), self.window.reference.replace(microsecond=0).isoformat())
+        except (ValueError, KeyError, TypeError, AttributeError):
+            caps, commits = [], []
+        failed = next((c.status for c in caps if c.status != "observed"), None if caps else "error")
+        rows, unread, missed, refused, reads = [], [], [], [], B.order_of_reading(commits, b.get("publication_reads", 0))
+        for n, commit in enumerate(reads):
+            if not self.can_act():
+                unread = reads[n:]
+                break
+            aid = self.reserve(sid, f"publications:{commit['sha']}")
+            cap, found, extra = None, [], []
+            try:
+                cap = self.fetcher.get("api.github.com", f"/repos/{B.REPO}/commits/{commit['sha']}", [("per_page", B.FILES)])
+                found, lost = B.records_in(cap, commit)
+                missed += lost
+                for p in B.publications(found):
+                    value = S.compact(canonical({k: p[k] for k in ("assigner", "address", "records", "products", "score")}))
+                    extra.append(("obs:" + sha(canonical([aid, p["id"]]))[:32], p["id"], f"publication:{commit['sha'][:12]}", value, S.iso(commit["date"]), f"{cap.url}#sha256={cap.sha256}"))
+            except (ValueError, KeyError, TypeError, AttributeError):
+                found, extra = [], []
+            self.finish(aid, ("no_result" if cap.status == "observed" else cap.status) if cap else "error", [], extra)
+            rows += [{**r, "capture": cap.sha256} for r in found]
+            if cap is None or cap.status != "observed":
+                refused.append(commit["sha"])
+        everything = B.publications(rows)
+        chosen = B.order_to_follow(everything)[:b.get("publication_followups", 2)]
+        listed = sum(len(c["new"]) for c in commits)
+        # The query text is part of the journal, so later questions can name these identifiers from verified data.
+        aid = self.reserve(sid, "Newly published CVE identifiers: " + (", ".join(p["lead"] for p in chosen) or "none listed"))
+        self.finish(aid, failed or "no_result", [])
+        self.trace.append({"round": self.round, "task": "publications", "route": "cve-publications", "target": "new in the CVE list", "attempt": aid,
+                           "status": failed or ("observed" if rows else "no_result"), "observations": len(rows), "reason": "What was new in the CVE list during the window"})
+        self.publications = {"window": [self.window.start.isoformat(), self.window.reference.isoformat()], "listed_commits": len(commits), "listed_records": listed, "list_cut_off": cut,
+                             "list_problem": failed, "read_commits": len(reads) - len(unread) - len(refused), "refused_commits": len(refused), "read_records": len(rows), "unreadable_records": len(missed), "captures": sorted({r["capture"] for r in rows}),
+                             "followed": [p["id"] for p in chosen], "publications": sorted(everything, key=lambda p: p["id"])}
+        if listed > len(rows):
+            self.negatives.append({"kind": "discovery_sample_limit", "identifier": "New records in the CVE list",
+                                   "detail": f"{listed} records were new in the window{' or more' if cut else ''}; {len(rows)} were read, {len(missed)} of the rest could not be rebuilt from the change"})
+        for p in chosen:
+            self.track(p["lead"], f"published by {p['assigner']}")
+            self.pending.extend({"kind": "lookup", "route": r, "target": p["lead"], "priority": 1, "reason": f"Does this copy carry what {p['assigner']} published?"} for r in ("cve", "nvd", "osv"))
+        return "observed" if rows else failed or "no_result"
 
     def cna_changes(self, source):
         """CVEs of one CNA whose NVD record changed in the window, followed CNA record → NVD history → consumers."""
@@ -1528,6 +1591,8 @@ class Pipeline:
             return self.archive_metadata(task.get("reason", ""))
         if task["kind"] == "thread":
             return self.read_thread(task["repo"], task["number"], gap_id=task.get("gap_id"), reason=task.get("reason", ""))
+        if task["kind"] == "publications":
+            return self.cve_publications()
         if task["kind"] == "kev":
             return self.kev_history()
         if task["kind"] == "kev-copies":
@@ -1678,6 +1743,8 @@ class Pipeline:
             elif prov in self.cfg["allowed_categories"] and picked:
                 tasks.append({"kind": "search", "provider": prov, "query": picked[0][1] + " vulnerability advisory", "basis": ["run"],
                               "reason": "web discovery beyond GitHub", "priority": 2})
+        if "cve-publications" in self.cfg["allowed_categories"] and self.cfg["budgets"].get("publication_reads", 0) > 0:
+            tasks.append({"kind": "publications", "target": "new-in-the-cve-list", "priority": 0, "reason": "what makers and other CVE authorities published in the window"})
         if "cisa-kev" in self.cfg["allowed_categories"]:
             tasks.append({"kind": "kev", "priority": 0, "reason": "revisions of existing KEV entries in the mirror history"})
         for source in self.cfg.get("cna_sources", []):
@@ -2119,6 +2186,7 @@ class Pipeline:
                 "discovery_coverage": discovery.coverage(s),
                 "reproduction": self.reproduction,
                 "kev_pairs": [{k: (v if not isinstance(v, list) else v[:40]) for k, v in p.items()} for p in self.kev_pairs],
+                **({"publications": self.publications} if self.publications else {}),
                 "tracked_identifiers": len(self.ids), "parties": len(self.parties), "claims": len(self.claims),
                 "trace": self.trace, "agenda": self.agenda, "model": self.model_log, "interrupted": self.interrupted,
                 "carried_explanations": [{"identifier": k.split("@")[0], "version_at": k.split("@")[1], "explanations": x}
@@ -2199,6 +2267,11 @@ def replay_archive_metadata(ledger, capture_dir):
     for date in dict.fromkeys(dates):
         read("redhat-archive-checksum", date)
     return out, negatives
+
+
+def named(idents, most=60):
+    """Identifiers in one sentence. The rest is counted; every one of them has its own observation."""
+    return ", ".join(idents[:most]) + (f" and {len(idents) - most} more" if len(idents) > most else "")
 
 
 def gap_category(gap, s):
@@ -2314,6 +2387,10 @@ def follow_up_steps(q):
                 out.reverse()  # ranges, scores and texts are edited by proposal; references usually arrive from the CVE record
         elif q.get("origin") == "cisa-kev" and cve and q.get("field") in KEV_CHANGE_CLASS:
             lookup("cve-history", f"{cve}@{until}", "the CVE record as it changed up to this catalog version")
+        elif q.get("origin") == "nvd" and cve:
+            lookup("nvd-history", cve, "NVD's own dated log of what it changed", about)
+        elif q.get("origin") == "cve-program" and cve:
+            lookup("cve-history", f"{cve}@{until}", "the versions of the CVE record around this change, with their commits")
     elif kind == "expected_temporal":
         if ghsa and S.Routes.ADV_PATH.fullmatch(q.get("path") or "") and ghsa in q["path"]:
             lookup("history", ghsa, "the second dated version that was expected", path=q["path"])

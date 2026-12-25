@@ -205,7 +205,7 @@ class Engine(unittest.TestCase):
             state = pipe.ledger.read()["state"]
             fields = {o["field"]: o["value"] for o in state["observations"].values()}
             self.assertEqual(json.loads(fields["comment_author:acme/scanner#7/1"])["app"], "review-helper")
-            self.assertEqual({o["value"] for o in state["observations"].values() if o["field"] == "comment_ref:acme/scanner#7/1"}, {"12", "15"})
+            self.assertEqual({o["value"] for o in state["observations"].values() if o["field"].split(":", 2)[:2] == ["comment_ref", "acme/scanner#7/1"]}, {"12", "15"})
             self.assertIn("security", fields["comment_state:acme/scanner#7/1"])
             decisions = [d["decision"] for a in result["agenda"] for d in a.get("gap_decisions", []) if d["type"] == "claim_evidence"]
             self.assertTrue(any(d.startswith("same_source") for d in decisions), decisions)

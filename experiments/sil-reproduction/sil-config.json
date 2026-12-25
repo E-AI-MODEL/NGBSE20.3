@@ -24,7 +24,9 @@
     "kev_followups": 8,
     "downstream_issue_reads": 4,
     "cna_listing": 20,
-    "cna_followups": 4
+    "cna_followups": 4,
+    "publication_reads": 12,
+    "publication_followups": 2
   },
   "allowed_categories": [
     "github-advisory-repo",
@@ -48,7 +50,8 @@
     "redhat-vex",
     "pypi-release",
     "deps-release",
-    "redhat-archive"
+    "redhat-archive",
+    "cve-publications"
   ],
   "public_csaf_cases": [],
   "public_release_cases": [],
