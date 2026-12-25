@@ -195,6 +195,18 @@
       "trace_events": 21,
       "origin_http_requests": 4,
       "license": "MIT publisher docs; private bounded evidence with license; no raw republication"
+    },
+    {
+      "type": "targeted_deno_current_layout_notice_and_negotiation",
+      "manifest": "fixtures/publisher-deno-run18.json",
+      "sha256": "b8893eff8a58e6a515fc83402e43386a5d229da19245f4d32838372dacb79d38",
+      "bytes": 131679,
+      "storage": "owner-only Library; NGBSE-AI-integrity-run18-deno.zip; 91 members verified",
+      "field_count": 2,
+      "actual_model_responses": 2,
+      "trace_events": 12,
+      "origin_http_requests": 8,
+      "license": "MIT publisher docs; private bounded evidence with license; no raw republication"
     }
   ],
   "control_inputs": [

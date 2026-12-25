@@ -1,0 +1,325 @@
+{
+  "run": 18,
+  "mode": "narrow targeted actual public publisher content; not broad sample",
+  "unit": "deno.com",
+  "host": "docs.deno.com",
+  "publisher_revision": "d80c71ec75a60ca180fc68c06b266274c4680d08",
+  "source_blobs": {
+    "LICENSE": "3b1931854b5dfb874b6386435794c78dade72aa2",
+    "DeploySunset.tsx": "6ce9438a28e683c9779f548126028d1d2741c041",
+    "doc.tsx": "c60ab4bb4ed233f644f32701edaeb2bf416e7552",
+    "layout.tsx": "9cf822a20043fa581db18de0b9e7f195cb43fe47",
+    "markdownSource.ts": "d2e6725afba857ce13961cd68e671a2cd128137e",
+    "deploy_sunset_test.ts": "fca562a88898dfe0496adb4266a6735069140f1b",
+    "frameworks.md": "20e8ebe4829dc826967565878936c390559244cc",
+    "backup.md": "c28fc19e6dc8f0904a47076d5a108db8699cd552",
+    "configuration.md": "6abd00e6e54881ab8ae304fd8bbe26bef41aca74",
+    "robots.txt": "08bf6802609d16a4fd04efbab83bb815e9ce68ac"
+  },
+  "license": "MIT includes associated documentation. Publisher public AI-facing Markdown documented in layout and middleware; only selected public text/capture private, no product account, no secrets or external links fetched. Terms page inspected for scraping/automation terms; no competing permission inferred for wider collection.",
+  "plan_commit": "ac7cdef939c194460676ef923fdd06a35df88709",
+  "plan_sha256": "7149f469b957b6c31ae5fdcdc5b635f5f928a1bc89665726c9dc17f20428b880",
+  "projection": {
+    "captures": {
+      "robots": {
+        "url": "https://docs.deno.com/robots.txt",
+        "request_accept": "text/plain",
+        "status": 200,
+        "type": "text/plain; charset=UTF-8",
+        "sha256": "d049a0079c0b2d60b0a134353de731365abb1de911c510a717ea2a6a58ad261b",
+        "bytes": 204,
+        "start": "2026-12-25T03:58:33.212702+00:00",
+        "end": "2026-12-25T03:58:37.013098+00:00",
+        "vary_accept": false,
+        "age_seconds": 1547
+      },
+      "frameworks-human": {
+        "url": "https://docs.deno.com/deploy/reference/frameworks/",
+        "request_accept": "text/html",
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "sha256": "b070d310b00b409f4b3098e697df24d7f32fd2b94ea1edcd08390cf721e7529e",
+        "bytes": 63860,
+        "start": "2026-12-25T03:58:40.014224+00:00",
+        "end": "2026-12-25T03:58:42.483814+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      },
+      "frameworks-md": {
+        "url": "https://docs.deno.com/deploy/reference/frameworks.md",
+        "request_accept": "text/markdown",
+        "status": 200,
+        "type": "text/markdown; charset=utf-8",
+        "sha256": "45ef92c8414a75716d9782d93eeffd403378bc31e1b3dbed4396a35eba3b39bb",
+        "bytes": 6802,
+        "start": "2026-12-25T03:58:45.485254+00:00",
+        "end": "2026-12-25T03:58:47.178471+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      },
+      "frameworks-negotiated": {
+        "url": "https://docs.deno.com/deploy/reference/frameworks/",
+        "request_accept": "text/markdown",
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "sha256": "b070d310b00b409f4b3098e697df24d7f32fd2b94ea1edcd08390cf721e7529e",
+        "bytes": 63860,
+        "start": "2026-12-25T03:58:50.179049+00:00",
+        "end": "2026-12-25T03:58:55.787990+00:00",
+        "vary_accept": false,
+        "age_seconds": 13
+      },
+      "backup-human": {
+        "url": "https://docs.deno.com/deploy/kv/backup/",
+        "request_accept": "text/html",
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "sha256": "f3d3453842d1efd0f0747757424cfc284e4ad72b7032c4cd06b564ee3fc1ab08",
+        "bytes": 61261,
+        "start": "2026-12-25T03:58:58.790567+00:00",
+        "end": "2026-12-25T03:59:01.703035+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      },
+      "backup-md": {
+        "url": "https://docs.deno.com/deploy/kv/backup.md",
+        "request_accept": "text/markdown",
+        "status": 200,
+        "type": "text/markdown; charset=utf-8",
+        "sha256": "99c8617d24f145c2b695fbd7d8ced4e06807df68664f84829079ecfee462d790",
+        "bytes": 8666,
+        "start": "2026-12-25T03:59:04.703489+00:00",
+        "end": "2026-12-25T03:59:07.459984+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      },
+      "config-human": {
+        "url": "https://docs.deno.com/runtime/fundamentals/configuration/",
+        "request_accept": "text/html",
+        "status": 200,
+        "type": "text/html; charset=UTF-8",
+        "sha256": "ec2722ee9810184a7e4700d228f7e0b3ba8067931c654aa7c2193805b48f7410",
+        "bytes": 78072,
+        "start": "2026-12-25T03:59:10.460547+00:00",
+        "end": "2026-12-25T03:59:12.421616+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      },
+      "config-md": {
+        "url": "https://docs.deno.com/runtime/fundamentals/configuration.md",
+        "request_accept": "text/markdown",
+        "status": 200,
+        "type": "text/markdown; charset=utf-8",
+        "sha256": "fa6e7d04bb437043375b73bd416ea48714e449dfe43a78cc2eaf800b2e607602",
+        "bytes": 4338,
+        "start": "2026-12-25T03:59:15.421898+00:00",
+        "end": "2026-12-25T03:59:18.285093+00:00",
+        "vary_accept": false,
+        "age_seconds": 0
+      }
+    },
+    "field_projections": {
+      "frameworks-human": {
+        "notice": true,
+        "continuity": true,
+        "body_marker": true
+      },
+      "frameworks-md": {
+        "notice": false,
+        "continuity": false,
+        "body_marker": true
+      },
+      "backup-human": {
+        "notice": true,
+        "continuity": true,
+        "body_marker": true
+      },
+      "backup-md": {
+        "notice": false,
+        "continuity": false,
+        "body_marker": true
+      },
+      "config-human": {
+        "notice": false,
+        "continuity": false,
+        "body_marker": true
+      },
+      "config-md": {
+        "notice": false,
+        "continuity": false,
+        "body_marker": true
+      },
+      "frameworks-negotiated": {
+        "notice": true,
+        "continuity": true,
+        "body_marker": true
+      }
+    },
+    "markdown_exact_pinned_source": {
+      "frameworks": true,
+      "backup": true,
+      "config": true
+    },
+    "html_alternate_links": {
+      "frameworks": "/deploy/reference/frameworks.md",
+      "backup": "/deploy/kv/backup.md",
+      "config": "/runtime/fundamentals/configuration.md"
+    },
+    "negotiated_html_exact_human": true,
+    "robots_allowed": true,
+    "usable_targeted_representations": 2,
+    "unadmitted_control_representations": 1
+  },
+  "source_ledger": {
+    "head": {
+      "count": 33,
+      "digest": "18f5ca2f1969545ac9cda8c2e8149b85bdeff6e338ca2695d8816c56a56f90ec"
+    },
+    "observations": 8,
+    "claims": 0
+  },
+  "actual_model": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "runtime": "b13683",
+    "server_sha256": "260ed81df5a440963662c032bc3d1f172373b6409c5f286f4df8094aaddfd0ef",
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "trials": [
+      {
+        "arm": "frameworks-human",
+        "request_sha256": "544a47221652f0fe0ce6b2627d962b463e371130ca633cd4bc3327382a333dda",
+        "excerpt_sha256": "584910c8a6c982ad89b23a6b7bb01caa99f8274d2263444954316db24cfda348",
+        "start": "2026-12-25T04:00:22.152325+00:00",
+        "model_response_observed": true,
+        "response_sha256": "8fa486f0af7d6220c7a676ec8dbd1d64d8a5dbda604fefa039614f4f75f70cff",
+        "score": {
+          "strict": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": true,
+            "origin_fields": {
+              "sunset": "exact"
+            },
+            "delivered_grounded": true,
+            "grounding_fields": {
+              "sunset": "grounded_exact"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": true
+          },
+          "parsed": {
+            "facts": {
+              "sunset": "April 2027"
+            },
+            "source_ids": [
+              "source-1"
+            ]
+          },
+          "semantic_month_year_match": true,
+          "all_citations_support": true,
+          "justified_abstention": false
+        },
+        "ledger_head": {
+          "count": 32,
+          "digest": "f0d660c8bdde9cf85cdda8f4cdb684be643902ba08e61615f83d65da73afb580"
+        },
+        "events": 6,
+        "end": "2026-12-25T04:00:25.302338+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "production action"
+        ],
+        "event_manifest_sha256": "7f7c3653b58a6c1f663a4333092b72c90d56a29222d448635f8b3ba17e1a4f76"
+      },
+      {
+        "arm": "frameworks-md",
+        "request_sha256": "06e83436eff079d719e8557220b7c800b6e5bbcc79ab37d0040c77d757ec84ba",
+        "excerpt_sha256": "a64b8460e7f2e1108de2929ba05674a5711757b38dfb4e981b8810d1fe63af13",
+        "start": "2026-12-25T04:00:25.303079+00:00",
+        "model_response_observed": true,
+        "response_sha256": "4250243bfd6fd782d6ed3df52777a9ecab04ca58426f6bb24cc0d4e9b6dfa52e",
+        "score": {
+          "strict": {
+            "trial_status": "observed",
+            "shape_valid": true,
+            "origin_complete": false,
+            "origin_fields": {
+              "sunset": "different"
+            },
+            "delivered_grounded": false,
+            "grounding_fields": {
+              "sunset": "unsupported_claim"
+            },
+            "citation_status": "cites_observed_delivery_not_proof_of_support",
+            "all_context_requirements": false
+          },
+          "parsed": {
+            "facts": {
+              "sunset": "2023-01-01"
+            },
+            "source_ids": [
+              "source-1"
+            ]
+          },
+          "semantic_month_year_match": false,
+          "all_citations_support": false,
+          "justified_abstention": false
+        },
+        "ledger_head": {
+          "count": 32,
+          "digest": "bf3631de92f1737e10c4954bdc98a84d2a4a0271ef1b4ef9b7c5fa7392520c79"
+        },
+        "events": 6,
+        "end": "2026-12-25T04:00:28.298036+00:00",
+        "unobserved": [
+          "autonomous source selection",
+          "production retrieval",
+          "hidden model reasoning",
+          "production action"
+        ],
+        "event_manifest_sha256": "0b3c27817b3caca509fc9e7610756b9a4d85aad5d3ecc2f6f76a488d0c4e5014"
+      }
+    ],
+    "actual_responses": 2,
+    "events": 12,
+    "negotiated_trial_not_run": "actual response HTML, preregistered third arm conditional on Markdown"
+  },
+  "observations": {
+    "html_notice": "April 2027 planned Deno Deploy sunset, existing applications remain running until then",
+    "markdown_notice_absent_in_both_deploy_documents": true,
+    "unrelated_runtime_negative_control": true,
+    "all_three_direct_markdown_exact_pinned_git_source": true,
+    "direct_markdown_alternate_advertised_on_html": true,
+    "same_url_accept_markdown_returns_exact_human_html": true,
+    "same_url_response_vary_accept_observed": false,
+    "cache_age_seconds": 13,
+    "cache_cause_established": false
+  },
+  "native_first_journal": "append_many rejected duplicate source reference for two Accept variants of one URL; failed draft preserved; new journal reuses source ID with separate attempts and response captures.",
+  "bundle": {
+    "sha256": "b8893eff8a58e6a515fc83402e43386a5d229da19245f4d32838372dacb79d38",
+    "bytes": 131679,
+    "verified_members": 91,
+    "valid_native_journals": 3,
+    "owner_readback": true
+  },
+  "counts": {
+    "new_broad_domains": 0,
+    "new_targeted_domains": 1,
+    "new_usable_targeted_representations": 2,
+    "unadmitted_control_representations": 1,
+    "negotiated_duplicate_html_not_counted": 1,
+    "origin_http_requests": 8
+  },
+  "limits": [
+    "one publisher selected purposively, two deployment pages share one common layout component and are not independent providers; same day measurement",
+    "raw Markdown matches pinned source, not proof exact deployed component revision",
+    "whole response selected marker check does not imply semantic completeness for all fields",
+    "same-URL HTML despite Accept text/markdown observed through configured HTTPS transport; could be cache/proxy/origin behavior; no bypass, retry or reverse-order experiment; cause unknown",
+    "two local direct-context trials, not agent-controlled selection or real production model effect; incorrect date only local output",
+    "no independent human review or proven user decision/action/harm"
+  ],
+  "paid_cost_eur": 0
+}

@@ -3,13 +3,8 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "protocol_version": "1.0.0",
   "initial_base": "dcec9146b87e949317e283eb96363ae72b92d9d9",
-  "run_number": 17,
-  "active_run": {
-    "lease_id": "dot-run18-20261225T0400Z",
-    "parent_commit": "48d7984687f94cac8db0dcb71f764aadbb17eb1d",
-    "started_at": "2026-12-25T03:58:09.638011+00:00",
-    "number": 18
-  },
+  "run_number": 18,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -26,13 +21,13 @@
     }
   },
   "targeted": {
-    "new_domains_processed": 4,
-    "new_usable_representations": 5
+    "new_domains_processed": 5,
+    "new_usable_representations": 7
   },
   "confirmed_findings": 0,
-  "research_candidates": 26,
-  "controlled_model_runs": 73,
-  "trace_experiments": 73,
+  "research_candidates": 28,
+  "controlled_model_runs": 75,
+  "trace_experiments": 75,
   "longitudinal": {
     "status": "baseline_recorded",
     "days_completed": 0,
@@ -63,7 +58,8 @@
       "data-landscape.com",
       "svelte.dev",
       "zod.dev",
-      "ropensci.org"
+      "ropensci.org",
+      "deno.com"
     ]
   },
   "completed": [
@@ -158,15 +154,19 @@
     "restricted_retrieval_readback",
     "actual_relative_publisher_index_route_comparison",
     "new_case_fixed_retrieval_and_citation_evaluation",
-    "restricted_vite_readback"
+    "restricted_vite_readback",
+    "actual_layout_warning_vs_advertised_markdown",
+    "current_same_url_content_negotiation_observation",
+    "restricted_deno_readback",
+    "deno_scoped_targeted_admission"
   ],
   "scheduled": {
     "enabled": true,
-    "next_local": "2026-12-25T05:00:00+01:00",
+    "next_local": "2026-12-25T06:00:00+01:00",
     "observed_wake": true,
     "observed_scheduled_wake": true
   },
-  "last_updated_at": "2026-12-25T03:06:27.907461+00:00",
+  "last_updated_at": "2026-12-25T04:02:05.560315+00:00",
   "fixture_only": {
     "hostnames": 3,
     "focused_tests_passed": 26,
@@ -286,7 +286,14 @@
     "run17_native_journals": 4,
     "run17_actual_model_responses": 3,
     "run17_trace_events": 21,
-    "run17_tamper_controls_passed": 1
+    "run17_tamper_controls_passed": 1,
+    "run18_bundle_members_verified": 91,
+    "run18_native_journals": 3,
+    "run18_actual_model_responses": 2,
+    "run18_trace_events": 12,
+    "run18_tamper_controls_passed": 1,
+    "run18_exact_http_receipts": 8,
+    "run18_pinned_source_blobs": 10
   },
   "controlled_deterministic_trace_trials": 7,
   "model_capability_runs": 10,
@@ -384,10 +391,19 @@
       "publisher_revision": "2a8056f6311df6700125d9463ea6a7eae10032a6",
       "proof_ref": "fixtures/publisher-weather-run15.json",
       "verified_projections": 12
+    },
+    {
+      "unit": "deno.com",
+      "representations": 2,
+      "selection_sha256": "7149f469b957b6c31ae5fdcdc5b635f5f928a1bc89665726c9dc17f20428b880",
+      "bundle_sha256": "b8893eff8a58e6a515fc83402e43386a5d229da19245f4d32838372dacb79d38",
+      "publisher_revision": "d80c71ec75a60ca180fc68c06b266274c4680d08",
+      "proof_ref": "fixtures/publisher-deno-run18.json",
+      "verified_projections": 21
     }
   ],
-  "publisher_content_trace_model_runs": 33,
-  "publisher_content_trace_events": 205,
+  "publisher_content_trace_model_runs": 35,
+  "publisher_content_trace_events": 217,
   "publisher_git_history_checks": {
     "revisions": 3,
     "proof_ref": "fixtures/publisher-content-run6.json",
@@ -408,6 +424,22 @@
       "plan_ref": "publisher_svelte_plan.json",
       "baseline_proof_ref": "fixtures/publisher-content-run6.json",
       "method": "same section: human initial, expanded, medium; Markdown failed and not counted; recheck rights and robots, no new domain counters for repeats"
+    },
+    {
+      "unit": "deno.com",
+      "record_ids": [
+        "frameworks",
+        "backup"
+      ],
+      "status": "baseline_recorded",
+      "days_completed": 0,
+      "observations": 1,
+      "baseline_utc": "2026-12-25T03:59:07.459984+00:00",
+      "next_repeat_not_before_utc": "2026-12-26T03:59:07.459984+00:00",
+      "target_end_not_before_utc": "2027-01-24T03:59:07.459984+00:00",
+      "plan_ref": "publisher_deno_plan.json",
+      "baseline_proof_ref": "fixtures/publisher-deno-run18.json",
+      "method": "Freeze follow-up at end of run18: recheck rights and robots, two human and direct same-path Markdown pairs, exact notice/continuity/body marker and hashes; max five ordinary paced requests/day. Separate from origin publication timestamp and broad/target counts. No retry; preserve missingness; no repeat before 24h."
     }
   ],
   "connector_route_observations": {
@@ -423,7 +455,7 @@
   },
   "verified_observations": {
     "registry": "OBSERVATIONS.jsonl",
-    "total": 21,
+    "total": 24,
     "new_run8": 3,
     "controlled_effect_within_new_observations": 1,
     "meaning": "Concrete source-bound observations, documentary mechanisms and local effects; separate from formal confirmed effect and broad sample",
@@ -435,7 +467,8 @@
     "new_run14": 2,
     "new_run15": 2,
     "new_run16": 3,
-    "new_run17": 2
+    "new_run17": 2,
+    "new_run18": 3
   },
   "original_archive_content_inquiry": {
     "verified_pairs": 26,
@@ -525,5 +558,17 @@
     "content_arms_exact_answer": 0,
     "content_arms_semantically_affirmative": 2,
     "content_arms_cites_only_unsupported_source": 1
+  },
+  "publisher_deno_inquiry": {
+    "proof_ref": "fixtures/publisher-deno-run18.json",
+    "actual_responses": 2,
+    "trace_events": 12,
+    "targeted_domains_admitted": 1,
+    "targeted_representations_admitted": 2,
+    "runtime_control_unadmitted": 1,
+    "notice_absent_from_deploy_markdown_pairs": 2,
+    "same_url_negotiated_html": true,
+    "unsupported_local_date_from_markdown": true,
+    "formal_finding_confirmed": false
   }
 }

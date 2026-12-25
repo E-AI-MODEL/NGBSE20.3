@@ -40,3 +40,5 @@ Run 13: added actual Hono raw body comparison with replayable publisher_hono_inq
 Run 16: added replayable exact archive inquiry, actual capture lexical retrieval comparison, separately frozen paragraph follow-up, and per-passage citation support review. Six local responses, three concrete observations; no new domain or representation count.
 
 Run 17: bounded Vite current source inquiry, separately preregistered relative-link correction and three local fixed retrieval arms, owner readback and citation check. No new admitted domain or representation.
+
+Run 18: actual targeted Deno current layout-level warning omission, same-URL negotiation, negative control, two local model traces, third prospective repeat panel. Add exactly one targeted domain and two unique scoped representations.
