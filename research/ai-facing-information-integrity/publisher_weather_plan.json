@@ -1,0 +1,36 @@
+{
+  "protocol": "publisher-content-pilot-v4-weatherOz",
+  "registered_utc": "2026-12-25T00:57:59.130354+00:00",
+  "unit": "ropensci.org",
+  "host": "docs.ropensci.org",
+  "publisher": "rOpenSci/weatherOz",
+  "source_repo": "https://github.com/ropensci/weatherOz",
+  "publisher_revision": "2a8056f6311df6700125d9463ea6a7eae10032a6",
+  "license": "package DESCRIPTION GPL >=3, selected NEWS documentation distributed with package; no third-party weather data acquired; retain only scope-relevant content and restricted captures",
+  "source_blobs": {
+    "NEWS.md": "228f10f2b9a49726d67ea91ae1b3005947b95a25",
+    "DESCRIPTION": "e52ac5404849b88a8d5c94165a6899291a83727d",
+    "README.md": "8ee7d453179474584d8c2144c7cdda2b790252f7"
+  },
+  "paths": [
+    "/robots.txt",
+    "/weatherOz/news/index.html",
+    "/weatherOz/llms.txt",
+    "/weatherOz/news/index.md"
+  ],
+  "max_requests": 4,
+  "pace_seconds": 3,
+  "retry": 0,
+  "max_response_bytes": 1500000,
+  "no_redirects": true,
+  "preselected_record": "weatherOz 3.0.0 agricultural bulletin functions removed",
+  "preselected_fields": {
+    "removed_functions": [
+      "get_ag_bulletin()",
+      "parse_ag_bulletin()"
+    ],
+    "removed_version": "3.0.0",
+    "prior_status": "defunct in v2.x"
+  },
+  "comparison": "Human changelog versus linked Markdown if exact route documented in current index and permitted by robots; index is navigation or README only where appropriate. Scoped origin facts, capture/replay and independent owner readback required; no broad count; no weather services queried, no private/contact data sent. If robots or content access disallowed stop. No deployment equivalence."
+}
