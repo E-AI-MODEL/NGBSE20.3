@@ -17,8 +17,9 @@ Chrome schrijft bijna al zijn records zo:
 ## Wat er nu staat
 
 - Zit in geen enkele genoemde reeks een versie, dan is de uitspraak `empty`: "named only in a range that starts and ends at the same version, and so holds none".
+- Is alles standaard geraakt en zijn alle uitzonderingen leeg, dan is er niets uitgezonderd. De uitspraak is dan `all` en `matchable` is `default`.
 - Staat zo'n reeks tussen gewone reeksen, dan blijft de uitspraak gelijk. De lege reeks staat apart in `empty`.
-- `matchable` is in beide gevallen `empty`: de lijst alleen is niet genoeg.
+- `matchable` is bij de eerste en de derde regel `empty`: de lijst alleen is niet genoeg.
 - De versies zelf blijven staan zoals ze geschreven zijn. Verandert Chrome 158 in 159, dan is dat nog steeds een wijziging.
 
 De engine vult niet in wat de maker bedoelde. De tekst van een Chrome-record noemt de versies wel, maar vrije tekst wordt hier niet gelezen.
@@ -29,10 +30,13 @@ Oude en nieuwe lezing naast elkaar op alle records van 2025 en 2026 met een prod
 
 | | Records |
 |---|---|
-| Andere lezing van `matchable`: van `listed` naar `empty` | 5.270 |
+| `matchable` van `listed` naar `empty` | 5.265 |
 | Waarvan Chrome | 5.114 |
+| `matchable` van `listed` naar `default`, door alleen lege uitzonderingen | 5 |
 | Elke andere verandering van `matchable` | 0 |
-| Records waarvan de getoonde versies veranderden | 0 |
+| Records waarvan de getoonde versies veranderden | 5, dezelfde als hierboven |
+
+De regel over uitzonderingen kwam er na een opmerking van Codex bij PR #36. In die PR stonden deze 5 records nog als `empty`.
 
 ## Grenzen
 
