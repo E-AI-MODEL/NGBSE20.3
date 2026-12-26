@@ -2,7 +2,8 @@
 
 The format gives every version a status: the listed ones their own, and every other one the default status. A record without a
 default says nothing about the rest. So "affected" with no version and "affected, except from build 5 on" are different
-statements, while the same statement can be written in several ways. This module reads the statement; it never guesses one.
+statements, while the same statement can be written in several ways. In a range the start counts and `lessThan` does not, so a range that starts and
+ends at the same version holds nothing (`docs/sil-meaning/EMPTY-RANGES.md`). This module reads the statement; it never guesses one.
 
 Pure functions on recorded values. A reading that the rules do not settle is "unclear". Nothing here says who was right, why
 something changed, or what a reader did with it.
@@ -16,8 +17,8 @@ SAYS = {
     "all": "every version is affected", "none": "not affected", "listed": "only the listed versions are affected",
     "listed_open": "the listed versions are affected; nothing is said about others", "fixed_from": "affected, up to the fixed version",
     "except": "affected, except for the listed versions", "safe_open": "the listed versions are not affected; nothing is said about others",
-    "nothing": "named, without any status", "unclear": "cannot be read with certainty"}
-AFFECTED = {"all", "listed", "listed_open", "fixed_from", "except"}
+    "empty": "named only in a range that starts and ends at the same version, and so holds none", "nothing": "named, without any status", "unclear": "cannot be read with certainty"}
+AFFECTED = {"all", "listed", "listed_open", "fixed_from", "except", "empty"}
 # Fields that only hold the moment of an edit. Their change says that something was saved, never what.
 BOOKKEEPING = {"cna_updated_at", "published_at", "nvd_published_at", "references_count"}
 
@@ -29,6 +30,11 @@ def name_of(row):
 
 def _open(v):
     return "*" in {str(v.get("lessThan")), str(v.get("lessThanOrEqual"))}
+
+
+def holds_none(v):
+    """A range that starts and ends at the same version. By the format the start counts and `lessThan` does not, so no version is in it."""
+    return v.get("lessThan") is not None and not _open(v) and str(v.get("version")) == str(v["lessThan"])
 
 
 def written(v):
@@ -45,7 +51,8 @@ def written(v):
 
 
 def read(affected, defaults):
-    """[{vendor, product, package, name, says, versions}] for each entry of the list. `versions` are the ones that carry the statement."""
+    """[{vendor, product, package, name, says, versions, empty}] for each entry of the list. `versions` are the ones that carry the statement,
+    `empty` the ones among them that hold no version. Only when all of them hold none, the statement itself is `empty`."""
     known = {}
     for vendor, product, package, status in defaults or []:
         known.setdefault((vendor, product, package), set()).add(status)
@@ -60,8 +67,12 @@ def read(affected, defaults):
             says = "unclear"
         else:
             says, told = _says(next(iter(default)), bad, good)
+        empty = [v for v in told if holds_none(v)] if says in AFFECTED else []
+        if empty and len(empty) == len(told):
+            says = "empty"
         out.append({"vendor": vendor, "product": product, "package": package, "name": name_of([vendor, product, package]), "says": says, "versions": [written(v) for v in told],
-                    "from": [str(v.get("version")) for v in told] if says == "fixed_from" else []})
+                    "from": [str(v.get("version")) for v in told] if says == "fixed_from" else [],
+                    "empty": [written(v) for v in empty]})
     return out
 
 
@@ -114,7 +125,7 @@ def changes(old, new):
             kind = "fix_everywhere"          # no entry is left that counts every version
         elif "fixed_from" in kinds_a and "fixed_from" not in kinds_b:
             kind = "fix_gone"
-        elif kinds_b == {"all"} and kinds_a <= {"listed", "listed_open", "except"}:
+        elif kinds_b == {"all"} and kinds_a <= {"listed", "listed_open", "except", "empty"}:
             kind = "versions_gone"
         else:
             kind = "other_versions"
@@ -124,9 +135,10 @@ def changes(old, new):
 
 def matchable(entries):
     """What a program needs to find the affected versions in this list: `listed` when reading the listed versions is enough,
-    `default` when a package is only affected through its default status, `none` when nothing is affected."""
+    `default` when a package is only affected through its default status, `empty` when a listed range holds no version, so that the
+    list alone is not enough, `none` when nothing is affected."""
     says = {e["says"] for e in entries}
-    return "default" if "all" in says else "listed" if says & AFFECTED else "none"
+    return "default" if "all" in says else "empty" if any(e["empty"] for e in entries) else "listed" if says & AFFECTED else "none"
 
 
 def history(versions):

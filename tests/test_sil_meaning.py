@@ -82,6 +82,47 @@ class RedHat(unittest.TestCase):
                          {("other_versions", ("3.0.1", "3.1.0", "4.0.0"), ("14.0.0", "14.0.1", "15.0.0", "15.0.1"))})
 
 
+class RangesThatHoldNoVersion(unittest.TestCase):
+    """`version` and `lessThan` are the same. The start counts, the end does not, so nothing is in it. Nearly every Chrome record is written so."""
+    EMPTY = {"status": "affected", "version": "2.0", "lessThan": "2.0", "versionType": "custom"}
+
+    def read(self, record):
+        v = [v for v in json.loads((ROOT / "docs" / "sil-meaning" / "empty-ranges.json").read_text())["versions"] if v["record"] == record]
+        return M.read(v[-1]["affected"], v[-1]["defaults"]), M.history(v)
+
+    def test_chrome_is_not_read_as_a_list_of_versions(self):
+        [entry_], steps_ = self.read("CVE-2026-141691")
+        self.assertEqual((entry_["says"], entry_["empty"]), ("empty", ["from 159.0.8154.58 and before 159.0.8154.58"]))
+        self.assertEqual([(s["at"][:10], s["matchable"], [c["kind"] for c in s["changes"]]) for s in steps_], [("2026-12-08", "empty", []), ("2026-12-23", "empty", ["other_versions"])])
+        self.assertEqual(M.periods(steps_), [])          # that is about the default status, another statement
+
+    def test_a_fix_in_such_a_range_excepts_nothing(self):
+        [entry_], steps_ = self.read("CVE-2025-27211")
+        self.assertEqual((entry_["says"], steps_[0]["matchable"]), ("empty", "empty"))
+
+    def test_one_such_range_among_others_leaves_the_statement_and_is_named(self):
+        [entry_], steps_ = self.read("CVE-2026-107245")
+        self.assertEqual((entry_["says"], len(entry_["versions"]), entry_["empty"]), ("listed_open", 5, ["from 23.1.2 and before 23.1.2"]))
+        self.assertEqual(steps_[0]["matchable"], "empty")
+
+    def test_only_the_same_start_and_end_counts(self):
+        for v in ({"lessThan": "2.1"}, {"lessThan": "2.0.0"}, {"lessThan": None, "lessThanOrEqual": "2.0"}, {"version": "*", "lessThan": "*"}, {"version": "0", "lessThan": "*"}):
+            self.assertNotEqual(says("unaffected", {**self.EMPTY, **v}), "empty", v)
+        self.assertEqual([says(d, self.EMPTY) for d in ("unaffected", None, "affected")], ["empty", "empty", "all"])
+
+    def test_what_is_not_affected_stays_so_and_unclear_stays_unclear(self):
+        good = {**self.EMPTY, "status": "unaffected"}
+        self.assertEqual([says(d, good) for d in ("unaffected", None)], ["none", "safe_open"])
+        self.assertEqual(M.matchable(M.read(*entry(None, good))), "none")
+        self.assertEqual(says("unaffected", {**self.EMPTY, "changes": [{"at": "3.0", "status": "unaffected"}]}), "unclear")
+
+    def test_changes_to_and_from_it(self):
+        kinds = lambda x, y: [c["kind"] for c in M.changes(M.read(*x), M.read(*y))]
+        empty, real = entry("unaffected", self.EMPTY), entry("unaffected", {**self.EMPTY, "version": "0"})
+        self.assertEqual([kinds(empty, real), kinds(real, empty), kinds(empty, entry("affected")), kinds(empty, entry("unaffected"))],
+                         [["other_versions"], ["other_versions"], ["versions_gone"], ["now_not_affected"]])
+
+
 class TwoPackagesOfOneProduct(unittest.TestCase):
     def test_a_change_in_the_first_of_two_is_seen_by_the_check(self):
         """17 December 2026: one of two packages with the same product name was turned around, and the check rejected the whole run."""
