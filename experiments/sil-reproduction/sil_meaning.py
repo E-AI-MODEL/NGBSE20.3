@@ -52,7 +52,8 @@ def written(v):
 
 def read(affected, defaults):
     """[{vendor, product, package, name, says, versions, empty}] for each entry of the list. `versions` are the ones that carry the statement,
-    `empty` the ones among them that hold no version. Only when all of them hold none, the statement itself is `empty`."""
+    `empty` the listed ones that hold no version. When all of them hold none, the statement itself is `empty`, or `all` when they were
+    the exceptions to a default of affected."""
     known = {}
     for vendor, product, package, status in defaults or []:
         known.setdefault((vendor, product, package), set()).add(status)
@@ -69,7 +70,8 @@ def read(affected, defaults):
             says, told = _says(next(iter(default)), bad, good)
         empty = [v for v in told if holds_none(v)] if says in AFFECTED else []
         if empty and len(empty) == len(told):
-            says = "empty"
+            # Exceptions that hold no version except nothing: the default status then counts for every version.
+            says, told = ("all", []) if says == "except" else ("empty", told)
         out.append({"vendor": vendor, "product": product, "package": package, "name": name_of([vendor, product, package]), "says": says, "versions": [written(v) for v in told],
                     "from": [str(v.get("version")) for v in told] if says == "fixed_from" else [],
                     "empty": [written(v) for v in empty]})

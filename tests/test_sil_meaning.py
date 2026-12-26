@@ -98,7 +98,13 @@ class RangesThatHoldNoVersion(unittest.TestCase):
 
     def test_a_fix_in_such_a_range_excepts_nothing(self):
         [entry_], steps_ = self.read("CVE-2025-27211")
-        self.assertEqual((entry_["says"], steps_[0]["matchable"]), ("empty", "empty"))
+        self.assertEqual((entry_["says"], entry_["versions"], entry_["empty"]), ("all", [], ["from 1.11.0 and before 1.11.0"]))
+        self.assertEqual((steps_[0]["matchable"], M.periods(steps_)), ("default", [["2025-08-05T13:26:05.845000+00:00", None]]))
+
+    def test_only_when_all_exceptions_are_empty_the_default_counts_for_everything(self):
+        good, real = {**self.EMPTY, "status": "unaffected"}, {"status": "unaffected", "version": "3.0"}
+        self.assertEqual([says("affected", *v) for v in ((good,), (good, good), (BAD, good), (good, real))], ["all", "all", "all", "except"])
+        self.assertEqual(M.changes(M.read(*entry("affected")), M.read(*entry("affected", good))), [])
 
     def test_one_such_range_among_others_leaves_the_statement_and_is_named(self):
         [entry_], steps_ = self.read("CVE-2026-107245")
