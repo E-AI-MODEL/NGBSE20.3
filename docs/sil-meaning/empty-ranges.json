@@ -1,0 +1,110 @@
+{
+ "source": "Public CVE records (CVEProject/cvelistV5), read from the repository at the commit given with each version",
+ "versions": [
+  {
+   "record": "CVE-2026-141691",
+   "at": "2026-12-08T23:45:37.498000+00:00",
+   "state": "PUBLISHED",
+   "affected": [
+    [
+     "Google",
+     "Chrome",
+     null,
+     [
+      "{\"lessThan\":\"158.0.8127.107\",\"status\":\"affected\",\"version\":\"158.0.8127.107\",\"versionType\":\"custom\"}"
+     ]
+    ]
+   ],
+   "defaults": null,
+   "commit": "e0eb0ffd2d6b33daea8e152843e9a47f1e12eec5",
+   "sha256": "19fcea710bc8dbdaee90f679bd0c3d13ce64983be15c2a1cd1449790032201a7"
+  },
+  {
+   "record": "CVE-2026-141691",
+   "at": "2026-12-09T01:35:08.253000+00:00",
+   "state": "PUBLISHED",
+   "affected": [
+    [
+     "Google",
+     "Chrome",
+     null,
+     [
+      "{\"lessThan\":\"158.0.8127.107\",\"status\":\"affected\",\"version\":\"158.0.8127.107\",\"versionType\":\"custom\"}"
+     ]
+    ]
+   ],
+   "defaults": null,
+   "commit": "20657c2e934ee9eea0c83527d86dd170af0bf375",
+   "sha256": "d67fd366b23fcf8574a00394b434cf1505bde900a35a6375e1c2c84c161ae97c"
+  },
+  {
+   "record": "CVE-2026-141691",
+   "at": "2026-12-23T23:01:16.739000+00:00",
+   "state": "PUBLISHED",
+   "affected": [
+    [
+     "Google",
+     "Chrome",
+     null,
+     [
+      "{\"lessThan\":\"159.0.8154.58\",\"status\":\"affected\",\"version\":\"159.0.8154.58\",\"versionType\":\"custom\"}"
+     ]
+    ]
+   ],
+   "defaults": null,
+   "commit": "b2f085ec925f8bf88ee8f305fe3e4dd228d95848",
+   "sha256": "7b2c7c2be7adb276210aa430dd8fcdd7086df62771ea9837ce605ef8d6863f2c"
+  },
+  {
+   "record": "CVE-2025-27211",
+   "at": "2025-08-05T13:26:05.845000+00:00",
+   "state": "PUBLISHED",
+   "affected": [
+    [
+     "Ubiquiti Inc",
+     "EdgeMAX EdgeSwitch",
+     null,
+     [
+      "{\"lessThan\":\"1.11.0\",\"status\":\"unaffected\",\"version\":\"1.11.0\",\"versionType\":\"semver\"}"
+     ]
+    ]
+   ],
+   "defaults": [
+    [
+     "Ubiquiti Inc",
+     "EdgeMAX EdgeSwitch",
+     null,
+     "affected"
+    ]
+   ],
+   "commit": "86505c5f65fa911751faf2ad1d71adea528b94c8",
+   "sha256": "9ea14132a1dfc8539bb2f7356a2815ebd08601762e04dbd5787a4a1817c2ae92"
+  },
+  {
+   "record": "CVE-2026-107245",
+   "at": "2026-11-12T13:27:44.294000+00:00",
+   "state": "PUBLISHED",
+   "affected": [
+    [
+     "Versa",
+     "VOS",
+     null,
+     [
+      "{\"lessThan\":\"22.1.2 July-2-2026-Hotfix\",\"status\":\"unaffected\",\"version\":\"22.1.2 July-2-2026-Hotfix\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"22.1.3 July-2-2026-Hotfix\",\"status\":\"unaffected\",\"version\":\"22.1.3 July-2-2026-Hotfix\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"22.1.4 July-2-2026-Hotfix\",\"status\":\"unaffected\",\"version\":\"22.1.4 July-2-2026-Hotfix\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"23.1.2 Aug-3-2026-Hotfix\",\"status\":\"unaffected\",\"version\":\"23.1.2 Aug-3-2026-Hotfix\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"23.1.2\",\"status\":\"affected\",\"version\":\"23.1.2\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"July 2, 2026\",\"status\":\"affected\",\"version\":\"22.1.2\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"July 2, 2026\",\"status\":\"affected\",\"version\":\"22.1.3\",\"versionType\":\"semver\"}",
+      "{\"lessThan\":\"July 2, 2026\",\"status\":\"affected\",\"version\":\"22.1.4\",\"versionType\":\"semver\"}",
+      "{\"lessThanOrEqual\":\"21.2.3\",\"status\":\"affected\",\"version\":\"21.1.1\",\"versionType\":\"semver\"}"
+     ]
+    ]
+   ],
+   "defaults": null,
+   "commit": "86505c5f65fa911751faf2ad1d71adea528b94c8",
+   "sha256": "579de97f41595438a34d9b8a969cbd56fd9e2fbddfbf0c5ee59e3b4f7e33e15c"
+  }
+ ]
+}
