@@ -1,6 +1,7 @@
 """Author-side SIL KEV reproduction, executed by the existing CI workflow.
 Network-dependent: fetches preserved cisagov/kev-data snapshots."""
-import subprocess, sys, unittest
+import contextlib, io, subprocess, sys, unittest, urllib.error, urllib.request
+from unittest import mock
 from pathlib import Path
 class TestSilKevReproduction(unittest.TestCase):
     def test_snapshot_transitions(self):
@@ -20,5 +21,23 @@ class TestSilKevReproduction(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(out.stdout.count("count-triggered importer imports: True"), 4)
         self.assertIn("new-ID-only misses revisions: 0, removals: 2", out.stdout)
+class TestBusyServer(unittest.TestCase):
+    def fetch(self, *codes):
+        """The script's own fetch, with a server that first gives these codes. Returns the answer and the waits."""
+        source = (Path(__file__).resolve().parents[1] / "experiments" / "sil-reproduction" / "kev-reproduce.py").read_text().split("prev=None")[0]
+        space, left, waits = {}, list(codes), []
+        exec(compile(source, "kev-reproduce.py", "exec"), space)
+        def urlopen(request, timeout):
+            if left:
+                raise urllib.error.HTTPError(request.full_url, left.pop(0), "busy", None, None)
+            return io.BytesIO(b'{"count": 1}')
+        with mock.patch("urllib.request.urlopen", urlopen), mock.patch("time.sleep", waits.append), contextlib.redirect_stdout(io.StringIO()):
+            return space["fetch"]("0" * 10)[1], waits
+    def test_a_busy_server_is_asked_again(self):
+        self.assertEqual(self.fetch(503, 429), ({"count": 1}, [5, 15]))
+    def test_a_third_refusal_and_a_missing_file_stay_failures(self):
+        for codes in ((503, 503, 503), (404,)):
+            with self.assertRaises(urllib.error.HTTPError):
+                self.fetch(*codes)
 if __name__ == "__main__":
     unittest.main()
