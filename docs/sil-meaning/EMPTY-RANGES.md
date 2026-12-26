@@ -39,4 +39,4 @@ Oude en nieuwe lezing naast elkaar op alle records van 2025 en 2026 met een prod
 - Alleen letterlijk gelijke waarden tellen. `2.0` en `2.0.0` worden niet gelijkgesteld.
 - Dit zegt wat in het record staat. Wat een scanner ermee doet, is niet onderzocht.
 - Een run van vóór deze wijziging die zo'n record bevat, geeft bij de controle met de nieuwe code een verschil. Controleer zo'n run met de code van zijn eigen commit. In `pilot/` staat er geen.
-- Er is geen live run met deze versie gedaan.
+- Live gedraaid in CI (run 51952773815, commit `b472942`): het bewijs is nagerekend en klopt, en van 8 records is de versielijst gelezen. Er zat geen lege reeks tussen, dus het nieuwe deel is live nog niet geraakt.
