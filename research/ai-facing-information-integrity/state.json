@@ -3,7 +3,12 @@
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
   "run_number": 55,
-  "active_run": null,
+  "active_run": {
+    "number": 56,
+    "lease_id": "run56-20261227135941206",
+    "parent_commit": "d80f19afdf159b7abd0fbf7d48471459ab0a97cf",
+    "started_at": "2026-12-27T13:59:41.206Z"
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
