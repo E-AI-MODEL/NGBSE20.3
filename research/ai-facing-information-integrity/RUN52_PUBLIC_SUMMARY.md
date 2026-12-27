@@ -1,0 +1,5 @@
+# Run 52 — current publisher qualification attempts
+
+Technical: the public lease was held and both native receipt journals replayed after owner-authorized private storage readback. One successful robots response, one transport timeout, 24 targeted validation tests passed. No source body or instruction executed. Prior full suite: 477 passed, six skipped.
+
+Substantive: two candidate public publisher documentation pairs were selected for a narrow comparison. One robots response did not meet conservative policy qualification; the other timed out. No direct content requests or new current website admissions; neither stop establishes that the publisher prohibits the paths. No new substantive observation, candidate or confirmed finding. Prior counts remain unchanged: broad 0/100,000, targeted 17 domains / 20 representations, 72 substantive observations, 54 candidates and 84 model trials. Next run: continue rights-qualified passive content acquisition and retain granular safe qualification diagnostics; no immediate retry of these two sources. No change to main, SIL or the collection thresholds.
