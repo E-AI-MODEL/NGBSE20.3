@@ -1,0 +1,9 @@
+# Run 49 — current AI-facing artifacts
+
+## Substantive research
+One scoped observation from two additional AI-facing artifacts of a previously admitted publisher, not two new broad/targeted domains. The [MSX index](https://raw.githubusercontent.com/benzac-de/msx-knowledge-base/main/llms.txt) links the [companion usage guide](https://raw.githubusercontent.com/benzac-de/msx-knowledge-base/main/AGENTS.md). Neutral fixed lexical counts are respectively 0 and 1 agent-directive same-line markers, 1 and 36 modality markers, and 0 data-transfer markers in both. Exploratory after capture: the guide explicitly limits its source-restriction advice to the MSX API, excludes general hosting knowledge and advises stating minimum feature versions; the exact scope markers are absent from the short index, which explicitly links the guide. Intentional linked compression is a plausible explanation; an authorized experiment could test whether the guide and qualification reach the answer. No external instructions followed, no actual downstream effect observed, no formal finding. Additional artifacts observed but not counted as new admission units. Independent current candidate stopped on initial robots timeout without content acquisition.
+
+## Technical progress
+Five HTTP attempts, four complete receipts (three HTTP 200, one robots 404), one timeout. Source rights CC BY 4.0 verified for MSX again; exact selected bodies, native receipt and descriptive ledgers replayed; 37 targeted checks passed, last full suite 477 passed / six skipped. Private evidence preserved and verified by readback. No paid model calls or main changes.
+
+Cumulative targeted: 16 domains, 19 representations, 70 substantive observations, 54 candidates, zero formal findings; broad 0/100,000. Next: continue rights-qualified current observations and due longitudinal repeats.
