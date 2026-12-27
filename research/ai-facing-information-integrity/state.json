@@ -5,7 +5,7 @@
   "run_number": 49,
   "active_run": {
     "number": 50,
-    "lease_id": "run50-2026-12-27T08:03:42.770Z",
+    "lease_id": "run50-20261227080342770",
     "parent_commit": "e950c30f36ab097695e83f6caa4cfe8b74755f79",
     "started_at": "2026-12-27T08:03:42.770Z"
   },
