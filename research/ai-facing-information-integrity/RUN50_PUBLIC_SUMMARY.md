@@ -1,0 +1,7 @@
+# Run 50 — controlled local retrieval follow-up
+
+**Technical:** 18 targeted regression tests passed (trace adapter and lease). Two exact local trace journals replayed (13 and 17 registered event/projection observations); no claims. Restricted evidence checkpoint verified by independent readback. No engine or main change.
+
+**Substantive:** Using two existing, rights-qualified publisher artifacts captured in run 49, two controlled, deterministic retrieval conditions were executed. Index-only context contained 0/3 predeclared literal scope/version qualifiers. Resolving the index's explicit companion link against the immutable local captures preserved 3/3; one vs two local reads. This is a scoped retrieval-path observation, not a model trial or evidence of behavior of a real external agent. No new publisher requests, new domain, representation, formal candidate or confirmed finding. Source discovery identified additional documentation; no new candidate acquisition qualified this run. One new registered scoped observation; no change to the broad admission gate.
+
+Cumulative: broad 0/100,000; targeted 16 domains / 19 representations; 71 registered observations; 54 research candidates; 84 controlled model runs; 0 confirmed findings. Next: qualify additional current sources and continue due repeat panels; test the retrieval question with an authorized model only if available within budget.
