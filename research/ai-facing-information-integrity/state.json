@@ -4,9 +4,10 @@
   "phase": "targeted_current_content_pilot_and_repair",
   "run_number": 47,
   "active_run": {
-    "lease_id": "run48-2026-12-27T05:57:01.004Z",
+    "lease_id": "run48-1798351042203",
     "parent_commit": "912679297fe3d52c9a22c0b33cc09da36ca073a1",
-    "started_at": "2026-12-27T05:57:01.005Z"
+    "started_at": "2026-12-27T05:57:01.005Z",
+    "number": 48
   },
   "broad": {
     "target_unique_domains": 100000,
