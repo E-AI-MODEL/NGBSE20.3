@@ -3,7 +3,12 @@
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
   "run_number": 60,
-  "active_run": null,
+  "active_run": {
+    "number": 61,
+    "lease_id": "run61-20261227200242491",
+    "parent_commit": "d8f31d7e5cb8865917ed29d255bcde5888889519",
+    "started_at": "2026-12-27T20:02:42.491Z"
+  },
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -46,6 +51,6 @@
     "combined_skipped": 6
   },
   "latest_run_summary": "RUN60_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-27T18:08:05.450232+00:00",
+  "last_updated_at": "2026-12-27T20:02:42.491Z",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
