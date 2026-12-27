@@ -1,0 +1,7 @@
+# Run 56 — external aggregate qualification
+
+**Technical:** Exact branch lease acquired; owner-only checkpoint verified by readback. 25 targeted tests passed. One complete robots HTTP 200 receipt. The per-source policy diagnostic passed wildcard group, recognized directives, AI-input and pacing conditions but failed the conservative Disallow check. No subsequent data requests; no inference of publisher prohibition. No alternate access.
+
+**Substantive:** [llmtxt.info methodology](https://llmtxt.info/methodology/) explicitly identifies MIT licensing for its public measurement data and separate terms for original source files. Its [published aggregate release](https://llmtxt.info/observatory.json) reports a dated curated panel of 219 hosts, 216 testable and 136 serving a qualifying file on 7 December 2026. These are source-reported historical figures identified during discovery, not independently acquired, verified or counted as new NGBSE observations. No individual URLs, raw original files or inferred model behavior. The proposed sector CSV comparison did not proceed because live policy qualification did not pass. No new sample admission, candidate, finding or model invocation.
+
+Broad 0/100,000; targeted 17 domains / 20 representations; 72 substantive observations, 54 existing candidates, 84 controlled model runs, zero formal confirmed findings. Next: independently qualify an eligible source; prioritize genuinely current content, then due preselected repeats. Legacy evidence and main untouched.
