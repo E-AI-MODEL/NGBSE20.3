@@ -1,0 +1,11 @@
+{
+  "id": "passive-current-publisher-pacing-v2",
+  "status": "prospective for separate future runs, not retroactive to completed attempts",
+  "trigger": "Actual run 53 robots receipt failed only the local 3-second cap; a second distinct receipt failed the wildcard-group requirement.",
+  "minimum_wait_seconds": 3,
+  "maximum_registered_wait_seconds": 60,
+  "rule": "Before each successive explicit same-origin content request, wait at least max(3, all declared finite nonnegative crawl-delay values). If any declared value exceeds the registered 60-second bound, or is invalid, stop. A delay is not an allowance or proof of a prohibition.",
+  "other_gates": "Retain conservative wildcard-group requirement, recognition of directives, path/disallow handling and AI-input policy; current rights, scope, safe transport, no redirects or retries, retention checks, source-specific evidence, broad gate and all prior restrictions unchanged.",
+  "implementation": "publisher_robots_policy_review.py pure qualification helper. Caller must actually enforce returned wait and stop when unqualified; no complete live acquisition has yet used this helper.",
+  "test_scope": "13 controlled local tests of diagnostic, bound, invalid values and unchanged refusal cases; these are technical tests, not website measurements."
+}
