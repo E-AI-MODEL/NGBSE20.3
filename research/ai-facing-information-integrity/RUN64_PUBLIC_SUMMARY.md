@@ -1,0 +1,6 @@
+# Run 64 — repeat access boundary and archived address reconstruction
+
+- One due preselected publisher panel was attempted after the registered minimum. Its first robots retrieval timed out before HTTP response. No content request, no retry and no completed repeat; no inference concerning publisher prohibition or change.
+- Independent archived comparison of five fixed previously qualified pairs: a single predeclared same-origin Markdown path transformation produced an address candidate for each, exactly matching four known human capture addresses. Of two Markdown representations lacking the exact human URL literal, one was an exact match and one was not (cross-origin). Separate verification agreed. This is one aggregate archived observation about address reconstruction within this fixed panel, not evidence of live recovery, agent behavior or source unavailability.
+- New broad/targeted domains and representations 0; broad 0/100,000, targeted 17 domains / 20 representations. Cumulative verified observations 76, candidates 55, controlled model runs 84, confirmed findings 0. No new model runs or paid cost.
+- 37 targeted tests passed; prior full suite unchanged (477 passed, six skipped). Restricted evidence and owner readback verified, both journals replayed. Broad gate closed; next run selects a distinct eligible source or due panel.
