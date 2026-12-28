@@ -1,0 +1,6 @@
+# Run 78 — public aggregate summary
+
+- Broad: 0/100,000; targeted: 21 domains, 25 usable AI representations. 86 registered observations, 55 candidates, 84 controlled model runs, 0 formal findings.
+- New rights-qualified publisher [docs.page agents overview](https://use.docs.page/ai-agents/overview). The canonical route returned Markdown, not HTML, while its declared `.md` representation exactly matched the pinned repository document. At the canonical route the response includes an additional documentation-index section with a source-navigation instruction and reformatted frontmatter; excluding that block and a leading blank line, the rest of the body is identical. Three preselected visibility and optional-feature qualifiers remained present in both. Two distinct AI representations, one new targeted publisher, one bounded neutral observation; no human HTML was observed or agent effect tested.
+- Apache-2.0 documentation rights verified. Robots and both routes returned HTTP 200; three-second pacing and exact routes observed. 37 tests passed; native capture replay nine observations, classification replay four observations, no claims. Measurement and cumulative private checkpoints have verified owner readback. No paid calls.
+- Repeat selected no earlier than 29 December 2026 13:12:45 UTC. Next scheduled run: 28 December 2026 15:00 CET.
