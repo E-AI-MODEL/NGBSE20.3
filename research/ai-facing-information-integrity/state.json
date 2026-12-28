@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 68,
-  "active_run": {
-    "lease_id": "6aca198f5e164e3099b5786ef8b92078",
-    "parent_commit": "8b1868c1ed289b745fafd7472f6ef9a3d7569a6d",
-    "started_at": "2026-12-28T03:59:14.996175+00:00",
-    "number": 69
-  },
+  "run_number": 69,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -23,7 +18,7 @@
   "confirmed_findings": 0,
   "research_candidates": 55,
   "verified_observations": {
-    "total": 78
+    "total": 79
   },
   "controlled_model_runs": 84,
   "trace_experiments": 84,
@@ -55,7 +50,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN68_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-28T03:01:07.725500+00:00",
+  "latest_run_summary": "RUN69_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-28T04:01:16.313389+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
