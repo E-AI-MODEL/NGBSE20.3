@@ -1,0 +1,6 @@
+# Run 71 — public aggregate summary
+
+- Broad sample: 0/100,000; targeted: 18 domains, 21 usable AI representations. 80 registered observations, 55 candidates, 84 controlled model runs, 0 formal findings.
+- First completed longitudinal repeat of one preselected rights-qualified documentation pair. Four exact requests: two robots HTTP 404 responses and two representations HTTP 200. All four response hashes identical to baseline. Current rights reconfirmed; four preselected publisher statements on retrieval preference, retrieval fidelity, verification advice and declared version are present in both representations and unchanged (0/8 temporal field changes). This is a bounded repeat, not a new domain or independent confirmation of agent behavior.
+- One completed repeat panel; no new observation count, targeted admission, candidate or formal finding; no paid runs. 37 current targeted tests passed; exact branch checkout verified, two receipt observations and eight field observations in native replay, no claims. Private checkpoint verified by owner readback before closure.
+- Next scheduled run: 28 December 2026 08:00 CET, independent passive lane; next repeat of this panel not before 29 December 2026 06:05:39 UTC.
