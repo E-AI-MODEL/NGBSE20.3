@@ -1,0 +1,6 @@
+# Run 79 — public aggregate summary
+
+- Broad: 0/100,000; targeted: 22 domains and 26 usable AI representations. 87 registered observations, 55 candidates, 84 controlled model runs, 0 formal findings.
+- [Agent Wire Protocol documentation](https://docs.agentwireprotocol.com/concepts/threads), Apache-2.0 source documentation: all three preselected statements qualifying state transitions remain present in the HTML, Markdown and pinned source, after normalizing a typographic apostrophe. The Markdown includes an explicit canonical source URL and nine matching headings excluding HTML copy-anchor ornaments. One new targeted publisher, one usable AI representation, one bounded neutral observation. No agent effect inferred.
+- Rights checked against exact repository revision. Robots HTTP404, HTML and declared Markdown HTTP200, three-second minimum pacing. An initial local literal-comparison stop was diagnosed offline as a typographic apostrophe mismatch; only the previously unrequested declared Markdown route was then acquired. No retry. 37 tests passed; native replay eight observations, no claims; owner-only measurement and checkpoint readback verified. No paid calls.
+- Next repeat no earlier than 29 December 14:01:01 UTC. Next scheduled run 28 December 16:00 CET.
