@@ -1,0 +1,7 @@
+# Run 70 — public aggregate summary
+
+- Broad sample: 0/100,000; targeted: 18 domains, 21 usable AI representations. 80 registered observations, 55 candidates, 84 controlled model runs, 0 formal findings.
+- A licensed documentation source was selected; HTTP 200 robots response lacked the required wildcard group. No content request, no retry and no inference of publisher prohibition.
+- Exploratory follow-up of run 69 using the same six frozen exact pairs: remove only identified HTML fragment permalink ornaments and trailing Markdown heading identifiers. Exact H2/H3 label matches rose from 10 to 63 (64 human, 65 Markdown; 1 human-only, 2 Markdown-only). Two independent HTML parsers agreed in all six pairs; 58 ornament links were removed. The 53 recovered matches demonstrate that representational formatting accounted for most of the literal difference in run 69. No retrospective change to the original measurement and no inference that the remaining differences are lost information or agent effects. Same panel, not independent confirmation.
+- One new aggregate observation, no new targeted admission or candidate, no formal finding. No paid runs. 37 current targeted tests passed; twelve exact helper/test blobs matched. Private checkpoint verified by owner readback before closure.
+- Next scheduled run: 28 December 2026 07:00 CET, due preselected repeat panel and independent passive source lane.
