@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 106,
-  "active_run": {
-    "lease_id": "run107-c01735af7be7",
-    "parent_commit": "8d851dc24812ed43322a0ef1b6fdfdb424860004",
-    "started_at": "2026-12-29T18:02:09.531996+00:00",
-    "number": 107
-  },
+  "run_number": 107,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -31,8 +26,8 @@
     "status": "day_1_complete",
     "days_completed": 1,
     "next_repeat_not_before_utc": "2026-12-26T15:09:10.156322+00:00",
-    "last_attempt_status": "partial_repeat_not_completed",
-    "last_attempt_utc": "2026-12-29T15:59:48.893061+00:00",
+    "last_attempt_status": "selected_repeat_complete",
+    "last_attempt_utc": "2026-12-29T18:11:30.528000+00:00",
     "complete_repeat_panels_run36": 1,
     "complete_repeat_panels_run37": 1,
     "complete_repeat_panels_run38": 1,
@@ -58,7 +53,8 @@
     "complete_repeat_panels_run101": 0,
     "complete_repeat_panels_run102": 1,
     "complete_repeat_panels_run103": 1,
-    "complete_repeat_panels_run105": 0
+    "complete_repeat_panels_run105": 0,
+    "complete_repeat_panels_run107": 1
   },
   "gate": {
     "broad_collection": false,
@@ -71,7 +67,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN106_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-29T17:09:31.788373+00:00",
+  "latest_run_summary": "RUN107_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-29T18:11:45.885332+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
