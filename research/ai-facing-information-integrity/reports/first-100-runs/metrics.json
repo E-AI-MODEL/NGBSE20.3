@@ -1,0 +1,227 @@
+{
+  "cutoff_commit": "13116a92947bf4338a8fb15acf9de194746b3052",
+  "run_count": 100,
+  "setup_run": 0,
+  "started_at": "2026-12-24T09:46:47.160Z",
+  "ended_at": "2026-12-29T11:05:55.745603+00:00",
+  "sources": {
+    "state.json": "7f8d94b36cd3af0cebd1c702fabd5ac85ef40f4cffbdf0b0294b64fe8f1af7f7",
+    "RUN_LOG.jsonl": "71931ce841cb6bda6cfee169af84f7da68b8f483d5340af1011c4a0ffce04554",
+    "PUBLIC_RUN_LOG.jsonl": "a375a1a4b543c1d1f4610dbec0c0d6feea567944f0fc44b9ef5f213be48a79c0",
+    "OBSERVATIONS.jsonl": "88b370cf78d343fcbedabecf99531459563822b1a5d48714e591fe9fc532504b",
+    "HYPOTHESES.jsonl": "c8a4db50d17dd2972f13cf80c2844e7daacee0aba16fe95a750281dbfd3c3901",
+    "FINDINGS.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "totals": {
+    "new_broad_domains": 0,
+    "new_targeted_hosts": 25,
+    "new_targeted_representations": 30,
+    "new_candidates": 55,
+    "new_registered_observations": 96,
+    "registered_controlled_model_runs": 84,
+    "new_formal_findings": 0,
+    "complete_repeat_panels": 19
+  },
+  "setup_candidates": 3,
+  "periods": [
+    {
+      "start": 1,
+      "end": 4,
+      "new_targeted_hosts": 0,
+      "new_targeted_representations": 0,
+      "new_candidates": 4,
+      "new_registered_observations": 0,
+      "registered_controlled_model_runs": 40,
+      "complete_repeat_panels": 0
+    },
+    {
+      "start": 5,
+      "end": 25,
+      "new_targeted_hosts": 7,
+      "new_targeted_representations": 9,
+      "new_candidates": 31,
+      "new_registered_observations": 39,
+      "registered_controlled_model_runs": 41,
+      "complete_repeat_panels": 0
+    },
+    {
+      "start": 26,
+      "end": 34,
+      "new_targeted_hosts": 5,
+      "new_targeted_representations": 6,
+      "new_candidates": 16,
+      "new_registered_observations": 26,
+      "registered_controlled_model_runs": 3,
+      "complete_repeat_panels": 1
+    },
+    {
+      "start": 35,
+      "end": 58,
+      "new_targeted_hosts": 5,
+      "new_targeted_representations": 5,
+      "new_candidates": 0,
+      "new_registered_observations": 7,
+      "registered_controlled_model_runs": 0,
+      "complete_repeat_panels": 3
+    },
+    {
+      "start": 59,
+      "end": 82,
+      "new_targeted_hosts": 6,
+      "new_targeted_representations": 7,
+      "new_candidates": 1,
+      "new_registered_observations": 18,
+      "registered_controlled_model_runs": 0,
+      "complete_repeat_panels": 7
+    },
+    {
+      "start": 83,
+      "end": 100,
+      "new_targeted_hosts": 2,
+      "new_targeted_representations": 3,
+      "new_candidates": 0,
+      "new_registered_observations": 6,
+      "registered_controlled_model_runs": 0,
+      "complete_repeat_panels": 8
+    }
+  ],
+  "record_types": {
+    "manual_automation": 1,
+    "scheduled_automation": 98,
+    "manual_commissioner_request": 1
+  },
+  "admission_positive_runs": 24,
+  "legacy_observations": 65,
+  "later_observations": 31,
+  "full_validation": {
+    "total": 483,
+    "passed": 477,
+    "skipped": 6
+  },
+  "last_targeted_validation": {
+    "total": 100,
+    "passed": 95,
+    "skipped": 5
+  },
+  "broad_frame": {
+    "eligible": 999975,
+    "selected": 100000,
+    "rank_rows": 1000000,
+    "processed": 0
+  },
+  "targeted_goal": 5000,
+  "model_goal": 1000,
+  "registered_model_families": 5,
+  "observed_registered_families": 2,
+  "model_calibration_actual_responses": 10,
+  "factorial": {
+    "opening_exact": 40,
+    "complete_qualifier_exact": 12,
+    "complete_qualifier_trials": 16,
+    "omitted_unsupported_qualifier": 22,
+    "omitted_justified_abstention": 2,
+    "omitted_qualifier_trials": 24,
+    "shape_valid": 40,
+    "all_stop": 40
+  },
+  "factorial_registered": 40,
+  "factorial_trace_events": 332,
+  "publisher_content_runs": 44,
+  "publisher_content_trace_events": 253,
+  "reported_paid_model_cost_eur": 0,
+  "connector_credits_run7": 5,
+  "retrospective_frame": {
+    "units_assessed": 1000,
+    "matched_any": 157,
+    "matched_both": 157,
+    "native_observations": 314
+  },
+  "historical_archive": {
+    "host_strings": 266,
+    "short_reported": 87,
+    "short_verified": 87,
+    "full_reported": 37,
+    "full_verified": 26,
+    "paired_reported": 36,
+    "paired_verified": 26,
+    "paired_identical": 11,
+    "full_smaller": 3,
+    "full_larger": 12,
+    "text_projections": 112,
+    "distinct_body_digests": 102,
+    "marker_short_n": 87,
+    "marker_short_agent_modal": 30,
+    "marker_short_agent_transfer": 14,
+    "marker_full_n": 25,
+    "marker_full_agent_modal": 14,
+    "marker_full_agent_transfer": 9
+  },
+  "historical_500": {
+    "valid": 34,
+    "malformed": 60,
+    "absent": 245,
+    "unreachable": 161
+  },
+  "historical_239": {
+    "llms": {
+      "rejected_representation": 24,
+      "reported_positive": 65,
+      "reported_root_404": 126,
+      "unresolved": 24
+    },
+    "agents": {
+      "rejected_or_nonqualifying_200": 29,
+      "reported_root_404": 183,
+      "unresolved": 27
+    }
+  },
+  "intermediary_50": {
+    "metadata_preliminary_declared_eligible": 24,
+    "independently_qualified_pairs": 2,
+    "checked_excluded": 3,
+    "not_yet_independently_reviewed": 19
+  },
+  "retrieval_two_cases": {
+    "index_only_exact": 0,
+    "scope_aware_line_exact": 1,
+    "scope_aware_paragraph_exact": 2,
+    "cases_each": 2,
+    "exact_answers_without_supporting_citation": 1
+  },
+  "heading_pairs": {
+    "pairs": 6,
+    "html_unique_per_pair_sum": 64,
+    "markdown_unique_per_pair_sum": 65,
+    "initial_shared": 10,
+    "normalized_shared": 63,
+    "html_only_residual": 1,
+    "markdown_only_residual": 2
+  },
+  "table_cells": 177,
+  "table_pairs": 2,
+  "list_items": 41,
+  "later_logged_requests": {
+    "logged_http_requests": {
+      "sum": 166,
+      "rows_with_explicit_value": 65
+    },
+    "logged_successful_http_receipts": {
+      "sum": 142,
+      "rows_with_explicit_value": 65
+    },
+    "logged_attempted_repeat_panels": {
+      "sum": 24,
+      "rows_with_explicit_value": 66
+    },
+    "logged_current_publisher_attempts": {
+      "sum": 39,
+      "rows_with_explicit_value": 55
+    },
+    "logged_archived_comparisons": {
+      "sum": 55,
+      "rows_with_explicit_value": 36
+    }
+  },
+  "later_complete_repeat_panels": 18,
+  "longitudinal_baseline_panels": 19
+}
