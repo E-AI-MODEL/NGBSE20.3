@@ -1,0 +1,7 @@
+# Run 104: table structure in an optional conversion path
+
+A newly screened documentation publisher returned HTTP 200 for robots and the selected human page. The robots policy qualified, but the human body was not retained under the existing content-retention and identity checks, so no Markdown request followed. Separately, the pinned licensed documentation and implementation show that approximate HTML-to-Markdown conversion is optional and treats four table or row container tags as block separators, without dedicated header or data-cell handlers. The authored guide itself contains a four-column, six-row table (24 cells including headers). Static source inspection indicates that explicit cell boundaries are not guaranteed by this fallback; authored Markdown and other resolution paths are distinct. This is not a measured live table conversion. No targeted source admitted and no new registered observation or formal finding.
+
+Exact parent: 100 AI-integrity unittest cases, 95 passed and five skipped. Two exact HTTP 200 receipts; human body withheld by retention/identity gate, no Markdown request. Four licensed pinned source Git blobs verified; static AST analysis, no external code execution. Owner measurement readback verified.
+
+Broad sample 0/100,000; targeted 25 hosts / 30 representations. No new candidate, formally confirmed finding, or model run. Broad gate remains closed. No active security testing.
