@@ -1,0 +1,7 @@
+# Run 100: source-side qualification equivalence
+
+A rights-qualified publisher provides a neutral accessibility guide with an explicitly linked Markdown twin. The current robots and HTML requests returned HTTP 200, but the exact Markdown route timed out. The original article selector excluded the title; a recorded local correction using the already retained HTML title and alternate link resolved the identity check before the one planned Markdown request. At an immutable MIT-licensed source revision, the corresponding authored guide and packaged AI skill reference are the same Git blob. Four preselected accessibility qualifications are present in this blob and the current HTML article. This is a positive source-side equivalence observation and a partially observed current publisher lane, not evidence of live Markdown delivery or model behavior. No new targeted unit has been admitted.
+
+Exact parent: 100 AI-integrity unittest cases, 95 passed and five skipped. Three bounded requests, two HTTP 200 receipts; two distinct Git blob hashes independently verified, with identical source/AI reference blob. Original article-scope stop and corrected title check retained; Markdown timed out. No retry or external code execution. Owner measurement readback verified.
+
+Broad sample 0/100,000; targeted 25 hosts / 30 representations. No new candidate, formally confirmed finding, or model run. Broad gate remains closed. No active security testing.
