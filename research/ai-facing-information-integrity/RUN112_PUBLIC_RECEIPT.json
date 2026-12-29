@@ -1,0 +1,155 @@
+{
+  "scope": "Existing frozen sample metadata coverage and fixed authorized repeat, not new field acquisition",
+  "run": 112,
+  "retrospective_original_slots": 500,
+  "retrospective_new_slots": 0,
+  "source": {
+    "dataset": "https://huggingface.co/datasets/commoncrawl/llms.txt",
+    "revision": "6dc389646905899d4e6cf43c487563ab39741e88",
+    "qualification": {
+      "source": "https://huggingface.co/.well-known/meta.json",
+      "documentation": "https://huggingface.co/docs/hub/main/datasets-downloading",
+      "head_status": 302,
+      "delivery_hostname": "us.aws.cdn.hf.co",
+      "documented_exact": true,
+      "metadata_domain_group": [
+        "cdnDomains"
+      ]
+    },
+    "complete_shards": 3,
+    "complete_rows": 250336,
+    "successful_ranges": 100,
+    "requests": 100,
+    "bytes": 5654811,
+    "stop": "RuntimeError: next whole shard does not fit predefined budget",
+    "all_shards_complete": false,
+    "match_records": 0,
+    "partial_shard_match_records_excluded": 0,
+    "totals": {
+      "selected": 500,
+      "prior_matched": 78,
+      "cc_positive_matched": 0,
+      "newly_filled": 0,
+      "combined_matched": 78,
+      "unknown": 422,
+      "usable_admitted": 0
+    },
+    "strata": {
+      "1": {
+        "selected": 50,
+        "prior_matched": 20,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 20,
+        "unknown": 30,
+        "usable_admitted": 0
+      },
+      "2": {
+        "selected": 50,
+        "prior_matched": 12,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 12,
+        "unknown": 38,
+        "usable_admitted": 0
+      },
+      "3": {
+        "selected": 50,
+        "prior_matched": 10,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "usable_admitted": 0
+      },
+      "4": {
+        "selected": 50,
+        "prior_matched": 10,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "usable_admitted": 0
+      },
+      "5": {
+        "selected": 50,
+        "prior_matched": 9,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 9,
+        "unknown": 41,
+        "usable_admitted": 0
+      },
+      "6": {
+        "selected": 50,
+        "prior_matched": 1,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 1,
+        "unknown": 49,
+        "usable_admitted": 0
+      },
+      "7": {
+        "selected": 50,
+        "prior_matched": 4,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "usable_admitted": 0
+      },
+      "8": {
+        "selected": 50,
+        "prior_matched": 4,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "usable_admitted": 0
+      },
+      "9": {
+        "selected": 50,
+        "prior_matched": 6,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 6,
+        "unknown": 44,
+        "usable_admitted": 0
+      },
+      "10": {
+        "selected": 50,
+        "prior_matched": 2,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 2,
+        "unknown": 48,
+        "usable_admitted": 0
+      }
+    }
+  },
+  "longitudinal": {
+    "repeat_complete": true,
+    "attempts": 4,
+    "observed_http_200": 4,
+    "pinned_hash_matches": 2,
+    "previous_hash_matches": 2,
+    "stop_reason": "bounded scope complete",
+    "rights_verified": true
+  },
+  "exploratory_publisher_statement": {
+    "baseline_reported_rules": 523,
+    "previous_reported_rules": 523,
+    "current_reported_rules": 524,
+    "reported_sections": 31,
+    "scope": "publisher statement; actual rule count not audited; outside preselected fields",
+    "independent_parsers": 2
+  },
+  "native_archive_metadata_observations": 0,
+  "native_http_receipts": 4,
+  "native_claims": 0,
+  "new_verified_observations": 1,
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "confirmed_findings": 0
+}
