@@ -1,0 +1,240 @@
+{
+  "scope": "Existing frozen sample metadata coverage and one pinned intermediary source comparison, not live field acquisition",
+  "run": 111,
+  "retrospective_original_slots": 500,
+  "retrospective_new_slots": 0,
+  "original_total_sampled_slots": 1000,
+  "original_total_paired_matches": 157,
+  "source": {
+    "publisher": "SEMPITE",
+    "dataset": "https://huggingface.co/datasets/sempite/llmstxt-corpus",
+    "revision": "dbb5ec94fbae04256ecacfea29988ab27dd3f5ec",
+    "license": "CC BY 4.0",
+    "source_files": {
+      "directory_aug": {
+        "source_path": "data/llmstxt_files.csv",
+        "source_sha256": "481da99c09f7296601556216b39c422c8757a7819ed3ac50383ddbc19d4f1e1e",
+        "rows": 1563,
+        "invalid_rows": 0,
+        "date": "2026-08-05",
+        "matched_exact_hosts": 0,
+        "duplicate_target_hosts": 0
+      },
+      "directory_sep": {
+        "source_path": "data/llmstxt_files_2026-09-20.csv",
+        "source_sha256": "842e04928b715322399a6ef1b84d15d7697bf42a11de1ce9792bed7c0194c06d",
+        "rows": 1563,
+        "invalid_rows": 0,
+        "date": "2026-09-20",
+        "matched_exact_hosts": 0,
+        "duplicate_target_hosts": 0
+      },
+      "shopify_aug": {
+        "source_path": "data/shopify_stores.csv",
+        "source_sha256": "91203c78974a482640de7180a07206336412f2a93a62fd23df43fc96024793f2",
+        "rows": 10858,
+        "invalid_rows": 0,
+        "date": "2026-08-05",
+        "matched_exact_hosts": 0,
+        "duplicate_target_hosts": 0
+      }
+    },
+    "totals": {
+      "selected": 500,
+      "prior_matched": 78,
+      "new_archive_matched": 0,
+      "newly_filled": 0,
+      "combined_matched": 78,
+      "unknown": 422,
+      "directory_matched": 0,
+      "shopify_matched": 0,
+      "ambiguous": 0,
+      "reported_failures": 0,
+      "usable_admitted": 0
+    },
+    "strata": {
+      "1": {
+        "selected": 50,
+        "prior_matched": 20,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 20,
+        "unknown": 30,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "2": {
+        "selected": 50,
+        "prior_matched": 12,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 12,
+        "unknown": 38,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "3": {
+        "selected": 50,
+        "prior_matched": 10,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "4": {
+        "selected": 50,
+        "prior_matched": 10,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "5": {
+        "selected": 50,
+        "prior_matched": 9,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 9,
+        "unknown": 41,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "6": {
+        "selected": 50,
+        "prior_matched": 1,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 1,
+        "unknown": 49,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "7": {
+        "selected": 50,
+        "prior_matched": 4,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "8": {
+        "selected": 50,
+        "prior_matched": 4,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "9": {
+        "selected": 50,
+        "prior_matched": 6,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 6,
+        "unknown": 44,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      },
+      "10": {
+        "selected": 50,
+        "prior_matched": 2,
+        "new_archive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 2,
+        "unknown": 48,
+        "directory_matched": 0,
+        "shopify_matched": 0,
+        "ambiguous": 0,
+        "reported_failures": 0,
+        "usable_admitted": 0
+      }
+    }
+  },
+  "commoncrawl_route": {
+    "source": "https://huggingface.co/datasets/commoncrawl/llms.txt",
+    "revision": "6dc389646905899d4e6cf43c487563ab39741e88",
+    "complete_shards": 0,
+    "requests": 1,
+    "bytes_read": 0,
+    "status": "not assessed; unqualified delivery redirect; no retry",
+    "scope": "positive-record archive route only; not absence evidence"
+  },
+  "intermediary": {
+    "scope": "All 70 source Markdown files in one pinned intermediary repository; no origin response, historical Google deployment, user-agent behaviour, model use, or new field admission inferred.",
+    "source": "https://github.com/loic-bellinger/google-developer-style-markdown",
+    "revision": "43fa6da6e72d74aafb1cae73eb65948c48e676d2",
+    "attribution": "Google Developers guide text CC BY 4.0, code samples Apache-2.0 subject to Google site terms; intermediary MIT code. No raw text reproduced.",
+    "index_sha256": "93fb268aabb536c6f979b4f41422b2c2f39367a5cca44a9d86f40dbbe0dc4895",
+    "full_sha256": "70aed6a1948ac1a0b9ba80d6308e773d2bf370c8f22939745d1197de192463c4",
+    "source_docs": 70,
+    "indexed_docs": 70,
+    "resolved_local_index_links": 70,
+    "full_sections": 69,
+    "matched_source_locators": 69,
+    "exact_body_after_documented_framing": 69,
+    "exact_rendered_title": 69,
+    "heading_moved_count": 65,
+    "generated_navigation_title_count": 4,
+    "same_included_order": true,
+    "documented_exclusions": 1,
+    "unexpected_exclusions": 0,
+    "index_summary_claims_all": true,
+    "code_explicit_whats_new_exclusion": true,
+    "missing_names": [
+      "whats-new.md"
+    ],
+    "negative_controls": {
+      "body_mutation_rejected": true,
+      "reversed_order_rejected": true
+    },
+    "source_path_files": {
+      "README.md": "cb84eb048832faad75ef06a2f05fef3c514ecd63cdf1c1d04bf3a116074d6d84",
+      "LICENSE": "a25fe8758c933b0dcdf9461651b1641de21a42fe123d1458a5c26498d2501a21",
+      "src/google_developer_style_markdown/render.py": "40292f0a15e50e96c7e5d757b80e601fd5e2dc33158c4061895d983d65938709",
+      "src/google_developer_style_markdown/sync.py": "e0ed8393dfe58493f4e80fefdb0fbffb54fc81c21514f854f75f2bd5531a8487"
+    }
+  },
+  "native_metadata_attempts": 1500,
+  "native_intermediary_observations": 70,
+  "native_claims": 0,
+  "new_verified_documentary_observations": 1,
+  "new_targeted_domains": 0,
+  "new_broad_domains": 0,
+  "new_usable_representations": 0,
+  "confirmed_findings": 0
+}
