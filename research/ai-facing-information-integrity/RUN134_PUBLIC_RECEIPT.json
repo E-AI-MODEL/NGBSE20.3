@@ -1,0 +1,25 @@
+{
+  "scope": "Versioned publisher guide reference plus fixed longitudinal repeat; aggregate only",
+  "run": 134,
+  "publisher_scopes": 1,
+  "http_requests": 6,
+  "http_200": 6,
+  "complete_pairs": 0,
+  "archived_guide_live_canonical_links": 2,
+  "prior_canonical_index_http_404": 1,
+  "repeat": {
+    "complete": true,
+    "http_200": 4,
+    "baseline_hash_matches": 4,
+    "previous_hash_matches": 4,
+    "fields_compared": 35,
+    "fields_changed": 0,
+    "native_observations": 4
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}

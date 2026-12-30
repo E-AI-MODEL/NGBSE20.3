@@ -1,0 +1,9 @@
+# Run 134: an archived guide retains links to retired AI-facing files
+
+The official Astro v5 archived guide still links to the current-domain static AI context files. Three pinned source blobs establish the v5 deployment origin and the two canonical-domain links; the live archived guide and robots both returned HTTP 200 and retained those links. Run 133 observed empty HTTP 404 from the canonical short index after the publisher deliberately retired it. The full route was not checked; no evidence of model consumption or effect. A versioned documentation handoff can retain guidance after the canonical format is retired. One newly registered observation, not a confirmed finding or a new AI representation. ReHumanities repeat: 35 selected fields, 0 differ from baseline, 0 from previous, 4/4 and 4/4 equal body hashes.
+
+[Astro’s merged retirement proposal](https://github.com/withastro/docs/pull/13538), [pinned removal commit](https://github.com/withastro/docs/commit/21214cc3e10e2df4340250b8b67c24f4b132b7d1), [versioned Astro guide](https://v5.docs.astro.build/en/guides/build-with-ai/), [pinned v5 revision](https://github.com/withastro/docs/commit/81c7bdb420e71ba5c5db2f0b6eccae690348d58c). No MCP tool was invoked, and a cross-format comparison or AI-system effect cannot be inferred. No traffic numbers were independently audited.
+
+96 AI-integrity unittest cases (91 passed, 5 skipped), 13 robots tests; 23 owner measurement members exact re-read. Three pinned source Git blobs and two retained Astro v5 HTTP bodies independently verified; repeat 35 fields. No model or formal finding claim.
+
+Cumulative broad 0/100,000; targeted 33 domains / 39 representations; 109 verified observations, 55 candidates, zero formally confirmed findings. Next: qualified current source and eligible repeat. Representative usable-content admission remains unproved.
