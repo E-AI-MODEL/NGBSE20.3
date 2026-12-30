@@ -1,0 +1,39 @@
+{
+  "scope": "Fixed longitudinal repeat and source-only Sphinx summary/body selector; aggregate only",
+  "run": 129,
+  "publisher_scopes": 0,
+  "http_requests": 3,
+  "http_200": 3,
+  "complete_pairs": 0,
+  "source_audit": {
+    "release": "0.7.0",
+    "source_revision": "2f5b77c315d5230429761063b475c7c1b015ca79",
+    "license": "MIT",
+    "source_blobs_verified": 8,
+    "source_routes": {
+      "body_prepare_filters_excluded_nodes": true,
+      "index_summary_default_reads_original_tree": true,
+      "index_list_applies_document_scope_filter": true
+    },
+    "inert_fixture_selector_returns_excluded_first_paragraph": true,
+    "inert_fixture_blank_first_paragraph_skipped": true,
+    "full_sphinx_build_executed": false,
+    "deployed_public_output_measured": false,
+    "interpretation": "Possible summary/body scope mismatch: default first-paragraph selection lacks the body projection, even though linking respects document exclusions. Inert selector fixture plus static source checks; not a verified deployed discrepancy. Explicit summary is a separate configuration."
+  },
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_partial_robots_matches": 1,
+    "previous_partial_html_timeout": true,
+    "fields_changed": 0,
+    "native_observations": 9
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
