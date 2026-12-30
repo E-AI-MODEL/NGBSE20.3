@@ -1,0 +1,42 @@
+{
+  "scope": "Two incomplete current publisher scopes, source-only configured navigation count, one fixed repeat; aggregate only",
+  "run": 127,
+  "publisher_scopes": 2,
+  "http_requests": 4,
+  "http_200": 3,
+  "complete_pairs": 0,
+  "configured_nav": {
+    "pinned_revision": "6929f0160c4479964f00749f71adfba198da613d",
+    "static_configured_nav_entries": {
+      "Getting Started": 62,
+      "User Guide": 76,
+      "Developer Guide": 78,
+      "About": 4
+    },
+    "index_entries": 220,
+    "full_selected_entries": 138,
+    "full_excluded_entries": 82,
+    "source_only": true,
+    "current_content_observed": false,
+    "independent_count_agreement": true,
+    "declared_license": "CC BY-NC-SA 4.0",
+    "no_execution_of_publisher_code": true
+  },
+  "query_endpoint_http_200": true,
+  "query_body_retained": false,
+  "repeat": {
+    "complete": true,
+    "http_200": 2,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "fields_changed": 0,
+    "previous_field_changes": 0,
+    "native_observations": 8
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
