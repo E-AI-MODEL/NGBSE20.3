@@ -1,0 +1,28 @@
+{
+  "scope": "Pinned publisher retirement plus fixed longitudinal repeat; aggregate only",
+  "run": 133,
+  "publisher_scopes": 1,
+  "http_requests": 7,
+  "http_200": 6,
+  "complete_pairs": 0,
+  "explicit_retirement_cases": 1,
+  "old_index_http_404": 1,
+  "exploratory_changed_html_phrases": 1,
+  "exploratory_changed_index_lines": 3,
+  "exploratory_unchanged_index_destinations": 3,
+  "repeat": {
+    "complete": true,
+    "http_200": 4,
+    "baseline_hash_matches": 2,
+    "previous_hash_matches": 2,
+    "fields_compared": 35,
+    "fields_changed": 0,
+    "native_observations": 4
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
