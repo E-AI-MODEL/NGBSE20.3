@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 121,
-  "active_run": {
-    "lease_id": "98f7a56d4b934efb888ce3f0d425bf60",
-    "parent_commit": "ca4611092acd3c5794b956ceff8f2bc1674eb23e",
-    "started_at": "2026-12-30T08:59:20.663790+00:00",
-    "number": 122
-  },
+  "run_number": 122,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -23,7 +18,7 @@
   "confirmed_findings": 0,
   "research_candidates": 55,
   "verified_observations": {
-    "total": 105
+    "total": 106
   },
   "controlled_model_runs": 84,
   "trace_experiments": 84,
@@ -32,7 +27,7 @@
     "days_completed": 1,
     "next_repeat_not_before_utc": "2026-12-26T15:09:10.156322+00:00",
     "last_attempt_status": "selected_repeat_complete",
-    "last_attempt_utc": "2026-12-30T08:05:18.413313+00:00",
+    "last_attempt_utc": "2026-12-30T09:11:25.547912+00:00",
     "complete_repeat_panels_run36": 1,
     "complete_repeat_panels_run37": 1,
     "complete_repeat_panels_run38": 1,
@@ -69,7 +64,8 @@
     "complete_repeat_panels_run117": 1,
     "complete_repeat_panels_run118": 1,
     "complete_repeat_panels_run119": 1,
-    "complete_repeat_panels_run121": 1
+    "complete_repeat_panels_run121": 1,
+    "complete_repeat_panels_run122": 1
   },
   "gate": {
     "broad_collection": false,
@@ -82,7 +78,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN121_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-30T08:05:30.855596+00:00",
+  "latest_run_summary": "RUN122_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-30T09:11:44.257104+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
