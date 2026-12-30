@@ -1,0 +1,29 @@
+{
+  "scope": "Current source qualification and actual inert local Sphinx build; aggregate only",
+  "run": 130,
+  "publisher_scopes": 1,
+  "http_requests": 1,
+  "http_200": 1,
+  "complete_pairs": 0,
+  "robots_not_qualified": 1,
+  "controlled_local_builds": {
+    "corrected": 4,
+    "initial_pattern_controls": 4,
+    "verified_source_modules": 6,
+    "replayed_marker_triplets": 12,
+    "replayed_hashes": 16,
+    "class_exclusion_summary_retained": true,
+    "only_exclusion_summary_retained": true,
+    "explicit_summary_control_omitted": true,
+    "unexcluded_control_retained": true,
+    "document_exclusion_html_fallback": true,
+    "models_executed": 0,
+    "deployed_output_measured": false
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
