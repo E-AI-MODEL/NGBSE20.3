@@ -1,0 +1,65 @@
+{
+  "scope": "External aggregate reanalysis and bounded repeat; no new content admission",
+  "run": 126,
+  "publisher_scopes": 3,
+  "http_requests": 3,
+  "http_200": 2,
+  "complete_pairs": 0,
+  "external_aggregate_studies": 2,
+  "rankability": [
+    {
+      "n": 1000,
+      "confirmed": 93,
+      "unknown": 474,
+      "no_file_found": 433,
+      "confirmed_percent_all": 9.3,
+      "unknown_percent_all": 47.4,
+      "confirmed_percent_resolved_only": 17.6806,
+      "identification_range_percent_assuming_resolved_labels_correct_and_unknown_extremes": [
+        9.3,
+        56.7
+      ]
+    },
+    {
+      "n": 10000,
+      "confirmed": 830,
+      "unknown": 4211,
+      "no_file_found": 4959,
+      "confirmed_percent_all": 8.3,
+      "unknown_percent_all": 42.11,
+      "confirmed_percent_resolved_only": 14.3375,
+      "identification_range_percent_assuming_resolved_labels_correct_and_unknown_extremes": [
+        8.3,
+        50.41
+      ]
+    }
+  ],
+  "sempite": {
+    "n": 1563,
+    "state_changes": 56,
+    "state_change_percent": 3.5829,
+    "net_broken_change": 20,
+    "net_broken_change_percentage_points": 1.2796,
+    "persistent_broken": 227,
+    "persistent_broken_percent_of_baseline_broken": 92.6531,
+    "newly_broken_percent_of_baseline_healthy": 2.8832,
+    "fixed_percent_of_baseline_broken": 7.3469,
+    "html_fallback_count_change": 28,
+    "limitations": "Descriptive arithmetic on published self-selected cohort, not replication, representative adoption or proof of information integrity. Net count hides transitions; link-level health was not repeated. No new NGBSE broad or targeted counts."
+  },
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "fields_changed": 0,
+    "previous_field_changes": 0,
+    "native_observations": 9
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
