@@ -1,0 +1,24 @@
+{
+  "scope": "Bounded first-party versioned publisher document comparison plus distinct pinned generator source observation; aggregate only",
+  "run": 135,
+  "publisher_scopes": 1,
+  "http_requests": 3,
+  "http_200": 3,
+  "complete_pairs": 1,
+  "selected_fields_both_present": 6,
+  "initial_lexical_differences": 1,
+  "reviewed_semantic_differences": 0,
+  "independent_replayed_fields": 6,
+  "native_observations": 3,
+  "native_claims": 0,
+  "source_only_observations": 1,
+  "repeat": {
+    "attempted": 0
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 1,
+  "new_usable_representations": 1,
+  "new_verified_observations": 2,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
