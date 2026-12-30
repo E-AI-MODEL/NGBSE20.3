@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 124,
-  "active_run": {
-    "lease_id": "893dcd3f-f787-48f3-ae05-ca6f5944c414",
-    "parent_commit": "0a9bd007d1eb3a917e36e55bada09248279d5eed",
-    "started_at": "2026-12-30T11:59:00.847750+00:00",
-    "number": 125
-  },
+  "run_number": 125,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -17,13 +12,13 @@
     "new_usable_representations": 0
   },
   "targeted": {
-    "new_domains_processed": 32,
-    "new_usable_representations": 38
+    "new_domains_processed": 33,
+    "new_usable_representations": 39
   },
   "confirmed_findings": 0,
   "research_candidates": 55,
   "verified_observations": {
-    "total": 107
+    "total": 108
   },
   "controlled_model_runs": 84,
   "trace_experiments": 84,
@@ -32,7 +27,7 @@
     "days_completed": 1,
     "next_repeat_not_before_utc": "2026-12-26T15:09:10.156322+00:00",
     "last_attempt_status": "selected_repeat_complete",
-    "last_attempt_utc": "2026-12-30T09:11:25.547912+00:00",
+    "last_attempt_utc": "2026-12-30T12:01:36.183678+00:00",
     "complete_repeat_panels_run36": 1,
     "complete_repeat_panels_run37": 1,
     "complete_repeat_panels_run38": 1,
@@ -70,7 +65,8 @@
     "complete_repeat_panels_run118": 1,
     "complete_repeat_panels_run119": 1,
     "complete_repeat_panels_run121": 1,
-    "complete_repeat_panels_run122": 1
+    "complete_repeat_panels_run122": 1,
+    "complete_repeat_panels_run125": 1
   },
   "gate": {
     "broad_collection": false,
@@ -83,7 +79,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN124_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-30T11:03:33.633433+00:00",
+  "latest_run_summary": "RUN125_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-30T12:02:31.064843+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
