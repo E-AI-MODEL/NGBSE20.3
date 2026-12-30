@@ -1,0 +1,21 @@
+{
+  "scope": "Aggregate terminal robots outcomes and static licensed source mechanism; not live content or model effect",
+  "run": 120,
+  "publisher_scopes": 4,
+  "http_requests": 4,
+  "http_200": 1,
+  "robot_policy_not_qualified": 1,
+  "robot_404_terminal": 2,
+  "transport_timeout": 1,
+  "content_requests": 0,
+  "complete_pairs": 0,
+  "static_source_observations": 5,
+  "native_claims": 0,
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 1,
+  "source_level_only": true,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
