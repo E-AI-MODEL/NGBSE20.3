@@ -1,0 +1,165 @@
+{
+  "scope": "Existing frozen sample metadata coverage and fixed authorized repeat, not new field acquisition",
+  "run": 114,
+  "retrospective_original_slots": 500,
+  "retrospective_new_slots": 0,
+  "source": {
+    "dataset": "https://huggingface.co/datasets/commoncrawl/llms.txt",
+    "revision": "6dc389646905899d4e6cf43c487563ab39741e88",
+    "qualification": {
+      "source": "https://huggingface.co/.well-known/meta.json",
+      "documentation": "https://huggingface.co/docs/hub/main/datasets-downloading",
+      "head_status": 302,
+      "delivery_hostname": "us.aws.cdn.hf.co",
+      "documented_exact": true,
+      "metadata_domain_group": [
+        "cdnDomains"
+      ]
+    },
+    "complete_shards_cumulative": 8,
+    "new_complete_shards": 2,
+    "complete_rows_cumulative": 598298,
+    "new_complete_rows": 150246,
+    "new_complete_diagnostics": {
+      "index_root": 144030,
+      "non_root_path": 2734,
+      "full_root": 3482
+    },
+    "exploratory_new_complete_shards_only": {
+      "psl_sha256": "7ecd6f01abce58910eafb7c4c6995ef2110c2bb1c492e25744cc0c9f4546d041",
+      "distinct_eligible_hosts": 146716,
+      "distinct_icann_registrable_units": 145889,
+      "parent_associated_slots": 4,
+      "parent_associated_records": 4,
+      "unknown_suffix_records": 0,
+      "scope": "New complete shards only; parent association neither primary exact-host match nor evidence of root availability for parent."
+    },
+    "successful_ranges": 60,
+    "requests": 60,
+    "bytes": 3369040,
+    "stop": null,
+    "all_shards_complete": true,
+    "match_records": 2,
+    "new_match_records": 2,
+    "newly_filled_this_run": 2,
+    "partial_shard_match_records_excluded": 0,
+    "totals": {
+      "selected": 500,
+      "prior_matched": 78,
+      "cc_positive_matched": 2,
+      "newly_filled": 2,
+      "combined_matched": 80,
+      "unknown": 420,
+      "usable_admitted": 0
+    },
+    "strata": {
+      "1": {
+        "selected": 50,
+        "prior_matched": 20,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 20,
+        "unknown": 30,
+        "usable_admitted": 0
+      },
+      "2": {
+        "selected": 50,
+        "prior_matched": 12,
+        "cc_positive_matched": 1,
+        "newly_filled": 1,
+        "combined_matched": 13,
+        "unknown": 37,
+        "usable_admitted": 0
+      },
+      "3": {
+        "selected": 50,
+        "prior_matched": 10,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "usable_admitted": 0
+      },
+      "4": {
+        "selected": 50,
+        "prior_matched": 10,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 10,
+        "unknown": 40,
+        "usable_admitted": 0
+      },
+      "5": {
+        "selected": 50,
+        "prior_matched": 9,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 9,
+        "unknown": 41,
+        "usable_admitted": 0
+      },
+      "6": {
+        "selected": 50,
+        "prior_matched": 1,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 1,
+        "unknown": 49,
+        "usable_admitted": 0
+      },
+      "7": {
+        "selected": 50,
+        "prior_matched": 4,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "usable_admitted": 0
+      },
+      "8": {
+        "selected": 50,
+        "prior_matched": 4,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 4,
+        "unknown": 46,
+        "usable_admitted": 0
+      },
+      "9": {
+        "selected": 50,
+        "prior_matched": 6,
+        "cc_positive_matched": 1,
+        "newly_filled": 1,
+        "combined_matched": 7,
+        "unknown": 43,
+        "usable_admitted": 0
+      },
+      "10": {
+        "selected": 50,
+        "prior_matched": 2,
+        "cc_positive_matched": 0,
+        "newly_filled": 0,
+        "combined_matched": 2,
+        "unknown": 48,
+        "usable_admitted": 0
+      }
+    }
+  },
+  "longitudinal": {
+    "repeat_complete": true,
+    "attempts": 3,
+    "observed_http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "stop_reason": "bounded scope complete",
+    "rights_verified": true
+  },
+  "native_archive_metadata_observations": 2,
+  "native_repeat_observations": 9,
+  "native_claims": 0,
+  "new_verified_observations": 0,
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "confirmed_findings": 0
+}
