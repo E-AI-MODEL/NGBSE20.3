@@ -1,0 +1,37 @@
+{
+  "scope": "Aggregate historical model and longitudinal receipt reconciliation; no new model trials; two terminal publisher qualification outcomes",
+  "run": 123,
+  "prior_actual_model_pairs": 84,
+  "prior_factorial_pairs": 40,
+  "prior_publisher_context_pairs": 44,
+  "model_family_counts": {
+    "Qwen2.5": 64,
+    "SmolLM2": 20
+  },
+  "distinct_response_ids": 84,
+  "native_journals_verified": 84,
+  "separate_deterministic_fixtures": 7,
+  "separate_capability_runs": 10,
+  "longitudinal": {
+    "panels": 19,
+    "complete_repeat_panels": 15,
+    "both_capture_timestamps_verified": 15,
+    "panels_without_complete_repeat": 4,
+    "shortest_elapsed_days": 1.0,
+    "longest_elapsed_days": 4.08,
+    "panels_reaching_30_days": 0,
+    "successful_run_flags": 32,
+    "incomplete_run_flags": 6
+  },
+  "publisher_scopes": 2,
+  "http_requests": 3,
+  "http_200": 3,
+  "complete_pairs": 0,
+  "new_model_runs": 0,
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 0,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
