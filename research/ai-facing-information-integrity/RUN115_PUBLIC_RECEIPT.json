@@ -1,0 +1,32 @@
+{
+  "scope": "Bounded first-party licensed current publisher pair comparison and independent repeat; not representative, no instruction execution, no model effect",
+  "run": 115,
+  "publisher_source": {
+    "repository": "https://github.com/cloudflare/cloudflare-docs",
+    "revision": "6bed3cec3e3182a895b2d48cd8cd3a4d85fe4f94",
+    "licence": "CC BY 4.0",
+    "source_blobs": 3,
+    "robots_policy_qualified": true,
+    "exact_http_200": 5,
+    "complete_pairs": 2,
+    "selected_fields_both_present": 10,
+    "selected_lexical_differences": 0,
+    "independent_replayed_fields": 10,
+    "native_observations": 25,
+    "native_claims": 0
+  },
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "fields_changed": 0,
+    "native_observations": 9
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 1,
+  "new_usable_representations": 2,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
