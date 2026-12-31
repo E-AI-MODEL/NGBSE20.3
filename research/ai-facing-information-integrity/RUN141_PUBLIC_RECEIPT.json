@@ -1,0 +1,29 @@
+{
+  "scope": "Static specification/template comparison and fixed publisher repeat, aggregate only",
+  "run": 141,
+  "source_only_observations": 1,
+  "verified_source_blobs": 5,
+  "source_runtime_executed": false,
+  "normative_status_requirement": true,
+  "template_explicit_status_prompt": false,
+  "http_requests": 4,
+  "http_200": 4,
+  "completed_current_pairs": 0,
+  "current_attempt_robots_stopped": 1,
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 2,
+    "previous_hash_matches": 2,
+    "fields_compared": 6,
+    "fields_changed": 0,
+    "article_visible_text_unchanged": true,
+    "native_observations": 15
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
