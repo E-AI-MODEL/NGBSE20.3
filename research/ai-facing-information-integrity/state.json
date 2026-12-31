@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 157,
-  "active_run": {
-    "lease_id": "run158-8da58405934f436b958bddf41f7f5eb1",
-    "parent_commit": "928cb72ff2180922425908b965850e5aa61cdcf8",
-    "started_at": "2026-12-31T22:02:01.952627+00:00",
-    "number": 158
-  },
+  "run_number": 158,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -17,13 +12,13 @@
     "new_usable_representations": 0
   },
   "targeted": {
-    "new_domains_processed": 35,
-    "new_usable_representations": 41
+    "new_domains_processed": 36,
+    "new_usable_representations": 42
   },
   "confirmed_findings": 0,
   "research_candidates": 55,
   "verified_observations": {
-    "total": 129
+    "total": 130
   },
   "controlled_model_runs": 84,
   "trace_experiments": 84,
@@ -112,7 +107,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN157_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-31T21:03:59.981849+00:00",
+  "latest_run_summary": "RUN158_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-31T22:05:30.513905+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
