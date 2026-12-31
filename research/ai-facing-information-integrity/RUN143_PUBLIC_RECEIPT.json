@@ -1,0 +1,29 @@
+{
+  "scope": "Qualified publisher guide and fixed repeat, aggregate only",
+  "run": 143,
+  "source_only_observations": 0,
+  "pinned_source_blobs": 3,
+  "publisher_pairs": 1,
+  "selected_fields_replayed": 6,
+  "pinned_source_chars": 136698,
+  "selected_live_category_md_chars": 13120,
+  "deployed_revision_verified": false,
+  "http_requests": 7,
+  "http_200": 5,
+  "http_404": 2,
+  "repeat": {
+    "complete": true,
+    "http_200": 2,
+    "baseline_hash_matches": 4,
+    "previous_hash_matches": 4,
+    "fields_compared": 4,
+    "fields_changed": 0,
+    "native_observations": 10
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 1,
+  "new_usable_representations": 1,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
