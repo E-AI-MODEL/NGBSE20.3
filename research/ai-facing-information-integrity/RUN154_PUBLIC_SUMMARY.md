@@ -1,0 +1,9 @@
+# Run 154: missing-outcome bounds in an external aggregate
+
+A published CC BY 4.0 study of 3,048 selected sites reports 298/1,331 classified present among baseline cited sites and 312/1,226 among uncited Google-top-ten sites; 254/1,585 and 237/1,463 selected sites respectively were uncheckable. The complete-case difference is -3.059 percentage points. Assigning all unavailable outcomes in every possible count combination gives sharp bounds of -18.724 to +13.500 percentage points for the difference in the selected cohorts. Its direction is therefore not identified without assumptions about unavailable outcomes. This is new arithmetic on an external historical aggregate, not a population-wide adoption estimate, causal citation effect, current-content result or evidence of actual file retrieval by agents. The data deposit and preregistration were not retrievable via the public lookup; no website-level dataset or target list was accessed. The published counts and licence come from the article, not directly re-derived raw records. No current-source acquisition or due repeat ran this hour.
+
+Source and attribution: Matt Timmermans / Timmermans Media, [study published 8 October 2026](https://www.timmermansmedia.com/research/llms-txt-ai-sources/), CC BY 4.0; data DOI 10.5281/zenodo.23010967 and preregistration DOI 10.5281/zenodo.22974863 (not retrieved). New calculation by EAI Research.
+
+96 AI-integrity unittest cases (91 passed, 5 skipped), 13 robots tests; 5 owner measurement members exact re-read. Independent exact-integer endpoint check across 60,690 hypothetical missing-outcome count assignments on published aggregates.
+
+Cumulative broad 0/100,000; targeted 35 domains / 41 representations; 129 verified observations, 55 candidates, zero formally confirmed findings. 51 completed additional-panel repeats, one primary repeat separate. Next: due repeat when eligible and lawful qualified source work. No new broad admission.

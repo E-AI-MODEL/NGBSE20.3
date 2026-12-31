@@ -1,0 +1,17 @@
+{
+  "scope": "External CC BY published aggregate; not new domain admissions",
+  "run": 154,
+  "published_selected_sites": 3048,
+  "published_uncheckable_sites": 491,
+  "checked_complete_case_difference_pp": -3.059,
+  "selected_cohort_missing_outcome_difference_pp_bounds": [
+    -18.724,
+    13.5
+  ],
+  "integer_assignments_checked": 60690,
+  "raw_dataset_retrieved": false,
+  "repeat_panels_completed": 0,
+  "additional_completed_repeats": 51,
+  "new_verified_observations": 0,
+  "confirmed_findings": 0
+}
