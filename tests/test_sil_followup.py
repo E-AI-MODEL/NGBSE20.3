@@ -70,6 +70,17 @@ class StepTests(unittest.TestCase):
         path = path_for(A1, "2026-03-02T10:00:00Z")
         self.assertEqual(P.follow_up_steps({"type": "expected_temporal", "records": [A1], "field": "severity", "path": path})[0]["task"]["path"], path)
 
+    def test_silent_product_gap_rechecks_only_its_two_histories(self):
+        text = f"[silence] The CVE record of {C1} names a product that its own list omits."
+        issue = claim(text, cve=C1)
+        self.assertEqual(self.steps(issue), [("cve-history", C1), ("nvd-history", C1)])
+        self.assertEqual(self.steps(claim(text, cve="CVE-2025-989898")), [])
+        self.assertEqual(self.steps(claim(text, cve=C1 + " OR x")), [])
+        self.assertEqual(self.steps({**issue, "records": []}), [])
+        self.assertEqual(self.steps(claim("[silence] Other question " + C1, cve=C1)), [])
+        self.assertEqual(self.steps(claim(text + " https://example.invalid", cve=C1)), self.steps(issue))
+        self.assertNotEqual(P.follow_up_steps(issue)[0]["step"], P.follow_up_steps(claim(text + " changed", cve=C1))[0]["step"])
+
     def test_no_known_source_means_no_search(self):
         for question in (None, q(origin="first-epss", field="epss_percentage"), q(origin="nvd-history", field=f"nvd_change:{T1}"),
                          q(field="commit_mention:a/b"), claim("[model] a candidate"), claim(f"[explanation] {C1} gained x"),

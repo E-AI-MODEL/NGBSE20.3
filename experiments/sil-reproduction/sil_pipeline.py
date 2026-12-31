@@ -2439,6 +2439,13 @@ def follow_up_steps(q):
     elif kind == "expected_temporal":
         if ghsa and S.Routes.ADV_PATH.fullmatch(q.get("path") or "") and ghsa in q["path"]:
             lookup("history", ghsa, "the second dated version that was expected", path=q["path"])
+    elif kind == "claim_evidence" and claim.startswith("[silence]"):
+        # The text is a hypothesis. Only the validated record ID can reach either route.
+        # Check both histories once per distinct question, under the usual carry budget.
+        if cve and cve in q["records"] and claim.startswith(f"[silence] The CVE record of {cve} names "):
+            about = "#" + sha(claim)[:12]
+            lookup("cve-history", cve, "Did a later CVE revision change the product list?", about)
+            lookup("nvd-history", cve, "When did NVD change its product information?", about)
     elif kind == "claim_evidence" and claim.startswith("[difference]"):
         about = "#" + sha(claim)[:12]
         if cve:
