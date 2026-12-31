@@ -1,0 +1,43 @@
+{
+  "scope": "Pinned external registry metadata, aggregate-only; no active publisher probing or source text retrieved",
+  "run": 140,
+  "source_revision": "01a351dc406f8bd0bb343087461884dd56b039d5",
+  "registry_metadata_blob": "7e1085ce605c53fc5bf9de550acfecb1bf6e7f0b",
+  "version_records": 71844,
+  "project_records": 71790,
+  "valid_distinct_source_hosts": 4307,
+  "shared_github_host_records": 64461,
+  "url_exclusions": 13,
+  "distinct_fingerprints": 70908,
+  "repeated_fingerprint_rows": 936,
+  "status_counts": [
+    {
+      "capture": "misqualified",
+      "archive": "unannotated",
+      "records": 1878
+    },
+    {
+      "capture": "unannotated",
+      "archive": "unannotated",
+      "records": 69950
+    },
+    {
+      "capture": "unannotated",
+      "archive": "unavailable",
+      "records": 16
+    }
+  ],
+  "aliases_resolved": 34,
+  "index_license_objects": 0,
+  "fixed_slots": 500,
+  "prior_archived_positive_slots": 80,
+  "registry_associated_slots": 1,
+  "previously_unmatched_registry_association": 1,
+  "registry_association_rights_qualified": false,
+  "prior_archive_unknown": 420,
+  "usable_admissions": 0,
+  "native_observations": 2,
+  "native_claims": 0,
+  "new_verified_observations": 2,
+  "confirmed_findings": 0
+}
