@@ -1,0 +1,21 @@
+{
+  "scope": "Previously admitted longitudinal repeat; no new domain admission",
+  "run": 149,
+  "repeat_panels_completed": 1,
+  "fields_compared": 3,
+  "fields_equal": 3,
+  "body_or_receipt_hashes_match_baseline_and_prior": 3,
+  "temporal_field_changes": 0,
+  "http_200": 2,
+  "http_404": 1,
+  "http_requests": 3,
+  "source_verified_blobs": 3,
+  "native_observations": 8,
+  "native_claims": 0,
+  "additional_panels": 18,
+  "additional_panels_with_repeat": 16,
+  "additional_completed_repeats": 49,
+  "primary_panel_completed_repeats": 1,
+  "new_verified_observations": 0,
+  "confirmed_findings": 0
+}

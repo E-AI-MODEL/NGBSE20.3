@@ -1,0 +1,9 @@
+# Run 149: preselected temporal documentation pair remains stable
+
+The preselected starlight-pydocs documentation pair was repeated after the due time. Its three qualifiers about never importing analyzed modules, not requiring a working installation, and not guessing a docstring style remain present in both HTML and direct Markdown. Both document body hashes and the robots 404 receipt hash match both baseline and preceding measurement exactly. Three pinned source/licence blobs were independently verified and only unchanged previously qualified bodies admitted. The eight local ledger observations represent repeat telemetry, not new independent discoveries. Across the 18 additional preselected panels, 16 have at least one completed repeat, two remain incomplete, and recorded completed repeats rose from 48 to 49; the primary panel has one separate completed repeat. These are measurements, not continuous daily coverage, model effects, or domain admissions. New external archive acquisition remains restricted; no route around the previous denial. Broad representative usable-content admission remains unproved.
+
+[Human documentation](https://ewels.github.io/starlight-pydocs/guides/getting-started/), [pinned source and MIT licence](https://github.com/ewels/starlight-pydocs/tree/dd90cb5f382af06da7b99d2d89a0456e4b5d63ac).
+
+96 AI-integrity unittest cases (91 passed, 5 skipped), 13 robots tests; 25 owner measurement members exact re-read. Three exact licensed source blobs, three HTTP receipts (two HTTP 200, robots 404 unchanged), independent HTML/Markdown extraction, 8 local ledger observations, zero claims.
+
+Cumulative broad 0/100,000; targeted 35 domains / 41 representations; 129 verified observations, 55 candidates, zero formally confirmed findings. Next: due repeat and lawful qualified source work. No new broad admission.
