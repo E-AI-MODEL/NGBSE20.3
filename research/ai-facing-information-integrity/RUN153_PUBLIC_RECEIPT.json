@@ -1,0 +1,19 @@
+{
+  "scope": "Previously admitted longitudinal repeat stopped before content; no new domain admission",
+  "run": 153,
+  "repeat_panels_completed": 0,
+  "fields_compared": 0,
+  "fields_equal": 0,
+  "content_comparison": "unknown",
+  "http_200": 0,
+  "http_requests": 1,
+  "source_verified_blobs": 5,
+  "native_observations": 0,
+  "native_claims": 0,
+  "additional_panels": 18,
+  "additional_panels_with_repeat": 16,
+  "additional_completed_repeats": 51,
+  "primary_panel_completed_repeats": 1,
+  "new_verified_observations": 0,
+  "confirmed_findings": 0
+}
