@@ -1,0 +1,28 @@
+{
+  "scope": "Static independently pinned documentation version-alias comparison and fixed publisher repeat; aggregate only",
+  "run": 137,
+  "source_only_observations": 1,
+  "http_requests": 4,
+  "http_200": 4,
+  "complete_pairs": 0,
+  "explicit_aliases": 27,
+  "alias_labels": 9,
+  "canonical_targets": 3,
+  "publisher_deployed_version_established": false,
+  "robots_qualification_passed": false,
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "fields_compared": 6,
+    "fields_changed": 0,
+    "native_observations": 9
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
