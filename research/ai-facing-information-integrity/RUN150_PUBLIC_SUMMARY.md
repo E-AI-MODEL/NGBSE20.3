@@ -1,0 +1,9 @@
+# Run 150: targeted admission provenance reconciliation
+
+All 35 previously admitted targeted units and 41 representations reconcile exactly with the corresponding private admission records and public counters. Of these, 28 units/32 representations use the later exact current-capture identity contract: all 28 gate bindings match, all 32 representation IDs are distinct. Seven units/nine representations use the earlier valid publisher-revision contract; no exact capture ID is retroactively inferred. There are 35 unique selection hashes and 34 distinct proof bundles; the only shared bundle belongs to two units admitted in one run with the same proof reference. This establishes bookkeeping integrity, not a fresh replay of source bytes or a new finding. No eligible fixed repeat was due at run start, and the previous external acquisition refusal was respected. No new HTTP calls, research observations, or model effects.
+
+[Prior public run log](https://github.com/E-AI-MODEL/NGBSE20.3/blob/15d128e837c83d28849962e042ff15bd0f2e2987/research/ai-facing-information-integrity/PUBLIC_RUN_LOG.jsonl). The complete private provenance comparison was retained under the existing restricted-evidence protocol. Public output contains aggregate counts only.
+
+96 AI-integrity unittest cases (91 passed, 5 skipped), 13 robots tests; 7 owner measurement members exact re-read. All 35 admitted units and 41 representations reconcile against private run records and public admission counts; independent SQLite and Python counts identical.
+
+Cumulative broad 0/100,000; targeted 35 domains / 41 representations; 129 verified observations, 55 candidates, zero formally confirmed findings. Next: fixed publisher repeat when eligible and rights-qualified current source. No broad admission inferred from the reconciliation.
