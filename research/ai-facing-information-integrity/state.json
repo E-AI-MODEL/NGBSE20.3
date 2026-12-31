@@ -2,13 +2,8 @@
   "schema_version": "2.0-public-projection",
   "protocol_version": "1.0.0",
   "phase": "targeted_current_content_pilot_and_repair",
-  "run_number": 158,
-  "active_run": {
-    "lease_id": "run159-fe01813d8bd446dcba6da00e760d2ebf",
-    "parent_commit": "80af743d3c8998e96954dc8688d64ba30f26dca9",
-    "started_at": "2026-12-31T23:00:59.047162+00:00",
-    "number": 159
-  },
+  "run_number": 159,
+  "active_run": null,
   "broad": {
     "target_unique_domains": 100000,
     "new_unique_domains_processed": 0,
@@ -23,7 +18,7 @@
   "confirmed_findings": 0,
   "research_candidates": 55,
   "verified_observations": {
-    "total": 130
+    "total": 131
   },
   "controlled_model_runs": 84,
   "trace_experiments": 84,
@@ -31,8 +26,8 @@
     "status": "day_1_complete",
     "days_completed": 1,
     "next_repeat_not_before_utc": "2026-12-26T15:09:10.156322+00:00",
-    "last_attempt_status": "selected_repeat_complete",
-    "last_attempt_utc": "2026-12-31T21:03:34.874965+00:00",
+    "last_attempt_status": "selected_repeat_incomplete",
+    "last_attempt_utc": "2026-12-31T23:08:14.891330+00:00",
     "complete_repeat_panels_run36": 1,
     "complete_repeat_panels_run37": 1,
     "complete_repeat_panels_run38": 1,
@@ -99,7 +94,8 @@
     "complete_repeat_panels_run153": 0,
     "complete_repeat_panels_run155": 1,
     "complete_repeat_panels_run156": 1,
-    "complete_repeat_panels_run157": 1
+    "complete_repeat_panels_run157": 1,
+    "complete_repeat_panels_run159": 0
   },
   "gate": {
     "broad_collection": false,
@@ -112,7 +108,7 @@
     "combined_passed": 477,
     "combined_skipped": 6
   },
-  "latest_run_summary": "RUN158_PUBLIC_SUMMARY.md",
-  "last_updated_at": "2026-12-31T22:05:30.513905+00:00",
+  "latest_run_summary": "RUN159_PUBLIC_SUMMARY.md",
+  "last_updated_at": "2026-12-31T23:08:32.384419+00:00",
   "scope": "Numeric public operational projection only. The full cumulative working state and restricted evidence are preserved separately in the owner's authorized storage. Earlier logs and captures are not rewritten."
 }
