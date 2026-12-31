@@ -1,6 +1,6 @@
 # SIL Research Engine: onderzoek, audit en verbetering (25 december 2026)
 
-Status: concept-PR #32, niet gemerged. Zelfreview: de maker van de wijzigingen heeft ze ook getoetst. De conclusies in dit rapport zijn uitleg bij bewijs en zelf geen bewijs.
+Status: [PR #32](https://github.com/E-AI-MODEL/NGBSE20.3/pull/32) is op 25 december 2026 gemerged. Dit rapport bevat de rectificatie van 25 december over de dot-link-watcher. Zelfreview: de maker van de wijzigingen heeft ze ook getoetst. De conclusies in dit rapport zijn uitleg bij bewijs en zelf geen bewijs.
 
 ## 1. Kern
 
@@ -47,12 +47,13 @@ Herkomst: **bekend** = stond in de opdracht; **engine** = komt nu uit `sil_conne
 | Opgeslagen toestand | `node: latest v26.15.1, security: false` in Base64 | Issue #651 |
 | Volgende actor | `dotsweeper[bot]` reageert op 21-12, 10:36 UTC | Live run |
 | Vervolg | De eigenaar verwijst op 25-12 naar #652. De commits noemen Claude Code | Live run, git |
-| Resultaat | #652 is op 25-12 om 03:00 UTC gemerged. `check-pinned-runtimes.mjs` is niet gewijzigd | git |
+| Resultaat | De runtime-update is op 25-12 om 03:00 UTC gemerged. Die wijzigt `check-pinned-runtimes.mjs` niet. | [dot-link PR #652](https://github.com/YusukeIt0/dot-link/pull/652) |
+| Reparatie | #654 is op 25-12 om 03:23 UTC gemerged en wijzigt de detectie wel. De watcher raadpleegt ook de officiële Node.js-beveiligingsberichten. Bij een onleesbare bron wordt de beveiligingsstatus onbekend in plaats van negatief, tenzij een ander signaal de update al bevestigt. De PR sluit #653 en noemt Claude Code. | [dot-link PR #654](https://github.com/YusukeIt0/dot-link/pull/654), [mergecommit](https://github.com/YusukeIt0/dot-link/commit/02755205946b0744320784b0eeef5752894980e0) |
 
 Tegenbewijs en nuance:
 
 - De misser verhinderde de review niet: `outdated: true` was genoeg om die te starten.
-- De blinde vlek is inmiddels erkend. De PR-tekst noemt #653 als opvolging.
+- **Rectificatie, 25-12:** de eerste versie van dit rapport behandelde #652, maar miste de al gemergde [reparatie #654](https://github.com/YusukeIt0/dot-link/pull/654). De wijziging in de broncode is gecontroleerd; de PR beschrijft ook een geslaagde test voor deze specifieke Node.js-casus. Die test is niet onafhankelijk herhaald. De historische misser blijft een bevinding; de reparatie betekent niet dat alle toekomstige gevallen zijn afgedekt.
 - Dat dotsweeper de onjuiste classificatie zelf benoemde, is hier niet bevestigd: de tekst van die reactie is niet gelezen. De PR-tekst benoemt de misser wel.
 - Dat de ontbrekende zin de indexvlag veroorzaakt, volgt uit code en changelog. De index zelf is niet gelezen.
 - Een credit voor Claude bewijst een toeschrijving, niet welke handeling is verricht.
@@ -121,7 +122,7 @@ Tegencontroles in `tests/test_sil_connect.py`: correcte overdracht, verschil met
 
 ## 8. Verbeterplan
 
-1. Eigenaar beoordeelt PR #32 en het Explorer-voorstel.
+1. PR #32 is gemerged. Beoordeel het afzonderlijke Explorer-voorstel.
 2. Volledige live pilot zodra GitHub weer ruimte geeft, om de threadroute in de breedte te zien.
 3. Besluit over tekst van makers: welke sites mogen op de lijst? Dat dekt bevinding 4.
 4. In de Explorer: externe bronnen ophalen vóór het vergelijken, en de samenvatting van de ernst op alle vastgelegde waarden baseren.
