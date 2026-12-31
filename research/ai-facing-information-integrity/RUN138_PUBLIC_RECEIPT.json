@@ -1,0 +1,53 @@
+{
+  "scope": "Static independently pinned cross-repository service-scope comparison and fixed publisher repeat; aggregate only",
+  "run": 138,
+  "source_only_observations": 2,
+  "http_requests": 4,
+  "http_200": 4,
+  "publisher_historical_index_rows": 6563125,
+  "publisher_historical_counts": {
+    "llms.txt": {
+      "indexed_rows": 4895688,
+      "404": 3348471,
+      "redirect": 365545,
+      "200": 1092709,
+      "text200": 573659,
+      "other_status_rows": 88963,
+      "200_not_selected_text": 519050,
+      "text200_pct_of_index_rows": 11.7176
+    },
+    "llms-full.txt": {
+      "indexed_rows": 1667437,
+      "404": 1232826,
+      "redirect": 122580,
+      "200": 194498,
+      "text200": 13643,
+      "other_status_rows": 117533,
+      "200_not_selected_text": 180855,
+      "text200_pct_of_index_rows": 0.8182
+    }
+  },
+  "all_status_csv_retrieved": false,
+  "documented_positive_warc_count": 8,
+  "complete_pairs": 0,
+  "configured_service_destinations": 2,
+  "cross_corpus_redirects": 67,
+  "unique_cross_corpus_destinations": 59,
+  "current_service_semantics_verified": false,
+  "service_endpoints_invoked": false,
+  "repeat": {
+    "complete": true,
+    "http_200": 3,
+    "baseline_hash_matches": 3,
+    "previous_hash_matches": 3,
+    "fields_compared": 6,
+    "fields_changed": 0,
+    "native_observations": 9
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "new_verified_observations": 2,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
