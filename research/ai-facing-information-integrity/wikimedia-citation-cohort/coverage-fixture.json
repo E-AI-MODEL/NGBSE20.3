@@ -1,0 +1,24 @@
+{
+  "kind": "synthetic detector coverage check, not publisher finding",
+  "source_docs": [
+    "https://fr.wikipedia.org/wiki/Mod%C3%A8le:Sfn",
+    "https://fr.wikipedia.org/wiki/Mod%C3%A8le:Harvsp"
+  ],
+  "cases": [
+    {
+      "fixture": "standard CITEREFTarget2020",
+      "direct": 1,
+      "indirect": 1
+    },
+    {
+      "fixture": "replace both fragment and target ID with PUL",
+      "direct": 1,
+      "indirect": 0
+    },
+    {
+      "fixture": "remove link; intentionally unlinked",
+      "direct": 1,
+      "indirect": 0
+    }
+  ]
+}

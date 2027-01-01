@@ -1,0 +1,1186 @@
+{
+  "verified": [
+    {
+      "shard": 0,
+      "rows": 400,
+      "requests": 797,
+      "seconds": 168.524,
+      "summary": {
+        "en_pageviews": {
+          "status": {
+            "same_revision": 153,
+            "article_unavailable": 2
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6693,
+            "html_distinct_paragraph_note_edges": 25392,
+            "html_note_without_eligible_doi": 24808,
+            "html_note_unresolved": 3
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 412,
+              "doi_anywhere": 412,
+              "unique_exact_paragraph": 370,
+              "marker_identifier_not_located": 188,
+              "same_marker": 182,
+              "unique_reference": 182,
+              "specific_doi_at_reference": 182,
+              "paragraph_not_exactly_aligned": 41,
+              "ambiguous_paragraph": 1
+            },
+            "indirect": {
+              "html_work_paths": 196,
+              "unique_exact_paragraph": 193,
+              "marker_identifier_not_located": 167,
+              "doi_anywhere": 156,
+              "same_marker": 26,
+              "unique_reference": 26,
+              "specific_doi_elsewhere": 2,
+              "paragraph_not_exactly_aligned": 3,
+              "specific_doi_not_located": 24
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 44,
+            "indirect": 15
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 3
+          }
+        },
+        "prior_squad": {
+          "status": {
+            "same_revision": 71
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 5621,
+            "html_distinct_paragraph_note_edges": 14782,
+            "html_note_without_eligible_doi": 13599
+          },
+          "edges": {
+            "indirect": {
+              "html_work_paths": 274,
+              "doi_anywhere": 191,
+              "unique_exact_paragraph": 265,
+              "marker_identifier_not_located": 150,
+              "paragraph_not_exactly_aligned": 9,
+              "same_marker": 115,
+              "unique_reference": 115,
+              "specific_doi_not_located": 75,
+              "specific_doi_at_reference": 40
+            },
+            "direct": {
+              "html_work_paths": 947,
+              "doi_anywhere": 946,
+              "unique_exact_paragraph": 872,
+              "marker_identifier_not_located": 339,
+              "same_marker": 533,
+              "unique_reference": 533,
+              "specific_doi_at_reference": 533,
+              "paragraph_not_exactly_aligned": 75
+            },
+            "both": {
+              "html_work_paths": 1,
+              "doi_anywhere": 1,
+              "unique_exact_paragraph": 1,
+              "same_marker": 1,
+              "unique_reference": 1,
+              "specific_doi_at_reference": 1
+            }
+          },
+          "prior_exact": 70,
+          "path_articles": {
+            "indirect": 18,
+            "direct": 55,
+            "both": 1
+          },
+          "gap_articles": {
+            "indirect": 3,
+            "direct": 0,
+            "both": 0
+          }
+        },
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 173,
+            "article_unavailable": 1
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 7711,
+            "html_distinct_paragraph_note_edges": 18290,
+            "html_note_without_eligible_doi": 18091
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 199,
+              "doi_anywhere": 199,
+              "unique_exact_paragraph": 158,
+              "same_marker": 86,
+              "unique_reference": 86,
+              "specific_doi_at_reference": 86,
+              "marker_identifier_not_located": 72,
+              "paragraph_not_exactly_aligned": 41
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 26
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        }
+      }
+    },
+    {
+      "shard": 1,
+      "rows": 400,
+      "requests": 799,
+      "seconds": 169.007,
+      "summary": {
+        "en_pageviews": {
+          "status": {
+            "same_revision": 169,
+            "article_unavailable": 1
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 7668,
+            "html_distinct_paragraph_note_edges": 28526,
+            "html_note_without_eligible_doi": 27981
+          },
+          "edges": {
+            "indirect": {
+              "html_work_paths": 238,
+              "doi_anywhere": 218,
+              "unique_exact_paragraph": 231,
+              "marker_identifier_not_located": 223,
+              "paragraph_not_exactly_aligned": 7,
+              "same_marker": 8,
+              "unique_reference": 8,
+              "specific_doi_not_located": 8
+            },
+            "direct": {
+              "html_work_paths": 315,
+              "doi_anywhere": 315,
+              "unique_exact_paragraph": 305,
+              "same_marker": 191,
+              "unique_reference": 191,
+              "specific_doi_at_reference": 191,
+              "paragraph_not_exactly_aligned": 10,
+              "marker_identifier_not_located": 114
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "indirect": 14,
+            "direct": 45
+          },
+          "gap_articles": {
+            "indirect": 2,
+            "direct": 0
+          }
+        },
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 150
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6932,
+            "html_distinct_paragraph_note_edges": 16319,
+            "html_note_without_eligible_doi": 16135
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 184,
+              "doi_anywhere": 184,
+              "unique_exact_paragraph": 162,
+              "same_marker": 90,
+              "unique_reference": 90,
+              "specific_doi_at_reference": 90,
+              "paragraph_not_exactly_aligned": 22,
+              "marker_identifier_not_located": 72
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 29
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        },
+        "prior_squad": {
+          "status": {
+            "same_revision": 80
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6011,
+            "html_distinct_paragraph_note_edges": 15946,
+            "html_note_without_eligible_doi": 14327
+          },
+          "edges": {
+            "indirect": {
+              "html_work_paths": 437,
+              "unique_exact_paragraph": 319,
+              "marker_identifier_not_located": 296,
+              "same_marker": 23,
+              "unique_reference": 23,
+              "specific_doi_not_located": 15,
+              "doi_anywhere": 398,
+              "specific_doi_elsewhere": 8,
+              "paragraph_not_exactly_aligned": 118
+            },
+            "direct": {
+              "html_work_paths": 1193,
+              "doi_anywhere": 1192,
+              "unique_exact_paragraph": 1062,
+              "same_marker": 614,
+              "unique_reference": 614,
+              "specific_doi_at_reference": 614,
+              "marker_identifier_not_located": 448,
+              "paragraph_not_exactly_aligned": 131
+            }
+          },
+          "prior_exact": 79,
+          "path_articles": {
+            "indirect": 17,
+            "direct": 68
+          },
+          "gap_articles": {
+            "indirect": 3,
+            "direct": 0
+          }
+        }
+      }
+    },
+    {
+      "shard": 2,
+      "rows": 400,
+      "requests": 798,
+      "seconds": 168.624,
+      "summary": {
+        "prior_squad": {
+          "status": {
+            "same_revision": 76
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 5254,
+            "html_distinct_paragraph_note_edges": 13098,
+            "html_note_without_eligible_doi": 11460
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 1445,
+              "doi_anywhere": 1445,
+              "unique_exact_paragraph": 1373,
+              "same_marker": 806,
+              "unique_reference": 806,
+              "specific_doi_at_reference": 806,
+              "marker_identifier_not_located": 567,
+              "paragraph_not_exactly_aligned": 72
+            },
+            "indirect": {
+              "html_work_paths": 212,
+              "doi_anywhere": 152,
+              "unique_exact_paragraph": 195,
+              "marker_identifier_not_located": 139,
+              "paragraph_not_exactly_aligned": 17,
+              "same_marker": 56,
+              "unique_reference": 56,
+              "specific_doi_not_located": 56
+            }
+          },
+          "prior_exact": 76,
+          "path_articles": {
+            "direct": 60,
+            "indirect": 11
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 2
+          }
+        },
+        "en_pageviews": {
+          "status": {
+            "same_revision": 165,
+            "article_unavailable": 2
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6308,
+            "html_distinct_paragraph_note_edges": 24170,
+            "html_note_without_eligible_doi": 23609
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 354,
+              "doi_anywhere": 354,
+              "paragraph_not_exactly_aligned": 36,
+              "unique_exact_paragraph": 318,
+              "marker_identifier_not_located": 120,
+              "same_marker": 198,
+              "unique_reference": 198,
+              "specific_doi_at_reference": 198
+            },
+            "indirect": {
+              "html_work_paths": 210,
+              "unique_exact_paragraph": 207,
+              "marker_identifier_not_located": 203,
+              "same_marker": 4,
+              "unique_reference": 4,
+              "specific_doi_not_located": 4,
+              "doi_anywhere": 183,
+              "paragraph_not_exactly_aligned": 3
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 30,
+            "indirect": 7
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 1
+          }
+        },
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 157
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6570,
+            "html_distinct_paragraph_note_edges": 15510,
+            "html_note_without_eligible_doi": 15388
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 122,
+              "doi_anywhere": 117,
+              "unique_exact_paragraph": 104,
+              "same_marker": 69,
+              "unique_reference": 69,
+              "specific_doi_at_reference": 69,
+              "paragraph_not_exactly_aligned": 18,
+              "marker_identifier_not_located": 35
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 32
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        }
+      }
+    },
+    {
+      "shard": 3,
+      "rows": 400,
+      "requests": 798,
+      "seconds": 168.074,
+      "summary": {
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 180
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 7953,
+            "html_distinct_paragraph_note_edges": 20270,
+            "html_note_without_eligible_doi": 20123
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 147,
+              "doi_anywhere": 140,
+              "unique_exact_paragraph": 131,
+              "same_marker": 54,
+              "unique_reference": 54,
+              "specific_doi_at_reference": 54,
+              "marker_identifier_not_located": 77,
+              "paragraph_not_exactly_aligned": 16
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 31
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        },
+        "en_pageviews": {
+          "status": {
+            "same_revision": 143,
+            "article_unavailable": 2
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 5749,
+            "html_distinct_paragraph_note_edges": 22453,
+            "html_note_without_eligible_doi": 21830,
+            "html_note_unresolved": 1
+          },
+          "edges": {
+            "indirect": {
+              "html_work_paths": 121,
+              "doi_anywhere": 109,
+              "unique_exact_paragraph": 119,
+              "marker_identifier_not_located": 115,
+              "paragraph_not_exactly_aligned": 2,
+              "same_marker": 4,
+              "unique_reference": 4,
+              "specific_doi_not_located": 4
+            },
+            "direct": {
+              "html_work_paths": 505,
+              "doi_anywhere": 505,
+              "unique_exact_paragraph": 458,
+              "marker_identifier_not_located": 263,
+              "same_marker": 195,
+              "unique_reference": 195,
+              "specific_doi_at_reference": 195,
+              "paragraph_not_exactly_aligned": 47
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "indirect": 7,
+            "direct": 32
+          },
+          "gap_articles": {
+            "indirect": 1,
+            "direct": 0
+          }
+        },
+        "prior_squad": {
+          "status": {
+            "same_revision": 75
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 4873,
+            "html_distinct_paragraph_note_edges": 11890,
+            "html_note_without_eligible_doi": 10557
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 1283,
+              "doi_anywhere": 1283,
+              "unique_exact_paragraph": 1205,
+              "marker_identifier_not_located": 571,
+              "same_marker": 634,
+              "unique_reference": 634,
+              "specific_doi_at_reference": 634,
+              "paragraph_not_exactly_aligned": 78
+            },
+            "indirect": {
+              "html_work_paths": 63,
+              "doi_anywhere": 42,
+              "unique_exact_paragraph": 60,
+              "marker_identifier_not_located": 42,
+              "same_marker": 18,
+              "unique_reference": 18,
+              "specific_doi_not_located": 18,
+              "paragraph_not_exactly_aligned": 3
+            }
+          },
+          "prior_exact": 74,
+          "path_articles": {
+            "direct": 59,
+            "indirect": 12
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 1
+          }
+        }
+      }
+    },
+    {
+      "shard": 4,
+      "rows": 400,
+      "requests": 797,
+      "seconds": 167.963,
+      "summary": {
+        "en_pageviews": {
+          "status": {
+            "same_revision": 173,
+            "article_unavailable": 2
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6877,
+            "html_distinct_paragraph_note_edges": 25848,
+            "html_note_without_eligible_doi": 25103
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 492,
+              "doi_anywhere": 492,
+              "unique_exact_paragraph": 473,
+              "same_marker": 271,
+              "unique_reference": 271,
+              "specific_doi_at_reference": 271,
+              "marker_identifier_not_located": 202,
+              "paragraph_not_exactly_aligned": 19
+            },
+            "indirect": {
+              "html_work_paths": 274,
+              "doi_anywhere": 241,
+              "unique_exact_paragraph": 240,
+              "marker_identifier_not_located": 226,
+              "paragraph_not_exactly_aligned": 34,
+              "same_marker": 14,
+              "unique_reference": 14,
+              "specific_doi_not_located": 14
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 38,
+            "indirect": 11
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 3
+          }
+        },
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 154,
+            "article_unavailable": 1
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6606,
+            "html_distinct_paragraph_note_edges": 16108,
+            "html_note_without_eligible_doi": 15999,
+            "html_note_unresolved": 3
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 106,
+              "doi_anywhere": 106,
+              "unique_exact_paragraph": 93,
+              "same_marker": 53,
+              "unique_reference": 53,
+              "specific_doi_at_reference": 53,
+              "paragraph_not_exactly_aligned": 13,
+              "marker_identifier_not_located": 40
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 22
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        },
+        "prior_squad": {
+          "status": {
+            "same_revision": 70
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 5229,
+            "html_distinct_paragraph_note_edges": 15274,
+            "html_note_without_eligible_doi": 13981
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 1141,
+              "doi_anywhere": 1141,
+              "unique_exact_paragraph": 1023,
+              "same_marker": 564,
+              "unique_reference": 564,
+              "specific_doi_at_reference": 564,
+              "marker_identifier_not_located": 459,
+              "paragraph_not_exactly_aligned": 118
+            },
+            "indirect": {
+              "html_work_paths": 167,
+              "doi_anywhere": 143,
+              "unique_exact_paragraph": 143,
+              "marker_identifier_not_located": 123,
+              "paragraph_not_exactly_aligned": 24,
+              "same_marker": 20,
+              "unique_reference": 20,
+              "specific_doi_not_located": 17,
+              "specific_doi_elsewhere": 3
+            }
+          },
+          "prior_exact": 69,
+          "path_articles": {
+            "direct": 57,
+            "indirect": 15
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 4
+          }
+        }
+      }
+    },
+    {
+      "shard": 5,
+      "rows": 348,
+      "requests": 695,
+      "seconds": 146.73,
+      "summary": {
+        "fr_pageviews": {
+          "status": {
+            "same_revision": 153
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 6146,
+            "html_distinct_paragraph_note_edges": 15581,
+            "html_note_without_eligible_doi": 15487
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 94,
+              "doi_anywhere": 94,
+              "unique_exact_paragraph": 70,
+              "same_marker": 49,
+              "unique_reference": 49,
+              "specific_doi_at_reference": 49,
+              "marker_identifier_not_located": 21,
+              "paragraph_not_exactly_aligned": 24
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 29
+          },
+          "gap_articles": {
+            "direct": 0
+          }
+        },
+        "en_pageviews": {
+          "status": {
+            "same_revision": 125,
+            "article_unavailable": 1
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 5689,
+            "html_distinct_paragraph_note_edges": 20598,
+            "html_note_without_eligible_doi": 19879
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 601,
+              "doi_anywhere": 600,
+              "unique_exact_paragraph": 567,
+              "marker_identifier_not_located": 210,
+              "same_marker": 357,
+              "unique_reference": 357,
+              "specific_doi_at_reference": 357,
+              "paragraph_not_exactly_aligned": 34
+            },
+            "indirect": {
+              "html_work_paths": 128,
+              "doi_anywhere": 59,
+              "unique_exact_paragraph": 127,
+              "marker_identifier_not_located": 82,
+              "same_marker": 45,
+              "unique_reference": 45,
+              "specific_doi_not_located": 41,
+              "paragraph_not_exactly_aligned": 1,
+              "specific_doi_elsewhere": 4
+            }
+          },
+          "prior_exact": 0,
+          "path_articles": {
+            "direct": 32,
+            "indirect": 13
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 3
+          }
+        },
+        "prior_squad": {
+          "status": {
+            "same_revision": 69
+          },
+          "counts": {
+            "html_paragraphs_with_markers": 4860,
+            "html_distinct_paragraph_note_edges": 13029,
+            "html_note_without_eligible_doi": 11141
+          },
+          "edges": {
+            "direct": {
+              "html_work_paths": 1537,
+              "doi_anywhere": 1537,
+              "paragraph_not_exactly_aligned": 122,
+              "unique_exact_paragraph": 1413,
+              "same_marker": 868,
+              "unique_reference": 868,
+              "specific_doi_at_reference": 868,
+              "marker_identifier_not_located": 545,
+              "ambiguous_paragraph": 2
+            },
+            "indirect": {
+              "html_work_paths": 396,
+              "doi_anywhere": 289,
+              "paragraph_not_exactly_aligned": 13,
+              "unique_exact_paragraph": 383,
+              "marker_identifier_not_located": 317,
+              "same_marker": 66,
+              "unique_reference": 66,
+              "specific_doi_at_reference": 3,
+              "specific_doi_not_located": 52,
+              "specific_doi_elsewhere": 11
+            },
+            "both": {
+              "html_work_paths": 1,
+              "doi_anywhere": 1,
+              "unique_exact_paragraph": 1,
+              "same_marker": 1,
+              "unique_reference": 1,
+              "specific_doi_at_reference": 1
+            }
+          },
+          "prior_exact": 68,
+          "path_articles": {
+            "direct": 58,
+            "indirect": 15,
+            "both": 1
+          },
+          "gap_articles": {
+            "direct": 0,
+            "indirect": 6,
+            "both": 0
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "en_pageviews": {
+      "status": {
+        "same_revision": 928,
+        "article_unavailable": 10
+      },
+      "counts": {
+        "html_paragraphs_with_markers": 38984,
+        "html_distinct_paragraph_note_edges": 146987,
+        "html_note_without_eligible_doi": 143210,
+        "html_note_unresolved": 4
+      },
+      "edges": {
+        "direct": {
+          "html_work_paths": 2679,
+          "doi_anywhere": 2678,
+          "unique_exact_paragraph": 2491,
+          "marker_identifier_not_located": 1097,
+          "same_marker": 1394,
+          "unique_reference": 1394,
+          "specific_doi_at_reference": 1394,
+          "paragraph_not_exactly_aligned": 187,
+          "ambiguous_paragraph": 1
+        },
+        "indirect": {
+          "html_work_paths": 1167,
+          "unique_exact_paragraph": 1117,
+          "marker_identifier_not_located": 1016,
+          "doi_anywhere": 966,
+          "same_marker": 101,
+          "unique_reference": 101,
+          "specific_doi_elsewhere": 6,
+          "paragraph_not_exactly_aligned": 50,
+          "specific_doi_not_located": 95
+        }
+      },
+      "prior_exact": 0,
+      "path_articles": {
+        "direct": 221,
+        "indirect": 67
+      },
+      "gap_articles": {
+        "direct": 0,
+        "indirect": 13
+      }
+    },
+    "prior_squad": {
+      "status": {
+        "same_revision": 441
+      },
+      "counts": {
+        "html_paragraphs_with_markers": 31848,
+        "html_distinct_paragraph_note_edges": 84019,
+        "html_note_without_eligible_doi": 75065
+      },
+      "edges": {
+        "indirect": {
+          "html_work_paths": 1549,
+          "doi_anywhere": 1215,
+          "unique_exact_paragraph": 1365,
+          "marker_identifier_not_located": 1067,
+          "paragraph_not_exactly_aligned": 184,
+          "same_marker": 298,
+          "unique_reference": 298,
+          "specific_doi_not_located": 233,
+          "specific_doi_at_reference": 43,
+          "specific_doi_elsewhere": 22
+        },
+        "direct": {
+          "html_work_paths": 7546,
+          "doi_anywhere": 7544,
+          "unique_exact_paragraph": 6948,
+          "marker_identifier_not_located": 2929,
+          "same_marker": 4019,
+          "unique_reference": 4019,
+          "specific_doi_at_reference": 4019,
+          "paragraph_not_exactly_aligned": 596,
+          "ambiguous_paragraph": 2
+        },
+        "both": {
+          "html_work_paths": 2,
+          "doi_anywhere": 2,
+          "unique_exact_paragraph": 2,
+          "same_marker": 2,
+          "unique_reference": 2,
+          "specific_doi_at_reference": 2
+        }
+      },
+      "prior_exact": 436,
+      "path_articles": {
+        "indirect": 88,
+        "direct": 357,
+        "both": 2
+      },
+      "gap_articles": {
+        "indirect": 19,
+        "direct": 0,
+        "both": 0
+      }
+    },
+    "fr_pageviews": {
+      "status": {
+        "same_revision": 967,
+        "article_unavailable": 2
+      },
+      "counts": {
+        "html_paragraphs_with_markers": 41918,
+        "html_distinct_paragraph_note_edges": 102078,
+        "html_note_without_eligible_doi": 101223,
+        "html_note_unresolved": 3
+      },
+      "edges": {
+        "direct": {
+          "html_work_paths": 852,
+          "doi_anywhere": 840,
+          "unique_exact_paragraph": 718,
+          "same_marker": 401,
+          "unique_reference": 401,
+          "specific_doi_at_reference": 401,
+          "marker_identifier_not_located": 317,
+          "paragraph_not_exactly_aligned": 134
+        }
+      },
+      "prior_exact": 0,
+      "path_articles": {
+        "direct": 169
+      },
+      "gap_articles": {
+        "direct": 0
+      }
+    }
+  },
+  "articleStats": {
+    "en_pageviews": {
+      "articlesWithAnyDoi": 240,
+      "articlesWithEligibleDirect": 181,
+      "articlesWithEligibleIndirect": 16,
+      "articlesWithEligibleBoth": 0,
+      "articlesWithIndirectElsewhere": 5,
+      "articlesWithIndirectNotLocated": 13,
+      "articlesWithIndirectAnyGap": 16,
+      "articlesWithBothDirectAndIndirectEligible": 13,
+      "withinArticleDirectPaths": 226,
+      "withinArticleIndirectPaths": 79,
+      "withinArticleIndirectRetained": 0,
+      "withinArticleIndirectGapArticles": 13
+    },
+    "prior_squad": {
+      "articlesWithAnyDoi": 370,
+      "articlesWithEligibleDirect": 334,
+      "articlesWithEligibleIndirect": 26,
+      "articlesWithEligibleBoth": 2,
+      "articlesWithIndirectElsewhere": 10,
+      "articlesWithIndirectNotLocated": 19,
+      "articlesWithIndirectAnyGap": 26,
+      "articlesWithBothDirectAndIndirectEligible": 21,
+      "withinArticleDirectPaths": 350,
+      "withinArticleIndirectPaths": 87,
+      "withinArticleIndirectRetained": 0,
+      "withinArticleIndirectGapArticles": 21
+    },
+    "fr_pageviews": {
+      "articlesWithAnyDoi": 169,
+      "articlesWithEligibleDirect": 138,
+      "articlesWithEligibleIndirect": 0,
+      "articlesWithEligibleBoth": 0,
+      "articlesWithIndirectElsewhere": 0,
+      "articlesWithIndirectNotLocated": 0,
+      "articlesWithIndirectAnyGap": 0,
+      "articlesWithBothDirectAndIndirectEligible": 0,
+      "withinArticleDirectPaths": 0,
+      "withinArticleIndirectPaths": 0,
+      "withinArticleIndirectRetained": 0,
+      "withinArticleIndirectGapArticles": 0
+    }
+  },
+  "sums": {
+    "rows": 2348,
+    "requests": 4684,
+    "seconds": 988.922,
+    "http": {
+      "200": 4672,
+      "404": 12
+    },
+    "first": "2027-01-01T14:39:35.072Z",
+    "last": "2027-01-01T14:56:49.194Z",
+    "wall_seconds": 1034.122
+  },
+  "bothWithin": [
+    {
+      "cohort": "en_pageviews",
+      "title": "Joseph Stalin",
+      "direct": 4,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Israel",
+      "direct": 34,
+      "indirect": 3,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Artificial intelligence",
+      "direct": 41,
+      "indirect": 11,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "United States",
+      "direct": 1,
+      "indirect": 4,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "A cappella",
+      "direct": 5,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Symbiosis",
+      "direct": 25,
+      "indirect": 8,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Soviet Union",
+      "direct": 32,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Spanish language in the United States",
+      "direct": 8,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "On the Origin of Species",
+      "direct": 4,
+      "indirect": 6,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Buddhism",
+      "direct": 12,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Roman Republic",
+      "direct": 4,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "British Empire",
+      "direct": 9,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Prime number",
+      "direct": 18,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "World War II",
+      "direct": 9,
+      "indirect": 6,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Vietnam War",
+      "direct": 27,
+      "indirect": 4,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Greece",
+      "direct": 9,
+      "indirect": 6,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Marshall Islands",
+      "direct": 4,
+      "indirect": 18,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Jesus",
+      "direct": 9,
+      "indirect": 4,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Greeks",
+      "direct": 1,
+      "indirect": 13,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Southeast Asia",
+      "direct": 14,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Antarctica",
+      "direct": 36,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "John von Neumann",
+      "direct": 44,
+      "indirect": 5,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "India",
+      "direct": 5,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Ottoman Empire",
+      "direct": 18,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Race (human categorization)",
+      "direct": 23,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Turkey",
+      "direct": 26,
+      "indirect": 32,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Quran",
+      "direct": 12,
+      "indirect": 5,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Identity (social science)",
+      "direct": 10,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Australia",
+      "direct": 14,
+      "indirect": 6,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Ashkenazi Jews",
+      "direct": 28,
+      "indirect": 5,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "BBC World Service",
+      "direct": 1,
+      "indirect": 2,
+      "retained": 0
+    },
+    {
+      "cohort": "prior_squad",
+      "title": "Imperialism",
+      "direct": 32,
+      "indirect": 1,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Narendra Modi",
+      "direct": 19,
+      "indirect": 4,
+      "retained": 0
+    },
+    {
+      "cohort": "en_pageviews",
+      "title": "Taiwan",
+      "direct": 38,
+      "indirect": 1,
+      "retained": 0
+    }
+  ]
+}
