@@ -1,0 +1,8 @@
+{
+  "format": "ngbse-wme-claim-path-v1",
+  "requests": 4,
+  "stop": false,
+  "rows": 2,
+  "eligible": 2,
+  "controls_pass": 4
+}
