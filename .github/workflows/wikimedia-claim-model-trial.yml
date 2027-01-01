@@ -19,9 +19,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
       - name: Install pinned CPU runtime
         run: |
-          python3 -m venv "$RUNNER_TEMP/claim-model"
+          python -m venv "$RUNNER_TEMP/claim-model"
           "$RUNNER_TEMP/claim-model/bin/pip" install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0'
           "$RUNNER_TEMP/claim-model/bin/pip" install 'transformers==4.49.0'
       - name: Execute isolated deterministic model calls
