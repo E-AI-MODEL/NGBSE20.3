@@ -1,0 +1,64 @@
+{
+  "schema": "lim-goals-v1",
+  "id": "wikimedia-evidence-readiness",
+  "version": "1",
+  "title": "Evidence readiness for representation and answer-preservation research.",
+  "criteria": [
+    {
+      "id": "chain-localization",
+      "label": "Controlled source-to-selection localization with independent controls",
+      "source": "research-evidence",
+      "field": "reported/chain-localization",
+      "value_type": "boolean",
+      "operator": "equals",
+      "expected": true,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    },
+    {
+      "id": "wikidata-pair",
+      "label": "Official same-revision Wikidata full and direct representation comparison",
+      "source": "research-evidence",
+      "field": "reported/wikidata-pair",
+      "value_type": "boolean",
+      "operator": "equals",
+      "expected": true,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    },
+    {
+      "id": "synthetic-model",
+      "label": "Repeated actual model answers with synthetic controlled omissions",
+      "source": "research-evidence",
+      "field": "reported/synthetic-model",
+      "value_type": "boolean",
+      "operator": "equals",
+      "expected": true,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    },
+    {
+      "id": "enterprise-pairs",
+      "label": "Exact same-revision human and Enterprise structured article pairs",
+      "source": "research-evidence",
+      "field": "reported/enterprise-pairs",
+      "value_type": "integer",
+      "operator": "at_least",
+      "expected": 1,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    },
+    {
+      "id": "real-model-pairs",
+      "label": "Real-source paired model-answer evaluation",
+      "source": "research-evidence",
+      "field": "reported/real-model-pairs",
+      "value_type": "integer",
+      "operator": "at_least",
+      "expected": 1,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    }
+  ]
+}
+

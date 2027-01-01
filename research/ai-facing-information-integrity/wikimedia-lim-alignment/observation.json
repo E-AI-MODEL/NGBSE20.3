@@ -1,0 +1,71 @@
+{
+  "basis": {
+    "chain-localization": "Two parsers, 13/13 extracted, 12/13 retrieved at top5; independent local controls and replay.",
+    "enterprise-pairs": "Zero qualified article pairs obtained as the research snapshot reports. This does not imply absence from publisher corpus.",
+    "focus": "Executed chain localization, same-revision Wikidata full/direct graph comparison and repeated synthetic model answers; publisher structured-article scope and exact revision feasibility explicitly evaluated.",
+    "real-model-pairs": "One real-source paired question: exact native retrieval top1 versus same passage augmented with missing source condition; 2/2 appropriate UNKNOWN vs 2/2 correct mapping, separate 1/1 control. Same default model; exact version unpinned; no production test.",
+    "synthetic-model": "Six fictional questions twice per arm; full 12/12 and reduced 6/12 complete-source agreement. Same default model; exact version unpinned.",
+    "wikidata-pair": "One same-file official historical RDF export, both full statements and actual direct values at exact declared revision. Not independent live exports."
+  },
+  "measures": {
+    "chain-localization": true,
+    "enterprise-pairs": 0,
+    "focus": true,
+    "real-model-pairs": 1,
+    "synthetic-model": true,
+    "wikidata-pair": true
+  },
+  "review_date": "2027-01-01",
+  "schema": "ngbse-wikimedia-alignment-observation-v1",
+  "source_commit": "d3dd18b66b86b5b06b349905ced1c05de551e769",
+  "sources": {
+    "model-answer-comparison/README.md": {
+      "git_blob_sha1": "57b286446a2c93b968ee1e9b1f29110830ed6858",
+      "sha256": "f4cdafeccfbf249b9f0554b12d97355e1d567a4bf62afbad703cea3fdff2ec24"
+    },
+    "model-answer-comparison/aggregate.json": {
+      "git_blob_sha1": "cc4503ded1c0214d7c46b79942fc49a77c9b1590",
+      "sha256": "41ac453883977ab723d15714b3ed323581d6b03bb4895e2d2ede7550394b5802"
+    },
+    "model-answer-comparison/observations.json": {
+      "git_blob_sha1": "eb60f4ebc6f91bb8632a25636ddd8ea9699a4d82",
+      "sha256": "59ac9e4454a4435ef50396dfe92e4a5f2577cdd469fa7c7c6c7307d9552e66bd"
+    },
+    "model-answer-comparison/score.py": {
+      "git_blob_sha1": "e2c37a642f30b84ca518b440d4f12a7fc474cd6d",
+      "sha256": "2e5980271dc642a85ff184b434506eb57127bff130af64dc0a1b9a7dcdc61575"
+    },
+    "real-source-model-answer/README.md": {
+      "git_blob_sha1": "098a56a9996474dd42c02c9cccda5c72358a1417",
+      "sha256": "5fb264849ea6794e1dfde455b0256f21bbe1340b23f7670d2f87bbba0415e7c7"
+    },
+    "real-source-model-answer/aggregate.json": {
+      "git_blob_sha1": "fa836f0db82460c3976b254d1ef58312620e7a4a",
+      "sha256": "b70cf9b9af6f9eb7c75f5f4665ee7abf7e40828254e7c6a66fe025c9e730c061"
+    },
+    "reports/local-chain-stage-localization-2027-01-01.md": {
+      "git_blob_sha1": "0ab7a1a42ce1b6f55e91479755517b3ff2977022",
+      "sha256": "edce5d061562cd4734a27f0db8a8c0f784ee72ee4b84846e9ba89a7474a21171"
+    },
+    "reports/wikimedia-provenance-strategic-feasibility-2027-01-01.md": {
+      "git_blob_sha1": "1d65692e985874c7016d47956404d6187012e500",
+      "sha256": "482f8539cd84272bffea677ffb7f9e6e6896557f243c1907ee7b06fc9551d4b8"
+    },
+    "wikidata-deepening/README.md": {
+      "git_blob_sha1": "0885d2b3fd2f3634fb112a778965b892a749511c",
+      "sha256": "417815782cc4d134adb38be526becde5d600fadbcba3af1a0e1e0e13d9af8037"
+    },
+    "wikidata-deepening/aggregate.json": {
+      "git_blob_sha1": "743a57e8d68d53624b78a3716d354e44b2f56c2d",
+      "sha256": "497c6b1a470cc01ab1c285bb2d99b63348e62860599935b048220edda6e74ec2"
+    },
+    "wikidata-deepening/compare.py": {
+      "git_blob_sha1": "aff915ed76af67c8237ef1a90194aa01d7ba33ea",
+      "sha256": "a20bdcaacb71890072eb6032af5dd2a42858388ac8a008caa04336a265b318e0"
+    }
+  },
+  "unmeasured": {
+    "population_prevalence": null,
+    "production_ai_answer_effect": null
+  }
+}

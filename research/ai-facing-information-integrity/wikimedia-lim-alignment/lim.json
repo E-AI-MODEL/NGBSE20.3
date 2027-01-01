@@ -1,0 +1,76 @@
+{
+  "schema": "lim-project-v2",
+  "project": "ngbse-wikimedia-integrity",
+  "frequency": "manual",
+  "sources": [
+    {
+      "id": "research-evidence",
+      "source": {
+        "adapter": "file",
+        "path": "observation.json"
+      },
+      "registry": {
+        "schema": "lim-field-registry-v1",
+        "version": "wikimedia-integrity-v1",
+        "adapter": "file",
+        "fields": [
+          {
+            "id": "focus",
+            "path": [
+              "measures",
+              "focus"
+            ],
+            "type": "boolean",
+            "layer": "reported"
+          },
+          {
+            "id": "chain-localization",
+            "path": [
+              "measures",
+              "chain-localization"
+            ],
+            "type": "boolean",
+            "layer": "reported"
+          },
+          {
+            "id": "wikidata-pair",
+            "path": [
+              "measures",
+              "wikidata-pair"
+            ],
+            "type": "boolean",
+            "layer": "reported"
+          },
+          {
+            "id": "synthetic-model",
+            "path": [
+              "measures",
+              "synthetic-model"
+            ],
+            "type": "boolean",
+            "layer": "reported"
+          },
+          {
+            "id": "enterprise-pairs",
+            "path": [
+              "measures",
+              "enterprise-pairs"
+            ],
+            "type": "integer",
+            "layer": "reported"
+          },
+          {
+            "id": "real-model-pairs",
+            "path": [
+              "measures",
+              "real-model-pairs"
+            ],
+            "type": "integer",
+            "layer": "reported"
+          }
+        ]
+      }
+    }
+  ]
+}
+

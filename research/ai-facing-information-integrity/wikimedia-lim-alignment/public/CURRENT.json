@@ -1,0 +1,81 @@
+{
+  "evidence": {
+    "criteria": [
+      {
+        "expected": true,
+        "id": "chain-localization",
+        "label": "Controlled source-to-selection localization with independent controls",
+        "observed": true,
+        "state": "met"
+      },
+      {
+        "expected": 1,
+        "id": "enterprise-pairs",
+        "label": "Exact same-revision human and Enterprise structured article pairs",
+        "observed": 0,
+        "state": "not_met"
+      },
+      {
+        "expected": 1,
+        "id": "real-model-pairs",
+        "label": "Real-source paired model-answer evaluation",
+        "observed": 1,
+        "state": "met"
+      },
+      {
+        "expected": true,
+        "id": "synthetic-model",
+        "label": "Repeated actual model answers with synthetic controlled omissions",
+        "observed": true,
+        "state": "met"
+      },
+      {
+        "expected": true,
+        "id": "wikidata-pair",
+        "label": "Official same-revision Wikidata full and direct representation comparison",
+        "observed": true,
+        "state": "met"
+      }
+    ],
+    "goal_sha256": "fd83f10b8b7138cfd8fa53eca57f2d409312967ca8dab945f5dc2d9c1204e50f",
+    "replayed_records": 1,
+    "required": {
+      "met": 4,
+      "not_met": 1,
+      "unknown": 0
+    },
+    "status": "not_supported",
+    "verified_batches": 1
+  },
+  "focus": {
+    "criteria": [
+      {
+        "expected": true,
+        "id": "focus",
+        "label": "Executed relevant source-bound research, rather than plans only",
+        "observed": true,
+        "state": "met"
+      }
+    ],
+    "goal_sha256": "311c94093a712ff68e1c60f00b9907ed38c5dd65e75fa0618d723ba42b362fc9",
+    "replayed_records": 1,
+    "required": {
+      "met": 1,
+      "not_met": 0,
+      "unknown": 0
+    },
+    "status": "criteria_met",
+    "verified_batches": 1
+  },
+  "lim_commit": "6052c1a7642808a3f078ffaf957fdb6d2a1785ae",
+  "lim_release": "v0.7.0",
+  "normalized_independent_replay_equal": true,
+  "observation_sha256": "e984ebd6f2a0717eddd955140f02ea6ce1a67eda270e084c73e3475f36204880",
+  "schema": "ngbse-wikimedia-lim-v1",
+  "source_bindings": 11,
+  "source_commit": "d3dd18b66b86b5b06b349905ced1c05de551e769",
+  "unmeasured": {
+    "population_prevalence": null,
+    "production_ai_answer_effect": null
+  }
+}

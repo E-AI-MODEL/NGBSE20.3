@@ -1,0 +1,20 @@
+{
+  "schema": "lim-goals-v1",
+  "id": "wikimedia-focus",
+  "version": "1",
+  "title": "Execute relevant version-bound representation and information-preservation research.",
+  "criteria": [
+    {
+      "id": "focus",
+      "label": "Executed relevant source-bound research, rather than plans only",
+      "source": "research-evidence",
+      "field": "reported/focus",
+      "value_type": "boolean",
+      "operator": "equals",
+      "expected": true,
+      "required": true,
+      "evidence_kind": "declared_local_configuration"
+    }
+  ]
+}
+
