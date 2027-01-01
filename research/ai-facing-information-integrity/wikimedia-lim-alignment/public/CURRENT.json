@@ -12,8 +12,8 @@
         "expected": 1,
         "id": "enterprise-pairs",
         "label": "Exact same-revision human and Enterprise structured article pairs",
-        "observed": 0,
-        "state": "not_met"
+        "observed": 1,
+        "state": "met"
       },
       {
         "expected": 1,
@@ -40,11 +40,11 @@
     "goal_sha256": "fd83f10b8b7138cfd8fa53eca57f2d409312967ca8dab945f5dc2d9c1204e50f",
     "replayed_records": 1,
     "required": {
-      "met": 4,
-      "not_met": 1,
+      "met": 5,
+      "not_met": 0,
       "unknown": 0
     },
-    "status": "not_supported",
+    "status": "criteria_met",
     "verified_batches": 1
   },
   "focus": {
@@ -70,10 +70,10 @@
   "lim_commit": "6052c1a7642808a3f078ffaf957fdb6d2a1785ae",
   "lim_release": "v0.7.0",
   "normalized_independent_replay_equal": true,
-  "observation_sha256": "e984ebd6f2a0717eddd955140f02ea6ce1a67eda270e084c73e3475f36204880",
+  "observation_sha256": "198a7d7d1a7a171983833a174afcad5c11c572893e8c8bb685b76350b7087e0f",
   "schema": "ngbse-wikimedia-lim-v1",
-  "source_bindings": 11,
-  "source_commit": "d3dd18b66b86b5b06b349905ced1c05de551e769",
+  "source_bindings": 16,
+  "source_commit": "69bbf1171955583245cffe45c87cd1ff56c7a318",
   "unmeasured": {
     "population_prevalence": null,
     "production_ai_answer_effect": null
