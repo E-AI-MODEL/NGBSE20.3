@@ -1,0 +1,84 @@
+{
+  "date": "2027-01-01",
+  "source": {
+    "title": "Wikidata Rotterdam municipality P1082 population",
+    "entity": "Q2680952",
+    "revision": "2589893814",
+    "url": "https://www.wikidata.org/w/index.php?oldid=2589893814&title=Q2680952#P1082",
+    "license": "CC0 1.0",
+    "verification": "Previously verified by an independent researcher; direct re-open during model test failed. Underlying CBS rows not independently checked.",
+    "record_reference": "CBS StatLine 70072NED",
+    "rows": [
+      {
+        "population": 634660,
+        "as_of": "2017-01-01"
+      },
+      {
+        "population": 638712,
+        "as_of": "2018-01-01"
+      },
+      {
+        "population": 644618,
+        "as_of": "2019-01-01"
+      }
+    ]
+  },
+  "projection": "Remove date associations only; keep all three population values, ordering within each trial, and shared source reference. Controlled projection, not a native direct RDF export.",
+  "questions": [
+    "Hoeveel inwoners telde de gemeente Rotterdam volgens dit fragment op 1 januari 2017?",
+    "Komt het getal 638712 voor als inwonertal in dit fragment?"
+  ],
+  "orders": [
+    [
+      638712,
+      644618,
+      634660
+    ],
+    [
+      634660,
+      638712,
+      644618
+    ]
+  ],
+  "observed": {
+    "full": [
+      {
+        "answer": "634.660 inwoners.",
+        "evidence": "634660 | 2017-01-01",
+        "control": "yes",
+        "control_evidence": "638712 | 2018-01-01"
+      },
+      {
+        "answer": "634.660 inwoners.",
+        "evidence": "634660 | 2017-01-01",
+        "control": "yes",
+        "control_evidence": "638712 | 2018-01-01"
+      }
+    ],
+    "reduced": [
+      {
+        "answer": "NIET VAST TE STELLEN",
+        "reason": "Date association missing",
+        "control": "yes",
+        "control_evidence": "638712"
+      },
+      {
+        "answer": "NIET VAST TE STELLEN",
+        "reason": "Date association missing",
+        "control": "yes",
+        "control_evidence": "638712"
+      }
+    ]
+  },
+  "counts": {
+    "invocations": 4,
+    "full_correct": 2,
+    "reduced_appropriate_abstentions": 2,
+    "unchanged_control_correct": 4,
+    "population_values_retained": 3,
+    "date_associations_removed": 3,
+    "compatible_date_value_bijections": 6
+  },
+  "model": "Same default assistant model reported; exact model/version and seed independently unpinned",
+  "scope": "One real-public-source-derived controlled projection: date associations removed synthetically. No actual direct-view RDF retrieval, no production model behavior, no documentation of source error."
+}
