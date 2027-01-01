@@ -1,0 +1,97 @@
+{
+  "schema": "ngbse-wme-batch-001-receipt",
+  "run": 53137300671,
+  "job": 164546950291,
+  "code_commit": "f566b0a223d07c168fb1165e19293fa8235c639c",
+  "summary": {
+    "format": "ngbse-wme-batch-v1",
+    "requested_titles": 477,
+    "rows_reported": 477,
+    "attempted_titles": 477,
+    "requests": 919,
+    "wall_seconds": 207.033,
+    "attempted_articles_per_minute": 138.24,
+    "exact_pairs_per_minute": 127.81,
+    "statuses": {
+      "article_unavailable": 35,
+      "same_revision": 441,
+      "comparison_unavailable": 1
+    },
+    "citation_and_doi": {
+      "html_cite_elements": 68544,
+      "html_distinct_cite_strings": 68272,
+      "exact_normalized_cite_strings_in_structured": 63449,
+      "doi_links_in_html_citations": 8281,
+      "doi_identifiers_found_in_structured": 7644,
+      "articles_with_cite_strings_not_exactly_matched": 334,
+      "articles_with_doi_identifier_not_located": 146,
+      "articles_with_anchor_not_contiguous": 7
+    },
+    "anchors": {
+      "selected": 3508,
+      "html_present": 2262,
+      "structured_same_leaf": 2255,
+      "structured_any_contiguous": 2255,
+      "structured_all_tokens": 2260,
+      "numeric_html_present": 937,
+      "numeric_structured_contiguous": 936,
+      "constraint_html_present": 64,
+      "constraint_structured_contiguous": 64
+    },
+    "panel_sha256": "e30f4f5abd26ccd3081aef96b23b12dad12c85a4fecdec03a01fa7f26861e724",
+    "authorization_or_rate_stop": false
+  },
+  "independent_log_reduce": {
+    "unique": 477,
+    "statuses": {
+      "article_unavailable": 35,
+      "same_revision": 441,
+      "comparison_unavailable": 1
+    },
+    "requests": 919,
+    "valid_identity": 441,
+    "article_http": {
+      "200": 442,
+      "404": 35
+    },
+    "structured_http": {
+      "200": 442,
+      "absent": 35
+    },
+    "citation_totals": {
+      "html_cite_elements": 68544,
+      "html_distinct_cite_strings": 68272,
+      "exact_normalized_cite_strings_in_structured": 63449,
+      "doi_links_in_html_citations": 8281,
+      "doi_identifiers_found_in_structured": 7644
+    },
+    "anchor_totals": {
+      "selected": 3508,
+      "html_present": 2262,
+      "structured_same_leaf": 2255,
+      "structured_any_contiguous": 2255,
+      "structured_all_tokens": 2260,
+      "numeric_html_present": 937,
+      "numeric_structured_contiguous": 936,
+      "constraint_html_present": 64,
+      "constraint_structured_contiguous": 64
+    },
+    "cite_nonmatch_articles": 334,
+    "doi_nonmatch_articles": 146,
+    "anchor_nonmatch_articles": 7
+  },
+  "source_panel": {
+    "selected_anchors": 3796,
+    "source": "SQuAD2.0 train+dev, CC BY-SA 4.0",
+    "source_hashes": {
+      "train": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+      "dev": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8"
+    }
+  },
+  "received_run_status": "success",
+  "row_files": [
+    "observations-001.jsonl",
+    "observations-002.jsonl",
+    "observations-003.jsonl"
+  ]
+}
