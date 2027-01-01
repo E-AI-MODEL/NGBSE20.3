@@ -1,0 +1,26 @@
+{
+  "dataset": {
+    "artifact": "https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/dataset/dev-v2.0.json",
+    "git_blob_sha1": "c6fa1a89a12c90b7fbfa8f6fb437cfff27af41ca",
+    "bytes": 4370528,
+    "license": "CC BY-SA 4.0"
+  },
+  "aggregate_replayed_without_timing": true,
+  "native_subset_parity": {
+    "questions": 78,
+    "answerable": 68,
+    "top_1_3_5_10": [
+      43,
+      56,
+      63,
+      65
+    ]
+  },
+  "files": {
+    "README.md": "e3e6095259ea9d1c20ad0a43952880b267b7447ef9be4183edf7981e07b04318",
+    "benchmark.cjs": "d0289adac3146ce9d5242f27fc84bf0bb58769481e5b7446dd9a2bbee236c598",
+    "test.cjs": "8aef22da45d9fcb6102655c22fbbf8f38421a15ba2856b8c84d22229517b0668",
+    "native_parity.py": "5acdd1296a60b841ebe4516b0f19ef485e27578863f60b8e796ee2195cac6ac9",
+    "aggregate.json": "0d9843a9c8a357392a558e10b0460277905a83f129c275daf08d16b8002f5768"
+  }
+}

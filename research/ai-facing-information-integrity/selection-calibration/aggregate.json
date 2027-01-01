@@ -1,0 +1,205 @@
+{
+  "dataset_version": "v2.0",
+  "articles": 35,
+  "paragraphs": 1204,
+  "questions": 11873,
+  "answerable": 5928,
+  "unanswerable": 5945,
+  "provided_answers": 20302,
+  "valid_spans": 20302,
+  "invalid_spans": 0,
+  "majority_answerable": 4964,
+  "quantity_or_date_answerable": 1147,
+  "unanswerable_without_gold": 5945,
+  "unanswerable_with_plausible_distractors": 5930,
+  "results": {
+    "paragraph_lexical": {
+      "candidate_count": 1204,
+      "by_k": {
+        "1": {
+          "any_span": 4055,
+          "majority_span": 3421,
+          "quantity_or_date_span": 811,
+          "total_selected_chars": 5560310,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "3": {
+          "any_span": 5016,
+          "majority_span": 4219,
+          "quantity_or_date_span": 993,
+          "total_selected_chars": 17790790,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "5": {
+          "any_span": 5292,
+          "majority_span": 4452,
+          "quantity_or_date_span": 1051,
+          "total_selected_chars": 29428287,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "10": {
+          "any_span": 5585,
+          "majority_span": 4688,
+          "quantity_or_date_span": 1101,
+          "total_selected_chars": 56636202,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        }
+      }
+    },
+    "w400_s200_lexical": {
+      "candidate_count": 4826,
+      "by_k": {
+        "1": {
+          "any_span": 3870,
+          "majority_span": 3262,
+          "quantity_or_date_span": 777,
+          "total_selected_chars": 2369335,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "3": {
+          "any_span": 4771,
+          "majority_span": 4023,
+          "quantity_or_date_span": 949,
+          "total_selected_chars": 7108331,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "5": {
+          "any_span": 5033,
+          "majority_span": 4241,
+          "quantity_or_date_span": 1002,
+          "total_selected_chars": 11847682,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "10": {
+          "any_span": 5343,
+          "majority_span": 4488,
+          "quantity_or_date_span": 1057,
+          "total_selected_chars": 23670923,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        }
+      }
+    },
+    "w800_s600_lexical": {
+      "candidate_count": 1620,
+      "by_k": {
+        "1": {
+          "any_span": 4118,
+          "majority_span": 3454,
+          "quantity_or_date_span": 819,
+          "total_selected_chars": 4732143,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "3": {
+          "any_span": 5043,
+          "majority_span": 4241,
+          "quantity_or_date_span": 1001,
+          "total_selected_chars": 14198214,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "5": {
+          "any_span": 5311,
+          "majority_span": 4466,
+          "quantity_or_date_span": 1051,
+          "total_selected_chars": 23656100,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "10": {
+          "any_span": 5604,
+          "majority_span": 4706,
+          "quantity_or_date_span": 1100,
+          "total_selected_chars": 47239658,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        }
+      }
+    },
+    "w1600_s1200_lexical": {
+      "candidate_count": 810,
+      "by_k": {
+        "1": {
+          "any_span": 4263,
+          "majority_span": 3607,
+          "quantity_or_date_span": 861,
+          "total_selected_chars": 9445596,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "3": {
+          "any_span": 5256,
+          "majority_span": 4425,
+          "quantity_or_date_span": 1041,
+          "total_selected_chars": 28324289,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "5": {
+          "any_span": 5537,
+          "majority_span": 4650,
+          "quantity_or_date_span": 1090,
+          "total_selected_chars": 47195691,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "10": {
+          "any_span": 5762,
+          "majority_span": 4833,
+          "quantity_or_date_span": 1129,
+          "total_selected_chars": 94168178,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        }
+      }
+    },
+    "w800_s600_bm25": {
+      "candidate_count": 1620,
+      "by_k": {
+        "1": {
+          "any_span": 4491,
+          "majority_span": 3804,
+          "quantity_or_date_span": 880,
+          "total_selected_chars": 4720173,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "3": {
+          "any_span": 5332,
+          "majority_span": 4487,
+          "quantity_or_date_span": 1048,
+          "total_selected_chars": 14174531,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "5": {
+          "any_span": 5537,
+          "majority_span": 4651,
+          "quantity_or_date_span": 1088,
+          "total_selected_chars": 23608516,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        },
+        "10": {
+          "any_span": 5730,
+          "majority_span": 4811,
+          "quantity_or_date_span": 1118,
+          "total_selected_chars": 47126216,
+          "no_candidates": 0,
+          "answerable_evaluated": 5928
+        }
+      }
+    }
+  },
+  "runtime_seconds": 4.602,
+  "questions_per_second": 2579.9652325076054,
+  "answerable_rank_operations": 29640
+}
