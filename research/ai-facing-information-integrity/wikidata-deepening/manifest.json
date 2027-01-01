@@ -1,0 +1,13 @@
+{
+  "source_git_blob_sha1": "25b74bd2ddf483dc2773947276869835e9a8997c",
+  "source_sha256": "20da07a6dbcf7c04dca45568530f0e0f22efe7d73935ea8bdc71fe26dd37039e",
+  "source_revision": "2263598078",
+  "license": "CC0 1.0",
+  "aggregate_replay_sha256": "497c6b1a470cc01ab1c285bb2d99b63348e62860599935b048220edda6e74ec2",
+  "files": {
+    "README.md": "417815782cc4d134adb38be526becde5d600fadbcba3af1a0e1e0e13d9af8037",
+    "compare.py": "a20bdcaacb71890072eb6032af5dd2a42858388ac8a008caa04336a265b318e0",
+    "serd_reader.py": "41a02ec7c1267cb59eb635fb0e194e7afe43fe3ee9eee84b54993df5cbe69c00",
+    "aggregate.json": "497c6b1a470cc01ab1c285bb2d99b63348e62860599935b048220edda6e74ec2"
+  }
+}

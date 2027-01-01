@@ -1,0 +1,45 @@
+{
+  "scope": "One actual historical version-bound CC0 RDF export fixture published in Wikimedia query engine official repository; both canonical statement triples and actual direct-value triples in the same graph. Direct component compared as its own projection. Independent live flavor=simple export was not acquired. No author/editor/statement values output or retained, no generalization.",
+  "official_source": "https://github.com/wikimedia/wikidata-query-rdf/blob/f938b12033d1d6d7e7e181d9051e87435c9e4ed4/rdf-spark-tools/src/test/resources/org/wikidata/query/rdf/spark/transform/structureddata/dumps/Q24628793.ttl",
+  "git_blob_sha1": "25b74bd2ddf483dc2773947276869835e9a8997c",
+  "source_sha256": "20da07a6dbcf7c04dca45568530f0e0f22efe7d73935ea8bdc71fe26dd37039e",
+  "source_bytes": 21392,
+  "entity_revision": "2263598078",
+  "source_revision_date": "2024-10-22T04:28:49Z",
+  "license": "CC0 1.0 (embedded export metadata)",
+  "full_graph_triples": 427,
+  "entity_full_statement_links": 35,
+  "full_statement_rank_counts": {
+    "NormalRank": 35
+  },
+  "full_best_rank_statements": 35,
+  "full_distinct_main_property_values": 35,
+  "best_rank_distinct_main_property_values": 35,
+  "actual_direct_property_values": 35,
+  "actual_direct_values_match_best_rank_values": true,
+  "nonbest_distinct_main_values": 0,
+  "main_value_retention": {
+    "retained": 35,
+    "expected": 35
+  },
+  "full_statements_with_qualifiers": 1,
+  "full_simple_qualifier_edges": 2,
+  "full_statements_with_references": 26,
+  "full_reference_link_edges": 26,
+  "full_distinct_reference_nodes": 13,
+  "full_simple_reference_value_edges": 27,
+  "full_statement_value_nodes": 1,
+  "full_value_metadata_edges": 4,
+  "actual_direct_component_qualifier_edges": 0,
+  "actual_direct_component_reference_links": 0,
+  "actual_direct_component_value_metadata_edges": 0,
+  "live_robots_request": {
+    "http": 0,
+    "exit": 28,
+    "bytes": 0,
+    "no_entity_calls": true
+  },
+  "actual_external_models": 0,
+  "registered_research_observations": 0,
+  "independent_restricted_pattern_crosscheck": true
+}
