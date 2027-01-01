@@ -1,5 +1,7 @@
 # NGBSE | Gap as a Feature
 
+[![LIM research focus](research/ai-facing-information-integrity/lim-alignment/public/focus-badge.svg)](research/ai-facing-information-integrity/lim-alignment/public/CURRENT.md) [Research focus](research/ai-facing-information-integrity/lim-alignment/public/CURRENT.md)
+
 > **Start here:** [Canon](docs/CANON.md) · [Kernel boundary](docs/KERNEL.md) · [Longitudinal experiment](docs/EXPERIMENT-LONGITUDINAL.md)
 >
 > This is the one living laboratory of the BALLM / NGBSE / Shadowseed line.

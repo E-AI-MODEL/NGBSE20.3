@@ -1,0 +1,10 @@
+{
+  "schema":"ngbse-lim-public-run-v1", "run":171,
+  "summary_commit":"f81369fec61e3ee5847792452f6a32d7ee6909c4",
+  "summary_sha256":"9e3aa95dc76382b4fc044925b1dd73ec24acb098964d7d196fcb16d7a47f8ec8",
+  "review_mode":"reviewed-public-run-close",
+  "primary_stage":"mixed_core",
+  "focus":{"primary":true,"work_done":true},
+  "metrics":{"archive_presence_records":11232,"qualified_risk_texts":112,"controlled_effect_runs":0},
+  "basis":"The exact closed run record reports archive presence followed by qualified risk-text replay: 11,232 newly processed archive-positive metadata records (10,965 distinct historical domain candidates), plus neutral analysis of 112 separately qualified previously retained AI-facing texts. Neither counts as a representative current website census or confirmed effect. User-requested stop respected."
+}

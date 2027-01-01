@@ -1,0 +1,11 @@
+{
+  "schema":"lim-project-v2", "project":"ngbse-ai-facing-research", "frequency":"manual",
+  "sources":[{"id":"run-report", "source":{"adapter":"file","path":"current.json"},
+    "registry":{"schema":"lim-field-registry-v1","version":"research-focus-v1","adapter":"file","fields":[
+      {"id":"primary-focus","path":["focus","primary"],"type":"boolean","layer":"reported"},
+      {"id":"core-work-done","path":["focus","work_done"],"type":"boolean","layer":"reported"},
+      {"id":"presence-records","path":["metrics","archive_presence_records"],"type":"integer","layer":"reported"},
+      {"id":"risk-texts","path":["metrics","qualified_risk_texts"],"type":"integer","layer":"reported"},
+      {"id":"controlled-effects","path":["metrics","controlled_effect_runs"],"type":"integer","layer":"reported"}
+    ]}}]
+}

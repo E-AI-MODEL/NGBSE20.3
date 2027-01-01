@@ -1,0 +1,10 @@
+{
+  "schema":"ngbse-lim-public-run-v1", "run":170,
+  "summary_commit":"22e8e28c9f3bf1f6985c6d8efb6e99b8efb2afa0",
+  "summary_sha256":"e077ca5ea775e6e08a5c730a33df98705ea501c3c2ef87586355e6ecc7c5f9bc",
+  "review_mode":"retrospective-public-summary",
+  "primary_stage":"generic_source_structure",
+  "focus":{"primary":false,"work_done":false},
+  "metrics":{"archive_presence_records":0,"qualified_risk_texts":0,"controlled_effect_runs":0},
+  "basis":"The exact report identifies five publisher source documents and static imported-component checks. The archive index request timed out; the prior 500-slot projection was old evidence. It reports no newly processed artifact-presence records, AI-facing text risk screening or controlled effects in R170. It is not a judgment of the value of the structural work."
+}

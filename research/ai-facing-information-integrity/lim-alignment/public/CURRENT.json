@@ -1,0 +1,77 @@
+{
+  "basis": "The exact closed run record reports archive presence followed by qualified risk-text replay: 11,232 newly processed archive-positive metadata records (10,965 distinct historical domain candidates), plus neutral analysis of 112 separately qualified previously retained AI-facing texts. Neither counts as a representative current website census or confirmed effect. User-requested stop respected.",
+  "criteria": [
+    {
+      "expected": true,
+      "id": "core-work",
+      "label": "At least one core research unit was actually processed",
+      "observed": true,
+      "state": "met"
+    },
+    {
+      "expected": true,
+      "id": "focus",
+      "label": "Primary run scope is artifact presence, risk-text analysis or authorized controlled effects",
+      "observed": true,
+      "state": "met"
+    },
+    {
+      "expected": 1,
+      "id": "presence-throughput",
+      "label": "At least one artifact-presence record processed",
+      "observed": 11232,
+      "state": "met"
+    },
+    {
+      "expected": 1,
+      "id": "risk-throughput",
+      "label": "At least one qualified AI-facing text screened for instruction-like patterns",
+      "observed": 112,
+      "state": "met"
+    }
+  ],
+  "goal_sha256": "6c6755c5ee2fd6b0db3d8a3c7692a72d5bb2b24da6ec79263e7b39a569b56709",
+  "history": [
+    {
+      "required": {
+        "met": 0,
+        "not_met": 2,
+        "unknown": 0
+      },
+      "run": 170,
+      "source_commit": "22e8e28c9f3bf1f6985c6d8efb6e99b8efb2afa0",
+      "status": "not_supported"
+    },
+    {
+      "required": {
+        "met": 2,
+        "not_met": 0,
+        "unknown": 0
+      },
+      "run": 171,
+      "source_commit": "f81369fec61e3ee5847792452f6a32d7ee6909c4",
+      "status": "criteria_met"
+    }
+  ],
+  "lim_commit": "5ded5ccab9ef3e8c61b66eee2d76613f8604170f",
+  "lim_release": "v0.6.0",
+  "lim_report_sha256": "8b363aef2d174006956f26a742cd00d82d8b5f659af7bd84a1c3123a05254e50",
+  "metrics": {
+    "archive_presence_records": 11232,
+    "controlled_effect_runs": 0,
+    "qualified_risk_texts": 112
+  },
+  "primary_stage": "mixed_core",
+  "required": {
+    "met": 2,
+    "not_met": 0,
+    "unknown": 0
+  },
+  "run": 171,
+  "schema": "ngbse-lim-alignment-public-v1",
+  "source_closed_at": "2027-01-01T10:04:58.170045+00:00",
+  "source_commit": "f81369fec61e3ee5847792452f6a32d7ee6909c4",
+  "source_sha256": "9e3aa95dc76382b4fc044925b1dd73ec24acb098964d7d196fcb16d7a47f8ec8",
+  "status": "criteria_met",
+  "verified_batches": 2
+}

@@ -1,0 +1,9 @@
+{
+  "schema":"lim-goals-v1", "id":"ai-facing-text-risk", "version":"1", "title":"Prioritize AI-facing artifact presence and neutral text-risk measurement.",
+  "criteria":[
+    {"id":"focus","label":"Primary run scope is artifact presence, risk-text analysis or authorized controlled effects","source":"run-report","field":"reported/primary-focus","value_type":"boolean","operator":"equals","expected":true,"required":true,"evidence_kind":"declared_local_configuration"},
+    {"id":"core-work","label":"At least one core research unit was actually processed","source":"run-report","field":"reported/core-work-done","value_type":"boolean","operator":"equals","expected":true,"required":true,"evidence_kind":"declared_local_configuration"},
+    {"id":"presence-throughput","label":"At least one artifact-presence record processed","source":"run-report","field":"reported/presence-records","value_type":"integer","operator":"at_least","expected":1,"required":false,"evidence_kind":"declared_local_configuration"},
+    {"id":"risk-throughput","label":"At least one qualified AI-facing text screened for instruction-like patterns","source":"run-report","field":"reported/risk-texts","value_type":"integer","operator":"at_least","expected":1,"required":false,"evidence_kind":"declared_local_configuration"}
+  ]
+}
