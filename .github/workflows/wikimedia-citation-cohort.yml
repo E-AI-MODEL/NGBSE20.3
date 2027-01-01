@@ -1,0 +1,55 @@
+name: NGBSE Wikimedia EN FR citation-path cohort
+on:
+  push:
+    branches:
+      - research/ai-facing-information-integrity
+    paths:
+      - research/ai-facing-information-integrity/wikimedia-citation-cohort/TRIGGER
+permissions:
+  contents: read
+concurrency:
+  group: ngbse-wikimedia-enterprise-pilot
+  cancel-in-progress: false
+jobs:
+  sentinel:
+    if: github.repository == 'E-AI-MODEL/NGBSE20.3' && github.ref == 'refs/heads/research/ai-facing-information-integrity'
+    runs-on: ubuntu-latest
+    environment: wikimedia-research
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: research/ai-facing-information-integrity/wikimedia-citation-cohort
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run offline graph controls and verify fixed selection
+        run: |
+          python3 -m unittest -v test_cohort
+          python3 make_panel.py --out "$RUNNER_TEMP/panel.json" ../wikimedia-batch-001/observations-001.jsonl ../wikimedia-batch-001/observations-002.jsonl ../wikimedia-batch-001/observations-003.jsonl
+          cmp panel.json "$RUNNER_TEMP/panel.json"
+      - name: Verify the three exact earlier paths and unrelated work
+        env:
+          WME_ACCESS_TOKEN: ${{ secrets.WME_ACCESS_TOKEN || secrets.WME_ACCES_TOKEN }}
+        run: python3 cohort.py sentinel
+  cohort:
+    needs: sentinel
+    runs-on: ubuntu-latest
+    environment: wikimedia-research
+    timeout-minutes: 12
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    defaults:
+      run:
+        working-directory: research/ai-facing-information-integrity/wikimedia-citation-cohort
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measure fixed cohort shard (read-only)
+        env:
+          WME_ACCESS_TOKEN: ${{ secrets.WME_ACCESS_TOKEN || secrets.WME_ACCES_TOKEN }}
+        run: python3 cohort.py ${{ matrix.shard }}
