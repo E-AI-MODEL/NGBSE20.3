@@ -1,0 +1,7 @@
+# Run 163: incomplete fixed repeat and archived metadata representation comparison
+
+The fixed MESA Trainings repeat stopped after one robots request timed out (no response or content body). No immediate retry, no content request, and no new current-source conclusion. Independent replay of the exact R139 capture and byte-identical R44 baseline compared five explicitly shared metadata fields; all match, including draft status. The HTML head explicitly contains a trust-tier field marked unverified, whereas no separately named trust-tier field occurred in the Markdown frontmatter. The HTML declares the exact captured Markdown alternate. This establishes an explicit metadata asymmetry only; it does not establish semantic trust loss, owner intent, or downstream behaviour. One scoped archived observation, not a new domain or representation. [MESA Trainings license](https://idss-mesa.github.io/trainings/about/license/).
+
+91/96 core AI-integrity tests passed, five skipped; 28 research tests passed. 13 owner measurement members exact re-read. The incomplete native ledger was verified, with zero observations or claims; independently parsed prior head metadata and Markdown frontmatter.
+
+Cumulative broad 0/100,000; targeted 36 domains / 42 representations; 136 verified observations, 55 candidates, zero formally confirmed findings. Next: due repeat when eligible and independently qualifying new current or lawful archive coverage. Representative usable-content admission remains unproved.
