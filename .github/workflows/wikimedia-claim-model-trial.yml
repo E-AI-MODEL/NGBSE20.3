@@ -31,4 +31,4 @@ jobs:
         env:
           HF_HUB_DISABLE_TELEMETRY: "1"
           TOKENIZERS_PARALLELISM: "false"
-        run: '"$RUNNER_TEMP/claim-model/bin/python" answer_trial.py'
+        run: '"$RUNNER_TEMP/claim-model/bin/python" answer_trial_1_5b.py'
