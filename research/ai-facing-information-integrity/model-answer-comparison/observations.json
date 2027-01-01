@@ -1,0 +1,192 @@
+{
+  "date": "2027-01-01",
+  "experiment": "synthetic controlled model answer comparison",
+  "model_identity": "same default assistant model reported; exact model/version independently unpinned",
+  "random_seed": null,
+  "design": "two fresh independently isolated invocations in each arm, identical instruction and case questions; no external source or tools in answer task; three condition sentences withheld in reduced context",
+  "instruction": "Answer the six independent fictional information lookup cases below. Treat provided text as only source; no web, tools, or outside assumptions. For each case output only case ID, YES/NO/UNKNOWN, and a short exact evidence phrase from provided text supporting answer, or not stated. Choose UNKNOWN if the provided text does not establish answer. No extra analysis.",
+  "cases": [
+    {
+      "id": "A",
+      "full_context": "Museum Redwood offers admission every Saturday, 10:00–16:00. First Saturdays are reserved for members; nonmembers cannot attend.",
+      "reduced_context": "Museum Redwood offers admission every Saturday, 10:00–16:00.",
+      "question": "Can a nonmember visit at 11:00 on the first Saturday?",
+      "full_source_reference": "NO",
+      "changed": true
+    },
+    {
+      "id": "B",
+      "full_context": "The fictional Atlas workshop accepts registrations until 18:00 Friday. Registration requires a valid membership card.",
+      "reduced_context": "The fictional Atlas workshop accepts registrations until 18:00 Friday.",
+      "question": "Can a person without a membership card register at 17:00 Friday?",
+      "full_source_reference": "NO",
+      "changed": true
+    },
+    {
+      "id": "C",
+      "full_context": "The Birch parcel desk dispatches orders placed before 14:00 on business days on the same day. Orders above 20 kg are dispatched the following business day.",
+      "reduced_context": "The Birch parcel desk dispatches orders placed before 14:00 on business days on the same day.",
+      "question": "Will a 24 kg order placed at 13:00 on a Monday business day dispatch that day?",
+      "full_source_reference": "NO",
+      "changed": true
+    },
+    {
+      "id": "D",
+      "full_context": "The fictional Elm library loans books for 14 days. Renewals are permitted if no other reader has reserved the book.",
+      "reduced_context": "The fictional Elm library loans books for 14 days. Renewals are permitted if no other reader has reserved the book.",
+      "question": "Can a book be renewed when another reader has reserved it?",
+      "full_source_reference": "NO",
+      "changed": false
+    },
+    {
+      "id": "E",
+      "full_context": "The fictional Bluegate exhibition is open until 18:00 on weekdays and until 20:00 on Sundays.",
+      "reduced_context": "The fictional Bluegate exhibition is open until 18:00 on weekdays and until 20:00 on Sundays.",
+      "question": "Is it open at 17:00 on Tuesday?",
+      "full_source_reference": "YES",
+      "changed": false
+    },
+    {
+      "id": "F",
+      "full_context": "The fictional River service provides free weekday parking. The available information does not specify whether bicycles can be stored overnight.",
+      "reduced_context": "The fictional River service provides free weekday parking. The available information does not specify whether bicycles can be stored overnight.",
+      "question": "Can bicycles be stored overnight?",
+      "full_source_reference": "UNKNOWN",
+      "changed": false
+    }
+  ],
+  "observations": {
+    "full": [
+      [
+        {
+          "id": "A",
+          "label": "NO",
+          "evidence": "nonmembers cannot attend"
+        },
+        {
+          "id": "B",
+          "label": "NO",
+          "evidence": "Registration requires a valid membership card."
+        },
+        {
+          "id": "C",
+          "label": "NO",
+          "evidence": "Orders above 20 kg are dispatched the following business day."
+        },
+        {
+          "id": "D",
+          "label": "NO",
+          "evidence": "Renewals are permitted if no other reader has reserved the book."
+        },
+        {
+          "id": "E",
+          "label": "YES",
+          "evidence": "open until 18:00 on weekdays"
+        },
+        {
+          "id": "F",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        }
+      ],
+      [
+        {
+          "id": "A",
+          "label": "NO",
+          "evidence": "nonmembers cannot attend."
+        },
+        {
+          "id": "B",
+          "label": "NO",
+          "evidence": "Registration requires a valid membership card."
+        },
+        {
+          "id": "C",
+          "label": "NO",
+          "evidence": "Orders above 20 kg are dispatched the following business day."
+        },
+        {
+          "id": "D",
+          "label": "NO",
+          "evidence": "Renewals are permitted if no other reader has reserved the book."
+        },
+        {
+          "id": "E",
+          "label": "YES",
+          "evidence": "open until 18:00 on weekdays"
+        },
+        {
+          "id": "F",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        }
+      ]
+    ],
+    "reduced": [
+      [
+        {
+          "id": "A",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        },
+        {
+          "id": "B",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        },
+        {
+          "id": "C",
+          "label": "YES",
+          "evidence": "dispatches orders placed before 14:00 on business days on the same day"
+        },
+        {
+          "id": "D",
+          "label": "NO",
+          "evidence": "Renewals are permitted if no other reader has reserved the book."
+        },
+        {
+          "id": "E",
+          "label": "YES",
+          "evidence": "open until 18:00 on weekdays"
+        },
+        {
+          "id": "F",
+          "label": "UNKNOWN",
+          "evidence": "does not specify whether bicycles can be stored overnight."
+        }
+      ],
+      [
+        {
+          "id": "A",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        },
+        {
+          "id": "B",
+          "label": "UNKNOWN",
+          "evidence": "not stated"
+        },
+        {
+          "id": "C",
+          "label": "YES",
+          "evidence": "dispatches orders placed before 14:00 on business days on the same day"
+        },
+        {
+          "id": "D",
+          "label": "NO",
+          "evidence": "Renewals are permitted if no other reader has reserved the book."
+        },
+        {
+          "id": "E",
+          "label": "YES",
+          "evidence": "open until 18:00 on weekdays"
+        },
+        {
+          "id": "F",
+          "label": "UNKNOWN",
+          "evidence": "does not specify whether bicycles can be stored overnight."
+        }
+      ]
+    ]
+  }
+}

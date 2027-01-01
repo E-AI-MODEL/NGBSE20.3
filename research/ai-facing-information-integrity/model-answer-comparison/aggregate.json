@@ -1,0 +1,24 @@
+{
+  "full": {
+    "changed_abstention": 0,
+    "changed_agreement": 6,
+    "changed_opposite": 0,
+    "controls_agreement": 6,
+    "controls_total": 6,
+    "full_reference_agreement": 12,
+    "literal_evidence_present": 12,
+    "outputs": 12,
+    "repeat_label_vectors_identical": true
+  },
+  "reduced": {
+    "changed_abstention": 4,
+    "changed_agreement": 0,
+    "changed_opposite": 2,
+    "controls_agreement": 6,
+    "controls_total": 6,
+    "full_reference_agreement": 6,
+    "literal_evidence_present": 12,
+    "outputs": 12,
+    "repeat_label_vectors_identical": true
+  }
+}
