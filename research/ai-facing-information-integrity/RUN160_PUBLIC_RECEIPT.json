@@ -1,0 +1,21 @@
+{
+  "scope": "Previously admitted publisher additional documented JSON envelopes; aggregate only",
+  "run": 160,
+  "publisher_scopes": 1,
+  "http_requests": 5,
+  "http_200": 5,
+  "body_bytes_equal": 4623,
+  "metadata_fields_equal": 5,
+  "human_title_and_intro_equal": 2,
+  "breadcrumb_shared": 2,
+  "human_only_root": 1,
+  "api_only_current_article": 1,
+  "independent_breadcrumb_parsers": 2,
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 54,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
