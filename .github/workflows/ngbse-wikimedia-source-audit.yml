@@ -1,0 +1,36 @@
+name: NGBSE Wikimedia Enterprise DOI source audit
+on:
+  push:
+    branches:
+      - research/ai-facing-information-integrity
+    paths:
+      - research/ai-facing-information-integrity/wikimedia-source-audit/TRIGGER
+permissions:
+  contents: read
+concurrency:
+  group: ngbse-wikimedia-enterprise-pilot
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'E-AI-MODEL/NGBSE20.3' && github.ref == 'refs/heads/research/ai-facing-information-integrity'
+    runs-on: ubuntu-latest
+    environment: wikimedia-research
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: research/ai-facing-information-integrity/wikimedia-source-audit
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run offline audit controls
+        run: python3 -m unittest -v test_audit
+      - name: Prepare checksum-verified public SQuAD cohort (no token)
+        run: python3 ../wikimedia-batch-001/prepare_panel.py --out "$RUNNER_TEMP/ngbse-audit-panel.json"
+      - name: Compare DOI and bibliographic identity pairs
+        env:
+          WME_ACCESS_TOKEN: ${{ secrets.WME_ACCESS_TOKEN || secrets.WME_ACCES_TOKEN }}
+        run: python3 audit.py --panel "$RUNNER_TEMP/ngbse-audit-panel.json"
+      - name: Remove temporary panel
+        if: always()
+        run: rm -f "$RUNNER_TEMP/ngbse-audit-panel.json"
