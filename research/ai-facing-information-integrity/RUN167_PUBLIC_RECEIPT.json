@@ -1,0 +1,21 @@
+{
+  "scope": "Pinned source configuration and bounded publisher qualification; safe aggregates only",
+  "run": 167,
+  "http_requests": 1,
+  "http_200": 0,
+  "source_only": {
+    "static_checks": 8,
+    "verified_licensed_source_blobs": 5,
+    "configured_ignore_patterns": 4,
+    "explicit_markdown_links": 4,
+    "distinct_markdown_paths": 3,
+    "runtime_build_executed": false
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 55,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}

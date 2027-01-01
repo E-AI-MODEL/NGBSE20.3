@@ -1,0 +1,7 @@
+# Run 167: configured documentation content selection and qualification
+
+Vite official MIT licensed docs source, pinned and verified, registers the vitepress-plugin-llms generator with four explicit ignore patterns (blog pages, blog index, home index and team page). Its description links four times to same-publisher Markdown, covering three distinct paths; source registers the guide path and clean URL policy. This is a source-level example of intentionally configured content selection, not evidence that deployed AI output omits material, and not a semantic-loss finding. [Exact public configuration](https://github.com/vitejs/vite/blob/744c1c3c6a98234674b51a081467c4c17e16337f/docs/.vitepress/config.ts). Selected current passive guide-pair qualification stopped at robots timeout: one request, zero HTTP 200, no content or retry. Source versus deployment equivalence was not inferred. No longitudinal panel was due.
+
+91/96 core AI-integrity tests passed, five skipped; 28 research tests passed. 16 owner measurement members exact re-read. Five pinned source blobs recomputed, native ledger verified; eight source checks. No claims.
+
+Cumulative broad 0/100,000; targeted 36 domains / 42 representations; 140 verified observations, 55 candidates, zero formally confirmed findings. Next: due repeat when eligible and independently qualifying new current or lawful archive coverage. Representative usable-content admission remains unproved.
