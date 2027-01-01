@@ -1,0 +1,36 @@
+name: NGBSE Wikimedia Enterprise SQuAD cohort 477
+on:
+  push:
+    branches:
+      - research/ai-facing-information-integrity
+    paths:
+      - research/ai-facing-information-integrity/wikimedia-batch-001/TRIGGER
+permissions:
+  contents: read
+concurrency:
+  group: ngbse-wikimedia-enterprise-pilot
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.repository == 'E-AI-MODEL/NGBSE20.3' && github.ref == 'refs/heads/research/ai-facing-information-integrity'
+    runs-on: ubuntu-latest
+    environment: wikimedia-research
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: research/ai-facing-information-integrity/wikimedia-batch-001
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run offline measurement controls
+        run: python3 -m unittest -v test_batch
+      - name: Prepare checksum-verified public SQuAD cohort (no token)
+        run: python3 prepare_panel.py --out "$RUNNER_TEMP/ngbse-panel.json"
+      - name: Measure exact source pairs in the free-tier cohort
+        env:
+          WME_ACCESS_TOKEN: ${{ secrets.WME_ACCESS_TOKEN || secrets.WME_ACCES_TOKEN }}
+        run: python3 batch.py --panel "$RUNNER_TEMP/ngbse-panel.json"
+      - name: Remove temporary panel
+        if: always()
+        run: rm -f "$RUNNER_TEMP/ngbse-panel.json"
