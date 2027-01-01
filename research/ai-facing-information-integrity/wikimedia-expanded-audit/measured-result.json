@@ -1,0 +1,221 @@
+{
+  "schema": "ngbse-wme-matched-cohort-receipt-v1",
+  "run": 53139859277,
+  "job": 164554916337,
+  "code_commit": "42d60d7099e3c3db2b777f6ab622e1c6df7cd838",
+  "prior_batch_commit": "023a2f7c2d0445b966c8976ed3f0953c262a2f0b",
+  "summary": {
+    "format": "ngbse-wme-expanded-doi-v1",
+    "rows": 292,
+    "requests": 584,
+    "wall_seconds": 125.674,
+    "groups": {
+      "control": {
+        "status": {
+          "same_revision": 146
+        },
+        "exact_repeat_pairs": 146,
+        "new_revision_pairs": 0,
+        "doi_count": 3810,
+        "strict": {
+          "doi_retained_canonical": 3810
+        },
+        "enhanced": {
+          "doi_retained_canonical": 3810
+        },
+        "changes": {},
+        "same_prior_doi_counts": 146
+      },
+      "gap": {
+        "status": {
+          "same_revision": 146
+        },
+        "exact_repeat_pairs": 146,
+        "new_revision_pairs": 0,
+        "doi_count": 4151,
+        "strict": {
+          "doi_retained_canonical": 3514,
+          "bibliographic_keys_not_located": 535,
+          "insufficient_bibliographic_metadata": 81,
+          "source_supported_title_author_year": 7,
+          "title_located_only": 5,
+          "source_supported_alternate_identifier": 9
+        },
+        "enhanced": {
+          "doi_retained_canonical": 3514,
+          "bibliographic_keys_not_located": 534,
+          "insufficient_bibliographic_metadata": 81,
+          "source_supported_title_author_year": 7,
+          "title_located_only": 5,
+          "fuzzy_title_author_year_candidate": 1,
+          "source_supported_alternate_identifier": 9
+        },
+        "changes": {
+          "bibliographic_keys_not_located -> fuzzy_title_author_year_candidate": 1
+        },
+        "same_prior_doi_counts": 146
+      }
+    },
+    "panel_sha256": "e90cea420a4dc0d90763aba2f788839d4702228c12f7438124ced1ff2c08b5d6",
+    "authorization_or_rate_stop": false
+  },
+  "independent_reduction": {
+    "groups": {
+      "control": {
+        "rows": 146,
+        "doi_count": 3810,
+        "strict": {
+          "doi_retained_canonical": 3810
+        },
+        "enhanced": {
+          "doi_retained_canonical": 3810
+        },
+        "changes": {},
+        "same_prior_doi_counts": 146,
+        "articles_with_missing": 0,
+        "articles_with_keys_not_located": 0,
+        "articles_with_insufficient_metadata": 0,
+        "articles_with_same_work": 0
+      },
+      "gap": {
+        "rows": 146,
+        "doi_count": 4151,
+        "strict": {
+          "doi_retained_canonical": 3514,
+          "bibliographic_keys_not_located": 535,
+          "insufficient_bibliographic_metadata": 81,
+          "source_supported_title_author_year": 7,
+          "title_located_only": 5,
+          "source_supported_alternate_identifier": 9
+        },
+        "enhanced": {
+          "doi_retained_canonical": 3514,
+          "bibliographic_keys_not_located": 534,
+          "insufficient_bibliographic_metadata": 81,
+          "source_supported_title_author_year": 7,
+          "title_located_only": 5,
+          "fuzzy_title_author_year_candidate": 1,
+          "source_supported_alternate_identifier": 9
+        },
+        "changes": {
+          "bibliographic_keys_not_located -> fuzzy_title_author_year_candidate": 1
+        },
+        "same_prior_doi_counts": 146,
+        "articles_with_missing": 146,
+        "articles_with_keys_not_located": 136,
+        "articles_with_insufficient_metadata": 40,
+        "articles_with_same_work": 10
+      }
+    },
+    "requests": 584,
+    "pairs": 146,
+    "unique": 292,
+    "repeats": [
+      {
+        "title": "Bacteria",
+        "old": {
+          "doi_retained_canonical": 218
+        },
+        "new": {
+          "doi_retained_canonical": 218
+        }
+      },
+      {
+        "title": "Memory",
+        "old": {
+          "doi_retained_canonical": 119,
+          "bibliographic_keys_not_located": 12,
+          "source_supported_title_author_year": 1,
+          "insufficient_bibliographic_metadata": 1
+        },
+        "new": {
+          "doi_retained_canonical": 119,
+          "bibliographic_keys_not_located": 12,
+          "source_supported_title_author_year": 1,
+          "insufficient_bibliographic_metadata": 1
+        }
+      },
+      {
+        "title": "Communication",
+        "old": {
+          "insufficient_bibliographic_metadata": 6,
+          "doi_retained_canonical": 3,
+          "bibliographic_keys_not_located": 17
+        },
+        "new": {
+          "insufficient_bibliographic_metadata": 6,
+          "doi_retained_canonical": 3,
+          "bibliographic_keys_not_located": 17
+        }
+      },
+      {
+        "title": "Biodiversity",
+        "old": {
+          "doi_retained_canonical": 138
+        },
+        "new": {
+          "doi_retained_canonical": 138
+        }
+      },
+      {
+        "title": "Economic inequality",
+        "old": {
+          "doi_retained_canonical": 63,
+          "bibliographic_keys_not_located": 28,
+          "title_located_only": 1
+        },
+        "new": {
+          "doi_retained_canonical": 63,
+          "bibliographic_keys_not_located": 28,
+          "title_located_only": 1
+        }
+      },
+      {
+        "title": "Political philosophy",
+        "old": {
+          "insufficient_bibliographic_metadata": 13,
+          "bibliographic_keys_not_located": 21
+        },
+        "new": {
+          "insufficient_bibliographic_metadata": 13,
+          "bibliographic_keys_not_located": 21
+        }
+      },
+      {
+        "title": "Estonia",
+        "old": {
+          "doi_retained_canonical": 10
+        },
+        "new": {
+          "doi_retained_canonical": 10
+        }
+      },
+      {
+        "title": "Education",
+        "old": {
+          "doi_retained_canonical": 23,
+          "bibliographic_keys_not_located": 56,
+          "insufficient_bibliographic_metadata": 5,
+          "source_supported_title_author_year": 1
+        },
+        "new": {
+          "doi_retained_canonical": 23,
+          "bibliographic_keys_not_located": 56,
+          "insufficient_bibliographic_metadata": 5,
+          "source_supported_title_author_year": 1
+        }
+      }
+    ]
+  },
+  "validation": {
+    "offline_tests": 9,
+    "all_titles_unique": true,
+    "all_same_revision": true,
+    "all_prior_doi_counts_reproduced": true,
+    "all_http_200": true
+  },
+  "row_files": [
+    "observations-001.jsonl",
+    "observations-002.jsonl"
+  ]
+}
