@@ -1,0 +1,7 @@
+# Run 164: fixed repeat and source corpus inclusion semantics
+
+The fixed MkDocs-NG repeat stopped at the first unmet transport, policy or content qualification: transport or access stop before content. 1 request(s), 0 HTTP 200 response(s); no complete current-source comparison and no immediate retry. Separate pinned current MkDocs-NG source code distinguishes the llms.txt index from its optional full corpus. The index passes built non-navigation pages to the index writer; the full output iterates navigation pages only and skips pages without Markdown (including the documented incremental-build case). Six static checks reproduced the code structure. The source and four unchanged licensing/configuration blobs were verified. This is one source-level inclusion observation, not evidence that any deployed corpus is incomplete, a semantic loss, or an AI effect. [MkDocs-NG generator source](https://github.com/mkdocs-ng/mkdocs/blob/4712b87393c053087539a75b46b0263f68a00b4a/mkdocs/contrib/llms_txt/__init__.py).
+
+91/96 core AI-integrity tests passed, five skipped; 28 research tests passed. 19 owner measurement members exact re-read. Native ledger and retained identity receipts replayed; six pinned source syntax checks. No claims.
+
+Cumulative broad 0/100,000; targeted 36 domains / 42 representations; 137 verified observations, 55 candidates, zero formally confirmed findings. Next: due repeat when eligible and independently qualifying new current or lawful archive coverage. Representative usable-content admission remains unproved.

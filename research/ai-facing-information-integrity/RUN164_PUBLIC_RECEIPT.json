@@ -1,0 +1,24 @@
+{
+  "scope": "Fixed longitudinal attempt and pinned source analysis; safe aggregates only",
+  "run": 164,
+  "http_requests": 1,
+  "http_200": 0,
+  "repeat": {
+    "complete": false,
+    "fields_compared": 0,
+    "equal_fields": 0,
+    "baseline_hash_matches": 0
+  },
+  "source_only": {
+    "static_checks": 6,
+    "verified_licensing_configuration_blobs": 4,
+    "runtime_build_executed": false
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 55,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
