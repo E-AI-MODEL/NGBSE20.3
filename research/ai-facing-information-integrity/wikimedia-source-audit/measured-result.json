@@ -1,0 +1,2019 @@
+{
+  "schema": "ngbse-wme-doi-audit-v1",
+  "run": 53138813891,
+  "job": 164551665512,
+  "code_commit": "c7182570bfdf21077dea5254592064e02a8395c1",
+  "prior_batch_commit": "023a2f7c2d0445b966c8976ed3f0953c262a2f0b",
+  "summary": {
+    "rows": 10,
+    "requests": 20,
+    "seconds": 24.382,
+    "statuses": {
+      "same_revision": 10
+    },
+    "groups": {
+      "high_gap": {
+        "pairs": 5,
+        "same_as_batch": 5,
+        "doi_count": 370,
+        "counts": {
+          "doi_retained_canonical": 208,
+          "bibliographic_keys_not_located": 134,
+          "insufficient_bibliographic_metadata": 25,
+          "source_supported_title_author_year": 2,
+          "title_located_only": 1
+        }
+      },
+      "control": {
+        "pairs": 3,
+        "same_as_batch": 3,
+        "doi_count": 495,
+        "counts": {
+          "doi_retained_canonical": 495
+        }
+      },
+      "anchor_gap": {
+        "pairs": 2,
+        "same_as_batch": 2,
+        "doi_count": 11,
+        "counts": {
+          "doi_retained_canonical": 11
+        }
+      }
+    },
+    "authorization_or_rate_stop": false
+  },
+  "independent_reduction": {
+    "high_gap": {
+      "pairs": 5,
+      "doi_count": 370,
+      "counts": {
+        "doi_retained_canonical": 208,
+        "bibliographic_keys_not_located": 134,
+        "insufficient_bibliographic_metadata": 25,
+        "source_supported_title_author_year": 2,
+        "title_located_only": 1
+      }
+    },
+    "control": {
+      "pairs": 3,
+      "doi_count": 495,
+      "counts": {
+        "doi_retained_canonical": 495
+      }
+    },
+    "anchor_gap": {
+      "pairs": 2,
+      "doi_count": 11,
+      "counts": {
+        "doi_retained_canonical": 11
+      }
+    }
+  },
+  "all_10_batch_revisions_match": true,
+  "all_batch_doi_counts_reproduced": true,
+  "reader_checks": [
+    {
+      "title": "Education",
+      "revision": 1393560108,
+      "doi": "10.1002/sce.21213",
+      "reader_visible": true
+    },
+    {
+      "title": "Education",
+      "revision": 1393560108,
+      "doi": "10.1007/s10887-007-9015-1",
+      "reader_visible": true
+    },
+    {
+      "title": "Education",
+      "revision": 1393560108,
+      "doi": "10.4135/9781446219454",
+      "reader_visible": true
+    }
+  ],
+  "rows": [
+    {
+      "title": "Education",
+      "group": "high_gap",
+      "expected_page": 9252,
+      "expected_revision": 1393560108,
+      "article": {
+        "http": 200,
+        "bytes": 1821268,
+        "sha256": "1d10f67b1cf5a4b2f7e463304345267dde21fb39e7ea45a08e155a690491170a",
+        "time_utc": "2027-01-01T12:31:46.514471+00:00",
+        "seconds": 0.573
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 288158,
+        "sha256": "6a59bf3d9c637c4b455c931ca2d44cad3a4594b74095d6f77035703d755687c2",
+        "time_utc": "2027-01-01T12:31:46.845428+00:00",
+        "seconds": 0.322
+      },
+      "comparison": {
+        "title": "Education",
+        "article_identity": [
+          "enwiki",
+          9252,
+          1393560108
+        ],
+        "structured_identity": [
+          "enwiki",
+          9252,
+          1393560108
+        ],
+        "revision_date": "2026-12-27T17:33:46Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1461663,
+        "structured_content_bytes": 284004,
+        "html_cite_elements": 312,
+        "html_distinct_cite_strings": 312,
+        "exact_normalized_cite_strings_in_structured": 6,
+        "structured_reference_array_count": 208,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 85,
+        "doi_identifiers_found_in_structured": 23,
+        "anchors": {
+          "selected": 8,
+          "html_present": 0,
+          "structured_same_leaf": 0,
+          "structured_any_contiguous": 0,
+          "structured_all_tokens": 0,
+          "numeric_html_present": 0,
+          "numeric_structured_contiguous": 0,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 85,
+          "counts": {
+            "doi_retained_canonical": 23,
+            "bibliographic_keys_not_located": 56,
+            "insufficient_bibliographic_metadata": 5,
+            "source_supported_title_author_year": 1
+          },
+          "unlocated_doi_details": [
+            {
+              "doi": "10.1002/sce.21213",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ae1be65a34533cb5cd68ebd7d36bcdabc544c1e6a1e0d5dfab99d7f7f91fad33"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/s10887-007-9015-1",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "240fa9d5a7f59e89fb225743a9bb6b2ba70d24acc05b3b22a1c6bd9260763d35"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/s13644-020-00433-y",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c6f5a8ad8fc99550ca76f3640ddfc535a6afd8745d3181d9aca647e1db13f7a4"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/s42979-021-00664-y",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "3a97fac6589f37f475080bef8cc2cec2598ab3858b7abd12fd8270063775e799"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.lindif.2021.102081",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e010cb3f8eddc8f44b50391b05415401db974d702e24be8a5a10a49c556cb31c"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.sbspro.2013.04.213",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "4e0dd305235043e6cb54179fbae02c61a7d19af84c1cdea635151cb6fdecf492"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.ssaho.2023.100598",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "a3beea9221b1926fabdd14aea1393c70ee8202e10d053f1442fdf1b0a66ece0b"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.susoc.2022.05.004",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "452dd7eef6e1b70bd4ed18d568a104ca2b5519053c128c2f9f6f56c4ae0cb7d7"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.tics.2006.02.007",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c83acbb7d7ac7ca518b1fbe7f4ba689e6eabfae32e8c72aba6458d29715400b3"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/s0272-7757(99)00057-6",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "9453f25aa9426ca68de0113bcb63ff699f978d2553c36f3ef2f1dc5271aea0d1"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s0031819100050282",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "80cc2baaf0e8fc0b5cdc8ee3b2467db01223cb5d4dc46e20956438ad5528a5ba"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1037/0022-0663.77.3.349",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "b1570d13340ff8f4397bf0ac009acf7ccbdcd2248405ea3cfd7a9f62d95114c0"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1037/11454-007",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6d859c9da544125585663643d11fd6d81d3369cf066b68bd49ca5a44347df858"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1037/apl0001212",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "594e40b39f7b850aedd55b89947e8aa4d854595ec3ea37ee9a134ab9aba351ee"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1038/nrn1907",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "3e2aae324a19c835041db40cd776bfcffc2cb87c67f4d6f12cf27581efb38542"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1038/s41586-025-10078-y",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "30ec6b19eea658f5b8ed02607a56a59f22082a7b2e3812a6204e4c2a0a8c3d89"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1057/s41274-016-0109-z",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/00131881.2021.1988672",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fa8d33b1ff8c17db6a9eea3bcf29956a1cc038d709027d4aea26c44e0be049df"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/01443410.2019.1600774",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/03057925.2021.2022456",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "3e13198b27becd3fa72fb9af8c79d9bf7c984f1c7876a8ea84e4b4732b185248"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/13803611.2022.2041850",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ad1a97eb7de92cc7cd15e447452c2b11463e2d0086cd306aff361e6351e89d08"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/19475683.2016.1231717",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "f75daa31ca3f4654d3eaa00a66eef86a57d7339ce06152e6dedfab3efb4b7146"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/21620555.2021.2019007",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "09157e9b9b8769fe8ba9fc9e1080a355b13921194c9ccd68111709b79cc9a807"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1086/219260",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5e499c0fe0d16f472e598f925b916dd96a59b30352452663295d1ac097316056"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1086/690951",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1086/703794",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "95506b233e20d3b10c9d6f557e7e0e383270216ba1c5fb34dd6bf846f0ac93a5"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/oxfordhb/9780195312881.003.0001",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fcce75fbb2b26168cf014393a8848aeb618a0709699289368c2c2759b442d6ad"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/oxfordhb/9780195312881.003.0003",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "80e54374a7901c56688d5f56fa7032c1d545404478226b0beb2c94e14afb953d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/wbro/lkab011",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5d0c050b699aed3c21e2eadfd5706beeb163ed5bb2012d28ae948d3ca215e887"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/1467-9752.00212",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6af9439dce28e3bb8b887b4af6ed2400d9c926a4442cc4fc2d17cbe0e358a49d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1365-2923.2012.04273.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "82d349ff37e3324d304c98db52016b57b321dfb3a89f19eaa54cb792f1ef6e44"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1468-0297.2009.02220.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "0f1a3353f3a0ed6abbc88d4c0a79c7daf62f68a8f3c78223dd8eff5073249942"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1539-6053.2009.01038.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fc82015f286d43e742e8c30be10359ff29857b8faa6344466aef17bb674e7d70"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1741-5446.1998.00555.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "04b7d8cef40e369d5761a472f09a7efc6b9b8d5abe26925e96038a80715fa6b8"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1126/science.182.4112.553",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "96d397fe50633409f53a16f5b80b0b2b5470bc1471eba22915c889132c9d3284"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1136/adc.81.6.531",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fd1094d1c05b4bbc950bcadc406474eafda93caf9b7fc6b9dc5485ae0dc777b0"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1155/2011/915326",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6d9db254de81b0348d39c965e4a0524a6d397e15bd350e4ada90f421fc0d8032"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1163/18756735-071001003",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/0098628315589505",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "4cf1e045bc1802af4aa49a5edf3b7485650743a3c27a155914883eb7ca8bf6bd"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/1478210318809758",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c9637bad356145c6a43892ad599e1f491c0ab89cd6ffc0e634f5ce494325fe6e"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/2158244018785412",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "968f75829c87f0e8af6d2225356912d3da6983186ab07e6a0e90eb9bc387fa24"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1186/s12889-020-8331-7",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "8278bd082fa4cecc062334a8ad00afe067e5f588b0be26691a76a9caa1d252ab"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1186/s13690-020-00402-5",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6c730c069b6a9295c7708e5a798f128430fe43c7454d8d20f4a439b96c82ca6d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1186/s41239-020-00233-y",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "3ebba438dc0bec8c51dbaf5eae0991a12bc61f0b1c3c9b833bdb8f28d105cb3a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1201/9781003245469-2",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "810a3cace3a367c98093394fcf6fdeb946b37f6dace60df2ebddec66e38e8a3d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1257/jel.39.4.1101",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "75b7f88c0facd73c8f7696de7a5e96b1d377f97f3dcb99ff581d5f3f1e03cee7"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.12962/j24433527.v10i2.2161",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "d69d70cdfe66a0cd8e583281105d2fdee4ab2a531184bb987fb438ce2aa6da6d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1371/journal.pone.0141363",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "0199f5e08fcf2e720e39b9f2c927b3b2fb7cb42650fb27a5f50357cab8d7a753"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1371/journal.pone.0199560",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "dd8067c4e7c188ed81e02ec6ae076ef41a288ccb0c8935aef254493096f8571b"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.15027/34225",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "67566a6a241e12dbf6f4f04e09204b225a50d11d3fbd4947095e4d9320efb5c8"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1515/9781501514180",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "94ac66f4f4199b9d5deba4bec0272bc05e9230b4f6625be5027a51f61c040128"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1525/eth.1984.12.3.02a00010",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "876a2645ac69727a4875bed87705bce4874c7d842bf88c7c28ea9d11c8e46e41"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.19173/irrodl.v21i3.4659",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "343f5ce613f5e947bb345333510d3edac299ed6a5354e36b51d0d4951cf0db5a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2224/sbp.2004.32.3.247",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "25120827a35a23207438fb2104508cd129ba5f06914709c709e52c9ed3b00cb2"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/1163548",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "37c5d50d4a873b5e04c80103a9dcfdd888e83140618b9fd56e18b36e7defb141"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/3530867",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "185ff4ecb99f0cd978584cf9d5959a7755cc42c549c52e6b9863403386ec27b6"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.3389/feduc.2018.00105",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ec54f361d36393385047990e6ab054d6403e8b496f896514aeb6f26ac750bd2a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.3390/children10060919",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "b662bf7d54db152ed7f2615cc1f37fcb2d76bb663852addf79fffee6e492febe"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.3390/proceedings2211395",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "f82bae27b355d680f90346d3f421bb807a54417b49d78a7e6a670022f31dc19b"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4135/9781446219454",
+              "classification": "source_supported_title_author_year",
+              "title_key_sha256": [
+                "e80fafc361db8078368d95992b24b0b31869a09cb4fac7ba8a1bac29f3a68bff"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780203105450-8",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780203861073",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "2cfb96d8917d9632946525e81872879b5f1042a630ac6c466e7b43756e9ce6dd"
+              ],
+              "author_year_metadata_available": true
+            }
+          ],
+          "bibliographic_unit_count": 288
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Political philosophy",
+      "group": "high_gap",
+      "expected_page": 23040,
+      "expected_revision": 1393569015,
+      "article": {
+        "http": 200,
+        "bytes": 1137679,
+        "sha256": "9820d37d69a614257c9cf381d838652a09810919fb810bc714044377fd97e5a0",
+        "time_utc": "2027-01-01T12:31:50.945531+00:00",
+        "seconds": 0.406
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 204323,
+        "sha256": "b7bd56d4c1cc6c95e1f27c4a021f0094225c635fbade82c3d72ef6228b9bf15e",
+        "time_utc": "2027-01-01T12:31:51.264020+00:00",
+        "seconds": 0.313
+      },
+      "comparison": {
+        "title": "Political philosophy",
+        "article_identity": [
+          "enwiki",
+          23040,
+          1393569015
+        ],
+        "structured_identity": [
+          "enwiki",
+          23040,
+          1393569015
+        ],
+        "revision_date": "2026-12-27T18:44:52Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 892208,
+        "structured_content_bytes": 202447,
+        "html_cite_elements": 134,
+        "html_distinct_cite_strings": 134,
+        "exact_normalized_cite_strings_in_structured": 0,
+        "structured_reference_array_count": 154,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 34,
+        "doi_identifiers_found_in_structured": 0,
+        "anchors": {
+          "selected": 8,
+          "html_present": 0,
+          "structured_same_leaf": 0,
+          "structured_any_contiguous": 0,
+          "structured_all_tokens": 0,
+          "numeric_html_present": 0,
+          "numeric_structured_contiguous": 0,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 34,
+          "counts": {
+            "insufficient_bibliographic_metadata": 13,
+            "bibliographic_keys_not_located": 21
+          },
+          "unlocated_doi_details": [
+            {
+              "doi": "10.1002/9781444367072.wbiee633.pub2",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/978-1-349-01046-2_8",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/978-1-349-61823-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/bf00831906",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "60ffa038296f9d2b411277e579039424bc34129d9939d7108257351d8542d676"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.jet.2024.105918",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "8d52f244c1eb2fcb185cd4962f2a911d16433142b9c9f2948d474e394d1c1382"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s0003055413000373",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e9a1eddf711daa4f25e488e9ee3a77d107d1c74b42759327a31e6544492031de"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s026021050011232x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e8117ca6f68bc5c1b65f9154cd5d994ae1c30c7a93eb324e9f068baea8584f20"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s026505251600011x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "734db34aaa8dbaea576721e8463609dcabab63af5624303cf4e3d413f1354632"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s1049096518000537",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fdffd582f41d83d7006693a221ef0e348a77ced14c7a173cbc1a1524f0dd4751"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/10478400903028615",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e36dc42d00efbf2fd57d75dcdee5c7312710b36ec370658fc9db318d34e445cd"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/acrefore/9780190228637.013.1388",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "cfd4d0c923ddb19451f005fd90be91e2403bc2de3094b1e169c609bbe5c5188f"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/oxfordhb/9780199238804.003.0006",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ee53321454f80009167997ccf4d96c97c36b080e20a0bcb59d338a40606523d9"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/oxfordhb/9780199238804.003.0020",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "a0229c3b740fa9e74951119cd09c74ecaa85b6e5a44cdadb1e5d7d0226fc22b4"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/oxfordhb/9780199238804.003.0046",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1540-6253.1983.tb00272.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e680ac8a9e9fbb96868b5a0547ceabc2a8593668d3bcadaec2210c58e4f3a772"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1590/2236-3459/129782",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "8feb495934d466087fddc1e6c108a8f8a868d651cc4a66b91b887f44223340fa"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.17159/2224-7912/2022/v62n4a3",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ab067d326d1263525314eb719583012de294316f6aca75c84de5542fd1e19b05"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/2754546",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c6f86fda36ff2ddd885fc6c4782ace4265bcabaf62e48ae4d75a79cfad67ca89"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.3998/jpe.11921",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "4873a7d8043cbcb9fb00e2e39bf5ac641181b16e68080002713c618fdd082a6c"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-f083-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s004-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s026-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s034-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s035-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s043-1",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "bf55a9b82590e1d30441ce1c0a85c15642e0dff1410f1d26344b2c22c4fe83dd"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s044-1",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "4a09e3bd369c49cf4bd4e49b534ba97df3a7dd3a8db5b729105d4d471c8801ab"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s099-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-s111-1",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e243179ad4b7a874a0dba87de5c17aa6baed6883ea91fb595f9e32648bcf3a26"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-t008-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-zb007-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780429301582-1",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "0a7aaed5592133b166b57387cd2e55d9bd5d4e0bf6c2f43f4db73e2f096bc8af"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9781003411598-24",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9781315564555",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ae11f0901f33550867b4acdcd33bbaeefca9658aa9b27135c8a16b0fb6deab6a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.56106/ssc.2023.011",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "db2d2ec97583aceb670235fff03e4d1d07e3e559561cb8ecef86cec93b075b89"
+              ],
+              "author_year_metadata_available": true
+            }
+          ],
+          "bibliographic_unit_count": 213
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Economic inequality",
+      "group": "high_gap",
+      "expected_page": 370432,
+      "expected_revision": 1393817648,
+      "article": {
+        "http": 200,
+        "bytes": 1139225,
+        "sha256": "51eaeffc41303292ffbf645056a6980bfe87bd8d53fca890d484e732e6b06bfa",
+        "time_utc": "2027-01-01T12:31:53.403306+00:00",
+        "seconds": 0.426
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 301578,
+        "sha256": "58547a3256954b1dbc2d77e52ee8e81cef12638e19dfaae65744fa1512436354",
+        "time_utc": "2027-01-01T12:31:53.763341+00:00",
+        "seconds": 0.356
+      },
+      "comparison": {
+        "title": "Economic inequality",
+        "article_identity": [
+          "enwiki",
+          370432,
+          1393817648
+        ],
+        "structured_identity": [
+          "enwiki",
+          370432,
+          1393817648
+        ],
+        "revision_date": "2026-12-29T08:05:01Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 933033,
+        "structured_content_bytes": 300892,
+        "html_cite_elements": 234,
+        "html_distinct_cite_strings": 232,
+        "exact_normalized_cite_strings_in_structured": 186,
+        "structured_reference_array_count": 216,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 92,
+        "doi_identifiers_found_in_structured": 63,
+        "anchors": {
+          "selected": 8,
+          "html_present": 0,
+          "structured_same_leaf": 0,
+          "structured_any_contiguous": 0,
+          "structured_all_tokens": 0,
+          "numeric_html_present": 0,
+          "numeric_structured_contiguous": 0,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 92,
+          "counts": {
+            "doi_retained_canonical": 63,
+            "bibliographic_keys_not_located": 28,
+            "title_located_only": 1
+          },
+          "unlocated_doi_details": [
+            {
+              "doi": "10.1007/s12116-016-9222-x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5cc246ee32de88d167c024beab0b25abc2ef8ffade43496076d1d123d80fa8fc"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.econlet.2019.108789",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "bfbb09b0f8bef79a4cc4fcc694371297e085cabc1f911900deeac49d1e4048fb"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.jpubeco.2003.07.006",
+              "classification": "title_located_only",
+              "title_key_sha256": [
+                "4a6c334a0d9611e798ffb7a4323d66a7f679df7017fe84e93412bfa93dced6b0"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.rssm.2012.04.002",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "124fda3ce01fe6a55b5dc6681d495f95665e6c100b78463dc883e6b011bb2c28"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/s0305-750x(00)00018-8",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fcd1dbf96bce8265eeb49fbc0f219c23b8bbc268d4c9057005fa0e2ef8c088d7"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/9781108568043",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "719de42d57dfd8dd6df9e24707cebda5153ed8d9f9794117fae075517ae7d798"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s0022050702000529",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "050dee06384201cdea9d765ac327243ea82b1bd7100ee788d7dcf94e0995f050"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s002205071400059x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5f893b87919ff3459cc548ab2ca372cf190e2d875f0b2323923149d1c9947361"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s1361491600000149",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ce311b43e87979320d37105606db0806c0012ff46be0e60b2db585e1f77734cb"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/ssh.2017.27",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "dc08e215d6d34999504daffee3958efe976e269e1b6ad053076abd87af461666"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1023/a:1009850119329",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "a1e80e009460f0235f2cdd84c0aeb251e6705f301c1e340d66ffece852db7891"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1108/s0147-9121(2011)0000032004",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "0ed66f205b7d1d80017924de4efe4c8a7239db85b398861ddd524745287db93a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/ehr.12071",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5155eb3a16ce7f1cfe47bedbe0547f3328865edf7bc6147ac9ab120bc977e870"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/ehr.12122",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ddaa20e64517a09b00be3f7e4e9b0606f462718492aa14ca6a2e3cd232b8493b"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1468-0289.2009.00499.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "d5544a0d7460b46f873736abbace845e689502918654b57fcb129a98b9a976ac"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1540-5907.2008.00352.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "87ad27ea63f9ae7c697db2f0b9aeb44eabe41375f85d6fccba0679c18b9e5eaf"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1931-0846.2016.12212.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "532f885b22e7600a4c7a5850a9c030428a4bfe42c17ea279445db37db26a8c93"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1126/sciadv.abd4201",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "1e6b4e795cf4395c5ad2cbeb05a2470752584c343a752b60d00cb41f1d35d5d0"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1162/00335530360535135",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "3a7c8757d1938b256ea92e143d285da6d30591fb569c1bfccc970b5e92a07ac4"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1162/qjec.2006.121.2.351",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ee24f0a715e06608853f0b02624a602aa554a20b8658db0cc9eceb9d7b508953"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/0094306116681789",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ec09800758193fa8be0448b03a6468a282f486f3c90b4d94ee4eab39c132a766"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/17456916211053311",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "49bf7829ebb3c83adca566e30be01b51426e9053889b01aa90c01d7082050acf"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1257/000282806777212116",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "25d0c282473f00dc404bbddb40ed4b9751332ef28205b3294d44885f6d5a8759"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/1884513",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "095129f7d82c19e26c7f1f10b7437241f5a9bdbfbba9eaba3174b8edb2a5d23a"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/2296292",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "ff1f86f6466b638f473277b2f161628d6eec48eec0ed2e9fdd15e5e227df8a63"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/2297811",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "1e96700918589d05d70be13e42ce7a8268032676b4aeff42eec50a453bc657dc"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/2598128",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "f7afa3172dbe5e386e1078b3f02dd7dd6875d7e1811c51e7a43c547e94f3f467"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2307/2937943",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "71ae2043f9fa9f6be22f40a37cb88c3303c1cc92af65348ed1be505af3e80be6"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.2753/0577-5132530606",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "2bff54d3310e14846e5efa3d9be7c35e61f7e78f141878daee35a21eedfc267d"
+              ],
+              "author_year_metadata_available": true
+            }
+          ],
+          "bibliographic_unit_count": 347
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Communication",
+      "group": "high_gap",
+      "expected_page": 5177,
+      "expected_revision": 1392646064,
+      "article": {
+        "http": 200,
+        "bytes": 1427894,
+        "sha256": "0742dc0317d8636e5380d894bf39a17293e0cf1000f4232a8ba4f194a0cfbc19",
+        "time_utc": "2027-01-01T12:31:55.914044+00:00",
+        "seconds": 0.405
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 262191,
+        "sha256": "dbaf29e297a184434983c3767d9c3fc512469d9d21e2ebe42c89ebea6e7d0505",
+        "time_utc": "2027-01-01T12:31:56.338675+00:00",
+        "seconds": 0.42
+      },
+      "comparison": {
+        "title": "Communication",
+        "article_identity": [
+          "enwiki",
+          5177,
+          1392646064
+        ],
+        "structured_identity": [
+          "enwiki",
+          5177,
+          1392646064
+        ],
+        "revision_date": "2026-12-21T06:15:48Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1139943,
+        "structured_content_bytes": 258708,
+        "html_cite_elements": 185,
+        "html_distinct_cite_strings": 185,
+        "exact_normalized_cite_strings_in_structured": 0,
+        "structured_reference_array_count": 263,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 26,
+        "doi_identifiers_found_in_structured": 3,
+        "anchors": {
+          "selected": 8,
+          "html_present": 0,
+          "structured_same_leaf": 0,
+          "structured_any_contiguous": 0,
+          "structured_all_tokens": 0,
+          "numeric_html_present": 0,
+          "numeric_structured_contiguous": 0,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 26,
+          "counts": {
+            "insufficient_bibliographic_metadata": 6,
+            "doi_retained_canonical": 3,
+            "bibliographic_keys_not_located": 17
+          },
+          "unlocated_doi_details": [
+            {
+              "doi": "10.1002/9780470696590.ch23",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1002/9781405186407.wbiecm089",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1002/j.1460-2075.1992.tb05134.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "122c7d045ee316cd7a92504e8a5a6b885604d0c3233fc69a184d0fdfa6a89924"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "35a1de24ef5455d09538fb506379e1af95c7bc09c657910fa45171f1886a7a9d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1007/s00018-020-03674-w",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "b93c946ee6fdc68a67bc7591007e054a1396bde861c88c80d1568380be721248"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1017/s0954579411000708",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c5df9d61cde07676d604b7942203b1aff733f167659706bc4462c191ee6f64c4"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1080/15205436.2015.1063666",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "409c998a69e02bc2b3f91b96a552863dcb3008d5a621027fbb385d17c05eb13f"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/her/cyn024",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "2905f7b2aefabf4fe4e748548d6e370a764813531ecec9c6781ff8954985f4d7"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1093/obo/9780199756841-0137",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1109/wicom.2007.1332",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "595eec16b80815fcc5b931c1d02a1efa849bac5595166313dc09403350366390"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1460-2466.1958.tb01138.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "5aa88cdb8f42fe3b4d41444d12291224424a9fc6a3674d5d378f5a1d31270fd3"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1460-2466.1970.tb00877.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6ac729ef8ec9d4f55b57b456070accdd7ebfc5338ee375bc0471dea64b43dd46"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.1468-2885.1999.tb00355.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e02101bff90820910d2895428095e59e9560e2ff0fbca13ccdcb95b776527267"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1126/science.221.4607.277",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "d0922b6aeec63fa213b965f3e105f6e2fc76585b916f3990afcd94e6bac94e8e"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1128/mcb.9.8.3491-3498.1989",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "15dfdf8c9f82f1e06af957b18e271eaea8cf1423a1d49b5dcfce0373fcd17c30"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1146/annurev.cellbio.21.012704.131001",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "0b823130c38c81c8596594e2ac443d0625720ad284c55ccf9b175c5c5fddfb54"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/002194368702400402",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "19c68666899d6329a6033bef473f9e70fe48ea4e362d3f82d1cb6e8caec8aeb5"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1515/9783110240450",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1515/9783110878752.43",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "9e2e306a4e7a74278a9bf3fb3e5e2d6df0057248fba90d36dcb8f19e6a4b4e49"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.3389/fnhum.2020.00323",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "459a39cdd38c594f9bb401b5782e6279ac291a77901cc79830198f0edf6bf2f5"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-u006-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4324/9780415249126-u024-1",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.5901/jesr.2015.v5n3p245",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "4d680f6f0c197b51c496c9db5400b405f860317efd92b546c941903d4cc016e9"
+              ],
+              "author_year_metadata_available": true
+            }
+          ],
+          "bibliographic_unit_count": 335
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Memory",
+      "group": "high_gap",
+      "expected_page": 31217535,
+      "expected_revision": 1391614866,
+      "article": {
+        "http": 200,
+        "bytes": 1107749,
+        "sha256": "fe1b47eeb57f1c424e554ec931217b44dcac2b53bac7fb35d379978341c3b206",
+        "time_utc": "2027-01-01T12:31:58.563969+00:00",
+        "seconds": 0.454
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 288986,
+        "sha256": "b98bbd6d15fecd5161c00f15bdb3b6f40faf05ac89963de5aba3011c220b33ca",
+        "time_utc": "2027-01-01T12:31:58.917878+00:00",
+        "seconds": 0.35
+      },
+      "comparison": {
+        "title": "Memory",
+        "article_identity": [
+          "enwiki",
+          31217535,
+          1391614866
+        ],
+        "structured_identity": [
+          "enwiki",
+          31217535,
+          1391614866
+        ],
+        "revision_date": "2026-12-15T06:34:07Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 897244,
+        "structured_content_bytes": 288346,
+        "html_cite_elements": 181,
+        "html_distinct_cite_strings": 176,
+        "exact_normalized_cite_strings_in_structured": 151,
+        "structured_reference_array_count": 161,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 133,
+        "doi_identifiers_found_in_structured": 119,
+        "anchors": {
+          "selected": 8,
+          "html_present": 7,
+          "structured_same_leaf": 7,
+          "structured_any_contiguous": 7,
+          "structured_all_tokens": 7,
+          "numeric_html_present": 3,
+          "numeric_structured_contiguous": 3,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 133,
+          "counts": {
+            "doi_retained_canonical": 119,
+            "bibliographic_keys_not_located": 12,
+            "source_supported_title_author_year": 1,
+            "insufficient_bibliographic_metadata": 1
+          },
+          "unlocated_doi_details": [
+            {
+              "doi": "10.1016/j.cell.2007.01.050",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "b11d55f8e4b8cfc64afa8195945c6e3fbda7ead01181c3c2d93ff873f1603fc3"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.conb.2006.03.010",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "fa038507357b04e0c70a2a457de15dd06a91c3656f209021bd91f8da7aab2c85"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.tics.2005.06.009",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "2aa8707fd2b8b19346629227df53d2d10bed7294a817c5569525cac901b36bad"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.tins.2004.11.001",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "6a3345af1f1d27c033dec873e28e0e1e50177633097015131dd31f2f0f465620"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/j.tins.2004.12.001",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "a28b3cdd968337ae9eac4ccd89d619f24d75114c6261d0b0b39771bdd7b460f9"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1016/s0022-5371(72)80001-x",
+              "classification": "source_supported_title_author_year",
+              "title_key_sha256": [
+                "f8674817f14bd2b83dfb4ba5555feba2a51e2f7019564258a97f9930d76a44c5"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1037/0022-0663.75.6.898",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "d317cb8ef92bb75e3b8d2e861cc460805c7a04d366b384dc90f46c82ac26b80d"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1037/0278-7393.5.6.607",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "7bf6f256e56010a70d3dbb586d3f9950bcd8697a699018b8dbfb9042a35bf5d9"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1038/35044580",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "e1577d78b183f165028dee989dc93d2e5b3c5d53bb03f855526927d6e83f2098"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1111/j.2044-8295.1980.tb01743.x",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "c21c6d93ad7a6855687023e4260aac752af4440a32350b73d3c2e0f986e75ce4"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/0963721411414656",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "58b2436b849e8b3a4f587383f3a505114078a37e2ca32135e219ac87dd68d5b9"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1177/1354067x09353212",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "8db6604f73351c35ddf714eda6e3c0483518de3664315724adc44aeee56a8c08"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.1523/jneurosci.22-03-01081.2002",
+              "classification": "bibliographic_keys_not_located",
+              "title_key_sha256": [
+                "a1286bffd56b72db065d35efcdd748b8b72141803499305632b3ba9e05a55aeb"
+              ],
+              "author_year_metadata_available": true
+            },
+            {
+              "doi": "10.4249/scholarpedia.1747",
+              "classification": "insufficient_bibliographic_metadata",
+              "title_key_sha256": [],
+              "author_year_metadata_available": true
+            }
+          ],
+          "bibliographic_unit_count": 279
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Bacteria",
+      "group": "control",
+      "expected_page": 9028799,
+      "expected_revision": 1385548356,
+      "article": {
+        "http": 200,
+        "bytes": 1606816,
+        "sha256": "fc6af35b6759fe026816d81c21e5cad1b482e502361a2f38365682d79a47c2f1",
+        "time_utc": "2027-01-01T12:32:00.860422+00:00",
+        "seconds": 0.363
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 460781,
+        "sha256": "51fac32b3d1ad00d7a09eba4baea97173329010d287f968deb0896dfe7038cfa",
+        "time_utc": "2027-01-01T12:32:01.176833+00:00",
+        "seconds": 0.31
+      },
+      "comparison": {
+        "title": "Bacteria",
+        "article_identity": [
+          "enwiki",
+          9028799,
+          1385548356
+        ],
+        "structured_identity": [
+          "enwiki",
+          9028799,
+          1385548356
+        ],
+        "revision_date": "2026-11-13T21:58:53Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1275983,
+        "structured_content_bytes": 459784,
+        "html_cite_elements": 254,
+        "html_distinct_cite_strings": 251,
+        "exact_normalized_cite_strings_in_structured": 251,
+        "structured_reference_array_count": 280,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 218,
+        "doi_identifiers_found_in_structured": 218,
+        "anchors": {
+          "selected": 8,
+          "html_present": 7,
+          "structured_same_leaf": 7,
+          "structured_any_contiguous": 7,
+          "structured_all_tokens": 7,
+          "numeric_html_present": 3,
+          "numeric_structured_contiguous": 3,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 218,
+          "counts": {
+            "doi_retained_canonical": 218
+          },
+          "unlocated_doi_details": [],
+          "bibliographic_unit_count": 497
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Immune system",
+      "group": "control",
+      "expected_page": 14958,
+      "expected_revision": 1393423678,
+      "article": {
+        "http": 200,
+        "bytes": 1089109,
+        "sha256": "7d63715c5713bbeec6d55d5c65ca8139f6e30dee98787bd480cb34bca4dc233e",
+        "time_utc": "2027-01-01T12:32:03.508975+00:00",
+        "seconds": 0.364
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 318537,
+        "sha256": "d5ae220c9283ac1de2fccf7a1d5416a96c9a94c17b2188877de5d722ea9e227a",
+        "time_utc": "2027-01-01T12:32:03.854541+00:00",
+        "seconds": 0.342
+      },
+      "comparison": {
+        "title": "Immune system",
+        "article_identity": [
+          "enwiki",
+          14958,
+          1393423678
+        ],
+        "structured_identity": [
+          "enwiki",
+          14958,
+          1393423678
+        ],
+        "revision_date": "2026-12-26T20:02:43Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 877526,
+        "structured_content_bytes": 317917,
+        "html_cite_elements": 173,
+        "html_distinct_cite_strings": 173,
+        "exact_normalized_cite_strings_in_structured": 172,
+        "structured_reference_array_count": 193,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 139,
+        "doi_identifiers_found_in_structured": 139,
+        "anchors": {
+          "selected": 8,
+          "html_present": 6,
+          "structured_same_leaf": 6,
+          "structured_any_contiguous": 6,
+          "structured_all_tokens": 6,
+          "numeric_html_present": 4,
+          "numeric_structured_contiguous": 4,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 139,
+          "counts": {
+            "doi_retained_canonical": 139
+          },
+          "unlocated_doi_details": [],
+          "bibliographic_unit_count": 267
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Biodiversity",
+      "group": "control",
+      "expected_page": 45086,
+      "expected_revision": 1392697974,
+      "article": {
+        "http": 200,
+        "bytes": 1581890,
+        "sha256": "afbae4c4ed3cf01dcdc6491105ec8619c091956ddfcf7c35773cca2a08462f2c",
+        "time_utc": "2027-01-01T12:32:05.278823+00:00",
+        "seconds": 0.42
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 445174,
+        "sha256": "5f4b3a0fc2658adff147dd42d6434bb342951a2b355b665653495a382ddd7628",
+        "time_utc": "2027-01-01T12:32:05.648487+00:00",
+        "seconds": 0.364
+      },
+      "comparison": {
+        "title": "Biodiversity",
+        "article_identity": [
+          "enwiki",
+          45086,
+          1392697974
+        ],
+        "structured_identity": [
+          "enwiki",
+          45086,
+          1392697974
+        ],
+        "revision_date": "2026-12-21T15:43:25Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1275948,
+        "structured_content_bytes": 444457,
+        "html_cite_elements": 259,
+        "html_distinct_cite_strings": 259,
+        "exact_normalized_cite_strings_in_structured": 259,
+        "structured_reference_array_count": 269,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 138,
+        "doi_identifiers_found_in_structured": 138,
+        "anchors": {
+          "selected": 8,
+          "html_present": 5,
+          "structured_same_leaf": 5,
+          "structured_any_contiguous": 5,
+          "structured_all_tokens": 5,
+          "numeric_html_present": 1,
+          "numeric_structured_contiguous": 1,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 138,
+          "counts": {
+            "doi_retained_canonical": 138
+          },
+          "unlocated_doi_details": [],
+          "bibliographic_unit_count": 419
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Elizabeth II",
+      "group": "anchor_gap",
+      "expected_page": 12153654,
+      "expected_revision": 1394023400,
+      "article": {
+        "http": 200,
+        "bytes": 1960180,
+        "sha256": "728a281c4b60c8483babc791074ff6bddc1ee1a85ffe8bbc7ab2e789986ed67f",
+        "time_utc": "2027-01-01T12:32:07.390395+00:00",
+        "seconds": 0.378
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 483662,
+        "sha256": "831b6a0e8540f466b31577db25c1906a0fc973b2c80fc84271857eb6179c47ba",
+        "time_utc": "2027-01-01T12:32:07.745962+00:00",
+        "seconds": 0.348
+      },
+      "comparison": {
+        "title": "Elizabeth II",
+        "article_identity": [
+          "enwiki",
+          12153654,
+          1394023400
+        ],
+        "structured_identity": [
+          "enwiki",
+          12153654,
+          1394023400
+        ],
+        "revision_date": "2026-12-30T09:01:43Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1567976,
+        "structured_content_bytes": 482444,
+        "html_cite_elements": 254,
+        "html_distinct_cite_strings": 254,
+        "exact_normalized_cite_strings_in_structured": 245,
+        "structured_reference_array_count": 333,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 1,
+        "doi_identifiers_found_in_structured": 1,
+        "anchors": {
+          "selected": 8,
+          "html_present": 7,
+          "structured_same_leaf": 6,
+          "structured_any_contiguous": 6,
+          "structured_all_tokens": 6,
+          "numeric_html_present": 3,
+          "numeric_structured_contiguous": 3,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 1,
+          "counts": {
+            "doi_retained_canonical": 1
+          },
+          "unlocated_doi_details": [],
+          "bibliographic_unit_count": 430
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    },
+    {
+      "title": "Estonia",
+      "group": "anchor_gap",
+      "expected_page": 28222445,
+      "expected_revision": 1392607748,
+      "article": {
+        "http": 200,
+        "bytes": 1990796,
+        "sha256": "31ef0235f1c67ac66b472563c5c9bc948332c84a657f6da8aac2558163f4354c",
+        "time_utc": "2027-01-01T12:32:09.033574+00:00",
+        "seconds": 0.517
+      },
+      "structured": {
+        "http": 200,
+        "bytes": 548174,
+        "sha256": "b56f6cd1a8d2ef696bf3ffdadbc30459e6a0b159a3bc003c71c60757694b0ac9",
+        "time_utc": "2027-01-01T12:32:09.398283+00:00",
+        "seconds": 0.356
+      },
+      "comparison": {
+        "title": "Estonia",
+        "article_identity": [
+          "enwiki",
+          28222445,
+          1392607748
+        ],
+        "structured_identity": [
+          "enwiki",
+          28222445,
+          1392607748
+        ],
+        "revision_date": "2026-12-21T01:26:38Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 1604669,
+        "structured_content_bytes": 546322,
+        "html_cite_elements": 402,
+        "html_distinct_cite_strings": 395,
+        "exact_normalized_cite_strings_in_structured": 395,
+        "structured_reference_array_count": 447,
+        "structured_reference_field_null_or_absent": false,
+        "doi_links_in_html_citations": 10,
+        "doi_identifiers_found_in_structured": 10,
+        "anchors": {
+          "selected": 8,
+          "html_present": 5,
+          "structured_same_leaf": 4,
+          "structured_any_contiguous": 4,
+          "structured_all_tokens": 4,
+          "numeric_html_present": 1,
+          "numeric_structured_contiguous": 1,
+          "constraint_html_present": 0,
+          "constraint_structured_contiguous": 0
+        },
+        "doi_source_audit": {
+          "doi_count": 10,
+          "counts": {
+            "doi_retained_canonical": 10
+          },
+          "unlocated_doi_details": [],
+          "bibliographic_unit_count": 674
+        }
+      },
+      "status": "same_revision",
+      "matches_batch_revision": true
+    }
+  ]
+}
