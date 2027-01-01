@@ -1,0 +1,28 @@
+{
+  "scope": "Fixed longitudinal repeat and static source comparison; safe aggregates only",
+  "run": 161,
+  "publisher_scopes": 2,
+  "http_requests": 5,
+  "http_200": 5,
+  "repeat": {
+    "complete": true,
+    "baseline_hash_matches": 2,
+    "previous_hash_matches": 2,
+    "fields_compared": 6,
+    "fields_changed": 0,
+    "article_text_equal": true,
+    "article_links_equal": 27
+  },
+  "source_only": {
+    "static_checks": 2,
+    "live_content_retention_stopped": true,
+    "verified_article_or_index_pairs": 0
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 55,
+  "new_verified_observations": 2,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
