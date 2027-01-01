@@ -1,0 +1,16 @@
+# Claim-to-citation path pilot
+
+Question: can a reader still navigate from the same source paragraph and citation marker to the **specific work**, not merely locate a DOI anywhere? The previous 292-title matched audit measured bibliographic candidates, not claim support. This fixed, deliberately contrasting pilot uses two of those exact revisions and four predeclared paragraph/work pairs (three expected HTML paths, one unrelated-work control). No inference of prevalence.
+
+| Article (pinned revision) | Note | Target DOI | Role |
+|---|---:|---|---|
+| [Education](https://en.wikipedia.org/w/index.php?oldid=1393560108#Others) | 68 | 10.1002/sce.21213 | multi-work note and source name error |
+| [Bacteria](https://en.wikipedia.org/w/index.php?oldid=1385548356#Intracellular_structures) | 83 | 10.1002/jcb.20519 | direct citation control |
+| same | 82 | 10.1529/biophysj.104.040956 | direct citation control |
+| same | 83 | 10.1529/biophysj.104.040956 | unrelated-work control; same page, wrong claim |
+
+The Education note cites three works; the [journal publisher](https://doi.org/10.1002/sce.21213) and PMID 27812226 identify Berry Billingsley, not the surname Berry reported in the pinned bibliography. This is a source-side metadata error, not evidence of downstream loss. A co-cited alternative does not establish support from the target work.
+
+Run four official read-only API requests, no retries, stop on auth/rate limits. Same page/revision/modified date and CC BY-SA 4.0 required. Only hashes, identifiers, path locators and boolean results are retained. The official [data dictionary](https://enterprise.wikimedia.com/docs/data-dictionary/#structured-contents-infoboxes-sections-and-lists) and [API schema](https://enterprise.wikimedia.com/docs/api/) distinguish nested parts, citations, and top-level references; one-sided references are documented in the beta. The HTML reference path follows a paragraph-local marker, exact fragment and at most one explicit short-citation link to a bibliography node. The Structured path requires the uniquely aligned paragraph, citation with the same note identifier, unique destination reference, and work identity in that reference. A same-number alternative is reported but not guessed as equal. An untraced bibliography link, absent marker, or globally located DOI is not treated as an intact path. The pass criterion for the unrelated-work control is **no** HTML path despite that DOI being elsewhere in the article. The Structured comparison is deliberately conservative; paragraph-level association is not a sentence-level entailment claim, and the algorithm can abstain on alternative valid citation representations.
+
+Synthetic parser controls exercise the exact, two-hop, wrong-note, wrong-ID, duplicated, missing and globally-present-but-unlinked cases. They are tests, not data. No claim that a real agent consumed these datasets. A source-bound answerability check may return a work only when a specific trace is available, otherwise abstain; testing a deployed model is a distinct follow-up, requiring actual model outputs under matched conditions. This is a repository-specific comparison, not an asserted native NGBSE engine run. Do not fetch paid sources or alter existing historical ledger/broad-scan state.
