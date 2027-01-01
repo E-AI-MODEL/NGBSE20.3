@@ -1,0 +1,43 @@
+{
+  "bibliography_checks": [
+    {
+      "bibliographic_key": "Bloch 1986",
+      "reader_present": true,
+      "structured_present": false
+    },
+    {
+      "bibliographic_key": "Falkenhausen 1989",
+      "reader_present": true,
+      "structured_present": true
+    },
+    {
+      "bibliographic_key": "Horst 1980",
+      "reader_present": true,
+      "structured_present": false
+    },
+    {
+      "bibliographic_key": "Hüls 1977",
+      "reader_present": true,
+      "structured_present": false
+    }
+  ],
+  "body_checks": {
+    "Andrew_of_Gaeta": true,
+    "Florence_and_Montecascioli": true,
+    "Gregory_of_San_Grisogono": true
+  },
+  "identity": {
+    "modified": "2024-10-07T13:20:34Z",
+    "page": 50319244,
+    "project": "enwiki",
+    "revision": 1249907381
+  },
+  "manual_comparator_limitation": "Reader revision and REST metadata manually inspected; not a saved byte-exact HTML file.",
+  "reader_bibliography_count": 4,
+  "row_bytes": 8608,
+  "row_sha256": "fec7099cce390d280713997a18b63702c8e4aadd24e409f5805e957b98ded1e0",
+  "structured_bibliography_count": 1,
+  "structured_references_null": true,
+  "truncated_cells": [],
+  "viewer_partial": false
+}
