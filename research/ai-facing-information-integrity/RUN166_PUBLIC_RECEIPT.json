@@ -1,0 +1,25 @@
+{
+  "scope": "Fixed longitudinal attempt and archival document-heading comparison; safe aggregates only",
+  "run": 166,
+  "http_requests": 1,
+  "http_200": 0,
+  "repeat": {
+    "complete": false,
+    "fields_compared": 0
+  },
+  "archival": {
+    "document_headings": 11,
+    "identical_document_headings": 11,
+    "extra_html_headings": 1,
+    "table_cells_equal": 26,
+    "table_rows": 13,
+    "compared_captures": 2
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 55,
+  "new_verified_observations": 1,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
