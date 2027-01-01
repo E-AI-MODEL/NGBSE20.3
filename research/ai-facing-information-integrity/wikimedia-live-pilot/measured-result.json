@@ -1,0 +1,181 @@
+{
+  "format": "ngbse-wme-pair-v1",
+  "requests": 6,
+  "pair_count": 3,
+  "measurements": [
+    {
+      "article": {
+        "route": "articles",
+        "http": 200,
+        "bytes": 43443,
+        "sha256": "f512bb402e1cdcc517fcbeb2670b888d7764a3f8d492f00e3c5bb896cc7ec0b7",
+        "received_utc": "2027-01-01T12:12:51.110850+00:00",
+        "seconds": 0.287
+      },
+      "structured": {
+        "route": "structured-contents",
+        "http": 200,
+        "bytes": 2835,
+        "sha256": "31d15d4675c8aa167c37bea587409ce36557946f7dc8bb747162cc68a29b72cd",
+        "received_utc": "2027-01-01T12:12:51.500656+00:00",
+        "seconds": 0.139
+      },
+      "comparison": {
+        "title": "1113 in Italy",
+        "article_identity": [
+          "enwiki",
+          50319244,
+          1249907381
+        ],
+        "structured_identity": [
+          "enwiki",
+          50319244,
+          1249907381
+        ],
+        "revision_date": "2024-10-07T13:20:34Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 35451,
+        "structured_content_bytes": 2568,
+        "html_cite_elements": 4,
+        "html_distinct_cite_strings": 4,
+        "exact_normalized_cite_strings_in_structured": 1,
+        "structured_reference_array_count": 0,
+        "structured_reference_field_null_or_absent": true,
+        "bibliography_keys": [
+          {
+            "key": "Bloch 1986",
+            "article_cite": true,
+            "article_visible": true,
+            "structured_same_leaf": false,
+            "structured_name_any": false,
+            "structured_year_any": false
+          },
+          {
+            "key": "Falkenhausen 1989",
+            "article_cite": true,
+            "article_visible": true,
+            "structured_same_leaf": true,
+            "structured_name_any": true,
+            "structured_year_any": true
+          },
+          {
+            "key": "Horst 1980",
+            "article_cite": true,
+            "article_visible": true,
+            "structured_same_leaf": false,
+            "structured_name_any": false,
+            "structured_year_any": false
+          },
+          {
+            "key": "Hüls 1977",
+            "article_cite": true,
+            "article_visible": true,
+            "structured_same_leaf": false,
+            "structured_name_any": false,
+            "structured_year_any": false
+          }
+        ],
+        "body_anchor_checks": [
+          {
+            "anchor_id": 1,
+            "article": true,
+            "structured": true
+          },
+          {
+            "anchor_id": 2,
+            "article": true,
+            "structured": true
+          },
+          {
+            "anchor_id": 3,
+            "article": true,
+            "structured": true
+          }
+        ]
+      }
+    },
+    {
+      "article": {
+        "route": "articles",
+        "http": 200,
+        "bytes": 88717,
+        "sha256": "3a1936277870317350e09828f728a731057ee0cfab489c51309c7bb9aa702562",
+        "received_utc": "2027-01-01T12:12:51.944437+00:00",
+        "seconds": 0.19
+      },
+      "structured": {
+        "route": "structured-contents",
+        "http": 200,
+        "bytes": 23400,
+        "sha256": "2087eb579fff0edb2cdd5b398ea71cb62e2c084f988a9889c7fb82a759244da3",
+        "received_utc": "2027-01-01T12:12:52.380577+00:00",
+        "seconds": 0.185
+      },
+      "comparison": {
+        "title": "Bimetallic strip",
+        "article_identity": [
+          "enwiki",
+          589225,
+          1380993994
+        ],
+        "structured_identity": [
+          "enwiki",
+          589225,
+          1380993994
+        ],
+        "revision_date": "2026-10-19T09:09:17Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 70288,
+        "structured_content_bytes": 23057,
+        "html_cite_elements": 3,
+        "html_distinct_cite_strings": 3,
+        "exact_normalized_cite_strings_in_structured": 3,
+        "structured_reference_array_count": 5,
+        "structured_reference_field_null_or_absent": false
+      }
+    },
+    {
+      "article": {
+        "route": "articles",
+        "http": 200,
+        "bytes": 255603,
+        "sha256": "ad35131c2c9ee65eec3dc8e98ca3b618abbe8bf94cb6c50d12a2785fc7f67e73",
+        "received_utc": "2027-01-01T12:12:52.885983+00:00",
+        "seconds": 0.244
+      },
+      "structured": {
+        "route": "structured-contents",
+        "http": 200,
+        "bytes": 66573,
+        "sha256": "b4e4477697b3529730dada408760bc385a13d33c52d1ff525e045a2b47a5ab7b",
+        "received_utc": "2027-01-01T12:12:53.347498+00:00",
+        "seconds": 0.21
+      },
+      "comparison": {
+        "title": "Rosa canina",
+        "article_identity": [
+          "enwiki",
+          856777,
+          1385977264
+        ],
+        "structured_identity": [
+          "enwiki",
+          856777,
+          1385977264
+        ],
+        "revision_date": "2026-11-16T05:57:55Z",
+        "status": "same_revision",
+        "license": "CC-BY-SA-4.0",
+        "html_bytes": 204583,
+        "structured_content_bytes": 66103,
+        "html_cite_elements": 43,
+        "html_distinct_cite_strings": 39,
+        "exact_normalized_cite_strings_in_structured": 38,
+        "structured_reference_array_count": 44,
+        "structured_reference_field_null_or_absent": false
+      }
+    }
+  ]
+}
