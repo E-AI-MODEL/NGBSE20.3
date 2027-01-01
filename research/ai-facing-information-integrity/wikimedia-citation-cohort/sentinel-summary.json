@@ -1,0 +1,61 @@
+{
+  "format": "ngbse-citation-cohort-v1",
+  "panel_sha256": "0017066253dcd1bb3a5c43f03fcf09071f61c191ea1606b925b95d025cbe5a3a",
+  "shard": "sentinel",
+  "rows": 2,
+  "requests": 4,
+  "stop": false,
+  "seconds": 0.98,
+  "cohorts": {
+    "prior_squad": {
+      "status": {
+        "same_revision": 2
+      },
+      "counts": {
+        "html_paragraphs_with_markers": 155,
+        "html_distinct_paragraph_note_edges": 482,
+        "html_note_without_eligible_doi": 181
+      },
+      "edges": {
+        "direct": {
+          "html_work_paths": 221,
+          "doi_anywhere": 221,
+          "paragraph_not_exactly_aligned": 19,
+          "unique_exact_paragraph": 202,
+          "same_marker": 125,
+          "unique_reference": 125,
+          "specific_doi_at_reference": 125,
+          "marker_identifier_not_located": 77
+        },
+        "indirect": {
+          "html_work_paths": 110,
+          "unique_exact_paragraph": 110,
+          "same_marker": 110,
+          "unique_reference": 110,
+          "specific_doi_not_located": 70,
+          "doi_anywhere": 40,
+          "specific_doi_at_reference": 40
+        },
+        "both": {
+          "html_work_paths": 1,
+          "doi_anywhere": 1,
+          "unique_exact_paragraph": 1,
+          "same_marker": 1,
+          "unique_reference": 1,
+          "specific_doi_at_reference": 1
+        }
+      },
+      "prior_exact": 2,
+      "path_articles": {
+        "direct": 1,
+        "indirect": 1,
+        "both": 1
+      },
+      "gap_articles": {
+        "direct": 0,
+        "indirect": 1,
+        "both": 0
+      }
+    }
+  }
+}
