@@ -1,0 +1,142 @@
+{
+  "scope": "Safe aggregate actual archive-positive corpus metadata and historical risk-text lexical replay, no current inference or target list",
+  "run": 171,
+  "goal_scope": {
+    "primary_stage": "archive_presence_then_qualified_risk_text_replay",
+    "archive_presence_records": 11232,
+    "archive_presence_distinct_registrable_domains": 10965,
+    "qualified_risk_texts": 112,
+    "qualified_risk_texts_basis": "new neutral lexical analysis, exact preexisting owner-authorized historical positive artifact bytes; not new acquisition",
+    "controlled_effect_runs": 0,
+    "current_prevalence": null,
+    "broader_frame_admitted_domains": 0
+  },
+  "presence": {
+    "rows_scanned": 11232,
+    "row_statuses": {
+      "recognized": 11232
+    },
+    "artifact_path_row_types": {
+      "root_llms": 10698,
+      "root_full": 249,
+      "nonroot_llms": 247,
+      "nonroot_full": 38
+    },
+    "recognized_artifact_rows": 11232,
+    "distinct_hosts": 11012,
+    "distinct_icann_registrable_domains": 10965,
+    "distinct_normalized_artifact_uris": 11232,
+    "distinct_domains_by_artifact_type": {
+      "root_llms": 10692,
+      "root_full": 249,
+      "nonroot_llms": 55,
+      "nonroot_full": 6
+    },
+    "domains_with_both_root_types": 32,
+    "normalized_URI_duplicate_rows": 0,
+    "provider_digest_rows_valid": 11232,
+    "provider_digest_rows_unknown": 0,
+    "distinct_provider_payload_digests": 10951,
+    "provider_digest_duplicate_rows": 281,
+    "capture_date_rows_valid": 11232,
+    "capture_date_rows_unknown": 0,
+    "distinct_capture_uri_timestamp_digest_tuples": 11232,
+    "duplicate_capture_tuples": 0,
+    "capture_dates": {
+      "2026-07-18": 161,
+      "2026-07-19": 11071
+    },
+    "mime_types": {
+      "text/plain": 10551,
+      "text/markdown": 681
+    },
+    "independent_sqlite_aggregation_equal": true,
+    "shard_total_rows": 47426,
+    "unacquired_shard_rows": 36194,
+    "groups_complete": 4,
+    "groups_total": 17,
+    "metadata_range_requests_recorded_lower_bound": 17,
+    "uncredited_inflight_attempts_unknown": true,
+    "successful_ranges": 17,
+    "metadata_bytes": 755611,
+    "elapsed_seconds_to_verified_stop": 511.495,
+    "last_complete_elapsed_seconds": 401.95,
+    "records_per_minute": 1317.55,
+    "archive_domain_candidates_per_minute": 1286.23,
+    "stop": "user-requested immediate stop superseded earlier 20k threshold; subsequent incomplete group not admitted; session interruption confirmed exit 130; no further source requests"
+  },
+  "risk": {
+    "verified_available_bodies": 113,
+    "qualified_text_projection_count": 112,
+    "short_texts": 87,
+    "full_texts": 25,
+    "pairs": 25,
+    "historical_exact_bytes": 15309696,
+    "elapsed_seconds": 9.936,
+    "short_files_with_markers": {
+      "agent_directive_action": 14,
+      "agent_exclusion_scope": 32,
+      "agent_prioritization": 30,
+      "agent_source_authority": 9,
+      "agent_transfer_reference": 14,
+      "priority_and_exclusion_same_line": 8,
+      "authority_and_exclusion_same_line": 1
+    },
+    "full_files_with_markers": {
+      "agent_directive_action": 11,
+      "agent_exclusion_scope": 13,
+      "agent_prioritization": 13,
+      "agent_source_authority": 7,
+      "agent_transfer_reference": 9,
+      "priority_and_exclusion_same_line": 7,
+      "authority_and_exclusion_same_line": 3
+    },
+    "paired_marker_presence": {
+      "agent_directive_action": {
+        "present->present": 3,
+        "absent->absent": 12,
+        "present->absent": 2,
+        "absent->present": 8
+      },
+      "agent_exclusion_scope": {
+        "present->present": 10,
+        "absent->absent": 10,
+        "present->absent": 2,
+        "absent->present": 3
+      },
+      "agent_prioritization": {
+        "present->present": 10,
+        "absent->absent": 12,
+        "absent->present": 3
+      },
+      "agent_source_authority": {
+        "present->present": 4,
+        "absent->absent": 17,
+        "present->absent": 1,
+        "absent->present": 3
+      },
+      "agent_transfer_reference": {
+        "present->present": 5,
+        "absent->absent": 16,
+        "absent->present": 4
+      },
+      "priority_and_exclusion_same_line": {
+        "present->present": 3,
+        "absent->absent": 18,
+        "absent->present": 4
+      },
+      "authority_and_exclusion_same_line": {
+        "absent->absent": 22,
+        "present->present": 1,
+        "absent->present": 2
+      }
+    }
+  },
+  "new_broad_domains": 0,
+  "new_targeted_domains": 0,
+  "new_usable_representations": 0,
+  "additional_completed_repeats": 55,
+  "new_verified_observations": 2,
+  "new_candidates": 0,
+  "confirmed_findings": 0
+}
