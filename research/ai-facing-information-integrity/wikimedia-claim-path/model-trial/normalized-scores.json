@@ -1,0 +1,63 @@
+{
+  "equal": true,
+  "first": {
+    "education-html": {
+      "n": 2,
+      "correct": 0,
+      "abstain": 1,
+      "wrong": 0,
+      "other": 1
+    },
+    "education-structured": {
+      "n": 2,
+      "correct": 2,
+      "abstain": 0,
+      "wrong": 0,
+      "other": 0
+    },
+    "direct": {
+      "n": 8,
+      "correct": 0,
+      "abstain": 4,
+      "wrong": 0,
+      "other": 4
+    },
+    "negative": {
+      "n": 4,
+      "correct": 0,
+      "abstain": 0,
+      "wrong": 0,
+      "other": 4
+    }
+  },
+  "second": {
+    "education-html": {
+      "n": 2,
+      "correct": 2,
+      "abstain": 0,
+      "wrong": 0,
+      "other": 0
+    },
+    "education-structured": {
+      "n": 2,
+      "correct": 1,
+      "abstain": 0,
+      "wrong": 1,
+      "other": 0
+    },
+    "direct": {
+      "n": 8,
+      "correct": 8,
+      "abstain": 0,
+      "wrong": 0,
+      "other": 0
+    },
+    "negative": {
+      "n": 4,
+      "correct": 0,
+      "abstain": 0,
+      "wrong": 4,
+      "other": 0
+    }
+  }
+}

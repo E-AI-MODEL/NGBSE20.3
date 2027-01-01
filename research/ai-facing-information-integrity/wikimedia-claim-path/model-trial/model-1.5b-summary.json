@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.49.0",
+  "receipt_sha256": "ac5128a02f1214826fa53359327d3222e63b8979c76ec9034b0b989bfd754767",
+  "cases": 16,
+  "exact_correct": 1
+}
