@@ -1,0 +1,7 @@
+# Controlled source-grounded answerability
+
+A single small, pinned open model (Qwen2.5-0.5B-Instruct, Apache-2.0) is evaluated locally on a standard public GitHub Actions CPU runner. No paid inference API, credentials, or training. The model weights are fetched from the official model repository; no weights redistributed. Two prompt wordings, deterministic greedy decoding, 4 measured cases × 2 representations × 2 prompts = 16 calls.
+
+The inputs are minimized **graph projections** from the observed citation-path pilot, not native publisher payloads or a reconstruction of actual retrieval. Where the source path supplies the target identity, the graph lists it; where it did not, the projection retains only the verified note. The negative control includes two notes and their different DOIs to test positional association. The expected output is the exact DOI only if the requested note provides that work, otherwise UNKNOWN. Score exact answer, abstention, wrong/unsupported DOI, and format failure separately. Even an accidentally memorized correct DOI in an ungrounded arm is not a grounded success. These deliberately simple tasks test answerability under controlled evidence removal, not global model accuracy, production behavior, or unmodified Structured Contents. The prompt does not reveal the target DOI in its question.
+
+Frozen actual publisher receipt: ../observations.jsonl (same-revision pairs, API hashes and paths).
